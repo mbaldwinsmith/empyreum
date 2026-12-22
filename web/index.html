@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1224">
+    <title>Empyreum · Scripture and Tradition</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 200 154" width="200" aria-hidden="true" fill="none" stroke="currentColor">
+        <defs>
+          <path id="star" d="M0 -24 Q1 -2 14 0 Q1 2 0 24 Q-1 2 -14 0 Q-1 -2 0 -24Z" fill="currentColor"/>
+        </defs>
+        <g opacity=".55" stroke-width=".8">
+          <circle cx="100" cy="77" r="63"/>
+          <circle cx="100" cy="77" r="58" stroke-dasharray="1 5"/>
+          <ellipse cx="100" cy="77" rx="94" ry="33" transform="rotate(-22 100 77)"/>
+          <path d="M100 5V149 M65 77H135 M78 55L122 99 M122 55L78 99"/>
+        </g>
+        <use href="#star" transform="translate(100 77) scale(1.4)"/>
+        <use href="#star" transform="translate(49 48) scale(.34)"/>
+        <use href="#star" transform="translate(150 112) scale(.39)"/>
+        <circle cx="127" cy="20" r="3.2" fill="#f6f4ec"/>
+        <circle cx="42" cy="126" r="2.2" fill="#f6f4ec"/>
+      </svg>
+      <h1>Empyreum</h1>
+      <p class="subtitle">Scripture &amp; Tradition</p>
+      <section aria-labelledby="reader">
+        <h2 id="reader">Reader preview</h2>
+        <p id="status" role="status">The catalogue is empty.</p>
+        <div id="passages"></div>
+      </section>
+    </main>
+  </body>
+</html>

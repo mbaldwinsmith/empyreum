@@ -1,0 +1,23 @@
+{
+  "name": "empyreum-reader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.24.0" },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "preview": "vite preview",
+    "types": "json2ts -i ../contracts/catalogue.v1.json -o src/catalogue.d.ts --no-additionalProperties"
+  },
+  "dependencies": { "ajv": "^8.17.1" },
+  "devDependencies": {
+    "json-schema-to-typescript": "^15.0.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0",
+    "@types/node": "^24.0.0"
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "engDRA",
+    "credit": "Douay–Rheims American Edition (1899), via eBible.org",
+    "scope": "Catholic English reading edition",
+    "version": "2026-12-22 snapshot",
+    "terms": "https://ebible.org/bible/details.php?id=engDRA",
+    "uses": "Public-domain text. May copy, index and redistribute. Retain publisher notices and credit.",
+    "changes": [
+      "Original ZIP bytes retained. Local archive renamed."
+    ],
+    "usfm": {
+      "filename": "engDRA.zip",
+      "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+      "sha256": "4c9ae59cb9a7a606e574f407fda828089b2fa779b1d4c8fa0d6d9d7d057c7411"
+    },
+    "usfx": {
+      "filename": "engDRA.xml.zip",
+      "url": "https://ebible.org/Scriptures/engDRA_usfx.zip",
+      "sha256": "4381661519aa3cd2c89cd6b4b792d65dfdfe109caf87c0e4c72f68bd0ec72b96"
+    }
+  },
+  {
+    "id": "eng-Brenton",
+    "credit": "Sir Lancelot Charles Lee Brenton, English Septuagint (1851), via eBible.org",
+    "scope": "English Septuagint witness including appendix material",
+    "version": "2026-12-22 snapshot",
+    "terms": "https://ebible.org/bible/details.php?id=eng-Brenton",
+    "uses": "Public-domain text. May copy, index and redistribute. Retain publisher notices and credit.",
+    "changes": [
+      "Original ZIP bytes retained. Local archive renamed."
+    ],
+    "usfm": {
+      "filename": "eng-Brenton.zip",
+      "url": "https://ebible.org/Scriptures/eng-Brenton_usfm.zip",
+      "sha256": "fefed9407def6e700a371355e8772bfde1933706c3af4b48b3b4db8ff0d415b0"
+    },
+    "usfx": {
+      "filename": "eng-Brenton.xml.zip",
+      "url": "https://ebible.org/Scriptures/eng-Brenton_usfx.zip",
+      "sha256": "391414862ea6383fb8f2d3b02dd1cb5e2f5c0b9fa2b567aacd819be0c92bdf88"
+    }
+  },
+  {
+    "id": "eng-webbe",
+    "credit": "World English Bible British Edition with Deuterocanon, via eBible.org",
+    "scope": "English comparison including distinct DAN and DAG books",
+    "version": "2026-12-22 snapshot",
+    "terms": "https://ebible.org/eng-webbe/copyright.htm",
+    "uses": "Public-domain text. May copy, index and redistribute. Retain publisher notices and credit. Do not use the World English Bible name for altered wording.",
+    "changes": [
+      "Original ZIP bytes retained. Local archive renamed."
+    ],
+    "usfm": {
+      "filename": "eng-webbe.zip",
+      "url": "https://ebible.org/Scriptures/eng-webbe_usfm.zip",
+      "sha256": "10cb045e49e709d9466399fa2e84ce27dc91e6271b818ec2a0f4abead4270e94"
+    },
+    "usfx": {
+      "filename": "eng-webbe.xml.zip",
+      "url": "https://ebible.org/Scriptures/eng-webbe_usfx.zip",
+      "sha256": "49f10bec2ed55f49c2f94a7d4973590a31200e272f10e6d8ebd38575c990f1dd"
+    }
+  }
+]

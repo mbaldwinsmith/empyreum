@@ -1,0 +1,19 @@
+{
+  "invocations": [
+    {"source":"engDRA", "book":"DAN", "chapter":"3", "works":"57", "angels":"58", "heavens":"59"},
+    {"source":"eng-Brenton", "book":"DAG", "chapter":"3", "works":"57", "angels":"59", "heavens":"58"},
+    {"source":"eng-webbe", "book":"DAG", "chapter":"3", "works":"58", "angels":"60", "heavens":"59"}
+  ],
+  "text": [
+    ["engDRA", "PSA", "50", "3", "Have mercy"],
+    ["eng-webbe", "PSA", "51", "1", "Have mercy"],
+    ["eng-Brenton", "PSA", "3", "1", "David"],
+    ["eng-webbe", "2MA", "7", "6", "song"],
+    ["engDRA", "JHN", "1", "1", "Word"],
+    ["eng-webbe", "DAN", "3", "24", "Nebuchadnezzar"],
+    ["eng-webbe", "DAG", "3", "24", "walked"],
+    ["eng-Brenton", "GEN", "31", "50a", "Laban"]
+  ],
+  "note": {"source":"eng-webbe", "origin":"2MA.7.6", "targets":["DEU.31.21","DEU.32.36"]},
+  "split": {"book":"ZZQ", "chapter":"4", "labels":["8a","8b"], "links":[]}
+}

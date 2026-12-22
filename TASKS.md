@@ -316,4 +316,4 @@ Keep live claims and blockers here. Move completed details to the relevant PR or
 
 | ID | State | Owner and files | Evidence or blocker | Next action |
 | --- | --- | --- | --- | --- |
-| A01 | Available | Unclaimed | [Daniel 3 comparison](README.md#5-how-to-keep-connections-trustworthy) | Capture independent checks across books and editions |
+| A01–A03, B01 | active | Codex · tests/fixtures, web, pipeline, sources | Check independent examples, locked builds and six pinned archives | A04–A08, B02–B03 and B05 as dependencies pass |
