@@ -1,6 +1,6 @@
 # Develop Empyreum
 
-Run commands from the repository root. Install Python 3.12.16, uv 0.13.15 and Node 24.24.0 with npm. The version files and lockfiles define the development environment.
+Run commands from the repository root. Install Python 3.12.16, uv 0.13.15 and Node 24.24.0 with npm. The version files and lockfiles define the development environment. Python needs SQLite with FTS5. Install a C compiler if uv needs to build the USFM grammar extension. On Linux with GCC available and Clang missing, set `CC=gcc` and `CXX=g++` before syncing.
 
 ```sh
 uv sync --project pipeline --locked
@@ -41,4 +41,54 @@ SELECT source_id, snapshots.id, json_extract(report, '$.problems') AS problems
 FROM snapshots JOIN inventories ON snapshots.id = inventories.snapshot_id;
 ```
 
-A clean inventory is a baseline for parsing. This stage does not populate verse text, certify readings or export a public catalogue.
+Without `--ingest` the command stops at inventory. Neither mode publishes text or approves a reading.
+
+## Import and check the private catalogue
+
+Run from the repository root after setup. The full checks use all six pinned archives and the [proposed matches](sources/proposals.json). The normal CI suite uses temporary paired archives and includes a rebuild under a new edition ID without Daniel.
+
+```sh
+cd pipeline
+uv run --locked --offline python -m empyreum --local ../dev/import-kit --ingest --proposals ../sources/proposals.json
+uv run --locked --offline pytest -q -s verify_import.py
+uv run --locked --offline python -m empyreum.search eng-webbe --at "2 Maccabees" 7 6
+uv run --locked --offline python -m empyreum.search eng-webbe --at Deu 32 36
+uv run --locked --offline python -m empyreum.search engDRA --phrase "Have mercy"
+```
+
+For an isolated rebuild, use a new directory with `--store PATH` on both commands that use Python modules and set `EMPYREUM_STORE` to that directory for pytest. Paths in this block are relative to `pipeline/`. Keep the database and archives private. The search command reads only the active revision of the requested edition. It returns all addresses matching an alias or up to 20 phrase hits, with notes and directed references. Follow the second Deuteronomy target back to the original note to check the inherited book name.
+
+### How the import protects readings
+
+1. Project each USFM book through the pinned grammar into USJ. On the parser copy only, close implicit footnote targets and project nested poetry word wrappers to their text. Record each adjustment. Retain the original bytes and word attributes in the archive.
+2. Stream the independent USFX export by book. Compare ordered chapters, printed labels, whitespace-normalised wording and notes. Compare each note's kind, chapter, segment, character offset and text. Preserve the two printed origin labels even where they differ. The two formats come from one publisher and count as one evidence trail.
+3. Commit each matching book separately. Keep note-only rows addressable. Quarantine unexplained empty rows, unknown markers and disagreements. Inspect the failed snapshot in `book_checks` and the original member in its pinned archive. Later books still run. Only switch the active edition after every expected book and its search index pass. Repeating a run reuses successful books in that snapshot and rebuilds reference and search indexes.
+4. Resolve references within that snapshot after loading the final book. Keep the note and the printed target alongside direct, list and inherited candidates. Preserve missing, ambiguous, reversed and unparsed targets. The `reading_order` view follows the edition's book, chapter and verse sequence. Reverse lookup shows the same directed evidence. A link does not establish a quotation.
+5. Apply an optional versioned set of proposals after successful imports. The set replaces proposals for the editions in the current register in one transaction. Omitting the flag leaves existing proposals alone. An explicit `{"version":1,"mappings":[]}` removes those proposals while keeping local readings. Passage IDs and edition labels are independent.
+
+### Baseline for the registered English editions
+
+| Edition | Books | Chapters | Records | With running text | Note-only | Notes in Scripture books |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Douay–Rheims | 73 | 1,334 | 35,811 | 35,811 | 0 | 0 |
+| Brenton | 52 | 1,104 | 28,616 | 28,615 | 1 | 2,746 |
+| WEB British | 81 | 1,402 | 38,058 | 38,029 | 29 | 2,318 |
+| **Total** | **206** | **3,840** | **102,485** | **102,455** | **30** | **5,064** |
+
+Counts include each edition separately. Five additional notes from front matter and auxiliary material are stored in `auxiliary_notes`. All 206 books reconciled. The full checks compare stored counts with both inventories, compare every indexed ID and body with its source row, check reference and phrase hits at the first and last readable segment of every book, and exercise the independent readings, nine proposed invocations and both directions of the 2 Maccabees note.
+
+WEB British yielded 574 located targets. Two have no originating verse. The remaining 572 give 796 directed verse pairs after expanding ranges. Brenton has 287 printed citation strings without structured targets and 42 discrepancies in printed note origins. These remain available for review. No editorial decision is inferred from import or search coverage.
+
+Inspect per-book results in `.local/catalogue.sqlite`. The first query includes failed and historical attempts so an older active edition cannot hide a failure.
+
+```sql
+SELECT s.source_id, c.snapshot_id, c.book, c.chapters, c.expected, c.stored,
+       c.expected - c.stored AS missing, c.empty_count, c.note_count,
+       c.error, c.diagnostics
+FROM book_checks c JOIN snapshots s ON s.id = c.snapshot_id
+ORDER BY s.created_at, c.book;
+
+SELECT a.source_id, l.method, l.state, count(*) AS candidates
+FROM note_links l JOIN active_snapshots a USING (snapshot_id)
+GROUP BY a.source_id, l.method, l.state;
+```

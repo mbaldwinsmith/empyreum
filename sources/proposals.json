@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "mappings": [
+    {
+      "source": "engDRA",
+      "passage": "passage:works",
+      "segments": [
+        [
+          "DAN",
+          "3",
+          "57"
+        ]
+      ],
+      "evidence": "https://ebible.org/engDRA/DAN03.htm — verse 57, opening invocation"
+    },
+    {
+      "source": "engDRA",
+      "passage": "passage:angels",
+      "segments": [
+        [
+          "DAN",
+          "3",
+          "58"
+        ]
+      ],
+      "evidence": "https://ebible.org/engDRA/DAN03.htm — verse 58, opening invocation"
+    },
+    {
+      "source": "engDRA",
+      "passage": "passage:heavens",
+      "segments": [
+        [
+          "DAN",
+          "3",
+          "59"
+        ]
+      ],
+      "evidence": "https://ebible.org/engDRA/DAN03.htm — verse 59, opening invocation"
+    },
+    {
+      "source": "eng-Brenton",
+      "passage": "passage:works",
+      "segments": [
+        [
+          "DAG",
+          "3",
+          "57"
+        ]
+      ],
+      "evidence": "https://ebible.org/eng-Brenton/DAG03.htm — verse 57, opening invocation"
+    },
+    {
+      "source": "eng-Brenton",
+      "passage": "passage:angels",
+      "segments": [
+        [
+          "DAG",
+          "3",
+          "59"
+        ]
+      ],
+      "evidence": "https://ebible.org/eng-Brenton/DAG03.htm — verse 59, opening invocation"
+    },
+    {
+      "source": "eng-Brenton",
+      "passage": "passage:heavens",
+      "segments": [
+        [
+          "DAG",
+          "3",
+          "58"
+        ]
+      ],
+      "evidence": "https://ebible.org/eng-Brenton/DAG03.htm — verse 58, opening invocation"
+    },
+    {
+      "source": "eng-webbe",
+      "passage": "passage:works",
+      "segments": [
+        [
+          "DAG",
+          "3",
+          "58"
+        ]
+      ],
+      "evidence": "https://ebible.org/eng-webbe/DAG03.htm — verse 58, opening invocation"
+    },
+    {
+      "source": "eng-webbe",
+      "passage": "passage:angels",
+      "segments": [
+        [
+          "DAG",
+          "3",
+          "60"
+        ]
+      ],
+      "evidence": "https://ebible.org/eng-webbe/DAG03.htm — verse 60, opening invocation"
+    },
+    {
+      "source": "eng-webbe",
+      "passage": "passage:heavens",
+      "segments": [
+        [
+          "DAG",
+          "3",
+          "59"
+        ]
+      ],
+      "evidence": "https://ebible.org/eng-webbe/DAG03.htm — verse 59, opening invocation"
+    }
+  ]
+}

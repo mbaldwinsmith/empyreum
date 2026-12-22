@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 
 from .registry import Archive, Edition
 
-ADAPTER = "ebible-pair/1"
+ADAPTER = "ebible-pair/2-usfm-grammar-3.3.0"
 
 
 def cache_archive(archive: Archive, root: Path, local: Path | None) -> Path:
