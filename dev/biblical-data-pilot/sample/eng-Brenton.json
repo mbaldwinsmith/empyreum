@@ -1,0 +1,57 @@
+{
+  "type": "USJ",
+  "version": "3.1",
+  "content": [
+    {
+      "type": "book",
+      "marker": "id",
+      "code": "DAG",
+      "content": []
+    },
+    {
+      "type": "chapter",
+      "marker": "c",
+      "number": "3",
+      "sid": "DAG 3"
+    },
+    {
+      "type": "para",
+      "marker": "q1",
+      "content": [
+        {
+          "type": "verse",
+          "marker": "v",
+          "number": "57",
+          "sid": "DAG 3:57"
+        },
+        "O all ye works of the Lord,"
+      ]
+    },
+    {
+      "type": "para",
+      "marker": "q1",
+      "content": [
+        {
+          "type": "verse",
+          "marker": "v",
+          "number": "58",
+          "sid": "DAG 3:58"
+        },
+        "O ye heavens,"
+      ]
+    },
+    {
+      "type": "para",
+      "marker": "q1",
+      "content": [
+        {
+          "type": "verse",
+          "marker": "v",
+          "number": "59",
+          "sid": "DAG 3:59"
+        },
+        "O ye angels of the Lord,"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "heb.xml": {
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc/Gen.xml",
+    "sha256": "0526e5c9a5fb4d907847645f954ed3d1268fa69decbd872056cedd2668d86449"
+  },
+  "grc.txt": {
+    "url": "https://raw.githubusercontent.com/morphgnt/sblgnt/aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d/64-Jn-morphgnt.txt",
+    "sha256": "1b1de3e48e3f3d212ba19c76e5b2f1749833f888f5b52513099ec13cc01b619c"
+  },
+  "lat.zip": {
+    "url": "https://www.crosswire.org/ftpmirror/pub/sword/packages/rawzip/VulgClementine.zip",
+    "sha256": "4871dd2b2ffbe1b8999c8f1f96e4f36d9efadc4a6174db0ee3b98b7c687b2904"
+  },
+  "lxx.txt": {
+    "url": "https://raw.githubusercontent.com/nathans/lxx-swete/26bad3eb42bba98471d154c954e36a6f30a0279d/data/01.Genesis.txt",
+    "sha256": "b5abf507f757de3c96f3e44944515dba46d6e5b9edd8e653d7ce6096588c5ce6"
+  }
+}

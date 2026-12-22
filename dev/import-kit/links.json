@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "inherited-book": 3,
+    "printed-range": 77,
+    "tagged-start": 477
+  },
+  "example": [
+    [
+      "DEU.31.21",
+      "DEU.31.21",
+      "tagged-start"
+    ],
+    [
+      "DEU.32.36",
+      "DEU.32.36",
+      "inherited-book"
+    ]
+  ],
+  "note_only_targets": 0
+}

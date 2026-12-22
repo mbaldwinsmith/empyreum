@@ -1,0 +1,15 @@
+# Local environments and generated research outputs
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.sqlite*
+*.local.json
+*.index.json
+biblical-data-pilot/output/
+import-kit/TIPNR.txt
+import-kit/TVTMS.txt
+import-kit/langs/heb.xml
+import-kit/langs/grc.txt
+import-kit/langs/lat.zip
+import-kit/langs/lxx.txt

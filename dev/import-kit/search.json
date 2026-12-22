@@ -1,0 +1,41 @@
+{
+  "node": "v24.24.0",
+  "results": {
+    "engDRA": {
+      "documents": 35811,
+      "wholeIndexGzip": 2254928,
+      "allBookIndexesGzip": 2161688,
+      "medianBookGzip": 18375,
+      "largestBookGzip": 118269,
+      "loadMs": 341.9977749999998,
+      "queryP95ms": 2.3091850000000704,
+      "totalHits": 66130,
+      "haveMercyAND": 118,
+      "haveMercyLiteral": 74
+    },
+    "eng-Brenton": {
+      "documents": 28615,
+      "wholeIndexGzip": 1852721,
+      "allBookIndexesGzip": 1769000,
+      "medianBookGzip": 28080,
+      "largestBookGzip": 119978,
+      "loadMs": 237.80851099999927,
+      "queryP95ms": 2.1257839999998396,
+      "totalHits": 60590,
+      "haveMercyAND": 87,
+      "haveMercyLiteral": 44
+    },
+    "eng-webbe": {
+      "documents": 38029,
+      "wholeIndexGzip": 2400164,
+      "allBookIndexesGzip": 2291760,
+      "medianBookGzip": 17166,
+      "largestBookGzip": 113132,
+      "loadMs": 314.3056969999998,
+      "queryP95ms": 2.8899230000006355,
+      "totalHits": 70590,
+      "haveMercyAND": 85,
+      "haveMercyLiteral": 57
+    }
+  }
+}

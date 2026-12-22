@@ -1,0 +1,38 @@
+{
+  "engDRA.zip": {
+    "url": "https://ebible.org/Scriptures/engDRA_usfm.zip",
+    "sha256": "4c9ae59cb9a7a606e574f407fda828089b2fa779b1d4c8fa0d6d9d7d057c7411"
+  },
+  "engDRA.xml.zip": {
+    "url": "https://ebible.org/Scriptures/engDRA_usfx.zip",
+    "sha256": "4381661519aa3cd2c89cd6b4b792d65dfdfe109caf87c0e4c72f68bd0ec72b96"
+  },
+  "eng-webbe.zip": {
+    "url": "https://ebible.org/Scriptures/eng-webbe_usfm.zip",
+    "sha256": "10cb045e49e709d9466399fa2e84ce27dc91e6271b818ec2a0f4abead4270e94"
+  },
+  "eng-webbe.xml.zip": {
+    "url": "https://ebible.org/Scriptures/eng-webbe_usfx.zip",
+    "sha256": "49f10bec2ed55f49c2f94a7d4973590a31200e272f10e6d8ebd38575c990f1dd"
+  },
+  "eng-Brenton.zip": {
+    "url": "https://ebible.org/Scriptures/eng-Brenton_usfm.zip",
+    "sha256": "fefed9407def6e700a371355e8772bfde1933706c3af4b48b3b4db8ff0d415b0"
+  },
+  "eng-Brenton.xml.zip": {
+    "url": "https://ebible.org/Scriptures/eng-Brenton_usfx.zip",
+    "sha256": "391414862ea6383fb8f2d3b02dd1cb5e2f5c0b9fa2b567aacd819be0c92bdf88"
+  },
+  "open.zip": {
+    "url": "https://a.openbible.info/data/cross-references.zip",
+    "sha256": "eb555c29fd4e27c1c6bde5c8271a20147e834ba9dcdba93101ae8b36aca49192"
+  },
+  "TIPNR.txt": {
+    "url": "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt",
+    "sha256": "d595b9163d32a400bb0ef96b27a6de58335a63da840b82531fe9f5e1d16a318c"
+  },
+  "TVTMS.txt": {
+    "url": "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification/TVTMS%20-%20Translators%20Versification%20Traditions%20with%20Methodology%20for%20Standardisation%20for%20Eng%2BHeb%2BLat%2BGrk%2BOthers%20-%20STEPBible.org%20CC%20BY.txt",
+    "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78"
+  }
+}

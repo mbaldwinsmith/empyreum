@@ -1,0 +1,6 @@
+*.zip binary
+*.py text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.grammar text eol=lf
+*.csv -text

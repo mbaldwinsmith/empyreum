@@ -1,0 +1,14 @@
+{
+  "sample_positions": {
+    "morphgnt": 15438,
+    "oshb": 20612,
+    "swete": 32275,
+    "vulg": 33
+  },
+  "john_logos_exact": 17,
+  "john_logos_lemma": 40,
+  "john_1_1_greek": 3,
+  "john_1_1_latin": 3,
+  "fixture_pairs": 1,
+  "approved_pairs": 0
+}
