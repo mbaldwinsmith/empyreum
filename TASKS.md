@@ -8,9 +8,9 @@
 
 **Import scope.** Run one data-driven pipeline across every book of Douay–Rheims, Brenton and WEB British with Deuterocanon. Index the full text, local references, aliases, structural links and supplied cross-references from the outset. Keep source text, proposed links and approved interpretations distinct. A passage must work with no links, no parallel edition and no curated trail.
 
-**First release.** Make the approved Douay–Rheims and Brenton collections searchable. Use the complete WEB British import for comparison and validation. A reader can start with the Benedicite, follow the angels through two editions of Daniel, inspect how the song is prayed, return to the same line and share the journey. The map, plain list and quiet reader all work.
+**First release.** Start [word search and links](#l-word-search-and-links) alongside Scripture import. Include Hebrew, both Greek testaments and Latin from the first reader. Make the approved Douay–Rheims and Brenton collections searchable. Use the complete WEB British import for comparison and validation. A reader can start with the Benedicite, follow the angels through two editions of Daniel, inspect how the song is prayed, return to the same line and share the journey. The map, plain list and quiet reader all work.
 
-**Feature-complete v1.** Add named canon profiles, wider comparative study and all six [views](README.md#2-ways-to-explore). Each view must support a real, reviewed journey. The first collections of patristic texts, languages, calendars and recordings can be small. Publish their limits. A reader must be able to tell a missing source from a missing connection.
+**Feature-complete v1.** Add named canon profiles, wider comparative study and all six [views](README.md#2-ways-to-explore). Each view must support a real, reviewed journey. The first collections of patristic texts, calendars and recordings can be small. Publish their limits. A reader must be able to tell a missing source from a missing connection.
 
 ## Progress at a glance
 
@@ -20,6 +20,7 @@ The last checkbox of each section is its acceptance test. Follow the dependency 
 | --- | --- | --- |
 | [A · Foundations](#a-foundations) | A clean checkout runs the same example locally and in CI | A08 |
 | [B · Scripture](#b-scripture) | Every book in three editions is accounted for and searchable | B14 |
+| [L · Word search](#l-word-search-and-links) | Greek, Hebrew and Latin occurrences open in context with evidence | L06 |
 | [C · Review](#c-review-and-publication) | A reviewer can approve a source and withdraw it again | C10 |
 | [D · Reader](#d-the-text-reader) | A keyboard user can open any indexed passage and return | D10 |
 | [E · First release](#e-cosmos-and-the-first-working-journey) | The same journey works in the sky and in quiet reading | E10 |
@@ -45,6 +46,7 @@ The last checkbox of each section is its acceptance test. Follow the dependency 
 | When this is ready | Work that can proceed independently | Rejoin at |
 | --- | --- | --- |
 | A01–A03 and B01 | Passage contract, archive inventory, parser fixtures and CI | B06 for real text, D01 for local UI |
+| B01 and A04 | Language adapters and word contracts alongside the English importer | L06 and C09 for the first release |
 | A05–A06 and C01 | Reader state, graph positions and evidence controls | E05 for the first selectable star |
 | B07 and C06 | Prepare the human review packet while engineering works on local examples | D09 for reviewed data |
 | B11 | Resolve references and prepare canon profiles independently of liturgical review | G08 for live relationships |
@@ -63,7 +65,7 @@ The first bottleneck is agreement on what a passage, a reference and an approval
 - [ ] **A01** `start` Write independent acceptance cases in `tests/fixtures/`: the [nine Daniel mappings](README.md#5-how-to-keep-connections-trustworthy), a Psalm, a deuterocanonical passage, a Gospel and an unfamiliar book with no links. Include a split verse and variant book codes. Keep expected answers outside production data.
 - [ ] **A02** `start` Create a minimal Vite app with strict TypeScript in `web/`. Commit the npm lockfile, pin the runtime and document local commands. A clean install can build and serve a titled HTML page under `/empyreum/`.
 - [ ] **A03** `start` Set up `pipeline/` with Python, uv, SQLite and pytest. Commit the lockfile, pin the interpreter and ignore local inputs, review data and generated builds. Run one database test without network access.
-- [ ] **A04** `A01` Specify stable IDs for edition, local segment, passage, entity, evidence and assertion revision in `contracts/`. Model a split verse and two separate witnesses for one claim. An ID survives a corrected label.
+- [ ] **A04** `A01` Specify stable IDs for edition, local segment, passage, word occurrence, ordered token span, language-specific lexeme, entity, evidence and assertion revision in `contracts/`. Model a word with several analyses, a phrase translating one word, a split verse and two separate witnesses for one claim. An ID survives a corrected label.
 - [ ] **A05** `A03 A04` Define Pydantic export models and generate versioned JSON Schema. Commit minimal valid and invalid examples. Fail on unknown versions, missing source IDs and private fields in a public record.
 - [ ] **A06** `A02 A05` Derive TypeScript types and validate incoming JSON at runtime. The reader accepts the valid fixture and explains why the bad one failed. Cover both with Vitest.
 - [ ] **A07** `A02 A03` Add a single documented local check command and a GitHub Actions check for pull requests. Run the Python suite, type checks, web tests and build. No publishing credentials or paid services are needed.
@@ -73,20 +75,31 @@ The first bottleneck is agreement on what a passage, a reference and an approval
 
 The first production run reads all registered books. A small fixture or a book filter is useful for debugging. Neither can satisfy B14. Keep acquisition separate from parsing so a broken download cannot stop reader development.
 
-- [ ] **B01** `start` Register `engDRA`, `eng-Brenton` and `eng-webbe` in `sources/`. Include archive location, format, version, scope, permitted uses, credit, terms and modification history. Support another edition in the same format through a new data record alone. See the [register](README.md#4-datasets-and-editions).
+- [ ] **B01** `start` Register paired USFM and USFX files for `engDRA`, `eng-Brenton` and `eng-webbe` in `sources/`. Include archive location, format, version, scope, permitted uses, credit, terms and modification history. Support another edition in the same format through a new data record alone. See the [register](README.md#4-datasets-and-editions).
 - [ ] **B02** `A03 B01` Implement explicit download and local-file import modes. Record retrieval metadata, archive checksum and parser version. Preserve prior snapshots. Test interrupted downloads, changed bytes and a repeat import.
 - [ ] **B03** `A03 A04 B01` Create SQLite migrations for sources, snapshots, books, segments, passages and ordered alignment spans. Enforce foreign keys and uniqueness within an edition snapshot. Round-trip a split verse without losing its local order.
-- [ ] **B04** `A03 A01` Convert USFM to USJ with one format adapter. Test paragraph breaks, poetry, headings, split labels, footnotes and cross-references across different book types. Preserve unfamiliar markers with diagnostics. Never mix note text into verse text.
+- [ ] **B04** `A03 A01` Parse USFM into USJ and stream eBible USFX into the same model. Reconcile ordered local labels, note anchors and text independently. Keep diagnostics. Quarantine unexplained divergences. Test Brenton’s 50 and 50a at Genesis 31, numbered Psalm titles and note-only rows. Test paragraph breaks, poetry, headings, split labels, footnotes and cross-references across different book types. Preserve unfamiliar markers with diagnostics. Never mix note text into verse text.
 - [ ] **B05** `B02` Inventory every archive member before parsing. Classify Scripture, front matter, auxiliaries, duplicates and unknowns using embedded IDs and source metadata. Distinguish Greek and Hebrew forms. Save this independent inventory as the denominator for coverage.
 - [ ] **B06** `B03 B04 B05` Implement streamed, transactional import by book. Default to all registered editions and all books. Store original labels, local sequence and provenance. Roll back a malformed book without losing completed books or replacing the previous good snapshot.
 - [ ] **B07** `B06` Load proposed alignments through the generic span model. Keep source-specific rules and exceptions in versioned, cited data. Verify all nine Daniel matches and the split verse. Remove the mappings and confirm local text still works without invented equivalents.
-- [ ] **B08** `B03 B04` Extract all notes and cross-references into separate records with source locations, direction, ranges and inherited book names. Generate book, chapter, verse and sequence links from local order. Preserve unresolved references for a second pass.
+- [ ] **B08** `B03 B04` Extract all notes and cross-references into separate records with source locations, direction, ranges and inherited book names. Generate book, chapter, verse and sequence links from local order. Read structured targets and surrounding prose. Keep range ends, inherited book names and raw evidence. Preserve unresolved references for a second pass.
 - [ ] **B09** `B06 B08` Run a second pass on test data after all test books are present. Resolve unique local targets, preserve ambiguous and absent ones, and use the [2 Maccabees 7:6 note](https://ebible.org/eng-webbe/2MA07.htm) to check two distinct Deuteronomy targets. A note alone cannot establish a quotation.
 - [ ] **B10** `A05 B07 B09` Exercise the normal import command with a small offline dataset in CI. Add a previously unseen same-format edition by configuration, change IDs, remove every Daniel record and rebuild. Assert the remaining texts, graph edges and credits still work. Fail on hidden dependencies on fixture paths or IDs.
 - [ ] **B11** `B06 B08` Run all three complete archives through the shared pipeline. Reconcile every file with B05 and every Scripture marker with stored text or an explained exception. Report per-edition and per-book counts for chapters, segments, notes, missing content and parse errors. Quarantine failures and continue processing the rest.
 - [ ] **B12** `B11 B09` Resolve supplied references across the full inventory. Index local addresses, normalised aliases, full text and both directions of every candidate edge in the private database. Retain display text, evidence and unresolved targets. Verify indexed segment IDs exactly match the searchable source records in every book.
 - [ ] **B13** `B12` Compare a clean rebuild with a repeat run and a simulated changed book. Reuse unchanged inputs. Recompute affected incoming links, indexes and matches. List changed records for renewed review. Deleted records must leave no stale hits. Incremental output must agree with a clean rebuild of the changed inputs.
 - [ ] **B14** `B10 B13` **Check.** Rebuild all three editions from pinned archives offline. Test reference lookup and a text hit from every book, including the first and last readable segments. Reconcile counts, exceptions and credits. Fail on any missing Scripture book, unexplained loss or partial run. Report coverage, elapsed time, peak memory and index size for clean and incremental builds. Record import, search and editorial coverage separately.
+
+## L. Word search and links
+
+Begin this work alongside B. Language support belongs in the first contracts, importers and reader. J adds depth and offline access. Record coverage for each edition, including which analyses are available.
+
+- [ ] **L01** `B01 A04` Register Open Scriptures Hebrew Bible, Swete’s Greek Septuagint, the SBL Greek NT with MorphGNT and the Clementine Vulgate. Pin edition, version, tokenisation, language, script, direction and reference system. Check text, annotations and derived indexes separately for credit, redistribution, share-alike and offline terms.
+- [ ] **L02** `L01 B03 A05` Store original text, ordered word spans, source IDs and punctuation. Support Hebrew prefixes, variant readings, competing analyses and missing lemmas. Keep grammar, lexeme, sense and translation separate. Round-trip pointed Hebrew, accented Greek and Latin ligatures. Never use a display offset as a permanent ID.
+- [ ] **L03** `L02` Import each cleared witness in full with its own format adapter. Reconcile coverage against its own inventory. Build exact NFC, opt-in relaxed spelling and source-qualified lemma indexes. Test Greek final sigma and accents, Hebrew pointing and attached prefixes, Latin case, æ/ae and optional i/j and u/v variants. Show which search matched. Retain the original form and distinguish homographs.
+- [ ] **L04** `L03 B07` Index occurrences and cited many-to-many word alignments separately. Record edition, ordered endpoints, direction, basis and revision. Test a repeated word, one-to-many translation, disputed link, absent equivalent and a changed tokenisation. Invalidate affected alignments. Provide reverse lookup without asserting the reverse claim.
+- [ ] **L05** `L03 A06` Publish a test-only manifest of small word indexes keyed by language, edition and lookup term. Search in a worker. Return ordered positions, fetch the selected chapter and highlight the right occurrence. Round-trip right-to-left selection, keyboard access and stable links. Measure cold and warm loads. Missing packs must be identified.
+- [ ] **L06** `L04 L05` **Check.** Find בראשית in pointed Genesis, a Greek Septuagint word and Latin Verbum. Compare λόγος spelling with its lemma in John. In John 1:1 test one explicit local alignment among three occurrences on each side. Return to the same word. Confirm no other pair appears automatically. Repeat with an unfamiliar passage. Use private test data until human review.
 
 ## C. Review and publication
 
@@ -100,9 +113,9 @@ Build the approval boundary before inviting agents to suggest large numbers of c
 - [ ] **C04** `C02 B01` Build a research task template for Scripture, Fathers and liturgy. Each proposal contains one claim, source location, verb, evidence, alternative explanation and uncertainty. Reject unknown IDs and retain competing proposals.
 - [ ] **C05** `C04` Give a verification agent the source and locator first. Record its independent reading before comparing the proposal. Flag missing passages, copied attributions and two indexes repeating one witness.
 - [ ] **C06** `C05` Have a critic challenge the strongest claim and the reader-facing wording. Return a specific correction or a reason to reject it. Run one disputed example through revision and fresh verification. Escalate unresolved disagreement to a person.
-- [ ] **C07** `A05 C03` Generate the public catalogue, chapter files, search partitions and graph only from approved, rights-cleared revisions. Use the same partition builder for any edition. Exclude drafts, private notes and withdrawn endpoints. A passage needs no approved commentary to be readable.
+- [ ] **C07** `A05 C03` Generate the public catalogue, chapter files, permitted word indexes, search partitions and graph only from approved, rights-cleared revisions. Use the same partition builder for any edition. Exclude drafts, private notes and withdrawn endpoints. A passage needs no approved commentary to be readable.
 - [ ] **C08** `B07 C06` Prepare the [Roman, Byzantine and optional Anglican witnesses](README.md#5-how-to-keep-connections-trustworthy). Identify exact extracts, omissions, office and source. Produce a private review packet for the nine matches and liturgical uses.
-- [ ] **C09** `C03 C08 B14` **Human.** Review the two reading editions as reproducible text batches using the inventory, exceptions and credits. Decide the nine matches and liturgical claims separately. Record exact revision decisions. Withhold disputed links without suppressing approved text. Require supported Roman and Byzantine journeys for release.
+- [ ] **C09** `C03 C08 B14 L06` **Human.** Review the language sources, permitted search indexes and at least one cited cross-language word alignment. Review the two reading editions as reproducible text batches using the inventory, exceptions and credits. Decide the nine matches and liturgical claims separately. Record exact revision decisions. Withhold disputed links without suppressing approved text. Require supported Roman and Byzantine journeys for release.
 - [ ] **C10** `B14 C07 C09` **Check.** Export the approved collections twice and compare outputs. In a test copy withdraw a link, change another source using B13 and add a private marker. Confirm stale approvals expire. None may survive in public files, indexes or credits. Reconcile searchable IDs with approved text independently of link coverage.
 
 ## D. The text reader
@@ -112,12 +125,12 @@ Make the first complete interaction work in ordinary HTML. The 3D view will reus
 - [ ] **D01** `A06` Build one selection model for passage, edition, open evidence, active filters and prior selection. Test switching editions, switching views and clearing a filter against a tiny local example.
 - [ ] **D02** `D01` Show the chapter in reading order with the chosen verse marked and a way back to its context. Include source, edition and local label. Test narrow screens and enlarged text.
 - [ ] **D03** `D02` Resolve exact references and aliases from the catalogue. Search book, chapter, range, passage and liturgical titles. Exercise “Benedicite”, “Daniel 3”, an ambiguous title and a book added through data alone. No chapter-specific handlers.
-- [ ] **D04** `D03` Add phrase search with MiniSearch in a Web Worker. Load index partitions on demand. Search across books and editions, preserve original wording, cancel stale requests and distinguish incomplete results from no matches. Test punctuation and an empty query.
+- [ ] **D04** `D03 L05` Add phrase search with MiniSearch in a Web Worker. Load index partitions on demand. Search across books and editions, preserve original wording, cancel stale requests and distinguish incomplete results from no matches. Verify word order and adjacency against the text. Test punctuation and an empty query. Offer exact, relaxed and lemma search where supported.
 - [ ] **D05** `D02 C01` Render a grouped list of neighbours and an evidence panel. Show the relationship verb, author or office, location, source link, basis for the claim and credit. Return focus to the item that opened it.
 - [ ] **D06** `D01` Encode the selection and route in a versioned URL fragment. Browser Back, Forward, reload and copied links restore the same state under the repository subpath. Unknown IDs give a recovery choice.
 - [ ] **D07** `D05 D06` Add a quiet Lectio Divina view. Hide motion and prompts, reveal connections only on request and restore the prior selection on exit. Print the passage, selected trail, references and credits without interface controls.
 - [ ] **D08** `D04 D05 D06` Add Playwright coverage for the whole journey with local fixtures. Test keyboard-only navigation, touch-sized controls, visible focus and recovery from a missing file. Include automated accessibility checks.
-- [ ] **D09** `D08 C10` Use the full approved catalogue. Find a Psalm, a Gospel, a deuterocanonical passage and a passage with no links. Open local text, change chapter, share and return. Check Daniel 3:58 in Douay–Rheims and 3:59 in Brenton against the private WEB British 3:60 comparison.
+- [ ] **D09** `D08 C10` Use the full approved catalogue. Find a Psalm, a Gospel, a deuterocanonical passage and a passage with no links. Open local text, change chapter, share and return. Search all three languages, inspect a reviewed word link and return to the precise occurrence. Check Daniel 3:58 in Douay–Rheims and 3:59 in Brenton against the private WEB British 3:60 comparison.
 - [ ] **D10** `D07 D09` **Check.** Start from the canticle title, inspect both offices, follow a source, change edition, enter quiet reading, print the references and reopen the link in a fresh browser. Record the result with 3D unavailable.
 
 ## E. Cosmos and the first working journey
@@ -188,9 +201,9 @@ Build comparative reading and named canon profiles on the existing inventories a
 
 ## J. Languages, audio and offline reading
 
-- [ ] **J01** `B01 A05` Register one Hebrew, Greek New Testament, Greek Septuagint and Latin sample. Check the text, token annotations and derivative rights separately. Choose a documented example for each layer and a citation-only fallback.
-- [ ] **J02** `J01 B03` Import original spellings, token order, lemma identifiers and cited senses where available. Store search forms separately. Round-trip Hebrew pointing, Greek accents and Latin punctuation without changing the display text.
-- [ ] **J03** `J02 D04` Add a word inspector with right-to-left support, optional accent-insensitive search and links to actual occurrences. Test a word with multiple senses and a translation with no reliable word alignment.
+- [ ] **J01** `L06 C10` Extend language coverage with a documented lexicon or additional morphological analysis. Check text, annotation and derivative rights separately. Provide a citation-only fallback.
+- [ ] **J02** `J01 B03` Attach cited senses and competing grammatical analyses to existing occurrences. Preserve their separate source identities. Round-trip Hebrew pointing, Greek accents and Latin punctuation without changing the display text.
+- [ ] **J03** `J02 D04` Extend the existing word inspector with sense comparisons and coverage filters. Test a word with multiple senses and a translation with no reliable word alignment.
 - [ ] **J04** `B01 D02` Prepare a short, explicitly reusable recording with a documented text, credit, permission and transcript. Build user-initiated playback, pause and a visible text fallback. No autoplay or dependency on audio for navigation.
 - [ ] **J05** `J03 J04 C03` **Human.** Verify the examples against the named editions and the recording against the transcript. Check redistribution and offline rights. If a recording cannot be cleared, keep its task open and continue testing with local synthetic audio.
 - [ ] **J06** `A06 D06` Store bookmarks, reading preferences and last selection in IndexedDB with a schema version. Test clearing data, disabled storage and migration. Keep reading history off shared URLs.
@@ -218,6 +231,7 @@ Start the release tooling as soon as the pilot can be packaged. Keep the public 
 
 | Start here | Verify this | Also try |
 | --- | --- | --- |
+| John 1:1 and Genesis 1:1 | Greek, Hebrew and Latin matches return to one occurrence | Remove a word alignment and confirm the text and concordance survive |
 | Catalogue with Daniel removed | Unrelated books still work in the same build | Add a new book and trail using only data |
 | Every imported book | Inventory agrees with private reference and text indexes | Compare the public index with the approved subset |
 | Benedicite | Same invocation across all three source files, two public reading editions, both offices | Back, refresh, plain list, quiet reading and print |

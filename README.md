@@ -45,7 +45,7 @@ A single collection of passages, people, works and services should support sever
 
 ### Layers readers can combine
 
-**Scripture and language.** Begin with books, passages, people, places and events. Add Hebrew and Greek word searches once the original forms, meanings and citations can be shown together.
+**Scripture and language.** Search Greek, Hebrew and Latin from the first release. Select a word to see where it recurs, its dictionary form where known and any reviewed links to translations.
 
 **Fathers and worship.** A reader of John 1 can choose a particular homily and see the passage in context. A reader starting with a canticle can work back from the service to its biblical source.
 
@@ -203,7 +203,7 @@ Test on a modest phone and a desktop. Check touch controls, keyboard-only use, s
 
 ### How to import and check a new edition
 
-Inventory every file in each edition. Run all books through one importer. Index local references, aliases, text and supplied links in both directions. A passage is searchable even if it has no parallels or commentary.
+Archive eBible’s USFM and read its XML (USFX) alongside it. Reconcile book, chapter, printed label and order. Genesis 31:50 and 50a in Brenton share a numeric key. Keep both. Index text, aliases, notes and links separately.
 
 ### Preserve the original
 
@@ -255,7 +255,7 @@ Open a shared link with 3D disabled. Remove Daniel from a test catalogue and add
 
 ### Recommended tools and libraries
 
-Keep guided routes and verse matches in versioned data. Test the same code with a Psalm, a Gospel and a passage with no links. Add route finding and offline storage as needed.
+Index each occurrence by edition, passage and position. Preserve spelling and reading direction. Load word indexes on demand. Link specific words or phrases across languages only with cited evidence.
 
 | Responsibility | Suggested tools | What they do in Empyreum |
 | --- | --- | --- |
@@ -284,9 +284,9 @@ Each stage ends with something a reader can try. Expand the collection only when
 
 ### Immediate — Index all three editions
 
-Inventory, import and index every book. Review verbatim texts in batches and assess individual claims separately. Build search, chapter navigation, the starfield, colour key, accessible list, evidence panel, history and shared links. Compare the agents’ findings with a reader’s experience.
+Import and index every book. Include Greek, Hebrew and Latin word search and reviewed links in the first reader. Review text batches and individual claims separately. Build chapter navigation, starfield, key, list, evidence, history and sharing. Test with readers.
 
-**Ready when** every book passes the import checks and a reader can find an unrelated passage, follow the Benedicite through both reading editions and both offices, then return unaided.
+**Ready when** every book passes import checks, readers can find words in all three languages, follow a reviewed word link and return, and the Benedicite journey works in both offices.
 
 ### Near term — Compare traditions
 
@@ -302,7 +302,7 @@ Pilot patristic commentary on John 1 and an editorially reviewed Eucharistic thr
 
 ### Long term — Explore the Church year
 
-Develop the concentric and historical views, feast calendars, original-language tools and a wider collection of councils and commentaries. Introduce offline reading and licensed audio as coverage allows.
+Develop the concentric and historical views, feast calendars, deeper grammatical analysis and a wider collection of councils and commentaries. Introduce offline reading and licensed audio as coverage allows.
 
 **Ready when** a reader can choose a named calendar, open a feast, trace a reading to its scriptural and patristic witnesses and share that route intact.
 
