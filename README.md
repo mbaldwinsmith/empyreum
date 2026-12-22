@@ -1,1 +1,311 @@
-# empyrean
+# Empyreum
+
+*An interactive cosmos of Scripture and Tradition.*
+
+[![Status: planning](https://img.shields.io/badge/status-planning-7253A3)](#8-development-roadmap) [![Pilot: Daniel 3](https://img.shields.io/badge/pilot-Daniel%203-AC7417)](#5-how-to-keep-connections-trustworthy) [![Proposed stack: TypeScript and Three.js](https://img.shields.io/badge/proposed%20stack-TypeScript%20%2B%20Three.js-286291)](#7-architecture-tooling-and-libraries) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-287A61)](LICENSE)
+
+## 1. The purpose of Empyreum
+
+### The finished atlas
+
+In its finished form, Empyreum will bring **Sacred Scripture, patristics and the living Tradition of the Church** into one interactive, three-dimensional map. Readers will be able to compare Catholic and Orthodox biblical editions, open the writings of the Fathers, and trace a passage through creeds, councils, sacramental theology and the prayers of the Church year.
+
+A reader could follow manna in the wilderness to John 6, open a homily on the Bread of Life, then explore how Christians celebrate the Eucharist. Each step will name its witness and distinguish a biblical quotation from a theological reading. The same journey will be available as a list, a guided study or a quiet space for *lectio divina*.
+
+Imagine hearing the *Benedicite* at Morning Prayer and wondering where the words came from. Search for “all ye works of the Lord” and a star opens on three young men singing in a furnace. Follow the song into Roman Lauds or Byzantine Matins. Return to Daniel and read the whole prayer.
+
+Empyreum will be a free, open-source atlas for readers, catechists and prayer groups. It will let people explore how Christians have read, interpreted and prayed Scripture across traditions. The guiding question for every connection is **“Who makes this connection, and where can I read it for myself?”**
+
+### The first complete journey
+
+**Find the passage.** Accept a biblical reference, a phrase or a liturgical title. “Song of the Three”, “Benedicite” and “Daniel 3” should all lead to the canticle, with the surrounding chapter a single action away.
+
+**Explore the evidence.** Open a reading panel beside the stars. Show the selected edition, the passage in context and a short list of connections grouped by use. Selecting a line reveals its source and an explanation.
+
+**Take the thread home.** Let the reader copy a stable link, print the references or enter a quiet reading view. Preserve the route back to the original passage even after changing editions.
+
+### What belongs in the first release
+
+Build one complete journey through Daniel 3 with the same controls in the star map and a plain reading list. Include the Roman and Byzantine witnesses from the outset. Offer the Anglican Benedicite as an optional third route.
+
+Borrow the idea of inspecting the evidence behind each link from [The Firmament](https://www.anselm-project.com/firmament/about). Build an independent dataset. Defer accounts, generated answers, recorded audio and complete liturgical calendars until readers can reliably find, follow and verify a passage.
+
+## 2. Ways to explore
+
+A single collection of passages, people, works and services should support several ways of seeing the same material. Switching views keeps the selected passage, edition and route intact. The first release needs Cosmos and a quiet reading view.
+
+| View | What the reader can do |
+| --- | --- |
+| **Cosmos** | Fly among books and passages. Select a star to reveal its immediate neighbours and the evidence for each link. |
+| **Empyrean** | Arrange books in concentric spheres around Christ. Choose a book to unfold its chapters in reading order. |
+| **History** | Follow biblical events or the later history of interpretation. Display uncertain dates as ranges. |
+| **Liturgical Year** | Choose a calendar and feast to see its readings, canticles and prayers. Identify the rite and local use. |
+| **Golden Thread** | Choose two subjects and follow a supported route between them. Inspect the reason for every step. |
+| **Lectio Divina** | Let the sky recede. Read a passage without motion or prompts and reveal related texts only on request. |
+
+### Layers readers can combine
+
+**Scripture and language.** Begin with books, passages, people, places and events. Add Hebrew and Greek word searches once the original forms, meanings and citations can be shown together.
+
+**Fathers and worship.** A reader of John 1 can choose a particular homily and see the passage in context. A reader starting with a canticle can work back from the service to its biblical source.
+
+**Typology and doctrine.** Offer guided threads on manna and the Eucharist, Mary and the Ark, or the Flood and Baptism. Name the author or text that draws each parallel. Keep a council’s wording distinct from a later commentary on it.
+
+**Traditions.** Offer Roman Catholic and Byzantine Orthodox starting views, with an optional Anglican layer. Let readers compare witnesses side by side, including disagreements. State which church, rite or edition each view represents.
+
+## 3. The colours of the stars
+
+Draw on Byzantine mosaics, illuminated manuscripts and the celestial spheres of Dante’s Paradiso. Against a midnight-blue field (#0B1224), each point of light should tell the reader what kind of thing they are looking at. A line tells them how two things are related.
+
+| Node colour | Hex value | Meaning and examples |
+| --- | --- | --- |
+| ![Gold](https://img.shields.io/badge/Gold-FFD76A?style=flat-square) | `#FFD76A` | Divine persons and revelation. The Father, the Son and the Holy Spirit. |
+| ![Pearl white](https://img.shields.io/badge/Pearl%20white-F6F4EC?style=flat-square) | `#F6F4EC` | Sacred Scripture. Books, passages and individual verses. |
+| ![Marian blue](https://img.shields.io/badge/Marian%20blue-83B8FF?style=flat-square) | `#83B8FF` | Saints and biblical people. Mary, Moses and the three young men. |
+| ![Imperial purple](https://img.shields.io/badge/Imperial%20purple-C4A0FF?style=flat-square) | `#C4A0FF` | Patristic writings. Homilies, letters and commentaries. |
+| ![Ruby](https://img.shields.io/badge/Ruby-FF788A?style=flat-square) | `#FF788A` | Sacraments and liturgy. The Eucharist, offices, feasts and canticles. |
+| ![Emerald](https://img.shields.io/badge/Emerald-58DBAA?style=flat-square) | `#58DBAA` | Creation and sacred geography. The Jordan, Sinai and the heavens. |
+| ![Amber](https://img.shields.io/badge/Amber-FF9E50?style=flat-square) | `#FF9E50` | Typology and theological themes. New creation, theosis and divine wisdom. |
+
+### How to read the sky
+
+**Colour identifies the subject.** A verse about Mary remains pearl white. Mary’s own star is blue. A Marian feast is ruby. Keep a single primary category per node and use tags for additional associations.
+
+**Lines identify the relationship.** Give direct citations a solid line, liturgical uses a double line and interpretive links a dashed line. Show the verb on focus and repeat it in the reading panel. Keep unreviewed suggestions out of the public map.
+
+**Light guides attention.** Highlight the selected star with a ring and soften distant stars. Brightness indicates focus alone. A text with fewer indexed references must never appear less authoritative.
+
+**Make every route accessible.** Pair each colour with a distinct shape and a text label. Offer keyboard navigation, a visible focus indicator, reduced motion and a list view. Test the proposed swatches against the dark field and in greyscale.
+
+## 4. Datasets and editions
+
+Start with downloadable editions and a small set of reviewed references. Record the source, edition, retrieval date, licence, required credit and permitted uses for every import. Retain a link to the publisher wherever an extract cannot be republished.
+
+| Source | Use in Empyreum | Scope and checks |
+| --- | --- | --- |
+| **[Douay–Rheims](https://ebible.org/bible/details.php?id=engDRA)** | Base Catholic text in English. Import the 1899 USFM files. | Public domain. Keep its book names and add modern search aliases. |
+| **[Brenton’s Septuagint](https://ebible.org/bible/details.php?id=eng-Brenton)** | English witness to the Greek Old Testament, including Psalm 151. | Public domain. Check the inventory against each Orthodox edition. |
+| **[OpenBible.info](https://www.openbible.info/labs/cross-references/)** | Seed passage links from about 340,000 cross-references. | Credit under CC BY. Import references only. Audit gaps in the Deuterocanon. |
+| **[SermonIndex](https://huggingface.co/datasets/sermonindex/early-church-fathers)** | Find patristic excerpts by verse and work. | CC BY 4.0 alignment covers 66 books. Check excerpt rights and attributions. |
+| **[Catena](https://huggingface.co/datasets/TheAlvaroBalbin/catena)** | Connect the Vulgate, Catena Aurea and Summa to Scripture. | Check paired verse keys and editions. Identify the compiler of each extract. |
+| **[BiblIndex](https://www.biblindex.org/en/overview)** | Trace quotations and allusions in Eastern and Western works. | Use as a research index. Confirm permission before any bulk reuse. |
+| **[Open Scriptures](https://github.com/openscriptures/morphhb) and [MorphGNT](https://github.com/morphgnt/sblgnt)** | Add Hebrew Bible and Greek New Testament word forms. | Check annotation and text rights separately. Source Greek Old Testament data independently. |
+
+### Closing the gaps
+
+Track coverage by book and by relationship type. Sample Wisdom, Sirach, Tobit, the Greek passages in Esther and Daniel, and Psalm 151 separately. A blank result should say whether a book is outside the selected edition, still awaiting indexing or has no recorded connection.
+
+Publish a source register with each release. Keep the code licence separate from the permissions for texts, annotations, recordings and images. Use links and original summaries for modern service books until reuse rights are established.
+
+### Which sources to bring in first
+
+Use Douay–Rheims and Brenton for the first reader journey. Include the World English Bible British Edition with Deuterocanon (WEB British) as a third check on verse numbering. Next, evaluate STEP Bible’s verse and name indexes alongside OpenBible’s cross-references. The remaining sources below are candidates for later work.
+
+| Source | How we would use it | Credit and limits |
+| --- | --- | --- |
+| **[WEB British](https://ebible.org/bible/details.php?all=1&id=eng-webbe) with Deuterocanon** | Compare contemporary English. Preserve Daniel and Greek Daniel as separate texts. | Public domain via eBible.org. Observe the [publisher’s naming request](https://ebible.org/eng-webbe/copyright.htm) if changing the text. |
+| **[STEP Bible data](https://github.com/STEPBible/STEPBible-Data)** | TVTMS suggests verse matches. TIPNR distinguishes namesakes. TBESG supplies Greek definitions. | Credit [STEP Bible](https://www.stepbible.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Record changes. Leave generated biographies out of the first import. |
+| **[Clementine Vulgate](https://www.crosswire.org/sword/copyright/ModInfoCopyright.jsp?modName=VulgClementine)** | Compare Latin readings and traditional book names. | Public domain. Credit the Clementine Vulgate Project via CrossWire. |
+| **[Open Scriptures Hebrew Bible](https://github.com/openscriptures/morphhb/blob/master/LICENSE.md)** | Link words to dictionary forms and grammatical information. | Public-domain base text. Use the project’s specified credit for CC BY 4.0 annotations. |
+| **[SBL Greek NT](https://github.com/Faithlife/SBLGNT) and MorphGNT** | Read the Greek New Testament and optionally explore its grammar. | SBL text under CC BY 4.0. MorphGNT analysis under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). |
+| **[Swete’s Greek Septuagint](https://github.com/nathans/lxx-swete)** | Compare Brenton with a named Greek witness. Check variant readings separately. | Data under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The repository’s MIT licence applies to code. |
+| **[OpenBible geography](https://github.com/openbibleinfo/Bible-Geocoding-Data)** | Preserve alternative identifications of ancient places. | Core data under CC BY 4.0. Check maps and images separately. |
+
+### How credit follows a passage
+
+Keep the creator, title, edition, source link, required notices, licence and a record of changes with each import. Use them to generate the credit beside a passage, the source register and the acknowledgements in offline and printed copies. Check ShareAlike obligations before distributing adaptations.
+
+**Example credit for the pilot.** Sir Lancelot Charles Lee Brenton, English Septuagint (1851), via eBible.org. Public domain. The comparison uses opening words from Daniel 3. The verse matches are Empyreum’s proposals.
+
+## 5. How to keep connections trustworthy
+
+### One song, several witnesses
+
+Select each edition in the table to open Daniel 3 and find the angels. Each edition puts them at a different verse. Even within this short song, adding a fixed number to every reference would lead readers to the wrong words.
+
+| Invocation | [Douay–Rheims](https://ebible.org/engDRA/DAN03.htm) | [Brenton](https://ebible.org/eng-Brenton/DAG03.htm) | [WEB British](https://ebible.org/eng-webbe/DAG03.htm) |
+| --- | --- | --- | --- |
+| **All works** | 3:57 | 3:57 | 3:58 |
+| **Angels** | 3:58 | 3:59 | 3:60 |
+| **Heavens** | 3:59 | 3:58 | 3:59 |
+
+**What the pilot established.** On 22 December 2026 the SQLite pilot stored nine proposed matches from manually transcribed opening words. It kept each edition’s order and returned zero approved matches. The full Bible files still need an import test and the proposed matches await human review.
+
+**Roman use.** Link Daniel 3:57 onwards to [Sunday Lauds](https://www.vatican.va/content/john-paul-ii/en/audiences/2001/documents/hf_jp-ii_aud_20010502.html) in weeks I and III of the Roman Psalter. Identify the particular extract used in the office.
+
+**Byzantine use.** Show how the song supplies the end of the seventh and the whole of the eighth canticle at [Orthodox Matins](https://www.oca.org/reflections/metropolitan-tikhon/reflection-commemoration-daniel-three-holy-children). Let the reader follow the eighth canticle to the invocation of creation.
+
+**Anglican use.** Link the shorter [Benedicite at Morning Prayer](https://www.churchofengland.org/liturgy/common-worship/daily-prayer/morning-and-evening-prayer-daily-prayer) to its selected lines. Mark omissions so the reader can see how a canticle was adapted for worship.
+
+### Rules for publication
+
+**Keep each witness distinct.** A quotation, a shared phrase, a liturgical use and an interpretation make different claims. Store the relationship, its direction, the exact source location, the edition, a short explanation and the review status. Preserve separate evidence from different authors.
+
+**Check the claim against the source.** Software can verify that references resolve and that a quoted string exists. An editor must still check the context, attribution and tradition before publishing an interpretation. A passage cited through a later anthology should identify that intermediary.
+
+**Use AI for discovery.** Keep suggestions in a private review queue. Require a source, a proposed relationship and a reason. Reject unsupported links. Give readers a way to report mistakes and record corrections in a public change log.
+
+## 6. Research, verification and critic agents
+
+We will use separate agents to discover connections, check the evidence and challenge how we present it. Each receives a specific question and records what it found. An editor decides what readers see.
+
+### Research agents find possible connections
+
+Give biblical, patristic and liturgical researchers the same starting passage. Each searches its own sources for quotations, allusions and uses in worship. Ask them to look for alternative readings as well as support for the proposed link.
+
+**Record one claim at a time.** Name both ends of the connection, the verb joining them, the work, edition and exact location. Attach the relevant words in context, explain the inference and flag uncertainty. Keep a search lead private until it can be checked.
+
+### Verification agents check the attribution
+
+A second agent retrieves the cited passage independently. It checks the wording, verse numbering, speaker, authorship and surrounding argument before comparing its findings with the proposal. Two indexes repeating one anthology count as a single trail of evidence.
+
+**A test case from John 6.** Suppose the Catena Aurea attributes a comment to a Church Father. Can we find it in the cited homily? If only the anthology can be verified, display “attributed to … in the Catena Aurea”. If the sources disagree, preserve both readings for an editor and withhold the disputed direct link.
+
+### Critic agents challenge the result
+
+**Theological review.** Ask a critic to make the strongest case against the proposed label. Does the author explicitly connect manna with the Eucharist, or has the editor supplied the parallel? Is one writer’s view presented as a teaching shared by both Churches? Return a narrower claim with evidence or recommend removing it.
+
+**Reader experience.** Ask a usability critic to find the angels in both editions of Daniel 3, open the evidence and return to the Benedicite on a phone and by keyboard. Record where the route breaks, suggest a specific change and repeat the task. Compare the result with observations from readers, including people using assistive technology.
+
+### Revise and retest
+
+Send each objection back to the responsible agent with a concrete test. Keep the original claim, revision and evidence together. Add the revised example to the test suite.
+
+### Human review before publication
+
+A human editor reads the source in context, checks the attribution and tries the proposed route as a reader. The editor can approve the connection, request changes, reject it or seek specialist advice, recording the reasons for each decision. Only approved versions go live. Reopen the review if the source changes or a reader flags a problem.
+
+## 7. Architecture, tooling and libraries
+
+Empyreum will have two parts. A private workspace will hold source files, proposed connections and editorial decisions. A public web app will load a versioned set of approved texts and links. Readers can explore the atlas without an account, a live database connection or a call to an AI service.
+
+### Prepare the data before it reaches the browser
+
+**Import and preserve.** Use Python to read the Bible files, cross-reference lists and commentary indexes into SQLite. Keep the original references alongside the normalised data. Save each input version so an import can be reproduced.
+
+**Align passages.** Store books, chapters, verses and ranges separately from edition-specific labels. Allow one passage to match several verses or only part of one. Include [Psalm numbering differences](https://npm.org/wp-content/uploads/2017/07/Numbering-of-Psalms-and-Psalm-Verses.pdf) and the reordered invocations in Daniel in the automated tests.
+
+**Model the canon explicitly.** Record book order, titles and status for each named tradition and edition. Start with the 73-book Catholic canon and a documented Eastern Orthodox selection informed by [Orthodox guidance](https://www.oca.org/questions/scripture/canon-of-scripture). Check 1 Esdras, 3 Maccabees, the Prayer of Manasseh and Psalm 151 against the selected edition. Record appendix status where applicable.
+
+**Build the map.** Assign stable identifiers to entities, index alternative names and keep a separate record for each sourced connection. Precompute star positions for each layout. Export a compact overview and smaller files by book or subject.
+
+### Keep exploration responsive
+
+Build the interface with TypeScript and Vite. Draw batches of stars with Three.js and lightweight shaders. Load labels and nearby links on selection. Run search and route finding in a Web Worker so a long search cannot freeze navigation.
+
+For Golden Thread, favour short, well-sourced paths. Avoid routing every enquiry through a very common term. If no supported route exists under the current filters, identify those filters and offer to widen them.
+
+### Release and test
+
+Serve the initial files from GitHub Pages. Add an installable web app with versioned local storage for selected readings. Keep bookmarks on the device by default. Load the text view first if 3D graphics are unavailable.
+
+Test on a modest phone and a desktop. Check touch controls, keyboard-only use, screen-reader order, slow connections and shared links after a data update. Record load times, memory use and search responsiveness before enlarging the map.
+
+### How to import and check a new edition
+
+The first full import should reproduce the Daniel 3 comparison in Section 5 from the publisher’s files. A reviewer should be able to trace any line back to the file and edition that supplied it.
+
+### Preserve the original
+
+**Archive the release.** Save the original download and its notices together. Record the source address, edition, retrieval date, file checksum and parser version. Give a changed download a new record so an earlier reading remains reproducible.
+
+**Read the structure.** Convert the publisher’s Scripture markup (USFM) into [structured JSON (USJ)](https://docs.usfm.bible/usfm/3.1.1/syntax.html). Keep headings, footnotes, cross-references and verse text separate. A verse can continue across a paragraph break. Preserve its printed label, including ranges and letters, and flag unfamiliar markers for inspection.
+
+### Store what each witness says
+
+**Edition and passage.** In SQLite, identify each text segment by its source version, book, chapter and printed label. Store its position separately. A table of proposed matches connects each passage to one or more segments, allowing split verses and changes of order. The [British edition’s contents](https://ebible.org/eng-webbe/) show why the book identifier matters even within one Bible.
+
+**Reference and evidence.** Keep the original direction and range of an imported link. Store its source, wording and review history separately. Votes can help order the review queue. Only evidence from the text can support a stronger claim.
+
+### A test for the Deuterocanon
+
+The [note at 2 Maccabees 7:6](https://ebible.org/eng-webbe/2MA07.htm) in WEB British points to [Deuteronomy 31:21](https://ebible.org/eng-webbe/DEU31.htm) and [32:36](https://ebible.org/eng-webbe/DEU32.htm). Both links await import of the target verses. The first passage describes how the song bears witness. The second speaks of compassion for God’s servants, words the brothers use in the midst of their suffering.
+
+**Question for reviewers.** Which words, if any, would justify labelling either connection a direct quotation? If the evidence goes no further than a footnote, the reader should see “The editor refers to…” and be able to open that note.
+
+### Checks before release
+
+Compare the book inventory, missing verses and unresolved links with the previous import. Repeat the Daniel test, check the two Deuteronomy targets and confirm that a draft link stays private. Hold any affected records for review if the source, credit or match has changed.
+
+### From an editorial decision to the reader
+
+Consider a reader who follows the Benedicite to the angels in Daniel 3, changes Bible edition and copies the link. Four parts of the system have to agree on what that reader should see.
+
+### Passages and editions
+
+**Give the line a permanent identity.** Store the invocation of the angels once as a passage. Map it to Daniel 3:58 in the Douay–Rheims, 3:59 in Brenton and 3:60 in WEB British. Each mapping carries its own wording, reference and position in the chapter. The selected edition determines the order of the surrounding lines.
+
+**Keep evidence separate.** A connection records its two endpoints and a verb such as “is sung at”. A separate evidence record names the service, source edition and location. If two services use the same line, the reader can inspect each use independently.
+
+### Editorial controls
+
+**Approve a specific revision.** Research, verification and critic agents write proposals and findings to a private queue. A human editor signs off the exact wording, evidence and attribution. A later edit creates a new draft and must pass review again. A disputed public claim can be withdrawn while the editor investigates.
+
+**Build a public copy.** Export only approved revisions whose source terms allow the intended use. Where those terms permit references alone, publish the citation and link. Exclude private notes and reviewer details from every public file, including search indexes.
+
+### The reading experience
+
+**Keep one selection across views.** The reader, map and list share the passage ID, edition and active filters. Put these in the link after the # symbol so a static host can open it directly. Changing edition keeps the angels selected. Pressing Back restores the previous view.
+
+**Handle gaps explicitly.** If an edition lacks a verified match, keep the source passage visible and offer another edition. If the reader has downloaded only part of the atlas, distinguish an unavailable file from a passage with no known connection.
+
+### A release test for Daniel 3
+
+Open a shared link in a fresh browser, switch editions and check the invocation in both views. Repeat with 3D disabled. Introduce an unapproved test link and confirm that it is absent from the map, list, search results and downloaded files.
+
+### Recommended tools and libraries
+
+Use the Daniel 3 prototype to test the core tools together. Add route finding and offline storage when the corresponding features enter the roadmap. The links below lead to technical documentation.
+
+| Responsibility | Suggested tools | What they do in Empyreum |
+| --- | --- | --- |
+| **Import** | Python and [USFM Grammar](https://pypi.org/project/usfm-grammar/) | Read structured Bible files, keeping verse text, notes and cross-references separate. |
+| **Store and check** | [SQLite](https://docs.python.org/3/library/sqlite3.html) and [Pydantic](https://docs.pydantic.dev/latest/concepts/json_schema/) | Store passages, evidence and revisions. Generate a shared JSON schema for the files the reader expects. |
+| **Web reader** | [TypeScript](https://www.typescriptlang.org/docs/), [Vite](https://vite.dev/guide/) and semantic HTML | Build the reading panel and keyboard controls first. Load the 3D view separately. |
+| **Star map** | [Three.js](https://threejs.org/docs/pages/Points.html), [BufferGeometry](https://threejs.org/docs/pages/BufferGeometry.html) and [OrbitControls](https://threejs.org/docs/pages/OrbitControls.html) | Draw stars in batches. Use shaders for glow and allow rotation and zoom. Keep text labels in HTML. |
+| **Search** | [MiniSearch](https://lucaong.github.io/minisearch/) in a [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) | Resolve exact references first. Search aliases and phrases in the background. Split large indexes by book. |
+| **Golden Thread** | [Graphology](https://graphology.github.io/standard-library/shortest-path.html) | Find paths among approved links. Filter by tradition before ranking paths. Show the evidence for every step. |
+| **Offline reading** | [Vite PWA](https://vite-pwa-org.netlify.app/guide/), [Cache Storage](https://developer.mozilla.org/en-US/docs/Web/API/CacheStorage) and [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) | Cache the app and chosen books. Store bookmarks and reading preferences separately from replaceable files. |
+| **Quality checks** | [pytest](https://docs.pytest.org/en/stable/), [Vitest](https://vitest.dev/guide/), [Playwright and axe-core](https://playwright.dev/docs/accessibility-testing) | Test imports, reference matching and complete reader journeys. Pair automated checks with manual keyboard and screen-reader trials. |
+
+### Build and release
+
+Keep the importer, shared data definitions, reader and test examples in version control. Use [uv](https://docs.astral.sh/uv/concepts/projects/sync/) for Python and [npm](https://docs.npmjs.com/cli/v11/commands/npm-ci/) for the web app, committing both lockfiles so contributors can reproduce the build.
+
+Use [GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) to run the checks and publish the approved files to GitHub Pages. Give each release a manifest listing its data version and files. Keep the last successful build for rollback. An offline reader should switch versions only after all required files have arrived.
+
+### When to add a server
+
+Start with static hosting. Consider a separate service if editors need a shared review queue or if testing shows that the search index is too large for the target phones. Keep reading and browsing available independently of that service.
+
+## 8. Development roadmap
+
+Each stage ends with something a reader can try. Expand the collection only when the preceding journey remains usable and its sources can be checked.
+
+### Immediate — Prove the idea with Daniel 3
+
+Check all three Daniel texts against the source files. Prepare the two reading editions and the three liturgical witnesses. Build search, the first starfield, the reading panel and the accessible list. Add the colour key, source links, browser history and a shareable passage address. Run the agents on the same journey and compare their findings with a reader’s experience.
+
+**Ready when** a reader can begin at the Benedicite, locate the angels in both reading editions, follow the Roman and Byzantine uses and return to the original line without help.
+
+### Near term — Open the wider Bible
+
+Import the complete Douay–Rheims and audit the Septuagint inventory. Publish named canon profiles, dual Psalm numbering and a filtered cross-reference layer. Add search aliases, book navigation and a visible coverage report.
+
+**Ready when** readers can find the Miserere under Psalm 50 or 51, compare the two versions of Daniel and see why Psalm 151 is available in one view. Every displayed reference must resolve or carry a clear warning.
+
+### Medium term — Follow the Fathers
+
+Pilot patristic commentary on John 1 and an editorially reviewed Eucharistic thread from Exodus 16 to John 6. Add the Golden Thread route finder, author filters and a correction form. Invite Catholic and Orthodox readers to review the same journeys. Test whether readers can tell a direct quotation from one preserved through an anthology.
+
+**Ready when** a reader can distinguish biblical wording, commentary and liturgical use, open each cited source and report a disputed interpretation.
+
+### Long term — Explore the Church year
+
+Develop the concentric and historical views, feast calendars, original-language tools and a wider collection of councils and commentaries. Introduce offline reading and licensed audio as coverage allows.
+
+**Ready when** a reader can choose a named calendar, open a feast, trace a reading to its scriptural and patristic witnesses and share that route intact.
+
+### Ongoing — Care for the collection
+
+Review corrections, audit rights and broken links, rerun alignment tests and publish coverage changes. Revisit underrepresented books and traditions with specialist readers. Keep the Daniel 3 journey as a test for every release. Track attribution corrections and where readers lose their way.
