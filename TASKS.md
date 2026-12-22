@@ -2,9 +2,9 @@
 
 [Project vision](README.md) · [First working journey](#e-cosmos-and-the-first-working-journey) · [Release checks](#k-release-and-recovery) · [Find ready work](#find-ready-work) · [Handoff log](#handoff-log)
 
-**Start here.** Take **A01** to define the acceptance tests for a general Scripture importer. With a separate workspace, **A02**, **A03** and **B01** can start independently. After any change, use the checkboxes and the handoff log to choose the next task.
+**Start here.** Read the [development guide](DEVELOPING.md), then check the [handoff log](#handoff-log) and [ready tasks](#find-ready-work). Prioritise the Scripture parser and reconcile the two formats before importing verse text.
 
-**Starting point.** The repository contains the project plan and MIT licence. A separate SQLite experiment used short, hand-transcribed fragments. It recorded nine proposed matches, two unresolved note targets and zero approved matches. Reproduce its results from the publishers’ files. Everything needed to start is in the README and its public sources.
+**Starting point.** The [research archive](dev/README.md) contains the original SQLite pilot, source snapshots and independent measurements. The pilot recorded nine proposed matches and two unresolved note targets. The later research kit traced both references. Reproduce these results through the production pipeline before seeking editorial approval.
 
 **Import scope.** Run one data-driven pipeline across every book of Douay–Rheims, Brenton and WEB British with Deuterocanon. Index the full text, local references, aliases, structural links and supplied cross-references from the outset. Keep source text, proposed links and approved interpretations distinct. A passage must work with no links, no parallel edition and no curated trail.
 
@@ -65,11 +65,11 @@ The first bottleneck is agreement on what a passage, a reference and an approval
 - [x] **A01** `start` Write independent acceptance cases in `tests/fixtures/`: the [nine Daniel mappings](README.md#5-how-to-keep-connections-trustworthy), a Psalm, a deuterocanonical passage, a Gospel and an unfamiliar book with no links. Include a split verse and variant book codes. Keep expected answers outside production data.
 - [x] **A02** `start` Create a minimal Vite app with strict TypeScript in `web/`. Commit the npm lockfile, pin the runtime and document local commands. A clean install can build and serve a titled HTML page under `/empyreum/`.
 - [x] **A03** `start` Set up `pipeline/` with Python, uv, SQLite and pytest. Commit the lockfile, pin the interpreter and ignore local inputs, review data and generated builds. Run one database test without network access.
-- [ ] **A04** `A01` Specify stable IDs for edition, local segment, passage, word occurrence, ordered token span, language-specific lexeme, entity, evidence and assertion revision in `contracts/`. Model a word with several analyses, a phrase translating one word, a split verse and two separate witnesses for one claim. An ID survives a corrected label.
-- [ ] **A05** `A03 A04` Define Pydantic export models and generate versioned JSON Schema. Commit minimal valid and invalid examples. Fail on unknown versions, missing source IDs and private fields in a public record.
-- [ ] **A06** `A02 A05` Derive TypeScript types and validate incoming JSON at runtime. The reader accepts the valid fixture and explains why the bad one failed. Cover both with Vitest.
-- [ ] **A07** `A02 A03` Add a single documented local check command and a GitHub Actions check for pull requests. Run the Python suite, type checks, web tests and build. No publishing credentials or paid services are needed.
-- [ ] **A08** `A06 A07` **Check.** Rebuild from a clean checkout. Deliberately change a field in a temporary copy and prove CI catches the mismatch. Restore it and record a passing run.
+- [x] **A04** `A01` Specify stable IDs for edition, local segment, passage, word occurrence, ordered token span, language-specific lexeme, entity, evidence and assertion revision in `contracts/`. Model a word with several analyses, a phrase translating one word, a split verse and two separate witnesses for one claim. An ID survives a corrected label.
+- [x] **A05** `A03 A04` Define Pydantic export models and generate versioned JSON Schema. Commit minimal valid and invalid examples. Fail on unknown versions, missing source IDs and private fields in a public record.
+- [x] **A06** `A02 A05` Derive TypeScript types and validate incoming JSON at runtime. The reader accepts the valid fixture and explains why the bad one failed. Cover both with Vitest.
+- [x] **A07** `A02 A03` Add a single documented local check command and a GitHub Actions check for pull requests. Run the Python suite, type checks, web tests and build. No publishing credentials or paid services are needed.
+- [x] **A08** `A06 A07` **Check.** Rebuild from a clean checkout. Deliberately change a field in a temporary copy and prove CI catches the mismatch. Restore it and record a passing run.
 
 ## B. Scripture
 
@@ -317,4 +317,5 @@ Keep live claims and blockers here. Move completed details to the relevant PR or
 | ID | State | Owner and files | Evidence or blocker | Next action |
 | --- | --- | --- | --- | --- |
 | A01–A03, B01 | verified | Codex · tests, web, pipeline, sources | [34a7049](https://github.com/mbaldwinsmith/empyreum/commit/34a704912f4cfbd2af3ff1d853e2a7148305119c) · 4 Python tests, clean npm build, subpath preview | A04, B02 |
-| A04–A08, B02–B03, B05 | active | Codex · contracts, web, pipeline, CI | Check shared fixtures, archive inventory, SQLite ordering and clean rebuild | B04 |
+| A04–A08 | verified | Codex · contracts, web, CI | [bee4467](https://github.com/mbaldwinsmith/empyreum/commit/bee4467c1204725a07e4079378a65dc9ee2da983) · clean local check rejected a renamed credit field, then passed after restore. Hosted run pending a PR | B03, L01, D01 |
+| B02, B03, B05 | active | Codex · pipeline, sources | Check paired acquisition, inventory and ordered spans | B04 |

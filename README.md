@@ -2,7 +2,9 @@
 
 *An interactive cosmos of Scripture and Tradition.*
 
-[![Status: planning](https://img.shields.io/badge/status-planning-7253A3)](#8-development-roadmap) [![Pilot: Daniel 3](https://img.shields.io/badge/pilot-Daniel%203-AC7417)](#5-how-to-keep-connections-trustworthy) [![Proposed stack: TypeScript and Three.js](https://img.shields.io/badge/proposed%20stack-TypeScript%20%2B%20Three.js-286291)](#7-architecture-tooling-and-libraries) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-287A61)](LICENSE)
+[![Status: in development](https://img.shields.io/badge/status-in%20development-7253A3)](#8-development-roadmap) [![Pilot: Daniel 3](https://img.shields.io/badge/pilot-Daniel%203-AC7417)](#5-how-to-keep-connections-trustworthy) [![Proposed stack: TypeScript and Three.js](https://img.shields.io/badge/proposed%20stack-TypeScript%20%2B%20Three.js-286291)](#7-architecture-tooling-and-libraries) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-287A61)](LICENSE)
+
+[Development guide](DEVELOPING.md) · [Task board](TASKS.md) · [Research archive](dev/README.md)
 
 ## 1. The purpose of Empyreum
 

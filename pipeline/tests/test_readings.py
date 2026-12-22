@@ -6,7 +6,7 @@ from xml.parsers import expat
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
-cases = json.loads((ROOT / "tests/fixtures/readings.json").read_text())
+cases = json.loads((ROOT / "tests/fixtures/readings.json").read_text(encoding="utf-8"))
 
 
 def excerpt(data, wanted):
@@ -68,3 +68,20 @@ def test_readings():
             got = excerpt(stream, expected)
         for key, word in expected.items():
             assert word.casefold() in got[key].casefold(), (src, key, got[key])
+
+
+def test_note_references_can_be_addressed_independently():
+    import re
+
+    case = cases["note"]
+    src = case["source"]
+    with ZipFile(ROOT / f"dev/import-kit/{src}.xml.zip") as z:
+        raw = z.read(f"{src}_usfx.xml").decode("utf-8-sig")
+    segment = raw.split('bcv="' + case["origin"] + '"', 1)[1].split("<ve", 1)[0]
+    matches = re.findall(
+        r'<ref tgt="([A-Z0-9]+)\.(\d+)\.(\d+)">[^<]+</ref>\s+and\s+(\d+):(\d+)', segment
+    )
+    [(book, c1, v1, c2, v2)] = matches
+    assert [f"{book}.{c1}.{v1}", f"{book}.{c2}.{v2}"] == case["targets"]
+    for address in case["targets"]:
+        assert raw.count('bcv="' + address + '"') == 1

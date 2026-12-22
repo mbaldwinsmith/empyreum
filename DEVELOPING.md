@@ -21,3 +21,24 @@ Run `python3 check.py` from the repository root. It synchronises the locked Pyth
 The [public format](contracts/README.md) has one small synthetic [valid example](contracts/examples/valid.json) and one [invalid example](contracts/examples/invalid.json). Choose them in that order in the local reader. Check the two lines appear in sequence, the second file produces a validation error and the original lines remain. The local preview accepts one file up to 1 MiB. These examples and the source archives stay outside the Vite bundle.
 
 To test drift in a disposable checkout, change a required field name in `contracts/catalogue.v1.json` and run the same check. The schema test must fail. Restore that file and run the check again.
+
+## Acquire and inventory the English archives
+
+Run from the repository root after setup. Local mode requires no internet connection.
+
+```sh
+uv run --directory pipeline --locked --offline python -m empyreum --local ../dev/import-kit
+```
+
+For an explicit publisher download replace `--local ../dev/import-kit` with `--download`. Choose exactly one input mode. Both verify every registered pair against [the register](sources/editions.json). Use `--register PATH` for an alternative register. Relative paths here start in `pipeline/`. Each source declares any front matter, auxiliary book codes and distinct textual forms.
+
+The command stores verified bytes by digest under `.local/archives/`. In `.local/catalogue.sqlite`, snapshots preserve source metadata, version, adapter and pins. Repeat runs reuse the same snapshot and record a new acquisition. Changed bytes fail until the source and its notices have been reviewed and the register updated. Preserve previous snapshots. Bump the adapter version when changing inventory semantics.
+
+The inventory records every archive member and counts verse markers by embedded book code in each format independently. Unknowns, duplicates, missing books or disagreements cause a non-zero exit. Inspect the report in SQLite with the following query.
+
+```sql
+SELECT source_id, snapshots.id, json_extract(report, '$.problems') AS problems
+FROM snapshots JOIN inventories ON snapshots.id = inventories.snapshot_id;
+```
+
+A clean inventory is a baseline for parsing. This stage does not populate verse text, certify readings or export a public catalogue.

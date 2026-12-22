@@ -18,6 +18,10 @@
       "filename": "engDRA.xml.zip",
       "url": "https://ebible.org/Scriptures/engDRA_usfx.zip",
       "sha256": "4381661519aa3cd2c89cd6b4b792d65dfdfe109caf87c0e4c72f68bd0ec72b96"
+    },
+    "forms": {
+      "DAN": "Integrated Daniel",
+      "EST": "Integrated Esther"
     }
   },
   {
@@ -39,6 +43,19 @@
       "filename": "eng-Brenton.xml.zip",
       "url": "https://ebible.org/Scriptures/eng-Brenton_usfx.zip",
       "sha256": "391414862ea6383fb8f2d3b02dd1cb5e2f5c0b9fa2b567aacd819be0c92bdf88"
+    },
+    "non_scripture": {
+      "FRT": "front",
+      "INT": "front",
+      "XXB": "front",
+      "XXC": "auxiliary",
+      "XXA": "auxiliary",
+      "BAK": "auxiliary",
+      "OTH": "auxiliary"
+    },
+    "forms": {
+      "DAG": "Greek Daniel",
+      "ESG": "Greek Esther"
     }
   },
   {
@@ -60,6 +77,16 @@
       "filename": "eng-webbe.xml.zip",
       "url": "https://ebible.org/Scriptures/eng-webbe_usfx.zip",
       "sha256": "49f10bec2ed55f49c2f94a7d4973590a31200e272f10e6d8ebd38575c990f1dd"
+    },
+    "non_scripture": {
+      "FRT": "front",
+      "GLO": "auxiliary"
+    },
+    "forms": {
+      "DAN": "Hebrew and Aramaic Daniel",
+      "DAG": "Greek Daniel",
+      "EST": "Hebrew Esther",
+      "ESG": "Greek Esther"
     }
   }
 ]

@@ -1,7 +1,7 @@
 """Pinned edition metadata. Each entry describes a pair of publisher exports."""
 
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter
 
@@ -28,6 +28,10 @@ class Edition(Record):
     terms: URL
     uses: Text
     changes: list[Text] = Field(min_length=1)
+    non_scripture: dict[Name, Literal["front", "auxiliary"]] = Field(
+        default_factory=dict
+    )
+    forms: dict[Name, Text] = Field(default_factory=dict)
     usfm: Archive
     usfx: Archive
 

@@ -8,11 +8,13 @@ from empyreum.catalogue import SCHEMA, Catalogue, schema_text
 
 
 def example(name="valid"):
-    return json.loads((SCHEMA.parent / f"examples/{name}.json").read_text())
+    return json.loads(
+        (SCHEMA.parent / f"examples/{name}.json").read_text(encoding="utf-8")
+    )
 
 
 def test_schema_and_roundtrip():
-    assert SCHEMA.read_text() == schema_text()
+    assert SCHEMA.read_text(encoding="utf-8") == schema_text()
     obj = Catalogue.model_validate(example())
     assert json.loads(obj.model_dump_json()) == example()
     assert [s.label for s in obj.segments] == cases["split"]["labels"]
