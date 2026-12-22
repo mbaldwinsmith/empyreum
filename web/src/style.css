@@ -18,3 +18,20 @@ h2 { margin: 0; font-size: 1.65rem; }
 .subtitle { color: #ffd76a; letter-spacing: .22em; text-transform: uppercase; font-size: .78rem; }
 section { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #ffffff35; }
 #status { color: #d4deef; overflow-wrap: anywhere; }
+.choose {
+  position: relative;
+  display: inline-block;
+  background: #ffd76a;
+  color: #0b1224;
+  font-weight: 600;
+  border-radius: .35rem;
+  margin-top: .4rem;
+  padding: .78rem 1.4rem;
+}
+.choose:hover { background: #ffe8a6; }
+.choose:focus-within { outline: 3px solid #83b8ff; outline-offset: 4px; }
+input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#passages { overflow-wrap: anywhere; text-align: start; }
+#passages p { font-size: .94rem; color: #d4deef; }
+h3 { font: 600 .95rem system-ui; color: #ffd76a; margin: 1.8rem 0 .5rem; }
+blockquote { font-size: 1.4rem; line-height: 1.6; margin: 0; }

@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "source": {
+    "id": "edition:demo",
+    "snapshot": "snapshot:sample",
+    "credit": "Empyreum · synthetic reading for local tests"
+  },
+  "segments": [
+    {"id":"segment:q", "book":"ZZQ", "chapter":"4", "label":"8a", "language":"en", "direction":"ltr", "text":"Morning over the water."},
+    {"id":"segment:r", "book":"ZZQ", "chapter":"4", "label":"8b", "language":"en", "direction":"ltr", "text":"The shore is still."}
+  ]
+}

@@ -62,9 +62,9 @@ These are useful branch points. Each task’s listed prerequisites still apply. 
 
 The first bottleneck is agreement on what a passage, a reference and an approval mean. Agree the shared format using short examples from several books.
 
-- [ ] **A01** `start` Write independent acceptance cases in `tests/fixtures/`: the [nine Daniel mappings](README.md#5-how-to-keep-connections-trustworthy), a Psalm, a deuterocanonical passage, a Gospel and an unfamiliar book with no links. Include a split verse and variant book codes. Keep expected answers outside production data.
-- [ ] **A02** `start` Create a minimal Vite app with strict TypeScript in `web/`. Commit the npm lockfile, pin the runtime and document local commands. A clean install can build and serve a titled HTML page under `/empyreum/`.
-- [ ] **A03** `start` Set up `pipeline/` with Python, uv, SQLite and pytest. Commit the lockfile, pin the interpreter and ignore local inputs, review data and generated builds. Run one database test without network access.
+- [x] **A01** `start` Write independent acceptance cases in `tests/fixtures/`: the [nine Daniel mappings](README.md#5-how-to-keep-connections-trustworthy), a Psalm, a deuterocanonical passage, a Gospel and an unfamiliar book with no links. Include a split verse and variant book codes. Keep expected answers outside production data.
+- [x] **A02** `start` Create a minimal Vite app with strict TypeScript in `web/`. Commit the npm lockfile, pin the runtime and document local commands. A clean install can build and serve a titled HTML page under `/empyreum/`.
+- [x] **A03** `start` Set up `pipeline/` with Python, uv, SQLite and pytest. Commit the lockfile, pin the interpreter and ignore local inputs, review data and generated builds. Run one database test without network access.
 - [ ] **A04** `A01` Specify stable IDs for edition, local segment, passage, word occurrence, ordered token span, language-specific lexeme, entity, evidence and assertion revision in `contracts/`. Model a word with several analyses, a phrase translating one word, a split verse and two separate witnesses for one claim. An ID survives a corrected label.
 - [ ] **A05** `A03 A04` Define Pydantic export models and generate versioned JSON Schema. Commit minimal valid and invalid examples. Fail on unknown versions, missing source IDs and private fields in a public record.
 - [ ] **A06** `A02 A05` Derive TypeScript types and validate incoming JSON at runtime. The reader accepts the valid fixture and explains why the bad one failed. Cover both with Vitest.
@@ -75,7 +75,7 @@ The first bottleneck is agreement on what a passage, a reference and an approval
 
 The first production run reads all registered books. A small fixture or a book filter is useful for debugging. Neither can satisfy B14. Keep acquisition separate from parsing so a broken download cannot stop reader development.
 
-- [ ] **B01** `start` Register paired USFM and USFX files for `engDRA`, `eng-Brenton` and `eng-webbe` in `sources/`. Include archive location, format, version, scope, permitted uses, credit, terms and modification history. Support another edition in the same format through a new data record alone. See the [register](README.md#4-datasets-and-editions).
+- [x] **B01** `start` Register paired USFM and USFX files for `engDRA`, `eng-Brenton` and `eng-webbe` in `sources/`. Include archive location, format, version, scope, permitted uses, credit, terms and modification history. Support another edition in the same format through a new data record alone. See the [register](README.md#4-datasets-and-editions).
 - [ ] **B02** `A03 B01` Implement explicit download and local-file import modes. Record retrieval metadata, archive checksum and parser version. Preserve prior snapshots. Test interrupted downloads, changed bytes and a repeat import.
 - [ ] **B03** `A03 A04 B01` Create SQLite migrations for sources, snapshots, books, segments, passages and ordered alignment spans. Enforce foreign keys and uniqueness within an edition snapshot. Round-trip a split verse without losing its local order.
 - [ ] **B04** `A03 A01` Parse USFM into USJ and stream eBible USFX into the same model. Reconcile ordered local labels, note anchors and text independently. Keep diagnostics. Quarantine unexplained divergences. Test Brenton’s 50 and 50a at Genesis 31, numbered Psalm titles and note-only rows. Test paragraph breaks, poetry, headings, split labels, footnotes and cross-references across different book types. Preserve unfamiliar markers with diagnostics. Never mix note text into verse text.
@@ -316,4 +316,5 @@ Keep live claims and blockers here. Move completed details to the relevant PR or
 
 | ID | State | Owner and files | Evidence or blocker | Next action |
 | --- | --- | --- | --- | --- |
-| A01–A03, B01 | active | Codex · tests/fixtures, web, pipeline, sources | Check independent examples, locked builds and six pinned archives | A04–A08, B02–B03 and B05 as dependencies pass |
+| A01–A03, B01 | verified | Codex · tests, web, pipeline, sources | [34a7049](https://github.com/mbaldwinsmith/empyreum/commit/34a704912f4cfbd2af3ff1d853e2a7148305119c) · 4 Python tests, clean npm build, subpath preview | A04, B02 |
+| A04–A08, B02–B03, B05 | active | Codex · contracts, web, pipeline, CI | Check shared fixtures, archive inventory, SQLite ordering and clean rebuild | B04 |

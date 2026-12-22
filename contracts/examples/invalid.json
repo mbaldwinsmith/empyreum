@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "source": {
+    "id": "edition:demo",
+    "snapshot": "snapshot:sample",
+    "credit": "Empyreum · synthetic test",
+    "privateNote": "This field must be rejected."
+  },
+  "segments": [
+    {"id":"segment:q", "book":"ZZQ", "chapter":"4", "label":"8a", "language":"en", "direction":"ltr", "text":"A test."}
+  ]
+}

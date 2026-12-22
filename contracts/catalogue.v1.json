@@ -1,0 +1,112 @@
+{
+  "$defs": {
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "book": {
+          "pattern": "\\S",
+          "title": "Book",
+          "type": "string"
+        },
+        "chapter": {
+          "pattern": "\\S",
+          "title": "Chapter",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "rtl",
+            "ltr"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^segment:[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$",
+          "title": "Language",
+          "type": "string"
+        },
+        "text": {
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "book",
+        "chapter",
+        "label",
+        "language",
+        "direction",
+        "text"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "credit": {
+          "pattern": "\\S",
+          "title": "Credit",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^edition:[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "snapshot": {
+          "pattern": "^snapshot:[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "title": "Snapshot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "snapshot",
+        "credit"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/Segment"
+      },
+      "minItems": 1,
+      "title": "Segments",
+      "type": "array"
+    },
+    "source": {
+      "$ref": "#/$defs/Source"
+    },
+    "version": {
+      "const": "1",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "source",
+    "segments"
+  ],
+  "title": "Catalogue",
+  "type": "object"
+}

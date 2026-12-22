@@ -1,0 +1,31 @@
+# Identity and public files · v1
+
+Allocate durable IDs once and retain them in the catalogue. Use the prefix below, a colon and an opaque ASCII key. Production keys can use UUIDs. Never derive identity from a label, position, spelling, checksum or array index. The source register’s id is the edition key. IDs are unique within their kind across the catalogue.
+
+| Kind | Meaning and revision rule |
+| --- | --- |
+| edition | A named textual witness. Preserve edition identity when refreshing a publisher export. |
+| snapshot | An immutable import of one edition, its exact input digests and adapter version. Store retrieval history separately. |
+| segment | A local unit within one edition. Preserve this ID across verified label corrections. Store label, sequence, text and note anchors against the snapshot. |
+| passage | An editorial unit spanning one or more ordered local segments, including parts of a verse. Keep unmatched segments readable. |
+| occurrence | A particular word or component in a segment. Store its native ID, source text, language, direction and order per revision. |
+| span | An ordered list of occurrence IDs in a specific snapshot. Preserve discontinuities. Never reuse a span after an unverified tokenisation change. |
+| lexeme | A language and dictionary specific lexical entry. An occurrence can have zero or several proposed analyses. A lookup key has no authority to merge them. |
+| entity | A person, place, work or other subject independent of aliases. |
+| evidence | A cited edition, snapshot and locator, with context and provenance. Independent witnesses have independent evidence IDs. |
+| assertion | A directed claim with typed endpoints and relation. Its reverse index points to the same claim. |
+| revision | Immutable wording, endpoints and evidence for one assertion. Approval is specific to that revision. Reopen review if any input changes. |
+
+A split or merge with no certain identity match gets new IDs and an explicit lineage record. Preserve prior URLs and surface uncertainty. Resolve reference aliases against an edition and local order before considering any parallel.
+
+## Worked example
+
+All keys below are synthetic. The same segment `segment:q` is labelled 8a and later corrected to 8α. In both snapshots, the passage’s ordered segments remain `[segment:q, segment:r]`, even if imported in reverse. One occurrence `occurrence:w` in q has competing analyses `lexeme:a` and `lexeme:b`, each with an independent source. No sense is selected by default.
+
+In a translation, `span:f` contains w alone, while `span:g` contains two ordered occurrences in another edition. The proposal `assertion:k` links f to g. Two distinct witnesses `evidence:u` and `evidence:v` support `revision:m`. Replacing v creates a new revision. Search and occurrence lookup remain available even if the translation proposal is withdrawn.
+
+## Public catalogue
+
+The first exchange file carries a single edition, its source credit and ordered local readings. The schema permits unlinked text. The wider identity model above guides later tables and versioned exports. No private notes, proposed alignments or review decisions are legal fields. Structural validation cannot grant rights or approval. The private export process must select eligible records before creating a catalogue.
+
+Generate the schema from the repository root with `uv run --locked --directory pipeline python -m empyreum.catalogue` or run `uv run python -m empyreum.catalogue` inside pipeline. Then run `npm run types --prefix web`. Keep examples under contracts, outside the reader build.
