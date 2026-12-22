@@ -6,7 +6,9 @@
 
 [Open the reader preview](https://mbaldwinsmith.github.io/empyreum/) · [Development guide](DEVELOPING.md) · [Task board](TASKS.md) · [Research archive](dev/README.md)
 
-Choose **Read a sample** to try the reader with an original poem. Scripture collections and proposed links remain outside the preview pending review.
+Choose **Open a bundle** to read an Empyreum JSON file on your device, or **Read a sample** to try the controls. Select a book, chapter and verse, or use **Find** for a reference or phrase within the current edition. Select the gold reference at the top to return to the controls. Each edition keeps its own place while the bundle is open.
+
+The preview contains an original poem. Scripture and editorial proposals stay outside the public build pending review. [Prepare private reading copies](DEVELOPING.md#private-reading-copies) for the browser or for offline use.
 
 ## 1. The purpose of Empyreum
 

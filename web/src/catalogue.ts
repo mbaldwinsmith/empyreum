@@ -11,6 +11,10 @@ export function readCatalogue(raw: string): Catalogue {
   } catch {
     throw new Error('Choose a readable JSON file.')
   }
+  return validateCatalogue(data)
+}
+
+export function validateCatalogue(data: unknown): Catalogue {
   if (!validate(data)) {
     const issue = validate.errors?.[0]
     const location = issue?.instancePath || 'catalogue'

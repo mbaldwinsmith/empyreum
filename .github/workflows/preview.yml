@@ -6,6 +6,7 @@ on:
     paths:
       - 'web/**'
       - 'contracts/catalogue.v1.json'
+      - 'contracts/bundle.v1.json'
       - '.node-version'
       - '.github/workflows/preview.yml'
   workflow_dispatch:
@@ -32,6 +33,7 @@ jobs:
             /.node-version
             /web/
             /contracts/catalogue.v1.json
+            /contracts/bundle.v1.json
             /contracts/examples/
       - uses: actions/setup-node@v6
         with:

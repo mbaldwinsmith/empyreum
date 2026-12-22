@@ -18,7 +18,7 @@ Run the Python tests with `uv run --project pipeline --locked pytest pipeline/te
 
 Run `python3 check.py` from the repository root. It synchronises the locked Python environment, lints, runs the SQLite and fixture tests, reinstalls the locked web dependencies, checks the generated types, then runs TypeScript, Vitest and Vite. On Windows use `py -3.12 check.py`. The first installation requires package registry access.
 
-The [public format](contracts/README.md) has one small synthetic [valid example](contracts/examples/valid.json) and one [invalid example](contracts/examples/invalid.json). Choose them in that order in the local reader. Check the two lines appear in sequence, the second file produces a validation error and the original lines remain. The local preview accepts one file up to 1 MiB. These examples and the source archives stay outside the Vite bundle.
+The [public format](contracts/README.md) has one small synthetic [valid example](contracts/examples/valid.json) and one [invalid example](contracts/examples/invalid.json). Choose the valid file, check the two lines appear in sequence, then choose **Empyreum** at the top and open the invalid file. Check for a validation error and use **Resume reading** to confirm the original lines remain. The reader accepts one file up to 24 MiB. These examples and the source archives stay outside the Vite bundle.
 
 To test drift in a disposable checkout, change a required field name in `contracts/catalogue.v1.json` and run the same check. The schema test must fail. Restore that file and run the check again.
 
@@ -93,12 +93,30 @@ FROM note_links l JOIN active_snapshots a USING (snapshot_id)
 GROUP BY a.source_id, l.method, l.state;
 ```
 
+## Private reading copies
+
+After the full import, run the following from the repository root. The optional proposals file is unnecessary. If using a different store, pass the same `--store` to both Python commands.
+
+```sh
+npm run build --prefix web
+uv run --locked --offline --directory pipeline python -m empyreum.bundle
+uv run --locked --offline --directory pipeline python -m empyreum.portable
+```
+
+- Open `.local/Empyreum-Readings.json` through **Open a bundle**. This works with the current preview or the local reader. Existing v1 catalogues still work.
+- Open `.local/Empyreum-Reader.html` directly in a browser for an offline copy containing both editions. The file includes the reader build at the time of packaging. Rebuild it after changing the code or the readings.
+- Keep both files private. Neither belongs in Git or the Pages upload. The public site contains no bundle of Scripture. No decisions, proposed matches, commentary or general footnote collection enter these files. A note-only address displays its publisher’s note separately and is excluded from phrase results.
+
+The [reading profiles](sources/reading-editions.json) choose the two reading editions. The comparison edition remains in the private database. Each profile supplies its title, attribution details, language, direction and any extra aliases. The exporter checks the active revision against the registered pins, inventory, index and stored counts. It takes names from the verified USFM table of contents and orders chapters by stored sequence. `verify_import.py` compares every exported address, label, ID and reading against the database.
+
+For a browser check, switch from Douay–Rheims Daniel 3:58 to Brenton and find Daniel 3:59. Switch back and verify the original place. Also try Brenton Genesis 31:50a and Proverbs 30:1, a chapter boundary, a phrase with multiple results, the source panel and an invalid replacement. Test a narrow window and 200% text. The session keeps one previous location and the most recent selection per edition. Reloading clears that state. Search scans one edition on submission, with literal case-insensitive phrase matching inside individual verses. It does not yet resolve ranges or liturgical titles.
+
 ## Development preview on GitHub Pages
 
 The [preview workflow](.github/workflows/preview.yml) targets [the project subpath](https://mbaldwinsmith.github.io/empyreum/). This permission covers the development reader and its original sample poem only. The Scripture catalogue, proposed connections and release decisions remain separate. Follow the K tasks for a reviewed release.
 
 Select **GitHub Actions** as the source in [Pages settings](https://github.com/mbaldwinsmith/empyreum/settings/pages). Use [Publish reader preview](https://github.com/mbaldwinsmith/empyreum/actions/workflows/preview.yml) on `main` to run it manually. Pushes to `main` affecting the reader, its schema, Node version or workflow also trigger it. Pull requests run checks without publication.
 
-The build checks out only the web project, Node version, schema and contract examples. It tests the reader, removes the examples from the build inputs, and checks that the upload contains only the entry page and its linked CSS and JavaScript. Keep private inputs out of `web/`. Vite skips public-directory copying. The deploy job receives only the checked Pages artefact and has no checkout step.
+The build checks out only the web project, Node version, schemas and contract examples. It tests the reader, removes the examples from the build inputs, and checks that the upload contains only the entry page and its linked CSS and JavaScript. Keep private inputs out of `web/`. Vite skips public-directory copying. The deploy job receives only the checked Pages artefact and has no checkout step.
 
 After a successful run open the project URL in a fresh browser, choose **Read a sample** and check both lines of *First Light*. Repeat with a narrow viewport and the keyboard. Selecting a local catalogue should generate no network requests. To undo a preview change, revert the affected reader changes on `main` and verify the replacement deployment.

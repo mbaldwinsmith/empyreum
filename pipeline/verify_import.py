@@ -159,3 +159,48 @@ def test_every_book_boundary(db):
                     AND segment_id=? AND segment_search MATCH ?""",
                     (key, sid, phrase),
                 ).fetchall() == [(sid,)], (source, book, chapter, label)
+
+
+def test_complete_private_reading_bundle(db):
+    from pydantic import TypeAdapter
+
+    from empyreum.bundle import Profile, build
+
+    profiles = TypeAdapter(list[Profile]).validate_json(
+        (ROOT / "sources/reading-editions.json").read_bytes()
+    )
+    bundle = build(
+        Path(os.environ.get("EMPYREUM_STORE", ROOT / ".local")),
+        profiles,
+        load_registry(ROOT / "sources/editions.json"),
+    )
+    for edition in bundle.editions:
+        key = edition.source.snapshot
+        rows = db.execute(
+            """
+            SELECT s.book,chapter,label,id,body FROM segments s JOIN books b
+              ON s.snapshot_id=b.snapshot_id AND s.book=b.code
+            WHERE s.snapshot_id=? ORDER BY b.position,s.position""",
+            (key,),
+        )
+        exported = (
+            (book.code, ch.label, v)
+            for book in edition.books
+            for ch in book.chapters
+            for v in ch.verses
+        )
+        for (book, ch, v), (code, chapter, label, sid, body) in zip(
+            exported, rows, strict=True
+        ):
+            assert (book, ch, v.label, v.id) == (code, chapter, label, sid)
+            if body:
+                assert v.kind == "text" and v.text == body
+            else:
+                assert v.kind == "publisher-note"
+                assert v.text == "\n".join(
+                    n[0]
+                    for n in db.execute(
+                        "SELECT body FROM notes WHERE snapshot_id=? AND segment_id=? ORDER BY ordinal",
+                        (key, sid),
+                    )
+                )

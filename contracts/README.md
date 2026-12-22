@@ -29,3 +29,11 @@ In a translation, `span:f` contains w alone, while `span:g` contains two ordered
 The first exchange file carries a single edition, its source credit and ordered local readings. The schema permits unlinked text. The wider identity model above guides later tables and versioned exports. No private notes, proposed alignments or review decisions are legal fields. Structural validation cannot grant rights or approval. The private export process must select eligible records before creating a catalogue.
 
 Generate the schema from the repository root with `uv run --locked --directory pipeline python -m empyreum.catalogue` or run `uv run python -m empyreum.catalogue` inside pipeline. Then run `npm run types --prefix web`. Keep examples under contracts, outside the reader build.
+
+## Local reading bundle v1
+
+The separate [bundle schema](bundle.v1.json) carries a private collection of editions for chapter navigation. It confers no approval. Each edition has its own source snapshot and credit, language, direction and ordered books with display names and aliases. The order of books, chapters and verses in the arrays is authoritative. Never sort printed labels numerically or jump between editions by assuming the same address has the same meaning.
+
+The reader checks that each edition occurs once, book names and codes are unique within the edition, chapter labels within the book, verse labels within the chapter and segment IDs within the edition. A `publisher-note` occupies an address with no running text and remains distinct from Scripture. The old catalogue format stays unchanged.
+
+After changing the Python bundle model, run `uv run --locked --directory pipeline python -m empyreum.bundle --schema` and `npm run types --prefix web`. Both schema and type pairs are checked by `python3 check.py`. Change the format identifier for incompatible changes.

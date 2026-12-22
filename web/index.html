@@ -10,6 +10,7 @@
   </head>
   <body>
     <main>
+    <div id="welcome">
       <svg viewBox="0 0 200 154" width="200" aria-hidden="true" fill="none" stroke="currentColor">
         <defs>
           <path id="star" d="M0 -24 Q1 -2 14 0 Q1 2 0 24 Q-1 2 -14 0 Q-1 -2 0 -24Z" fill="currentColor"/>
@@ -30,19 +31,62 @@
       <p class="subtitle">Scripture &amp; Tradition</p>
       <section aria-labelledby="reader">
         <h2 id="reader">Reader preview</h2>
-        <p>Try the reader with a short original poem.<br>Scripture collections are still under review.</p>
+        <p>Open a Scripture bundle from your device, or try<br class="wide"> the reader with a short original poem.</p>
         <div class="actions">
-          <button type="button" id="sample" aria-controls="passages">Read a sample</button>
-          <label class="choose">Open a catalogue
+          <label class="choose">Open a bundle
             <input id="file" type="file" accept="application/json,.json" aria-describedby="privacy">
           </label>
+          <button type="button" id="sample">Read a sample</button>
         </div>
-        <p id="privacy">Empyreum JSON files up to 1 MiB stay on your device.</p>
+        <p id="privacy">Empyreum bundles and catalogues · JSON up to 24 MiB<br>Files stay on your device.</p>
+        <button hidden id="resume">Resume reading</button>
         <p id="status" role="status"></p>
-        <div id="passages" tabindex="-1" role="region" aria-label="Reading"></div>
         <noscript>Enable JavaScript to open a reading.</noscript>
       </section>
-      <footer>Development preview <span aria-hidden="true">✦</span> <a href="https://github.com/mbaldwinsmith/empyreum/blob/main/TASKS.md#handoff-log">Follow progress</a></footer>
+    </div>
+    <div id="workspace" hidden>
+      <header>
+        <button id="home" title="Return to the library"><span aria-hidden="true">✦</span> Empyreum</button>
+        <button id="position" title="Go to chapter controls"></button>
+      </header>
+      <div id="controls">
+        <div class="row">
+          <label class="edition">Edition<select id="edition"></select></label>
+          <button id="source" aria-expanded="false" aria-controls="credit">Source</button>
+        </div>
+        <aside hidden id="credit"></aside>
+        <div class="selectors">
+          <label>Book<select id="book"></select></label>
+          <label>Chapter<select id="chapter"></select></label>
+          <label>Verse<select id="verse"></select></label>
+        </div>
+        <form id="find" role="search">
+          <input id="query" type="search" aria-label="Reference or phrase in this edition" placeholder="Reference or phrase" maxlength="150">
+          <button type="submit">Find</button>
+        </form>
+      </div>
+      <div id="results" hidden>
+        <div class="row"><h2 id="count" tabindex="-1"></h2><button id="clear">Close search</button></div>
+        <div id="hits"></div>
+        <button id="more">More results</button>
+      </div>
+      <article id="reading" aria-labelledby="heading">
+        <nav aria-label="Chapter navigation">
+          <button class="prev" aria-label="Previous chapter">← Prev</button>
+          <button id="back" disabled>Go back</button>
+          <button class="next" aria-label="Next chapter">Next →</button>
+        </nav>
+        <div id="byline"></div>
+        <h2 id="heading" tabindex="-1"></h2>
+        <div id="passages"></div>
+        <nav aria-label="Continue reading">
+          <button class="prev">← Previous</button>
+          <button id="top">Top ↑</button>
+          <button class="next">Next →</button>
+        </nav>
+      </article>
+    </div>
+    <footer>Development preview <span aria-hidden="true">✦</span> <a href="https://github.com/mbaldwinsmith/empyreum/blob/main/TASKS.md#handoff-log">Follow progress</a></footer>
     </main>
   </body>
 </html>

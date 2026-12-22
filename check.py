@@ -24,23 +24,24 @@ def main():
     run(PIPELINE, "uv", "run", "--locked", "pytest", "-q")
     run(WEB, "npm", "ci", "--no-fund", "--no-audit")
     with tempfile.TemporaryDirectory() as tmp:
-        new = Path(tmp) / "catalogue.d.ts"
-        run(
-            WEB,
-            "npm",
-            "exec",
-            "--",
-            "json2ts",
-            "-i",
-            "../contracts/catalogue.v1.json",
-            "-o",
-            str(new),
-            "--no-additionalProperties",
-        )
-        if new.read_text(encoding="utf-8") != (WEB / "src/catalogue.d.ts").read_text(
-            encoding="utf-8"
-        ):
-            raise SystemExit("Stale types. Regenerate with npm run types --prefix web.")
+        for name in ("catalogue", "bundle"):
+            new = Path(tmp) / f"{name}.d.ts"
+            run(
+                WEB,
+                "npm",
+                "exec",
+                "--",
+                "json2ts",
+                "-i",
+                f"../contracts/{name}.v1.json",
+                "-o",
+                str(new),
+                "--no-additionalProperties",
+            )
+            if new.read_text(encoding="utf-8") != (WEB / f"src/{name}.d.ts").read_text(
+                encoding="utf-8"
+            ):
+                raise SystemExit("Stale types. Regenerate with npm run types --prefix web.")
     for command in ("typecheck", "test", "build"):
         run(WEB, "npm", "run", command)
 

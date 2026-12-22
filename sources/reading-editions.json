@@ -1,0 +1,61 @@
+[
+  {
+    "source": "engDRA",
+    "title": "Douay–Rheims",
+    "language": "en",
+    "direction": "ltr",
+    "notice": "English College, Douai, translated from the Latin Vulgate. Public domain. Text courtesy of eBible.org.",
+    "aliases": {
+      "PSA": [
+        "Psalm",
+        "Ps"
+      ],
+      "JHN": [
+        "Jn"
+      ],
+      "SNG": [
+        "Song of Songs",
+        "Canticles"
+      ],
+      "SIR": [
+        "Ecclesiasticus"
+      ],
+      "REV": [
+        "Apocalypse"
+      ]
+    }
+  },
+  {
+    "source": "eng-Brenton",
+    "title": "Brenton Septuagint",
+    "language": "en",
+    "direction": "ltr",
+    "notice": "English translation from the Greek Septuagint. Published in 1851. Public domain. Text courtesy of eBible.org.",
+    "aliases": {
+      "PSA": [
+        "Psalm"
+      ],
+      "DAG": [
+        "Daniel"
+      ],
+      "SNG": [
+        "Song of Songs"
+      ],
+      "SIR": [
+        "Ecclesiasticus"
+      ],
+      "1MA": [
+        "1 Maccabees"
+      ],
+      "2MA": [
+        "2 Maccabees"
+      ],
+      "3MA": [
+        "3 Maccabees"
+      ],
+      "4MA": [
+        "4 Maccabees"
+      ]
+    }
+  }
+]
