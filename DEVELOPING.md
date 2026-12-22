@@ -92,3 +92,13 @@ SELECT a.source_id, l.method, l.state, count(*) AS candidates
 FROM note_links l JOIN active_snapshots a USING (snapshot_id)
 GROUP BY a.source_id, l.method, l.state;
 ```
+
+## Development preview on GitHub Pages
+
+The [preview workflow](.github/workflows/preview.yml) targets [the project subpath](https://mbaldwinsmith.github.io/empyreum/). This permission covers the development reader and its original sample poem only. The Scripture catalogue, proposed connections and release decisions remain separate. Follow the K tasks for a reviewed release.
+
+Select **GitHub Actions** as the source in [Pages settings](https://github.com/mbaldwinsmith/empyreum/settings/pages). Use [Publish reader preview](https://github.com/mbaldwinsmith/empyreum/actions/workflows/preview.yml) on `main` to run it manually. Pushes to `main` affecting the reader, its schema, Node version or workflow also trigger it. Pull requests run checks without publication.
+
+The build checks out only the web project, Node version, schema and contract examples. It tests the reader, removes the examples from the build inputs, and checks that the upload contains only the entry page and its linked CSS and JavaScript. Keep private inputs out of `web/`. Vite skips public-directory copying. The deploy job receives only the checked Pages artefact and has no checkout step.
+
+After a successful run open the project URL in a fresh browser, choose **Read a sample** and check both lines of *First Light*. Repeat with a narrow viewport and the keyboard. Selecting a local catalogue should generate no network requests. To undo a preview change, revert the affected reader changes on `main` and verify the replacement deployment.

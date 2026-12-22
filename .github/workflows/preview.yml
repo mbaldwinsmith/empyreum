@@ -1,0 +1,68 @@
+name: Publish reader preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'contracts/catalogue.v1.json'
+      - '.node-version'
+      - '.github/workflows/preview.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: empyreum-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.node-version
+            /web/
+            /contracts/catalogue.v1.json
+            /contracts/examples/
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Check reader
+        working-directory: web
+        run: |
+          npm ci --no-fund --no-audit
+          npm run typecheck
+          npm test
+      - name: Build without test fixtures and check the upload
+        working-directory: web
+        run: |
+          mv ../contracts/examples "$RUNNER_TEMP/reader-fixtures"
+          npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy preview
+        id: publish
+        uses: actions/deploy-pages@v4

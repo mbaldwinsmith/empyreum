@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import { readCatalogue } from '../src/catalogue'
+import sample from '../src/sample.json'
 import valid from '../../contracts/examples/valid.json'
 import invalid from '../../contracts/examples/invalid.json'
 
@@ -22,4 +23,10 @@ it('rejects a broken file, unknown version, absent credit, missing ID and duplic
   ]) {
     expect(() => readCatalogue(JSON.stringify({ ...valid, ...change }))).toThrow()
   }
+})
+
+it('can open the public sample as a credited local catalogue', () => {
+  const poem = readCatalogue(JSON.stringify(sample))
+  expect(poem.source.credit).toContain('original poem')
+  expect(poem.segments.map(segment => segment.label)).toEqual(['1', '2'])
 })

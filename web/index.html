@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b1224">
-    <title>Empyreum · Scripture and Tradition</title>
+    <meta name="robots" content="noindex">
+    <title>Empyreum · Reader preview</title>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -29,13 +30,19 @@
       <p class="subtitle">Scripture &amp; Tradition</p>
       <section aria-labelledby="reader">
         <h2 id="reader">Reader preview</h2>
-        <p>Open a catalogue on this device. Your file stays in this browser.</p>
-        <label class="choose">Choose a catalogue
-          <input id="file" type="file" accept="application/json,.json">
-        </label>
+        <p>Try the reader with a short original poem.<br>Scripture collections are still under review.</p>
+        <div class="actions">
+          <button type="button" id="sample" aria-controls="passages">Read a sample</button>
+          <label class="choose">Open a catalogue
+            <input id="file" type="file" accept="application/json,.json" aria-describedby="privacy">
+          </label>
+        </div>
+        <p id="privacy">Empyreum JSON files up to 1 MiB stay on your device.</p>
         <p id="status" role="status"></p>
-        <div id="passages"></div>
+        <div id="passages" tabindex="-1" role="region" aria-label="Reading"></div>
+        <noscript>Enable JavaScript to open a reading.</noscript>
       </section>
+      <footer>Development preview <span aria-hidden="true">✦</span> <a href="https://github.com/mbaldwinsmith/empyreum/blob/main/TASKS.md#handoff-log">Follow progress</a></footer>
     </main>
   </body>
 </html>

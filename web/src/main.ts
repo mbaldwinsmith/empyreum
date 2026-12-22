@@ -1,7 +1,9 @@
 import './style.css'
+import sample from './sample.json'
 import { readCatalogue } from './catalogue'
 import type { Catalogue } from './catalogue.d'
 
+const demo = document.querySelector<HTMLButtonElement>('#sample')!
 const input = document.querySelector<HTMLInputElement>('#file')!
 const status = document.querySelector<HTMLElement>('#status')!
 const passages = document.querySelector<HTMLElement>('#passages')!
@@ -23,10 +25,17 @@ function show(catalogue: Catalogue) {
   passages.replaceChildren(fragment)
 }
 
+demo.addEventListener('click', () => {
+  show(readCatalogue(JSON.stringify(sample)))
+  status.textContent = ''
+  passages.focus()
+  passages.scrollIntoView({ block: 'nearest' })
+})
+
 input.addEventListener('change', async () => {
   const file = input.files?.[0]
   if (!file) return
-  input.disabled = true
+  input.disabled = demo.disabled = true
   try {
     if (file.size > 1024 * 1024) throw new Error('Choose a preview file of 1 MiB or less.')
     const catalogue = readCatalogue(await file.text())
@@ -36,7 +45,7 @@ input.addEventListener('change', async () => {
     status.textContent = err instanceof Error ? err.message : 'Unable to read this catalogue.'
   } finally {
     input.value = ''
-    input.disabled = false
+    input.disabled = demo.disabled = false
     input.focus()
   }
 })

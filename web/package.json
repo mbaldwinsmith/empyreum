@@ -8,7 +8,7 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "vite build",
+    "build": "vite build && node check-preview.mjs",
     "preview": "vite preview",
     "types": "json2ts -i ../contracts/catalogue.v1.json -o src/catalogue.d.ts --no-additionalProperties"
   },

@@ -1,0 +1,20 @@
+{
+  "version": "1",
+  "source": {
+    "id": "edition:preview",
+    "snapshot": "snapshot:first-light",
+    "credit": "First Light · An original poem for the Empyreum preview"
+  },
+  "segments": [
+    {
+      "id": "segment:window", "book": "First Light", "chapter": "1", "label": "1",
+      "language": "en", "direction": "ltr",
+      "text": "Before the bells, a thread of gold slips through the chapel door."
+    },
+    {
+      "id": "segment:floor", "book": "First Light", "chapter": "1", "label": "2",
+      "language": "en", "direction": "ltr",
+      "text": "It finds the feet of every pew and warms the flagstone floor."
+    }
+  ]
+}
