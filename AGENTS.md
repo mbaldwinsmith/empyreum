@@ -19,6 +19,8 @@ Every development cycle should leave Empyreum more capable, more trustworthy and
 - Follow the [architecture](README.md#7-architecture-tooling-and-libraries). Prepare versioned data with Python and SQLite. Serve static files to the TypeScript reader. Keep ordinary reading independent of accounts, live AI calls and graphics support. Load Three.js separately.
 - Give the reader, list and map one selection model. Preserve passage, edition, filters and route across views. Test shared links under `/empyreum/`.
 - Separate stable passage identity from printed labels, wording and local order. Keep edition inventories separate from canon profiles. Use the [Daniel 3 comparison](README.md#5-how-to-keep-connections-trustworthy) to catch joins that silently select the wrong verse.
+- Import and index every book in every registered Scripture edition by default. Use small fixtures for fast tests. A filtered run cannot pass [B14](TASKS.md#b-scripture). Reconcile each book against its source and report import, search and editorial coverage separately.
+- Keep book names, aliases, alignments and guided routes in versioned data. Never hardcode a passage, edition ID, verse offset or star position in the importer, search, graph or reader. Test a catalogue without Daniel, add a new book through data alone and open a passage with no links. See [E08](TASKS.md#e-cosmos-and-the-first-working-journey).
 - Prefer a small, reversible change. When a shared format changes, update its schema, example, producer, consumer and compatibility tests together. For parallel work, agree file ownership and designate one integrator.
 
 ## Research, criticism and human judgement

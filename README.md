@@ -26,7 +26,7 @@ Empyreum will be a free, open-source atlas for readers, catechists and prayer gr
 
 ### What belongs in the first release
 
-Build one complete journey through Daniel 3 with the same controls in the star map and a plain reading list. Include the Roman and Byzantine witnesses from the outset. Offer the Anglican Benedicite as an optional third route.
+Make every approved book searchable in the star map and plain list. Use Daniel 3 for the first guided journey, with Roman and Byzantine witnesses and an optional Anglican route through the Benedicite.
 
 Borrow the idea of inspecting the evidence behind each link from [The Firmament](https://www.anselm-project.com/firmament/about). Build an independent dataset. Defer accounts, generated answers, recorded audio and complete liturgical calendars until readers can reliably find, follow and verify a passage.
 
@@ -99,7 +99,7 @@ Publish a source register with each release. Keep the code licence separate from
 
 ### Which sources to bring in first
 
-Use Douay–Rheims and Brenton for the first reader journey. Include the World English Bible British Edition with Deuterocanon (WEB British) as a third check on verse numbering. Next, evaluate STEP Bible’s verse and name indexes alongside OpenBible’s cross-references. The remaining sources below are candidates for later work.
+Import every book supplied in Douay–Rheims, Brenton’s Septuagint and the World English Bible British Edition with Deuterocanon (WEB British). Use the first two for reading and the third to check coverage and numbering. Treat STEP Bible and OpenBible links as candidates for review.
 
 | Source | How we would use it | Credit and limits |
 | --- | --- | --- |
@@ -203,7 +203,7 @@ Test on a modest phone and a desktop. Check touch controls, keyboard-only use, s
 
 ### How to import and check a new edition
 
-The first full import should reproduce the Daniel 3 comparison in Section 5 from the publisher’s files. A reviewer should be able to trace any line back to the file and edition that supplied it.
+Inventory every file in each edition. Run all books through one importer. Index local references, aliases, text and supplied links in both directions. A passage is searchable even if it has no parallels or commentary.
 
 ### Preserve the original
 
@@ -225,7 +225,7 @@ The [note at 2 Maccabees 7:6](https://ebible.org/eng-webbe/2MA07.htm) in WEB Bri
 
 ### Checks before release
 
-Compare the book inventory, missing verses and unresolved links with the previous import. Repeat the Daniel test, check the two Deuteronomy targets and confirm that a draft link stays private. Hold any affected records for review if the source, credit or match has changed.
+Reconcile each book with its source. Test lookup and text search in every book. A partial run fails. Resolve both Deuteronomy targets, rerun Daniel and compare a changed book with a clean rebuild. Reopen affected decisions when evidence or credits change.
 
 ### From an editorial decision to the reader
 
@@ -249,13 +249,13 @@ Consider a reader who follows the Benedicite to the angels in Daniel 3, changes 
 
 **Handle gaps explicitly.** If an edition lacks a verified match, keep the source passage visible and offer another edition. If the reader has downloaded only part of the atlas, distinguish an unavailable file from a passage with no known connection.
 
-### A release test for Daniel 3
+### A release test across books
 
-Open a shared link in a fresh browser, switch editions and check the invocation in both views. Repeat with 3D disabled. Introduce an unapproved test link and confirm that it is absent from the map, list, search results and downloaded files.
+Open a shared link with 3D disabled. Remove Daniel from a test catalogue and add an unfamiliar book and trail. Use the same build to search, read, follow and share it. Check drafts stay out of the map, list, search and downloads.
 
 ### Recommended tools and libraries
 
-Use the Daniel 3 prototype to test the core tools together. Add route finding and offline storage when the corresponding features enter the roadmap. The links below lead to technical documentation.
+Keep guided routes and verse matches in versioned data. Test the same code with a Psalm, a Gospel and a passage with no links. Add route finding and offline storage as needed.
 
 | Responsibility | Suggested tools | What they do in Empyreum |
 | --- | --- | --- |
@@ -282,15 +282,15 @@ Start with static hosting. Consider a separate service if editors need a shared 
 
 Each stage ends with something a reader can try. Expand the collection only when the preceding journey remains usable and its sources can be checked.
 
-### Immediate — Prove the idea with Daniel 3
+### Immediate — Index all three editions
 
-Check all three Daniel texts against the source files. Prepare the two reading editions and the three liturgical witnesses. Build search, the first starfield, the reading panel and the accessible list. Add the colour key, source links, browser history and a shareable passage address. Run the agents on the same journey and compare their findings with a reader’s experience.
+Inventory, import and index every book. Review verbatim texts in batches and assess individual claims separately. Build search, chapter navigation, the starfield, colour key, accessible list, evidence panel, history and shared links. Compare the agents’ findings with a reader’s experience.
 
-**Ready when** a reader can begin at the Benedicite, locate the angels in both reading editions, follow the Roman and Byzantine uses and return to the original line without help.
+**Ready when** every book passes the import checks and a reader can find an unrelated passage, follow the Benedicite through both reading editions and both offices, then return unaided.
 
-### Near term — Open the wider Bible
+### Near term — Compare traditions
 
-Import the complete Douay–Rheims and audit the Septuagint inventory. Publish named canon profiles, dual Psalm numbering and a filtered cross-reference layer. Add search aliases, book navigation and a visible coverage report.
+Audit the imported books against named Catholic and Orthodox canon profiles. Publish coverage gaps, dual Psalm numbering and reviewed cross-references. Keep local text readable wherever a parallel is missing.
 
 **Ready when** readers can find the Miserere under Psalm 50 or 51, compare the two versions of Daniel and see why Psalm 151 is available in one view. Every displayed reference must resolve or carry a clear warning.
 
