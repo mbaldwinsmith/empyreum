@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Private source evaluation. No public or offline packs approved. Retain notices, attribution, source URLs, licence links and a change log per layer.",
+  "scope": "Online text and word indexes only for the exact snapshots in alpha/words.json. Retain notices, attribution, source URLs, licence links and a change log per layer.",
   "sources": [
     {
       "id": "oshb",
@@ -52,7 +52,7 @@
       "text": "Use the official Faithlife text under CC BY 4.0 with attribution and modifications recorded. MorphGNT cites earlier text terms. Verify each alignment before combining.",
       "annotations": "MorphGNT analysis CC BY-SA 3.0. Keep analysis credit and changes distinct from the text.",
       "indexes": "Separate text-only indexes from adapted MorphGNT analysis. Keep adaptations of the analysis under CC BY-SA 3.0, including credit and changes.",
-      "offline": "Hold combined redistribution until source alignment and credits are verified. Include both notices and share-alike terms for adapted analysis in any offline pack."
+      "offline": "Combine only after verse-by-verse form verification. Include both notices and share-alike terms for adapted analysis in any offline pack."
     },
     {
       "id": "vulgclementine",

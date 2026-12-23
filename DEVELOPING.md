@@ -98,7 +98,23 @@ uv run --locked --offline python -m empyreum.review --store ../.local show 1
 
 ### Original-language sources
 
-The [language register](sources/languages.json) records native references, writing direction, token boundaries and separate terms for text, annotations and indexes. The [pilot pins](dev/import-kit/langs/pins.json) identify three samples and one complete Latin module. Keep the official SBL text and MorphGNT analysis separately pinned. Compare their wording and coverage before joining, including John 7:53–8:11. Registering these sources leaves the public English edition list unchanged. The next step is lossless token storage and round-trip tests.
+The [register](sources/languages.json) and [release manifest](sources/alpha/words.json) separate text, analysis, credit and adaptation terms. Run `uv run --locked --offline python -m empyreum.words --store ../.local/native --fetch` from `pipeline/` to acquire missing archives and build a private SQLite catalogue and preview. The first run needs the network for the archives. Omit `--fetch` to require a completely local rebuild. The five downloads are checked using a digest over ordered member names and contents. A changed archive stops the run. Keep every input and the database outside the site.
+
+| Witness | Books | Address runs | Indexed words |
+| --- | ---: | ---: | ---: |
+| Open Scriptures Hebrew Bible | 39 | 23,213 | 306,785 |
+| Swete Septuagint | 55 | 29,363 | 587,935 |
+| SBL Greek NT and MorphGNT | 27 | 7,927 | 137,554 |
+| Clementine Vulgate | 73 | 35,817 | 611,765 |
+
+- The Hebrew adapter keeps word IDs, slash-separated forms, attached parts, punctuation and labelled variants. The lemma index supports complete entries and individual codes. A form may carry multiple analyses. Searching a lemma cannot establish a translation or sense.
+- Swete has separate textual witnesses and repeated non-contiguous labels. Keep each run in file order and distinguish repeated labels. Punctuation-only rows have no word posting.
+- Use Faithlife XML as the displayed Greek NT. Check every corresponding MorphGNT form in the same native verse and order before adding its analysis. Canonically equivalent spellings, modifier apostrophes and two capitalisation differences matched. No positional repair is made for missing words. These pins have no John 7:53–8:11 rows.
+- Decode both compressed SWORD testaments in native book and chapter order. Count verse slots from each chapter header. Retain eight internal gaps. Exclude importer metadata, editorial titles and unused trailing module space. These are the books present in this module.
+- Rebuild into a new temporary store. Check coverage and the full manifest digest before publishing. An alignment contains ordered occurrence IDs on each side, a verb and evidence. Changing the tokenisation version or archive invalidates these IDs. A reverse lookup follows the original direction. A disputed, absent or unrecorded pair provides no public link.
+
+The [research procedure and JSON templates](dev/research.md) cover source registration, blind reading, comparison, critique, revision and handoff. The example is synthetic. An editor still needs to resolve any real attribution dispute.
+
 
 ### Finding passages
 
@@ -143,7 +159,7 @@ uv run --locked --offline --directory pipeline python -m empyreum.portable
 
 - Open `.local/Empyreum-Readings.json` through **Open a bundle**. This works with the current preview or the local reader. Existing v1 catalogues still work.
 - Open `.local/Empyreum-Reader.html` directly in a browser for an offline copy containing both editions. The file includes the reader build at the time of packaging. Rebuild it after changing the code or the readings.
-- Keep both files private. Neither belongs in Git or the Pages upload. The public site has a separate text-only build. No decisions, proposed matches, commentary or general footnote collection enter these files. A note-only address displays its publisher’s note separately and is excluded from phrase results.
+- Keep both files private. Neither belongs in Git or the Pages upload. The public site has a separate checked build. No decisions, proposed matches, commentary or general footnote collection enter these files. A note-only address displays its publisher’s note separately and is excluded from phrase results.
 
 The [reading profiles](sources/reading-editions.json) choose the two reading editions. The two-edition bundle excludes the comparison edition. Each profile supplies its title, attribution details, language, direction and any extra aliases. The exporter checks the active revision against the registered pins, inventory, index and stored counts. It takes names from the verified USFM table of contents and orders chapters by stored sequence. `verify_import.py` compares every exported address, label, ID and reading against the database.
 
@@ -168,7 +184,7 @@ For a repeatable check, install Python Playwright and its Chromium browser in a 
 
 ## Development preview on GitHub Pages
 
-The [Pages workflow](.github/workflows/preview.yml) builds the [Scripture alpha](https://mbaldwinsmith.github.io/empyreum/) from the [authorised batches](sources/alpha/README.md). Only these texts and the existing reader preview are in scope. The workflow uses fresh local imports, without editorial proposals. The deploy job receives the verified static site only. Pull requests do not publish.
+The [Pages workflow](.github/workflows/preview.yml) builds the [Scripture alpha](https://mbaldwinsmith.github.io/empyreum/) from the [authorised batches](sources/alpha/README.md). The workflow rebuilds the English texts, checks the pinned parallel and publisher references, and fetches verified language sources. Private editorial records stay outside the build. The deploy job receives the verified static site only. Pull requests do not publish.
 
 To reproduce from the repository root, use a fresh store. Run private packaging and the private browser checks before adding public files to the shell. A new web build resets the output directory.
 
@@ -177,9 +193,10 @@ python3 check.py
 cd pipeline
 uv run --locked --offline python -m empyreum --local ../dev/import-kit --store ../.local/alpha --ingest
 uv run --locked --offline python -m empyreum.alpha --store ../.local/alpha
+uv run --locked --offline python -m empyreum.words --store ../.local/native --fetch --publish
 uv run --locked --offline pytest -q -s verify_alpha.py
 ```
 
-Serve the packaged build with the preview command above. Run `python3 dev/check-alpha.py` from the root to exercise public links, bookmarks, failed downloads, local phrase search and standalone offline editions. Use the same Playwright setup as the private study check. On Pages, open each edition, try a copied link in a fresh tab and check the attribution. Revert the affected main-branch changes and verify the replacement deployment to roll back. A failed build leaves the previous Pages deployment in place.
+Serve the packaged build with the preview command above. Run `python3 dev/check-alpha.py` and `python3 dev/check-words.py` from the root to exercise public links, bookmarks, failed downloads, local phrase search and standalone offline editions. Use the same Playwright setup as the private study check. On Pages, open each edition, try a copied link in a fresh tab and check the attribution. Revert the affected main-branch changes and verify the replacement deployment to roll back. A failed build leaves the previous Pages deployment in place.
 
-The landing page contains credits and file hashes. Selecting an edition fetches its address index and the requested chapter. Phrase search fetches that edition’s complete wording once per session and runs locally. The host can see requests for edition and chapter files. Search terms and bookmark keys are never sent. Each offline HTML contains one complete approved text and the reader, with no network dependency. Public file layout and verification are described in [contracts](contracts/README.md#scripture-alpha).
+The landing page contains credits and file hashes. Selecting an edition fetches its address index and the requested chapter. Phrase search fetches that edition’s complete wording once per session and runs locally. The host can see requests for editions, books, chapters and numbered index partitions. A partition may narrow the set of possible search terms. Search terms and bookmark keys are never sent. Each offline HTML contains one complete approved text and the reader, with no network dependency. Public file layout and verification are described in [contracts](contracts/README.md#scripture-alpha).

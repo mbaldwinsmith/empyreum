@@ -1,0 +1,228 @@
+/// <reference types="vite/client" />
+import Lookup from './lookup.worker?worker&inline'
+import { load, unpack, type Manifest, type Token, type TextBook } from './wordIndex'
+
+const el = <T extends HTMLElement=HTMLElement>(id:string) => document.getElementById(id) as T
+const select = (id:string) => el<HTMLSelectElement>(id)
+const node = <K extends keyof HTMLElementTagNameMap>(tag:K,text:string) => {
+  const result = document.createElement(tag)
+  result.textContent = text
+  return result
+}
+const action = (text:string, fn:()=>void) => {
+  const button = node('button',text)
+  button.onclick = fn
+  return button
+}
+const modes:Record<string,string> = { exact:'Exact spelling', relaxed:'Relaxed spelling', classical:'Also i/j and u/v', lemma:'Lemma' }
+const missing = 'This language pack is unavailable or has changed. Reconnect and reload the page.'
+const message = (s:string) => { el('wordStatus').textContent = s }
+const choices = (s:HTMLSelectElement,labels:string[]) => s.replaceChildren(...labels.map((v,i)=>new Option(v,String(i))))
+const root = (id:string) => new URL('./words/'+id+'/',location.href).href
+
+export async function openWords(pin:string) {
+  el('welcome').hidden = true
+  el('study').hidden = false
+  message('Loading the word catalogue…')
+  try {
+    const m = await load<Manifest>('./words/index.json',pin)
+    if (m.version!==1) throw Error()
+    initialise(m)
+  } catch { message(missing) }
+}
+
+function initialise({editions,links}:Manifest) {
+  const source=select('witness'), book=select('nativeBook'), chapter=select('nativeChapter')
+  const input=el<HTMLInputElement>('term'), mode=select('spelling')
+  const results=el('matches'), body=el('nativeText'), info=el('wordInfo')
+  const pack=()=>editions[source.selectedIndex]!
+  const volume=()=>pack().books[book.selectedIndex]!
+  const cache=new Map<string, TextBook>()
+  let seq=0, request=0, worker:Worker|undefined
+  choices(source,editions.map(e=>e.title))
+  const route=(id='')=> '#w1/'+pack().stamp+'/'+encodeURIComponent(volume().name)+'/'+encodeURIComponent(chapter.value)+(id?'/'+id:'')
+  function navigate(hash:string) {
+    if (location.hash!==hash) history.pushState(null,'',hash)
+  }
+  function clear() {
+    seq++
+    results.replaceChildren()
+    message('')
+  }
+  function setup(i:number) {
+    clear()
+    source.selectedIndex=i
+    const p=pack(), s=p.source
+    choices(book,p.books.map(b=>b.name))
+    mode.replaceChildren(...p.modes.map(v=>new Option(modes[v]!,v)))
+    input.value=p.example
+    if (s.language==='he') mode.value='relaxed'
+    input.dir=s.direction
+    input.lang=s.language
+    el('spellingHelp').textContent='Relaxed spelling ignores case and pointing or accents, folds final sigma and expands æ and œ.'+
+      (s.language==='he'?' Lemmas use OSHB codes such as 7225. Slashes show attached parts in the word details.':'')
+    const credits=el('wordCredit')
+    credits.replaceChildren(node('p',s.edition),node('p',s.credit),node('p',[s.text,s.annotations,s.indexes].join(' ')),
+      node('p','Empyreum separated word forms, labelled variants, normalised search keys and added local indexes. Layout and spacing adapted.'))
+    s.terms.forEach((url,i)=>{
+      const a=node('a',(url.includes('creativecommons.org')?'Licence':'Source')+' '+(i+1)+' ↗')
+      a.href=url
+      a.target='_blank'
+      a.rel='noopener noreferrer'
+      credits.append(a,'  ')
+    })
+    el('lemmaHelp').textContent=p.modes.includes('lemma')?'':'No lemma data for this edition.'
+  }
+  function chapters(i:number, label?:string) {
+    book.selectedIndex=i
+    chapter.replaceChildren(...Array.from(new Set(volume().labels.map(l=>l.split(':')[0]!)),v=>new Option(v,v)))
+    if (label) chapter.value=label
+  }
+  function point(t:Token, label:string, pos:number, button:HTMLButtonElement, push=true) {
+    body.querySelector('[aria-current]')?.removeAttribute('aria-current')
+    button.setAttribute('aria-current','true')
+    const [id,raw,form,upstream,analyses,variant]=t
+    const heading=node('bdi',raw)
+    heading.lang=pack().source.language
+    info.scrollTop=0
+    info.replaceChildren(heading,' · '+volume().name+' '+label+' · word '+(pos+1))
+    if (upstream) info.append(' · '+upstream)
+    if (variant) info.append(' · '+variant)
+    for (const [lemma,grammar,normal] of analyses) {
+      if (grammar || normal) info.append(node('div',[grammar,normal].filter(Boolean).join(' · ')))
+      if (lemma) info.append(action('Lemma · '+lemma,()=>search(lemma,'lemma')))
+    }
+    info.append(action('Find '+form,()=>search(form,'exact')))
+    const selected = route(id)
+    if (push) navigate(selected)
+    const a=node('a','Word link')
+    a.href=selected
+    info.append(a)
+    for (const link of links) {
+      const side=link.ends.findIndex(end=>end.some(v=>v.id===id))
+      if (side<0) continue
+      const notes=node('details','')
+      notes.append(node('summary','Why these words?'),node('p',link.basis))
+      for (const other of link.ends[1-side]!) {
+        const [w,b,v,o]=other.where
+        const to=editions.find(e=>e.source.id===w)!
+        const linkButton=node('a',(side?'Return to source':link.verb)+' · '+to.title+' · '+b+' '+v+' · word '+(o+1))
+        linkButton.href='#w1/'+to.stamp+'/'+encodeURIComponent(b)+'/'+encodeURIComponent(v.split(':')[0]!)+'/'+other.id
+        linkButton.className='pair'
+        info.append(linkButton)
+      }
+      info.append(notes)
+    }
+    info.hidden=false
+  }
+  async function read(target?:string|readonly [number,number], push=true) {
+    const active=++request, p=pack(), b=volume(), index=book.selectedIndex, ch=chapter.value
+    body.replaceChildren()
+    info.hidden=true
+    el('nativeTitle').textContent=b.name+' '+ch
+    el('bookState').textContent='Opening text…'
+    try {
+      const lines=cache.get(b.sha) ?? await load<TextBook>(root(p.source.id)+'b'+index+'.json',b.sha)
+      if (active!==request) return
+      if (cache.size>=2) cache.delete(cache.keys().next().value!)
+      cache.set(b.sha,lines)
+      const content=document.createDocumentFragment()
+      let chosen:HTMLButtonElement|undefined
+      for (const [i,label] of b.labels.entries()) {
+        if (!label.startsWith(ch+':')) continue
+        const line=node('p','')
+        line.lang=p.source.language
+        line.dir=p.source.direction
+        line.append(node('sup',label.slice(ch.length+1)),' ')
+        let pos=0
+        for (const t of lines[i]!) {
+          if (typeof t==='string') { line.append(t); continue }
+          const n=pos++
+          const word=action(t[1].replaceAll('/',''),()=>{
+            point(t,label,n,word)
+            word.scrollIntoView({block:'center'})
+          })
+          word.setAttribute('aria-label',t[1]+' · '+label+' · '+(n+1))
+          if (t[5]) { word.className='variant'; word.title=t[5] }
+          if (target===t[0] || (Array.isArray(target) && target[0]===i && target[1]===n)) {
+            point(t,label,n,word,push)
+            chosen=word
+          }
+          line.append(word)
+        }
+        if (!lines[i]!.length) line.append(node('small','No text in this source slot.'))
+        content.append(line)
+      }
+      if (target && !chosen) throw Error()
+      if (!chosen && push) navigate(route())
+      body.replaceChildren(content)
+      el('bookState').textContent=''
+      if (chosen) {
+        chosen.focus({preventScroll:true})
+        chosen.scrollIntoView({block:'center'})
+      }
+    } catch {
+      if (active===request) { info.hidden=true; el('bookState').textContent=missing }
+    }
+  }
+  function restore() {
+    const [version,stamp,code,ch,id,...extra]=location.hash.slice(1).split('/')
+    const i=editions.findIndex(e=>e.stamp===stamp)
+    if (!version) { setup(0); chapters(0); void read(undefined,false); return }
+    const b=editions[i]?.books.findIndex(v=>encodeURIComponent(v.name)===code) ?? -1
+    if (version!=='w1'||b<0||!ch||extra.length||!editions[i]!.books[b]!.labels.some(v=>encodeURIComponent(v.split(':')[0]!)===ch)) {
+      setup(0); chapters(0); body.replaceChildren(); info.hidden=true; request++
+      message('This word link is unavailable in the current edition.')
+      return
+    }
+    if (pack()?.stamp!==stamp || !book.options.length) setup(i)
+    chapters(b,decodeURIComponent(ch))
+    void read(id,false)
+  }
+  function search(value:string,kind:string) {
+    clear()
+    if (!value.trim()) return
+    mode.value=kind
+    input.value=value
+    const p=pack()
+    message('Searching '+p.title+'…')
+    try {
+      worker ??= new Lookup()
+      worker.onerror=()=>{ message(missing); worker?.terminate(); worker=undefined }
+      worker.onmessage=({data})=>{
+        if (seq!==data.seq) return
+        if (data.error) return message(missing)
+        const hits:number[]=data.hits
+        message(modes[kind]+' · '+hits.length.toLocaleString('en-GB')+' matches')
+        let i=0
+        function more() {
+          const stop=Math.min(i+24,hits.length)
+          for (;i<stop;i++) {
+            const [b,v,n]=unpack(hits[i]!)
+            const item=p.books[b]!, label=item.labels[v]!
+            results.append(action(item.name+' '+label+' · '+(n+1),()=>{
+              chapters(b,label.split(':')[0]!)
+              void read([v,n])
+            }))
+          }
+          if (i<hits.length) {
+            const next=action('More matches',()=>{next.remove();more()})
+            results.append(next)
+          }
+        }
+        more()
+        el('wordStatus').scrollIntoView({block:'start'})
+      }
+      worker.postMessage({seq,root:root(p.source.id),mode:kind,input:value,shards:p.shards})
+    } catch { message(missing) }
+  }
+  mode.onchange=clear
+  input.oninput=clear
+  source.onchange=()=>{ setup(source.selectedIndex); chapters(0); void read() }
+  book.onchange=()=>{chapters(book.selectedIndex);void read()}
+  chapter.onchange=()=>{void read()}
+  el('lookup').onsubmit=e=>{e.preventDefault();search(input.value,mode.value)}
+  window.addEventListener('hashchange',restore)
+  el('wordControls').hidden=false
+  restore()
+}

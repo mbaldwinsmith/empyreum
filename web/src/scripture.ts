@@ -3,7 +3,8 @@ import type { Place } from './reader'
 import { parseRoute } from './places'
 
 // The Pages packager injects these pins. Imported user files never supply URLs.
-export interface Listing extends Omit<Edition, 'books' | 'references'> {
+export interface Listing extends Omit<Edition, 'books'> {
+  parallels?: [string,string,string,string][][]
   count: number
   index: string
   search: string

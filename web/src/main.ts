@@ -1,4 +1,6 @@
 import './style.css'
+import { cosmos } from './cosmos'
+import { openWords } from './words'
 import { fragment, groups, parseRoute, reference, resolve } from './places'
 import { renderReferences } from './references'
 import { Shelf } from './storage'
@@ -122,7 +124,7 @@ function display() {
   choices('verse', ['All', ...chapter.verses.map(v => v.label)], 0)
   el('credit').textContent = [edition.source.credit, edition.notice].filter(Boolean).join(' · ')
   source()
-  button('refs').hidden = online() || offlineCopy()
+  button('refs').hidden = offlineCopy()
   if (online()) {
     const item = scripture.listings[place.edition]!
     const link = document.createElement('a')
@@ -214,12 +216,20 @@ function feedback(message: string) {
   notice = window.setTimeout(() => { el('feedback').textContent = '' }, 5000)
 }
 
+function parallels() {
+  if (!online()) return []
+  const {verse,end}=reader.place
+  const ids=new Set((verse===null?reader.chapter.verses:reader.chapter.verses.slice(verse,(end??verse)+1)).map(v=>v.id))
+  return (scripture.listings[reader.place.edition]?.parallels??[]).filter(group=>
+    group.some(([source,id])=>source===reader.edition.source.id && ids.has(id)))
+}
+
 function tools() {
   const marked = shelf.marks.has(fragment(reader))
   button('save').textContent = marked ? 'Saved ✓' : 'Save'
   button('save').setAttribute('aria-pressed', String(marked))
   const { outgoing, incoming, unresolved } = groups(reader)
-  const count = outgoing.length + incoming.length + unresolved.length
+  const count = outgoing.length + incoming.length + unresolved.length + parallels().length
   button('refs').textContent = 'References' + (count ? ' · ' + count : '')
 }
 
@@ -247,9 +257,36 @@ function follow(place: Place) {
   jump(place)
 }
 
+button('cosmos').onclick = () => {
+  showPanel('cosmos', 'Scripture cosmos')
+  cosmos(panel,reader,follow)
+}
+
 button('refs').onclick = () => {
   showPanel('refs', 'References')
-  renderReferences(reader, panel, follow)
+  const related=parallels()
+  renderReferences(reader, panel, follow, online(), !!related.length)
+  for(const group of related) {
+    const origin=group.find(row=>row[0]===reader.edition.source.id)!
+    const heading=document.createElement('h3')
+    heading.textContent=origin[2]+' · same invocation'
+    panel.append(heading)
+    for(const [source,id,label,evidence] of group) {
+      const i=scripture.listings.findIndex(item=>item.source.id===source)
+      const item=scripture.listings[i]!
+      if (source!==origin[0]) panel.append(option(item.title+' · '+label,()=>{
+        closePanel(false)
+        openEdition(i,['#v1',source,item.source.snapshot,'v',id].join('/'))
+      }))
+      const citation=document.createElement('a')
+      citation.textContent=item.title+' · '+label+' ↗'
+      citation.href=evidence.split(' ')[0]!
+      citation.target='_blank'
+      citation.rel='noreferrer'
+      citation.className='citation'
+      panel.append(citation)
+    }
+  }
 }
 
 button('save').onclick = async () => {
@@ -553,6 +590,11 @@ file.onchange = async () => {
 
 // Only the separate personal offline copy supplies this inert JSON element.
 async function start() {
+  const pin=document.querySelector<HTMLMetaElement>('meta[name="word-release"]')?.content
+  if (pin) {
+    document.querySelectorAll<HTMLElement>('.wordLink').forEach(a=>a.hidden=false)
+    if (new URLSearchParams(location.search).has('words')) return openWords(pin)
+  }
   file.disabled = button('sample').disabled = true
   await shelf.init()
   library()

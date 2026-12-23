@@ -8,6 +8,7 @@ from pathlib import Path
 from pydantic import TypeAdapter
 
 from .bundle import ROOT, Bundle, Profile, build
+from .connections import project_links
 from .portable import inline
 from .registry import load_registry
 
@@ -144,6 +145,29 @@ def publish(store, dist):
             len(page),
             "offline bytes",
         )
+    paths = project_links(store, readings, ROOT / "sources/proposals.json")
+    approved = json.loads((PINS / "connections.json").read_bytes())
+    if digest(encode(paths)) != approved["sha256"]:
+        raise ValueError("Unapproved source connections")
+    for item in catalogue:
+        edition = item["source"]["id"]
+        item["references"] = [
+            dict(
+                edition=edition,
+                origin=origin,
+                targets=targets,
+                printed=printed,
+                note="",
+                method="tag",
+                difference=None,
+            )
+            for origin, targets, printed in paths["tags"].get(edition, [])
+        ]
+        item["parallels"] = [
+            group
+            for group in paths["parallels"].values()
+            if any(r[0] == edition for r in group)
+        ]
     data = encode(catalogue).decode().replace("<", r"\u003c")
     script = f'<script type="application/json" id="scripture">{data}</script>'
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")

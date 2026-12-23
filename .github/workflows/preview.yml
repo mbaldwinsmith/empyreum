@@ -7,6 +7,8 @@ on:
       - 'web/**'
       - 'pipeline/**'
       - 'sources/alpha/**'
+      - 'sources/languages.json'
+      - 'sources/proposals.json'
       - 'sources/editions.json'
       - 'sources/reading-editions.json'
       - 'sources/comparison.json'
@@ -41,6 +43,8 @@ jobs:
             /.python-version
             /pipeline/
             /sources/alpha/
+            /sources/languages.json
+            /sources/proposals.json
             /sources/editions.json
             /sources/reading-editions.json
             /sources/comparison.json
@@ -77,6 +81,7 @@ jobs:
           uv sync --locked
           uv run --locked --offline python -m empyreum --local ../dev/import-kit --store "$RUNNER_TEMP/alpha" --ingest
           uv run --locked --offline python -m empyreum.alpha --store "$RUNNER_TEMP/alpha"
+          uv run --locked --offline python -m empyreum.words --store "$RUNNER_TEMP/native" --fetch --publish
           uv run --locked --offline pytest -q -s verify_alpha.py
       - uses: actions/upload-pages-artifact@v4
         with:

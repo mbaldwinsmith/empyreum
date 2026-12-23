@@ -176,3 +176,55 @@ main:has(#online:not([hidden])):has(#workspace[hidden]) { padding-top: clamp(1re
 #named summary { color: var(--gold); cursor: pointer; padding: .8rem 0 .25rem; }
 #names { display: flex; flex-wrap: wrap; gap: .45rem; padding-top: .55rem; }
 #names button { font-size: .9rem; padding: .45rem .65rem; }
+
+.explore, .wordLink { display: flex; align-items:center; gap:1rem; margin-top:.7rem; }
+.wordLink, .citation, #study a, #study summary { color:var(--gold); cursor:pointer; }
+#online .wordLink { display:block; padding:.45rem; }
+.explore .wordLink { margin:0; }
+.citation { display:block; font-size:.88rem; padding:.5rem; }
+#study header { padding:1rem 0; color:var(--muted); }
+#study h2 { margin:1.3rem 0 .75rem; font-size:2rem; }
+.nativeRow, #lookup { display:grid; gap:.7rem; grid-template-columns: minmax(0,2fr) minmax(5rem,1fr); margin:.8rem 0; }
+#lookup { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; align-items:end; }
+#study label, #spellingHelp, #lemmaHelp, #wordHint, #wordCredit { color:var(--muted); font-size:.9rem; }
+#study label { display:grid; gap:.3rem; min-width:0; }
+#term { width:100%; min-width:0; background:#142442; font:1.22rem Georgia,serif; height:2.85rem; }
+#lookup button { background:var(--gold); color:var(--ink); }
+#matches { display:flex; flex-wrap:wrap; gap:.4rem; max-height:13rem; overflow:auto; }
+#matches button { font-size:.9rem; }
+#wordStatus { font-weight:600; }
+#wordInfo { background:#162744; padding:.8rem 1rem; border-left:3px solid var(--gold); border-radius:.35rem;
+ position:sticky; top:3.4rem; z-index:1; max-height:34svh; overflow:auto; }
+#wordInfo bdi { font:1.6rem Georgia,serif; }
+#wordInfo button, #wordInfo a { margin:.3rem; }
+#nativeText { font:1.45rem/1.8 Georgia,serif; }
+#nativeText p[dir=rtl] { font-size:1.75rem; line-height:2; }
+#nativeText button { border:0; font:inherit; color:inherit; padding:0; min-height:0;
+ border-radius:.18rem; scroll-margin-top:48svh; }
+#nativeText .variant { text-decoration:underline dotted; }
+#nativeText button[aria-current] { background:var(--gold); color:var(--ink); }
+#nativeText sup { color:var(--gold); font: .85rem system-ui; }
+#study .nativeRow select { text-overflow:ellipsis; }
+.sky { margin:1rem auto; text-align:center; border-radius:.65rem; overflow:hidden;
+ background: radial-gradient(ellipse at 60% 35%,#253758 0%,#0b1224 75%); border:1px solid var(--line); }
+.sky svg { width:100%; display:block; }
+.sky div { padding:.45rem; font:1.35rem Georgia,serif; border-top:1px solid var(--line); }
+.sky circle { cursor:pointer; stroke-width:7; stroke:transparent; }
+.sky circle:hover, .sky circle.picked { stroke-width:2; stroke:var(--gold); r:6px; }
+.sky line { stroke:#b6ceee; }
+.sky .dashed { stroke-dasharray:4 4; }
+.sky + .row { flex-wrap:nowrap; }
+.sky + .row button { white-space:nowrap; }
+.lineKey { display:inline-block; margin:0 .8rem .2rem 0; width:3rem; border-top-width:4px; }
+@media (max-width:32rem) {
+  #lookup { grid-template-columns:1fr 1fr; }
+  #lookup button { grid-column:1/-1; }
+  #lookup select { padding-inline:.35rem; }
+  .sky + .row { flex-wrap:wrap; }
+}
+
+.sky ellipse { fill:none; stroke:#8caac629; stroke-width:.75; pointer-events:none; }
+.sky circle.picked { filter:drop-shadow(0 0 3px #ffd76a99); }
+#wordInfo .pair { display:block; }
+#wordInfo details { margin:.3rem; font-size:.9rem; }
+#wordStatus { scroll-margin-top:4rem; }

@@ -9,6 +9,7 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
+    <!-- word-release -->
     <!-- scripture-alpha -->
     <div id="loading" hidden><span role="status"></span><button id="cancel">Cancel</button></div>
     <main>
@@ -37,6 +38,7 @@
         <div id="online" hidden>
           <button id="continue" hidden>Continue reading</button>
           <div id="editions"></div>
+          <a class="wordLink" hidden href="?words">Explore Hebrew, Greek &amp; Latin →</a>
           <details id="downloads">
             <summary>Download for offline reading</summary>
             <p>Save a complete edition as an HTML file. Open it in a browser whenever you like.</p>
@@ -53,6 +55,28 @@
         <button hidden id="resume">Resume reading</button>
         <noscript>Enable JavaScript to open a reading.</noscript>
       </section>
+    </div>
+    <div id="study" hidden>
+      <header><a href="./">✦ Empyreum</a><span>Word study</span></header>
+      <div id="wordControls" hidden>
+        <h2>Explore the text</h2>
+        <label>Source<select id="witness"></select></label>
+        <div class="nativeRow"><label>Book<select id="nativeBook"></select></label><label>Chapter<select id="nativeChapter"></select></label></div>
+        <details><summary>Edition, credits and licences</summary><div id="wordCredit"></div></details>
+        <form id="lookup">
+          <label>Word or lemma<input id="term" required maxlength="100" autocomplete="off"></label>
+          <label>Match<select id="spelling"></select></label>
+          <button>Search</button>
+        </form>
+        <div id="spellingHelp"></div><div id="lemmaHelp"></div>
+      </div>
+      <p id="wordStatus" role="status"></p>
+      <div id="matches"></div>
+      <h2 id="nativeTitle"></h2>
+      <p id="bookState" role="status"></p>
+      <p id="wordHint">Choose a word to explore its form and links. Underlining marks a source variant.</p>
+      <aside id="wordInfo" hidden></aside>
+      <div id="nativeText"></div>
     </div>
     <div id="workspace" hidden>
       <div class="mast">
@@ -83,6 +107,7 @@
           <input id="query" type="search" aria-label="Reference, range, title or phrase in this edition" placeholder="Reference, range, title or phrase" maxlength="150">
           <button type="submit">Find</button>
         </form>
+        <div class="explore"><button type="button" id="cosmos">✦ Cosmos</button><a class="wordLink" hidden href="?words">Word study ↗</a></div>
         <details id="named" hidden>
           <summary>Browse named passages</summary>
           <div id="names"></div>

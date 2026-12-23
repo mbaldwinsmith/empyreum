@@ -1,0 +1,114 @@
+"""Test the actual language packages, connections and SVG map on Pages preview."""
+
+import argparse
+import time
+
+from playwright.sync_api import expect, sync_playwright
+
+URL = "http://127.0.0.1:4392/empyreum/"
+
+
+def check(browser, width):
+    p = browser.new_page(
+        viewport={"width": width, "height": 820}, reduced_motion="reduce"
+    )
+    p.set_default_timeout(12000)
+    errors = []
+    p.on("pageerror", lambda e: errors.append(str(e)))
+    at = p.locator
+    p.goto(URL)
+    at("#online .wordLink").click()
+    expect(at("#nativeTitle")).to_have_text("Gen 1")
+    expect(at("#nativeText p").first).to_have_attribute("dir", "rtl")
+
+    def query(text, mode):
+        at("#term").fill(text)
+        at("#spelling").select_option(mode)
+        begin = time.monotonic()
+        at("#lookup button").click()
+        expect(at("#wordStatus")).to_contain_text("matches")
+        assert at("#matches button").count()
+        return round((time.monotonic() - begin) * 1000)
+
+    cold = query("בראשית", "relaxed")
+    warm = query("בראשית", "relaxed")
+    at("#matches button").first.focus()
+    p.keyboard.press("Enter")
+    expect(at("#wordInfo")).to_contain_text("Gen 1:1")
+    p.reload()
+    expect(at("#wordInfo")).to_contain_text("Gen 1:1")
+    assert at("#nativeText [aria-current]").count() == 1
+    at("#witness").select_option(index=1)
+    query("ἀρχή", "relaxed")
+    at("#matches button").first.click()
+    expect(at("#wordInfo")).to_contain_text("Genesis 1:1")
+    at("#witness").select_option(index=2)
+    query("λόγος", "exact")
+    exact = at("#wordStatus").inner_text()
+    query("λόγος", "lemma")
+    assert exact != at("#wordStatus").inner_text()
+    at("#nativeBook").select_option(label="John")
+    words = at("#nativeText p").first.get_by_role("button", name="λόγος")
+    expect(words).to_have_count(3)
+    words.nth(1).click()
+    expect(at("#wordInfo")).not_to_contain_text("Compare with")
+    words.first.click()
+    link = p.url
+    at("#wordInfo a").filter(has_text="Compare with").click()
+    expect(at("#wordInfo")).to_contain_text("Verbum")
+    expect(at("#nativeText [aria-current]")).to_have_text("Verbum")
+    at("#wordInfo a").filter(has_text="Return to source").click()
+    expect(at("#nativeText [aria-current]")).to_have_text("λόγος")
+    assert link == p.url
+    at("#witness").select_option(index=3)
+    query("Verbum", "exact")
+    at("#matches button").first.click()
+    expect(at("#wordInfo")).to_be_visible()
+    assert p.evaluate("document.body.scrollWidth <= innerWidth")
+    p.route("**/words/*/s*.json", lambda r: r.abort())
+    p.reload()
+    expect(at("#wordControls")).to_be_visible()
+    at("#lookup button").click()
+    expect(at("#wordStatus")).to_contain_text("unavailable")
+    p.goto(URL)
+    at("#editions button").first.click()
+    at("#query").fill("Daniel 3:58")
+    at("#query").press("Enter")
+    at("#hits button").first.click()
+    at("#refs").click()
+    at("#panelBody button").filter(has_text="Brenton").click()
+    expect(at("#position")).to_contain_text("3:59")
+    at("#back").click()
+    expect(at("#position")).to_contain_text("3:58")
+    at("#edition").select_option(index=2)
+    expect(at("#heading")).to_have_text("Genesis 1")
+    at("#query").fill("Deuteronomy 32:36")
+    at("#query").press("Enter")
+    at("#hits button").first.click()
+    at("#refs").click()
+    assert at("#panelBody details").count()
+    at("#dismiss").click()
+    at("#cosmos").click()
+    at("#panelBody").evaluate("e=>e.style.filter='grayscale(1)'")
+    expect(at(".sky div")).to_contain_text("32:36")
+    expect(at(".sky line").first).to_be_attached()
+    at("#panelBody summary").click()
+    expect(at("#panelBody details")).to_contain_text("Scripture")
+    at("#panelBody select").first.select_option(index=0)
+    expect(at(".sky circle")).to_have_count(81)
+    at("#panelBody select").last.select_option(label="Ruth")
+    at("#panelBody button").filter(has_text="Open reading").click()
+    expect(at("#heading")).to_have_text("Ruth 1")
+    assert not errors, errors
+    print(width, "passed, first and warm searches (ms)", cold, warm, link)
+    p.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--chromium")
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(executable_path=parser.parse_args().chromium)
+        for width in (375, 1200, 320):
+            check(browser, width)
+        browser.close()

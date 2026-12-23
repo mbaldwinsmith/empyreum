@@ -50,7 +50,7 @@ def read(browser, width):
     expect(at("#heading")).to_have_text("Genesis 1")
     find(page, "2 Maccabees 7:6")
     expect(at("#position")).to_have_text("2 Maccabees 7:6")
-    expect(at("#refs")).to_be_hidden()
+    expect(at("#refs")).to_be_visible()
     page.reload()
     expect(at("#position")).to_have_text("2 Maccabees 7:6")
     at("#saved").click()

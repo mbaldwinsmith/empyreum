@@ -1,0 +1,110 @@
+{
+  "editions": {
+    "oshb": {
+      "title": "Hebrew · OSHB",
+      "example": "בראשית",
+      "tokenisation": 1,
+      "modes": [
+        "exact",
+        "relaxed",
+        "lemma"
+      ],
+      "coverage": [
+        39,
+        23213,
+        306785
+      ],
+      "archives": [
+        {
+          "name": "heb",
+          "digest": "358ef63898b36e057b1f92e86841a62a5be80c3cdc42447956a204b18e686205",
+          "url": "https://codeload.github.com/openscriptures/morphhb/zip/db6c5c9b46b8f39346f10915ddb1a70dcd429901"
+        }
+      ]
+    },
+    "lxx-swete": {
+      "title": "Greek · Swete Septuagint",
+      "example": "ἀρχή",
+      "tokenisation": 1,
+      "modes": [
+        "exact",
+        "relaxed"
+      ],
+      "coverage": [
+        55,
+        29363,
+        587935
+      ],
+      "archives": [
+        {
+          "name": "lxx",
+          "digest": "c5a3e0ee2e20eca91003c16c7809a955433c8c32bd6ccd739e6bd349056f3ccd",
+          "url": "https://codeload.github.com/nathans/lxx-swete/zip/26bad3eb42bba98471d154c954e36a6f30a0279d"
+        }
+      ]
+    },
+    "morphgnt-sblgnt": {
+      "title": "Greek · SBL New Testament",
+      "example": "λόγος",
+      "tokenisation": 1,
+      "modes": [
+        "exact",
+        "relaxed",
+        "lemma"
+      ],
+      "coverage": [
+        27,
+        7927,
+        137554
+      ],
+      "archives": [
+        {
+          "name": "sbl",
+          "digest": "163f57e0180f688f22ce3e1e4ae2ad5bf243a78ca4261cf474fcc8295cd236d5",
+          "url": "https://codeload.github.com/Faithlife/SBLGNT/zip/489e9591fcb25c7d13c953247376aec4e3b5f431"
+        },
+        {
+          "name": "nt",
+          "digest": "8d1c4814bdc991dc30621c601e9fc1e909e67dfb6a000434563ee17d69b4f992",
+          "url": "https://codeload.github.com/morphgnt/sblgnt/zip/aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d"
+        }
+      ]
+    },
+    "vulgclementine": {
+      "title": "Latin · Clementine Vulgate",
+      "example": "Verbum",
+      "tokenisation": 1,
+      "modes": [
+        "exact",
+        "relaxed",
+        "classical"
+      ],
+      "coverage": [
+        73,
+        35817,
+        611765
+      ],
+      "archives": [
+        {
+          "name": "lat",
+          "digest": "90344a23ce27ed999fc71c5fad849a9b6bde8df99e7d51711bbf74dac1f4aa64",
+          "url": "https://www.crosswire.org/ftpmirror/pub/sword/packages/rawzip/VulgClementine.zip"
+        }
+      ]
+    }
+  },
+  "links": [
+    {
+      "state": "approved",
+      "origin": [
+        "b15597e257f53f7bf09d212a"
+      ],
+      "target": [
+        "81100cfa8f79f3af9cfaafcc"
+      ],
+      "verb": "Compare with",
+      "basis": "John 1:1 · First clause. The first λόγος in the SBL Greek New Testament corresponds to the first Verbum in the Clementine Vulgate. This comparison covers these two occurrences only."
+    }
+  ],
+  "manifest": "e5b762c46a5d91f8d9a64f39c6d933282810a76b394718c1f391fecee6b325f9"
+}

@@ -15,7 +15,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
   return el
 }
 
-export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) => void) {
+export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) => void, published=false, parallels=false) {
   const { incoming, outgoing, unresolved } = groups(r)
   const label = (id: string) => reference(r.editions, endpoint(r, id))
   const button = (id: string) => {
@@ -25,12 +25,14 @@ export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) =
   }
   panel.replaceChildren(element('p', r.edition.title + ' · ' + reference(r.editions, r.place)))
   if (!outgoing.length && !incoming.length && !unresolved.length) {
+    if (parallels) return
     panel.append(element('p', 'No publisher references are included here.'))
     if (r.selected) {
       const chapter = element('button', 'Open the whole chapter')
       chapter.onclick = () => go({ ...r.place, verse: null, end: undefined })
       panel.append(chapter)
     }
+    if (published) return
     for (const [index, edition] of r.editions.entries()) {
       const first = edition.references?.find(ref => ref.targets.length)
       if (!first) continue
@@ -41,7 +43,7 @@ export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) =
     }
     return
   }
-  panel.append(element('p', 'These are publisher notes awaiting review. A reference alone does not establish a quotation.'))
+  panel.append(element('p', published ? 'These links follow the publisher’s explicit reference tags. A tag does not establish a quotation.' : 'These are publisher notes awaiting review. A reference alone does not establish a quotation.'))
   function group(title: string, rows: Pointer[], reverse = false) {
     if (!rows.length) return
     panel.append(element('h3', title))
@@ -52,7 +54,8 @@ export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) =
       const item = document.createElement('details')
       item.append(element('summary', reverse ? where + ' is referred to by the note at ' + origin
         : 'Note at ' + origin + ' refers to ' + where))
-      item.append(element('blockquote', ref.note), element('p', basis[ref.method]),
+      if (!published) item.append(element('blockquote', ref.note))
+      item.append(element('p', basis[ref.method]),
         element('p', 'Printed reference · ' + ref.printed),
         element('p', r.edition.source.credit + ' · Note at ' + origin))
       if (ref.difference) {

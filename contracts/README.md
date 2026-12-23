@@ -53,6 +53,16 @@ The build inserts an inert catalogue into the shell with an edition’s source, 
 - `index.json` contains ordered tuples of book code, name, aliases and chapters. A chapter tuple contains its label, address rows and the hash of its chapter file. Address rows contain the opaque segment UUID in hex, printed label and a note-only flag (0 or 1).
 - Numbered JSON files contain one array of strings per chapter, in source order. Numbers start at 1 within each edition and are file locators only. Stable links use the original fragment scheme.
 - `search.json` contains these same arrays in order. Gaps are excluded from searches.
-- `read.html` uses the same text-only projection inside a standalone reader. The original publisher-note slot contains a neutral gap notice for a note-only address. No original note or relationship data leaves the private store.
+- `read.html` uses the same text-only projection inside a standalone reader. The original publisher-note slot contains a neutral gap notice for a note-only address. No original note body or relationship data is included in a standalone download.
 
 The staged upload test verifies all representations against the [batch pins](../sources/alpha/release.json). A changed layout requires a compatible reader or a new directory version.
+
+The online catalogue additionally carries `references` using the existing study pointer format with an empty note, explicit tag and no difference. A `parallels` group consists of tuples containing edition ID, segment ID, native display label and source citation. Both are projections of a separately pinned release. Imported private bundles cannot supply a public catalogue.
+
+## Word study v1
+
+An online-only meta tag pins `words/index.json`. Its version, source records, modes, book names, ordered labels, per-file hashes and directed spans are described by [the reader types](../web/src/wordIndex.ts) and checked by the [upload tests](../pipeline/verify_alpha.py). Each edition has 64 numbered JSON lookup partitions and one JSON file per book. The reader loads one book for chapter navigation and a worker fetches a partition per search. The local query stays in the worker. The host can observe the partition number.
+
+A book contains ordered verse arrays. A string preserves spacing or punctuation. A token tuple contains opaque ID, original spelling, searchable form, upstream ID, an array of lemma/grammar/normalisation analyses, and a variant label. Missing analyses stay empty. Each posting is `(book * 10000 + row) * 1000 + occurrence` with zero-based indices within this exact pack. Never persist this integer as an ID. Search keys combine mode and normalised term within one edition. The bucket starts at zero and folds Unicode code points by multiplying by 31, adding the current value and taking the remainder modulo 64.
+
+Use `?words#w1/{witness stamp}/{book}/{chapter}/{occurrence ID}` for a selected word. Omit the final component for a chapter. Each stamp binds the archive inventory and tokenisation version. Reject missing IDs and mismatched book or chapter. The comparison record contains the exact revision, verb, basis and two ordered arrays of endpoints. A return action preserves the original direction.
