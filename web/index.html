@@ -38,17 +38,27 @@
           </label>
           <button type="button" id="sample">Read a sample</button>
         </div>
-        <p id="privacy">Empyreum bundles and catalogues · JSON up to 24 MiB<br>Files stay on your device.</p>
+        <p id="privacy">Empyreum bundles and catalogues · JSON up to 24 MiB<br>Files stay on your device. This browser remembers your last place and bookmarks. Clear them under Bookmarks.</p>
+        <button hidden id="ignore">Start without this link</button>
         <button hidden id="resume">Resume reading</button>
         <p id="status" role="status"></p>
         <noscript>Enable JavaScript to open a reading.</noscript>
       </section>
     </div>
     <div id="workspace" hidden>
-      <header>
-        <button id="home" title="Return to the library"><span aria-hidden="true">✦</span> Empyreum</button>
-        <button id="position" title="Go to chapter controls"></button>
-      </header>
+      <div class="mast">
+        <header>
+          <button id="home" title="Return to the library"><span aria-hidden="true">✦</span> Empyreum</button>
+          <button id="position" title="Go to chapter controls"></button>
+        </header>
+        <div class="tools" role="group" aria-label="Reading tools">
+          <button id="save" aria-pressed="false">Save</button>
+          <button id="saved">Bookmarks</button>
+          <button id="copy">Copy link</button>
+          <button id="refs">References</button>
+        </div>
+        <p id="feedback" role="status"></p>
+      </div>
       <div id="controls">
         <div class="row">
           <label class="edition">Edition<select id="edition"></select></label>
@@ -86,6 +96,10 @@
         </nav>
       </article>
     </div>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="row"><h2 id="panelTitle"></h2><button id="dismiss" autofocus>Close</button></div>
+      <div id="panelBody"></div>
+    </dialog>
     <footer>Development preview <span aria-hidden="true">✦</span> <a href="https://github.com/mbaldwinsmith/empyreum/blob/main/TASKS.md#handoff-log">Follow progress</a></footer>
     </main>
   </body>

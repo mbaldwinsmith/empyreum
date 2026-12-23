@@ -37,3 +37,11 @@ The separate [bundle schema](bundle.v1.json) carries a private collection of edi
 The reader checks that each edition occurs once, book names and codes are unique within the edition, chapter labels within the book, verse labels within the chapter and segment IDs within the edition. A `publisher-note` occupies an address with no running text and remains distinct from Scripture. The old catalogue format stays unchanged.
 
 After changing the Python bundle model, run `uv run --locked --directory pipeline python -m empyreum.bundle --schema` and `npm run types --prefix web`. Both schema and type pairs are checked by `python3 check.py`. Change the format identifier for incompatible changes.
+
+## Private study file v1
+
+The [study schema](study.v1.json) wraps a complete v1 reading bundle with verse-anchored publisher references. See the [synthetic example](examples/study.json) and [relationship vocabulary](relationships.md). Each origin and every target must exist in the named edition. An ordered range includes all its members once. The reader derives incoming evidence from this list. A printed-only reference has no targets. If the two input formats disagree on the note label, preserve both values in `difference`. The structural anchor still identifies the note. The format carries no editorial decisions.
+
+Version 1 passage fragments use `#v1/{edition ID}/{snapshot ID}/{c or v}/{segment ID}`. A chapter uses its first segment and a verse uses its own. Never guess a destination by label or array index. Reject a stale edition, unknown segment or non-initial chapter anchor. The same fragment acts as the local bookmark key.
+
+Regenerate with `uv run --locked --directory pipeline python -m empyreum.study --schema` and `npm run types --prefix web`. Regenerate this schema whenever the nested reading model changes.

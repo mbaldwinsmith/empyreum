@@ -10,7 +10,7 @@
     "test": "vitest run",
     "build": "vite build && node check-preview.mjs",
     "preview": "vite preview",
-    "types": "json2ts -i ../contracts/catalogue.v1.json -o src/catalogue.d.ts --no-additionalProperties && json2ts -i ../contracts/bundle.v1.json -o src/bundle.d.ts --no-additionalProperties"
+    "types": "json2ts -i ../contracts/catalogue.v1.json -o src/catalogue.d.ts --no-additionalProperties && json2ts -i ../contracts/bundle.v1.json -o src/bundle.d.ts --no-additionalProperties && json2ts -i ../contracts/study.v1.json -o src/study.d.ts --no-additionalProperties"
   },
   "dependencies": { "ajv": "^8.17.1" },
   "devDependencies": {

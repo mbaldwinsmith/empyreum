@@ -1,0 +1,312 @@
+{
+  "$defs": {
+    "Book": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "chapters": {
+          "items": {
+            "$ref": "#/$defs/Chapter"
+          },
+          "minItems": 1,
+          "title": "Chapters",
+          "type": "array"
+        },
+        "code": {
+          "pattern": "\\S",
+          "title": "Code",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "aliases",
+        "chapters"
+      ],
+      "title": "Book",
+      "type": "object"
+    },
+    "Bundle": {
+      "additionalProperties": false,
+      "properties": {
+        "editions": {
+          "items": {
+            "$ref": "#/$defs/ReadingEdition"
+          },
+          "minItems": 1,
+          "title": "Editions",
+          "type": "array"
+        },
+        "format": {
+          "const": "empyreum.readings.v1",
+          "title": "Format",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "editions"
+      ],
+      "title": "Bundle",
+      "type": "object"
+    },
+    "Chapter": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "verses": {
+          "items": {
+            "$ref": "#/$defs/Verse"
+          },
+          "minItems": 1,
+          "title": "Verses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "verses"
+      ],
+      "title": "Chapter",
+      "type": "object"
+    },
+    "OriginDifference": {
+      "additionalProperties": false,
+      "properties": {
+        "usfm": {
+          "title": "Usfm",
+          "type": "string"
+        },
+        "usfx": {
+          "title": "Usfx",
+          "type": "string"
+        }
+      },
+      "required": [
+        "usfm",
+        "usfx"
+      ],
+      "title": "OriginDifference",
+      "type": "object"
+    },
+    "Pointer": {
+      "additionalProperties": false,
+      "properties": {
+        "difference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OriginDifference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "edition": {
+          "pattern": "\\S",
+          "title": "Edition",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "tag",
+            "list",
+            "inherited",
+            "printed"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "note": {
+          "pattern": "\\S",
+          "title": "Note",
+          "type": "string"
+        },
+        "origin": {
+          "pattern": "\\S",
+          "title": "Origin",
+          "type": "string"
+        },
+        "printed": {
+          "pattern": "\\S",
+          "title": "Printed",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "edition",
+        "origin",
+        "targets",
+        "method",
+        "printed",
+        "note",
+        "difference"
+      ],
+      "title": "Pointer",
+      "type": "object"
+    },
+    "ReadingEdition": {
+      "additionalProperties": false,
+      "properties": {
+        "books": {
+          "items": {
+            "$ref": "#/$defs/Book"
+          },
+          "minItems": 1,
+          "title": "Books",
+          "type": "array"
+        },
+        "direction": {
+          "enum": [
+            "ltr",
+            "rtl"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$",
+          "title": "Language",
+          "type": "string"
+        },
+        "notice": {
+          "pattern": "\\S",
+          "title": "Notice",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "title": {
+          "pattern": "\\S",
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "language",
+        "direction",
+        "notice",
+        "source",
+        "books"
+      ],
+      "title": "ReadingEdition",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "credit": {
+          "pattern": "\\S",
+          "title": "Credit",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^edition:[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "snapshot": {
+          "pattern": "^snapshot:[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "title": "Snapshot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "snapshot",
+        "credit"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Verse": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^segment:[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "publisher-note"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "text": {
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "text"
+      ],
+      "title": "Verse",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "empyreum.study.v1",
+      "title": "Format",
+      "type": "string"
+    },
+    "readings": {
+      "$ref": "#/$defs/Bundle"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/Pointer"
+      },
+      "title": "References",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "readings",
+    "references"
+  ],
+  "title": "Study",
+  "type": "object"
+}

@@ -8,6 +8,8 @@
 
 Choose **Open a bundle** to read an Empyreum JSON file on your device, or **Read a sample** to try the controls. Select a book, chapter and verse, or use **Find** for a reference or phrase within the current edition. Select the gold reference at the top to return to the controls. Each edition keeps its own place while the bundle is open.
 
+**Save** bookmarks the current chapter or verse. **Bookmarks** lets you revisit it, enlarge the text or clear saved data. **Copy link** gives you a passage address. Anyone following it needs the same edition and revision on their device. With a study file, **References** opens the publisher’s note and shows where it leads and which notes point back here.
+
 The preview contains an original poem. Scripture and editorial proposals stay outside the public build pending review. [Prepare private reading copies](DEVELOPING.md#private-reading-copies) for the browser or for offline use.
 
 ## 1. The purpose of Empyreum

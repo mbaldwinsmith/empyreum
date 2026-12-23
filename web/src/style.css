@@ -113,3 +113,36 @@ main { container-type: inline-size; }
   #passages p { padding-left: .25rem; }
   #passages button { position: static; }
 }
+
+/* Keep actions within reach while reading a long chapter. */
+:root { scroll-padding-top: 8rem; }
+.mast { position: sticky; top: 0; z-index: 2; background: var(--ink); }
+header { position: static; padding: .15rem 0; }
+.tools { display: flex; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.tools button { border: 0; padding: .35rem .4rem; font-size: .94rem; }
+.tools [aria-pressed=true] { background: #503e18; }
+#feedback { margin: 0; font-size: .92rem; color: var(--muted); }
+#feedback:not(:empty) { padding: .5rem; }
+dialog { background: #101e35; color: inherit; border: 1px solid #65738b; border-radius: .8rem;
+  width: min(93%, 38rem); max-height: 84svh; padding: 0 1.25rem 1.25rem; overflow-wrap: anywhere; }
+dialog::backdrop { background: #030917c9; }
+dialog .row { justify-content: space-between; flex-wrap: wrap; }
+dialog > .row { position: sticky; top: 0; padding-block: .8rem; background: #101e35; border-bottom: 1px solid var(--line); }
+dialog h2 { font-size: 1.4rem; }
+dialog h3 { font-size: 1rem; color: var(--muted); margin-top: 1.5rem; }
+dialog blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--gold); font: 1.23rem/1.6 Georgia,serif; }
+dialog details { padding: .4rem 0; border-bottom: 1px solid var(--line); }
+dialog summary { cursor: pointer; padding-block: .6rem; color: var(--gold); }
+dialog button { margin-block: .25rem; }
+dialog input { width: 100%; }
+.destinations { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .8rem; }
+#passages .linked::after { content: ' •'; color: #8edbff; }
+.large #passages { font-size: 1.65rem; }
+@container (max-width: 26rem) {
+  .tools button { padding-inline: .18rem; font-size: .84rem; }
+}
+@container (max-width: 19rem) {
+  .tools { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@container (max-width: 17rem) { .mast { position: static; } }
+@media (max-height: 28rem) { .mast { position: static; } }

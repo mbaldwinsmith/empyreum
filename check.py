@@ -24,7 +24,7 @@ def main():
     run(PIPELINE, "uv", "run", "--locked", "pytest", "-q")
     run(WEB, "npm", "ci", "--no-fund", "--no-audit")
     with tempfile.TemporaryDirectory() as tmp:
-        for name in ("catalogue", "bundle"):
+        for name in ("catalogue", "bundle", "study"):
             new = Path(tmp) / f"{name}.d.ts"
             run(
                 WEB,

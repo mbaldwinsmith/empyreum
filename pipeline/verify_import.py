@@ -204,3 +204,41 @@ def test_complete_private_reading_bundle(db):
                         (key, sid),
                     )
                 )
+
+
+def test_private_study_references(db):
+    from collections import Counter
+
+    from pydantic import TypeAdapter
+
+    from empyreum.bundle import Profile
+    from empyreum.study import study
+
+    profiles = TypeAdapter(list[Profile]).validate_json(
+        (ROOT / "sources/reading-editions.json").read_bytes()
+    )
+    profiles.append(
+        Profile.model_validate_json((ROOT / "sources/comparison.json").read_bytes())
+    )
+    result = study(
+        Path(os.environ.get("EMPYREUM_STORE", ROOT / ".local")),
+        profiles,
+        load_registry(ROOT / "sources/editions.json"),
+    )
+    for edition in result.readings.editions:
+        key = edition.source.snapshot
+        refs = [r for r in result.references if r.edition == edition.source.id]
+        pairs = Counter((r.origin, t) for r in refs for t in r.targets)
+        assert pairs == Counter(
+            db.execute(
+                "SELECT origin,target FROM neighbours WHERE snapshot_id=?", (key,)
+            )
+        )
+        assert Counter((r.origin, r.printed, r.note) for r in refs) == Counter(
+            db.execute(
+                """SELECT segment_id,printed,body FROM notes JOIN note_links
+            USING(snapshot_id,book,ordinal) WHERE snapshot_id=? AND segment_id IS NOT NULL""",
+                (key,),
+            )
+        )
+        print(edition.source.id, len(refs), "citations,", sum(pairs.values()), "pairs")

@@ -1,6 +1,8 @@
 import Ajv2020 from 'ajv/dist/2020'
 import schema from '../../contracts/bundle.v1.json'
 import type { Bundle, Verse, Source } from './bundle.d'
+import studySchema from '../../contracts/study.v1.json'
+import type { Study, Pointer } from './study.d'
 import { validateCatalogue } from './catalogue'
 
 export type Line = Verse & { language?: string, direction?: 'ltr' | 'rtl' }
@@ -13,9 +15,12 @@ export interface Edition {
   language: string
   direction: 'ltr' | 'rtl'
   books: Book[]
+  references?: Pointer[]
 }
 
 const validate = new Ajv2020({ ownProperties: true }).compile<Bundle>(schema)
+
+const validateStudy = new Ajv2020({ ownProperties: true }).compile<Study>(studySchema)
 
 function unique(keys: string[], field: string) {
   if (new Set(keys).size !== keys.length) throw new Error('Duplicate ' + field + '.')
@@ -47,8 +52,17 @@ export function openLibrary(raw: string): Edition[] {
   catch { throw new Error('Choose a readable JSON file.') }
   let editions: Edition[]
   if (data && typeof data === 'object' && Object.hasOwn(data, 'format')) {
-    if (!validate(data)) throw new Error('Invalid reading bundle. Check its version and contents.')
-    editions = data.editions
+    if (validate(data)) editions = data.editions
+    else if (validateStudy(data)) {
+      editions = data.readings.editions
+      const byId = new Map(editions.map(e => [e.source.id, e]))
+      for (const ref of data.references) {
+        const edition = byId.get(ref.edition)
+        if (!edition) throw new Error('Unknown reference edition.')
+        edition.references ??= []
+        edition.references.push(ref)
+      }
+    } else throw new Error('Invalid reading bundle. Check its version and contents.')
   } else {
     editions = [legacy(data)]
   }
@@ -65,6 +79,13 @@ export function openLibrary(raw: string): Edition[] {
           if (ids.has(v.id)) throw new Error('Duplicate segment ID.')
           ids.add(v.id)
         }
+      }
+    }
+    for (const ref of e.references ?? []) {
+      unique(ref.targets, 'reference target')
+      if (!ids.has(ref.origin) || ref.targets.some(t => !ids.has(t)) ||
+          (ref.method === 'printed') !== (ref.targets.length === 0)) {
+        throw new Error('Invalid reference in this edition.')
       }
     }
   }

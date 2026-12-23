@@ -107,9 +107,26 @@ uv run --locked --offline --directory pipeline python -m empyreum.portable
 - Open `.local/Empyreum-Reader.html` directly in a browser for an offline copy containing both editions. The file includes the reader build at the time of packaging. Rebuild it after changing the code or the readings.
 - Keep both files private. Neither belongs in Git or the Pages upload. The public site contains no bundle of Scripture. No decisions, proposed matches, commentary or general footnote collection enter these files. A note-only address displays its publisher’s note separately and is excluded from phrase results.
 
-The [reading profiles](sources/reading-editions.json) choose the two reading editions. The comparison edition remains in the private database. Each profile supplies its title, attribution details, language, direction and any extra aliases. The exporter checks the active revision against the registered pins, inventory, index and stored counts. It takes names from the verified USFM table of contents and orders chapters by stored sequence. `verify_import.py` compares every exported address, label, ID and reading against the database.
+The [reading profiles](sources/reading-editions.json) choose the two reading editions. The two-edition bundle excludes the comparison edition. Each profile supplies its title, attribution details, language, direction and any extra aliases. The exporter checks the active revision against the registered pins, inventory, index and stored counts. It takes names from the verified USFM table of contents and orders chapters by stored sequence. `verify_import.py` compares every exported address, label, ID and reading against the database.
 
-For a browser check, switch from Douay–Rheims Daniel 3:58 to Brenton and find Daniel 3:59. Switch back and verify the original place. Also try Brenton Genesis 31:50a and Proverbs 30:1, a chapter boundary, a phrase with multiple results, the source panel and an invalid replacement. Test a narrow window and 200% text. The session keeps one previous location and the most recent selection per edition. Reloading clears that state. Search scans one edition on submission, with literal case-insensitive phrase matching inside individual verses. It does not yet resolve ranges or liturgical titles.
+For a browser check, switch from Douay–Rheims Daniel 3:58 to Brenton and find Daniel 3:59. Switch back and verify the original place. Also try Brenton Genesis 31:50a and Proverbs 30:1, a chapter boundary, a phrase with multiple results, the source panel and an invalid replacement. Test a narrow window and 200% text. The session keeps one previous location and the most recent selection per edition. Reloading resets the session. A passage link or the last saved place can restore the current selection after reopening the file. Search scans one edition on submission, with literal case-insensitive phrase matching inside individual verses. It does not yet resolve ranges or liturgical titles.
+
+## Private study copies
+
+After making the reading copies above, run these additional commands from the root. The [comparison profile](sources/comparison.json) adds WEB British with Deuterocanon to the two reading editions. Keep both outputs under the private store, outside Git and Pages.
+
+```sh
+uv run --locked --offline --directory pipeline python -m empyreum.study
+uv run --locked --offline --directory pipeline python -m empyreum.portable --study
+```
+
+Open `.local/Empyreum-Study.html` directly for offline reading, or select `.local/Empyreum-Study.json` in the preview. Choose WEB British, find 2 Maccabees 7:6 and open **References**. Expand the note to inspect the evidence for Deuteronomy 32:36. Follow the verse and find the referring note there. A dot beside a verse number marks available evidence. Switch to Brenton Proverbs 22:8a to inspect a discrepancy between the two source files. The publisher notes remain candidates for review. Two WEB targets without a verse anchor stay in the database. The present Douay–Rheims import supplies no cross-references.
+
+**Copy link** always points to the Pages reader. Only the versioned edition, snapshot, selection kind and segment travel in the fragment. A visitor needs a file containing the matching edition and revision. Browser history may retain addresses. Search terms, file paths, bookmarks and text are excluded from copied links. External edition links open eBible.org on request.
+
+IndexedDB stores bookmark keys, one last place and a text size preference for this browser origin. Opening the file offline may use a separate store or session-only state. No readings are stored in IndexedDB. **Bookmarks → Clear local data** clears these records across editions. It leaves your files, address bar and browser history intact. A new navigation saves a new last place.
+
+For a repeatable check, install Python Playwright and its Chromium browser in a separate test environment. Start `npm run preview --prefix web -- --host 127.0.0.1 --strictPort --port 4392` after building. In another terminal run `python3 dev/check-study.py` from the root. Supply `--store` for a non-default directory containing both JSON bundles and the study HTML, or `--chromium` for an existing browser executable. The script uses isolated contexts, including a version 1 bookmark store to exercise migration.
 
 ## Development preview on GitHub Pages
 

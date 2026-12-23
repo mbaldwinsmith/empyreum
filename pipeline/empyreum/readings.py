@@ -252,6 +252,10 @@ def from_xml(root):
     return book
 
 
+def differing_origins(usfm: str, usfx: str):
+    return re.sub(r"[.]\s*", ":", usfx).rstrip(":") != usfm
+
+
 def reconcile(left: Book, right: Book, expected: int):
     if left.code != right.code or not left.code:
         raise ValueError("Book code mismatch")
@@ -271,7 +275,7 @@ def reconcile(left: Book, right: Book, expected: int):
         ):
             raise ValueError(f"Note anchor mismatch at note {n + 1}")
         b.usfm_origin = a.origin
-        if re.sub(r"[.]\s*", ":", b.origin).rstrip(":") != a.origin:
+        if differing_origins(a.origin, b.origin):
             right.diagnostics.append(
                 f"Note {n + 1} origin labels differ: {a.origin} / {b.origin}"
             )

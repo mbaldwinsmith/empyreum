@@ -1,0 +1,29 @@
+{
+  "format": "empyreum.study.v1",
+  "readings": {
+    "format": "empyreum.readings.v1",
+    "editions": [{
+      "title": "Shore", "notice": "Synthetic example", "language": "en", "direction": "ltr",
+      "source": {"id": "edition:shore", "snapshot": "snapshot:demo", "credit": "Empyreum test fixture"},
+      "books": [{
+        "code": "SEA", "name": "Waves", "aliases": ["Tide"],
+        "chapters": [
+          {"label": "1", "verses": [
+            {"id": "segment:a", "label": "1", "text": "The tide rises.", "kind": "text"}
+          ]},
+          {"label": "2", "verses": [
+            {"id": "segment:b", "label": "8", "text": "Wind.", "kind": "text"},
+            {"id": "segment:c", "label": "8a", "text": "Foam.", "kind": "text"},
+            {"id": "segment:d", "label": "9", "text": "Sea.", "kind": "text"}
+          ]}
+        ]
+      }]
+    }]
+  },
+  "references": [
+    {"edition": "edition:shore", "origin": "segment:a", "targets": ["segment:b", "segment:c", "segment:d"],
+     "method": "tag", "printed": "Waves 2:8–9", "note": "See Waves 2:8–9.", "difference": null},
+    {"edition": "edition:shore", "origin": "segment:c", "targets": [],
+     "method": "printed", "printed": "Sand 2.", "note": "Sand 2.", "difference": {"usfm": "2:8a", "usfx": "2. 8"}}
+  ]
+}
