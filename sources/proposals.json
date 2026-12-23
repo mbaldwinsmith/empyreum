@@ -11,7 +11,8 @@
           "57"
         ]
       ],
-      "evidence": "https://ebible.org/engDRA/DAN03.htm — verse 57, opening invocation"
+      "evidence": "https://ebible.org/engDRA/DAN03.htm — verse 57, opening invocation",
+      "snapshot": "snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15"
     },
     {
       "source": "engDRA",
@@ -23,7 +24,8 @@
           "58"
         ]
       ],
-      "evidence": "https://ebible.org/engDRA/DAN03.htm — verse 58, opening invocation"
+      "evidence": "https://ebible.org/engDRA/DAN03.htm — verse 58, opening invocation",
+      "snapshot": "snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15"
     },
     {
       "source": "engDRA",
@@ -35,7 +37,8 @@
           "59"
         ]
       ],
-      "evidence": "https://ebible.org/engDRA/DAN03.htm — verse 59, opening invocation"
+      "evidence": "https://ebible.org/engDRA/DAN03.htm — verse 59, opening invocation",
+      "snapshot": "snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15"
     },
     {
       "source": "eng-Brenton",
@@ -47,7 +50,8 @@
           "57"
         ]
       ],
-      "evidence": "https://ebible.org/eng-Brenton/DAG03.htm — verse 57, opening invocation"
+      "evidence": "https://ebible.org/eng-Brenton/DAG03.htm — verse 57, opening invocation",
+      "snapshot": "snapshot:5dc532b187457ef00ecd2514ba039cdb26d419ffda1de4486915d461c5c04074"
     },
     {
       "source": "eng-Brenton",
@@ -59,7 +63,8 @@
           "59"
         ]
       ],
-      "evidence": "https://ebible.org/eng-Brenton/DAG03.htm — verse 59, opening invocation"
+      "evidence": "https://ebible.org/eng-Brenton/DAG03.htm — verse 59, opening invocation",
+      "snapshot": "snapshot:5dc532b187457ef00ecd2514ba039cdb26d419ffda1de4486915d461c5c04074"
     },
     {
       "source": "eng-Brenton",
@@ -71,7 +76,8 @@
           "58"
         ]
       ],
-      "evidence": "https://ebible.org/eng-Brenton/DAG03.htm — verse 58, opening invocation"
+      "evidence": "https://ebible.org/eng-Brenton/DAG03.htm — verse 58, opening invocation",
+      "snapshot": "snapshot:5dc532b187457ef00ecd2514ba039cdb26d419ffda1de4486915d461c5c04074"
     },
     {
       "source": "eng-webbe",
@@ -83,7 +89,8 @@
           "58"
         ]
       ],
-      "evidence": "https://ebible.org/eng-webbe/DAG03.htm — verse 58, opening invocation"
+      "evidence": "https://ebible.org/eng-webbe/DAG03.htm — verse 58, opening invocation",
+      "snapshot": "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4"
     },
     {
       "source": "eng-webbe",
@@ -95,7 +102,8 @@
           "60"
         ]
       ],
-      "evidence": "https://ebible.org/eng-webbe/DAG03.htm — verse 60, opening invocation"
+      "evidence": "https://ebible.org/eng-webbe/DAG03.htm — verse 60, opening invocation",
+      "snapshot": "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4"
     },
     {
       "source": "eng-webbe",
@@ -107,7 +115,8 @@
           "59"
         ]
       ],
-      "evidence": "https://ebible.org/eng-webbe/DAG03.htm — verse 59, opening invocation"
+      "evidence": "https://ebible.org/eng-webbe/DAG03.htm — verse 59, opening invocation",
+      "snapshot": "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4"
     }
   ]
 }

@@ -80,9 +80,13 @@
           <label>Verse<select id="verse"></select></label>
         </div>
         <form id="find" role="search">
-          <input id="query" type="search" aria-label="Reference or phrase in this edition" placeholder="Reference or phrase" maxlength="150">
+          <input id="query" type="search" aria-label="Reference, range, title or phrase in this edition" placeholder="Reference, range, title or phrase" maxlength="150">
           <button type="submit">Find</button>
         </form>
+        <details id="named" hidden>
+          <summary>Browse named passages</summary>
+          <div id="names"></div>
+        </details>
       </div>
       <div id="results" hidden>
         <div class="row"><h2 id="count" tabindex="-1"></h2><button id="clear">Close search</button></div>

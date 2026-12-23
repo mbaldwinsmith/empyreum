@@ -75,6 +75,44 @@ def read(browser, width):
     print(width, "navigation, links, search, resume and bookmarks passed", link)
 
 
+def ranges(browser):
+    page = browser.new_page(viewport={"width": 375, "height": 810})
+    at = page.locator
+    page.goto(URL)
+    at("#editions button").first.click()
+    at("#named summary").click()
+    at("#names button").filter(has_text="Magnificat").click()
+    at("#hits button").first.click()
+    expect(at("#position")).to_have_text("Luke 1:46–55")
+    expect(at(".in-range")).to_have_count(9)
+    at("#save").click()
+    expect(at("#feedback")).to_contain_text("saved")
+    page.reload()
+    expect(at("#position")).to_have_text("Luke 1:46–55")
+    expect(at("#save")).to_have_attribute("aria-pressed", "true")
+    at("#passages [aria-current] button").click()
+    expect(at(".in-range")).to_have_count(0)
+    find(page, "John 3:16-18")
+    expect(at("#position")).to_have_text("John 3:16–18")
+    at("#query").fill("Our Father")
+    at("#query").press("Enter")
+    expect(at("#hits button")).to_have_count(2)
+    at("#clear").click()
+    for index, expected in enumerate(
+        ["Daniel 3:57–90", "Daniel (Greek) 3:57–90", "Daniel (Greek) 3:58–90"]
+    ):
+        if index:
+            at("#edition").select_option(index=index)
+            expect(at("#loading")).to_be_hidden()
+        find(page, "Benedicite")
+        expect(at("#position")).to_have_text(expected)
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    page.close()
+    print(
+        "Named passages, ambiguous titles, bookmarked ranges and edition numbering passed"
+    )
+
+
 def recovery(browser):
     page = browser.new_page()
     page.set_default_timeout(6000)
@@ -125,6 +163,8 @@ def downloads(browser):
             expect(offline.locator("#refs")).to_be_hidden()
             find(offline, "Genesis 2:1")
             expect(offline.locator("#position")).to_have_text("Genesis 2:1")
+            find(offline, "Benedicite")
+            expect(offline.locator(".in-range").first).to_be_visible()
             assert len(requests) == 1, requests
             offline.close()
             print(dest.name, "offline passed")
@@ -139,6 +179,7 @@ if __name__ == "__main__":
         browser = p.chromium.launch(executable_path=args.chromium)
         for width in (375, 320, 1200):
             read(browser, width)
+        ranges(browser)
         recovery(browser)
         downloads(browser)
         browser.close()

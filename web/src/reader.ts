@@ -1,11 +1,53 @@
-import type { Edition } from './library'
+import type { Book, Edition } from './library'
+import { reference } from './places'
+import titles from './passages.json'
 
 // Indices are confined to this open file. Persistent identity belongs to the source IDs.
-export type Place = { edition: number, book: number, chapter: number, verse: number | null }
+export type Place = { edition: number, book: number, chapter: number, verse: number | null, end?: number | undefined }
 export type Hit = { place: Place, label: string, excerpt: string }
 const start = (edition: number): Place => ({ edition, book: 0, chapter: 0, verse: null })
 const normal = (s: string) => s.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ')
 const nameKey = (s: string) => normal(s).replaceAll('.', '')
+
+type Title = { names: string[], book: string, address: string }
+const bySnapshot: Record<string, Title[]> = titles.editions
+const titleKey = (s: string) => normal(s).replaceAll('’', "'")
+
+// Resolve in native source order. A printed bridge is one address, even
+// when its label looks like a range. Longer spans give one hit per chapter.
+function span(b: Book, address: string, edition: number, book: number): Place[] {
+  if (!address) return [{ edition, book, chapter: 0, verse: null }]
+  const text = normal(address).replace(/\s*([:–—-])\s*/g, '$1')
+  const chapterAt = (label: string) => b.chapters.findIndex(c => normal(c.label) === label)
+  const verseAt = (ch: number, label: string) =>
+    b.chapters[ch]?.verses.findIndex(v => normal(v.label) === label) ?? -1
+  const exact = /^(\d+[a-z]?):(.+)$/.exec(text)
+  if (exact) {
+    const chapter = chapterAt(exact[1]!)
+    const verse = verseAt(chapter, exact[2]!)
+    if (verse >= 0) return [{ edition, book, chapter, verse }]
+  }
+  const m = /^(\d+[a-z]?)(?::(\d+[a-z]?))?(?:[-–—](?:(\d+[a-z]?):)?(\d+[a-z]?))?$/.exec(text)
+  if (!m || (m[3] && !m[2])) return []
+  const first = chapterAt(m[1]!)
+  const last = chapterAt(m[3] ?? (!m[2] && m[4] ? m[4] : m[1]!))
+  if (first < 0 || last < first) return []
+  const result: Place[] = []
+  for (let chapter = first; chapter <= last; chapter++) {
+    if (!m[2]) {
+      result.push({ edition, book, chapter, verse: null })
+      continue
+    }
+    if (!m[4]) return []
+    const verse = chapter === first ? verseAt(chapter, m[2]) : 0
+    const end = chapter === last ? verseAt(chapter, m[4]) : b.chapters[chapter]!.verses.length - 1
+    if (verse < 0 || end < verse) return []
+    const p: Place = { edition, book, chapter, verse }
+    if (end > verse) p.end = end
+    result.push(p)
+  }
+  return result
+}
 
 export class Reader {
   previous: Place | undefined
@@ -25,9 +67,10 @@ export class Reader {
 
   go(next: Place) {
     const ch = this.editions[next.edition]?.books[next.book]?.chapters[next.chapter]
-    if (!ch || (next.verse !== null && !ch.verses[next.verse])) throw new Error('Unknown reading.')
+    if (!ch || (next.verse !== null && !ch.verses[next.verse]) ||
+        (next.end !== undefined && (next.verse === null || next.end <= next.verse || !ch.verses[next.end]))) throw new Error('Unknown reading.')
     const p = this.place
-    if (next.edition !== p.edition || next.book !== p.book || next.chapter !== p.chapter || next.verse !== p.verse) {
+    if (next.edition !== p.edition || next.book !== p.book || next.chapter !== p.chapter || next.verse !== p.verse || next.end !== p.end) {
       this.saved.set(p.edition, p)
       this.previous = p
       this.place = next
@@ -61,23 +104,28 @@ export class Reader {
     this.filter = ''
   }
 
+  get titles() {
+    return bySnapshot[this.edition.source.snapshot] ?? []
+  }
+
   addresses(input: string): Hit[] {
     const query = normal(input)
-    const parts = /^(.+?)\s+(\d+[a-z]?)(?:\s*:\s*([^\s]+))?$/u.exec(query)
+    const parts = /^(.+?)\s+(\d[\d\sa-z:–—-]*)$/u.exec(query)
+    const titles = this.titles
+      .filter(t => t.names.some(n => titleKey(n) === titleKey(query)))
     const hits: Hit[] = []
-    const edition = this.place.edition
-    // Return all matching book names, including ambiguous abbreviations.
     this.edition.books.forEach((b, book) => {
       const names = [b.name, b.code, ...b.aliases].map(nameKey)
-      const whole = names.includes(nameKey(query))
-      if (!whole && !(parts && names.includes(nameKey(parts[1]!)))) return
-      const chapter = whole ? 0 : b.chapters.findIndex(c => normal(c.label) === parts![2])
-      const c = b.chapters[chapter]
-      if (!c) return
-      const verse = whole || !parts?.[3] ? null : c.verses.findIndex(v => normal(v.label) === parts[3])
-      if (verse === -1) return
-      const label = b.name + ' ' + c.label + (verse === null ? '' : ':' + c.verses[verse]!.label)
-      hits.push({ place: { edition, book, chapter, verse }, label, excerpt: c.verses[verse ?? 0]!.text })
+      const add = (address: string, title = '') => {
+        for (const place of span(b, address, this.place.edition, book)) {
+          const c = b.chapters[place.chapter]!
+          hits.push({ place, label: title + reference(this.editions, place),
+            excerpt: c.verses[place.verse ?? 0]!.text })
+        }
+      }
+      if (names.includes(nameKey(query))) add('')
+      else if (parts && names.includes(nameKey(parts[1]!))) add(parts[2]!)
+      for (const t of titles) if (t.book === b.code) add(t.address, t.names[0] + ' · ')
     })
     return hits
   }

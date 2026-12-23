@@ -6,7 +6,7 @@
 
 [Read Scripture](https://mbaldwinsmith.github.io/empyreum/) · [Development guide](DEVELOPING.md) · [Task board](TASKS.md) · [Research archive](dev/README.md)
 
-Choose **Douay–Rheims**, **Brenton Septuagint** or **WEB British** to start reading. Choose a book, chapter and verse or use **Find** for a reference or phrase within the current edition. Select the gold passage heading to return to the controls. **Save** bookmarks a chapter or verse in your browser. **Copy link** opens a published passage directly.
+Choose **Douay–Rheims**, **Brenton Septuagint** or **WEB British** to start reading. Choose a book, chapter and verse or use **Find** for a reference, range or phrase within the current edition. Try **John 3:16–18** or choose **Browse named passages** and open the **Benedicite**. Select the gold passage heading to return to the controls. **Save** bookmarks a chapter, verse or range in your browser. **Copy link** opens a published passage directly.
 
 Use **Download for offline reading** to save a complete, self-contained edition. The [Scripture alpha](sources/alpha/README.md) includes only the three pinned texts. Cross-references and interpretation remain separate. **Open a bundle** still works for [private study files](DEVELOPING.md#private-study-copies).
 

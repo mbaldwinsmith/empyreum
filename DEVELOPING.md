@@ -62,9 +62,47 @@ For an isolated rebuild, use a new directory with `--store PATH` on both command
 
 1. Project each USFM book through the pinned grammar into USJ. On the parser copy only, close implicit footnote targets and project nested poetry word wrappers to their text. Record each adjustment. Retain the original bytes and word attributes in the archive.
 2. Stream the independent USFX export by book. Compare ordered chapters, printed labels, whitespace-normalised wording and notes. Compare each note's kind, chapter, segment, character offset and text. Preserve the two printed origin labels even where they differ. The two formats come from one publisher and count as one evidence trail.
-3. Commit each matching book separately. Keep note-only rows addressable. Quarantine unexplained empty rows, unknown markers and disagreements. Inspect the failed snapshot in `book_checks` and the original member in its pinned archive. Later books still run. Only switch the active edition after every expected book and its search index pass. Repeating a run reuses successful books in that snapshot and rebuilds reference and search indexes.
+3. Commit each matching book separately. Keep note-only rows addressable. Quarantine unexplained empty rows, unknown markers and disagreements. Inspect the failed snapshot in `book_checks` and the original member in its pinned archive. Later books still run. Only switch the active edition after every expected book and its search index pass. Repeating a run reuses successful books in that snapshot and rechecks search after rebuilding references.
 4. Resolve references within that snapshot after loading the final book. Keep the note and the printed target alongside direct, list and inherited candidates. Preserve missing, ambiguous, reversed and unparsed targets. The `reading_order` view follows the edition's book, chapter and verse sequence. Reverse lookup shows the same directed evidence. A link does not establish a quotation.
-5. Apply an optional versioned set of proposals after successful imports. The set replaces proposals for the editions in the current register in one transaction. Omitting the flag leaves existing proposals alone. An explicit `{"version":1,"mappings":[]}` removes those proposals while keeping local readings. Passage IDs and edition labels are independent.
+5. Apply an optional versioned set of proposals after successful imports. Each mapping must carry the exact active `snapshot` ID. Missing or stale pins reject the entire proposal set. The set replaces proposals for the editions in the current register in one transaction. Omitting the flag leaves existing proposals alone. An explicit `{"version":1,"mappings":[]}` removes those proposals while keeping local readings. Passage IDs and edition labels are independent.
+
+### Updates and full rebuilds
+
+Run `uv run --locked --offline python benchmark.py` from `pipeline/` on Linux or macOS after syncing dependencies. The command uses the six registered archives with no network access, a disposable store and two fresh processes. It runs the full import checks after each pass and checks the approved English wording, identifiers and credits against the alpha pins. Timings cover the import command. Peak memory is the importer’s process high-water mark. Index size counts SQLite pages used by full-text search, name lookup and neighbours.
+
+| Local run | Seconds | Peak MiB | Index bytes | Books | Addresses | Indexed texts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clean | 64.68 | 207.95 | 41,009,152 | 206 | 102,485 | 102,455 |
+| Same inputs | 4.45 | 231.42 | 41,009,152 | 206 | 102,485 | 102,455 |
+
+These measurements are illustrative. Both passes checked 412 first and last readable segments, retained 30 note-only addresses and found no quarantined books. Editorial coverage remains nine proposed mappings, zero human approvals. The note exceptions below remain open.
+
+On an edition change, compare both the original USFM member and the serialised USFX book. Reuse requires the same edition, adapter, paired fingerprint and reconciled count. Older stores without a fingerprint reparse on a new snapshot. Preserve IDs on copied books. Rebuild references and search for the incoming snapshot in a transaction before switching the active pointer. A repeated run verifies the existing full-text index. An inactive snapshot retains evidence and wording but contributes no search hits. Links stay bound to their exact snapshot.
+
+`tests/test_updates.py` compares a changed book, a deleted verse and a removed book against a fresh build of the same inputs. It checks incoming links, search, reused IDs and reactivation. Compare addresses, text and links across independent builds because private imports mint opaque IDs.
+
+### Private review
+
+From `pipeline/`, point the following commands at an existing private catalogue. Keep the database, output, shell history and backups private. Use the source code and native book code from that catalogue.
+
+```sh
+uv run --locked --offline python -m empyreum.review --store ../.local changes
+uv run --locked --offline python -m empyreum.review --store ../.local list
+uv run --locked --offline python -m empyreum.review --store ../.local show 1
+```
+
+- `changes` lists comparisons ending at active snapshots. Look for previous and current wording addresses, affected books, references and proposed alignments. `list` shows each latest claim. Check `current_sources` before relying on a historical decision. `show REV` includes both versions, adjacent source lines, credits, decision reasons and withdrawals.
+- `propose` requires `--origin SOURCE/BOOK/CHAPTER/VERSE`, `--target SOURCE/BOOK/CHAPTER/VERSE`, `--verb`, `--wording`, `--basis` and `--author`. See `propose --help` for verbs. Both endpoints currently require Scripture with running text. The proposal ledger remains separate from passage alignments.
+- `revise REV` accepts the same fields. Re-enter changed endpoints explicitly. A change to wording, evidence, attribution or source creates a pending revision and retains the previous one.
+- Only an authorised human editor may use `approve`, `defer`, `decline` or `withdraw` followed by the revision number, `--editor` and `--reason`. The local tool records identity on trust. It has no authentication or publication path. A superseded approval may still be withdrawn.
+
+### Original-language sources
+
+The [language register](sources/languages.json) records native references, writing direction, token boundaries and separate terms for text, annotations and indexes. The [pilot pins](dev/import-kit/langs/pins.json) identify three samples and one complete Latin module. Keep the official SBL text and MorphGNT analysis separately pinned. Compare their wording and coverage before joining, including John 7:53–8:11. Registering these sources leaves the public English edition list unchanged. The next step is lossless token storage and round-trip tests.
+
+### Finding passages
+
+Use [edition-specific shortcuts](web/src/passages.json) for titles and aliases. Each shortcut requires a source snapshot, native book code and printed address. A title helps navigate the text and makes no claim about liturgical use. Verify both endpoints in each new snapshot. Check a shared title such as Our Father, confirm the reader offers both passages and try a multi-chapter range. Open each chapter separately to bookmark its selected verses. The [link format](contracts/README.md) preserves the two endpoints within a chapter.
 
 ### Baseline for the registered English editions
 

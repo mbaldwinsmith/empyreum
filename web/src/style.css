@@ -75,7 +75,7 @@ nav { flex-wrap: wrap; padding: .55rem 0; gap: .25rem; font-size: .95rem; }
   position: absolute; left: 0; top: .12rem; border: none; padding: .2rem;
   width: 3rem; font: 600 .85rem/1.2 system-ui; color: var(--gold);
 }
-#passages [aria-current] { background: #f7d18516; border-color: var(--gold); }
+#passages [aria-current], #passages .in-range { background: #f7d18516; border-color: var(--gold); }
 #passages .note { font: italic 1.07rem/1.6 Georgia, serif; color: var(--muted); }
 #passages + nav { border-top: 1px solid var(--line); margin-top: 2rem; }
 #results .row { margin: 1.5rem 0; justify-content: space-between; flex-wrap: wrap; }
@@ -172,3 +172,7 @@ main:has(#online:not([hidden])):has(#workspace[hidden]) { padding-top: clamp(1re
   #editions button { font-size: 1.2rem; padding: .72rem .9rem; }
   #online:not([hidden]) ~ .actions { max-width: 100%; }
 }
+
+#named summary { color: var(--gold); cursor: pointer; padding: .8rem 0 .25rem; }
+#names { display: flex; flex-wrap: wrap; gap: .45rem; padding-top: .55rem; }
+#names button { font-size: .9rem; padding: .45rem .65rem; }

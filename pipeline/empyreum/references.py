@@ -142,6 +142,10 @@ def apply_proposals(db, items, editions):
             ):
                 raise ValueError("Incomplete mapping or missing source")
             key = active[0]
+            if row.get("snapshot") != key:
+                raise ValueError(
+                    "Proposed alignment requires renewed review for this snapshot"
+                )
             db.execute("INSERT INTO passages VALUES (?) ON CONFLICT DO NOTHING", (pid,))
             db.execute(
                 "INSERT INTO proposals VALUES (?,?,?)", (pid, key, row["evidence"])

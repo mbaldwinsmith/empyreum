@@ -89,11 +89,15 @@ function source() {
 
 function mark() {
   tools()
-  const { book, chapter, place, selected } = reader
+  const { place } = reader
   select('verse').selectedIndex = (place.verse ?? -1) + 1
-  el('position').textContent = book.name + ' ' + chapter.label + (selected ? ':' + selected.label : '')
+  el('position').textContent = reference(reader.editions, place)
   button('back').disabled = !reader.previous
   passages.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  passages.querySelectorAll('.in-range').forEach(line => line.classList.remove('in-range'))
+  if (place.end !== undefined) {
+    for (let i = place.verse! + 1; i <= place.end; i++) passages.children[i]!.classList.add('in-range')
+  }
   if (place.verse !== null) passages.children[place.verse]!.setAttribute('aria-current', 'location')
 }
 
@@ -103,6 +107,14 @@ function display() {
   el('hits').replaceChildren()
   hits = []
   query.value = ''
+  const names = [...new Set(reader.titles.map(t => t.names[0]!))]
+  el('named').hidden = !names.length
+  el<HTMLDetailsElement>('named').open = false
+  el('names').replaceChildren(...names.map(name => option(name, () => {
+    query.value = name
+    el<HTMLDetailsElement>('named').open = false
+    el<HTMLFormElement>('find').requestSubmit()
+  })))
   el('reading').hidden = false
   select('edition').selectedIndex = place.edition
   choices('book', edition.books.map(b => b.name), place.book)
@@ -144,7 +156,7 @@ function display() {
       anchor.setAttribute('aria-label', 'Select verse ' + v.label + ' with references')
     }
     anchor.onclick = () => {
-      reader.go({ ...reader.place, verse: i })
+      reader.go({ ...reader.place, end: undefined, verse: i })
       source()
       mark()
       remember()
@@ -468,14 +480,14 @@ button('back').onclick = () => {
 }
 select('edition').onchange = () => jump(reader.placeFor(select('edition').selectedIndex), 'edition')
 select('book').onchange = () => {
-  jump({ ...reader.place, book: select('book').selectedIndex, chapter: 0, verse: null }, 'book')
+  jump({ ...reader.place, end: undefined, book: select('book').selectedIndex, chapter: 0, verse: null }, 'book')
 }
 select('chapter').onchange = () => {
-  jump({ ...reader.place, chapter: select('chapter').selectedIndex, verse: null }, 'chapter')
+  jump({ ...reader.place, end: undefined, chapter: select('chapter').selectedIndex, verse: null }, 'chapter')
 }
 select('verse').onchange = () => {
   const index = select('verse').selectedIndex
-  jump({ ...reader.place, verse: index ? index - 1 : null })
+  jump({ ...reader.place, end: undefined, verse: index ? index - 1 : null })
 }
 
 function more() {
@@ -485,7 +497,7 @@ function more() {
     const row = document.createElement('button')
     const label = document.createElement('strong')
     label.textContent = hit.label
-    row.append(label, hit.excerpt)
+    row.append(label, hit.excerpt || 'Open passage')
     row.onclick = () => jump(hit.place)
     list.append(row)
   }
@@ -508,7 +520,7 @@ el('find').onsubmit = event => {
   const matches = reader.addresses(input)
   void loading(matches.length ? 'Opening passages…' : 'Preparing this edition for local search…', async signal => {
     if (!matches.length) await scripture.phrases(reader.place.edition, signal)
-    else await Promise.all(matches.map(hit => scripture.read(hit.place, signal)))
+    else if (matches.length <= 4) await Promise.all(matches.map(hit => scripture.read(hit.place, signal)))
   }, () => results(reader.search(input)))
 }
 

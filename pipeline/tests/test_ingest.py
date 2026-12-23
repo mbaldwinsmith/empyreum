@@ -39,6 +39,11 @@ def run_import(
 \v 6 Last.
 """
     target_xml = """<book id="QQB"><c id="2"/><p><v id="4"/>First.<ve/><v id="5a"/>Second.<ve/><v id="5b"/>Third.<ve/><v id="6"/>Last.<ve/></p></book>"""
+    if change == "revision":
+        target = target.replace("First.", "Revised.").replace(r"\v 6 Last.", "")
+        target_xml = target_xml.replace("First.", "Revised.").replace(
+            '<v id="6"/>Last.<ve/>', ""
+        )
     if change == "text":
         target_xml = target_xml.replace("Second", "Lost")
     if change == "duplicate":
@@ -152,6 +157,13 @@ def test_private_lookup_and_proposals(tmp_path):
             )
         ],
     )
+    run_import(tmp_path)
+    with closing(connect(tmp_path / "catalogue.sqlite")) as db:
+        with pytest.raises(ValueError, match="renewed review"):
+            apply_proposals(db, proposal, {"synthetic"})
+        proposal["mappings"][0]["snapshot"] = db.execute(
+            "SELECT snapshot_id FROM active_snapshots"
+        ).fetchone()[0]
     f = tmp_path / "spans.json"
     f.write_text(json.dumps(proposal), encoding="utf-8")
     run_import(tmp_path, extra=["--proposals", str(f)])
@@ -166,6 +178,9 @@ def test_private_lookup_and_proposals(tmp_path):
           ON s.snapshot_id=a.snapshot_id AND s.id=a.segment_id ORDER BY a.ordinal""").fetchall()
             == [("5a",), ("5b",)]
         )
+        proposal["mappings"][0]["snapshot"] = "snapshot:stale"
+        with pytest.raises(ValueError, match="renewed review"):
+            apply_proposals(db, proposal, {"synthetic"})
         apply_proposals(db, dict(version=1, mappings=[]), {"other"})
         assert db.execute("SELECT count(*) FROM alignment_spans").fetchone() == (2,)
         with pytest.raises(ValueError, match="missing source"):

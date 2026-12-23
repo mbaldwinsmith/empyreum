@@ -28,7 +28,7 @@ export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) =
     panel.append(element('p', 'No publisher references are included here.'))
     if (r.selected) {
       const chapter = element('button', 'Open the whole chapter')
-      chapter.onclick = () => go({ ...r.place, verse: null })
+      chapter.onclick = () => go({ ...r.place, verse: null, end: undefined })
       panel.append(chapter)
     }
     for (const [index, edition] of r.editions.entries()) {

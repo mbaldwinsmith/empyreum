@@ -9,6 +9,7 @@ from zipfile import ZipFile
 from .readings import Book, from_xml, reconcile, usj, xml_books
 from .references import resolve
 from .search import index_snapshot
+from .updates import changes, fingerprint, previous, reuse
 
 
 def store_book(db: sqlite3.Connection, snapshot: str, position: int, book: Book):
@@ -64,6 +65,7 @@ def store_book(db: sqlite3.Connection, snapshot: str, position: int, book: Book)
 def ingest(db, snapshot, usfm, usfx, report):
     if report["problems"]:
         raise ValueError("Resolve inventory problems before import")
+    old = previous(db, snapshot)
     members = {
         f["books"][0]["code"]: f["name"]
         for f in report["usfm"]["files"]
@@ -107,10 +109,23 @@ def ingest(db, snapshot, usfm, usfx, report):
                     if code in ready:
                         continue
                     try:
-                        left = usj(z.read(members[code]).decode("utf-8-sig"))
-                        book = reconcile(left, from_xml(node), expected[code])
+                        raw = z.read(members[code])
+                        pair = fingerprint(raw, node)
                         with db:
-                            store_book(db, snapshot, position, book)
+                            copied = reuse(
+                                db, old, snapshot, code, position, pair, expected[code]
+                            )
+                            if not copied:
+                                book = reconcile(
+                                    usj(raw.decode("utf-8-sig")),
+                                    from_xml(node),
+                                    expected[code],
+                                )
+                                store_book(db, snapshot, position, book)
+                            db.execute(
+                                "INSERT INTO book_inputs VALUES (?,?,?,?)",
+                                (snapshot, code, pair, old if copied else None),
+                            )
                         ready.add(code)
                     except (
                         ValueError,
@@ -129,6 +144,7 @@ def ingest(db, snapshot, usfm, usfx, report):
     with db:
         resolve(db, snapshot)
         index_snapshot(db, snapshot)
+        changes(db, old, snapshot)
         db.execute(
             """INSERT INTO active_snapshots
             SELECT source_id,id FROM snapshots WHERE id=?

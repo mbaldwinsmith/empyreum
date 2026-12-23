@@ -25,12 +25,22 @@ def index_snapshot(db, key):
             )
         ),
     )
-    db.execute("DELETE FROM segment_search WHERE snapshot_id=?", (key,))
+    # Rewriting unchanged FTS rows accumulates delete markers and shifts rank.
+    # Keep only live editions in the FTS corpus. History stays in segments.
     db.execute(
-        """INSERT INTO segment_search SELECT snapshot_id,id,body
-        FROM segments WHERE snapshot_id=? AND body<>''""",
-        (key,),
+        """DELETE FROM segment_search WHERE snapshot_id IN (
+        SELECT a.snapshot_id FROM active_snapshots a JOIN snapshots s USING(source_id)
+        WHERE s.id=? AND a.snapshot_id<>?)""",
+        (key, key),
     )
+    if not db.execute(
+        "SELECT 1 FROM segment_search WHERE snapshot_id=? LIMIT 1", (key,)
+    ).fetchone():
+        db.execute(
+            """INSERT INTO segment_search SELECT snapshot_id,id,body
+            FROM segments WHERE snapshot_id=? AND body<>''""",
+            (key,),
+        )
     db.execute(
         """INSERT INTO neighbours SELECT snapshot_id,origin,target,book,ordinal,part
         FROM reference_members WHERE snapshot_id=? AND origin IS NOT NULL""",

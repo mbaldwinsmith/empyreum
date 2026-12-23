@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "editions": {
+    "snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15": [
+      {
+        "names": [
+          "Benedicite",
+          "Benedicite omnia opera",
+          "Song of the Three",
+          "Song of the Three Young Men"
+        ],
+        "book": "DAN",
+        "address": "3:57-90"
+      },
+      {
+        "names": [
+          "Magnificat",
+          "Song of Mary"
+        ],
+        "book": "LUK",
+        "address": "1:46-55"
+      },
+      {
+        "names": [
+          "Benedictus",
+          "Song of Zechariah"
+        ],
+        "book": "LUK",
+        "address": "1:68-79"
+      },
+      {
+        "names": [
+          "Nunc dimittis",
+          "Song of Simeon"
+        ],
+        "book": "LUK",
+        "address": "2:29-32"
+      },
+      {
+        "names": [
+          "Lord's Prayer",
+          "Our Father"
+        ],
+        "book": "MAT",
+        "address": "6:9-13"
+      },
+      {
+        "names": [
+          "Lord's Prayer",
+          "Our Father"
+        ],
+        "book": "LUK",
+        "address": "11:2-4"
+      },
+      {
+        "names": [
+          "Beatitudes"
+        ],
+        "book": "MAT",
+        "address": "5:3-12"
+      },
+      {
+        "names": [
+          "Beatitudes"
+        ],
+        "book": "LUK",
+        "address": "6:20-23"
+      },
+      {
+        "names": [
+          "Good Samaritan"
+        ],
+        "book": "LUK",
+        "address": "10:25-37"
+      }
+    ],
+    "snapshot:5dc532b187457ef00ecd2514ba039cdb26d419ffda1de4486915d461c5c04074": [
+      {
+        "names": [
+          "Benedicite",
+          "Benedicite omnia opera",
+          "Song of the Three",
+          "Song of the Three Young Men"
+        ],
+        "book": "DAG",
+        "address": "3:57-90"
+      }
+    ],
+    "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4": [
+      {
+        "names": [
+          "Benedicite",
+          "Benedicite omnia opera",
+          "Song of the Three",
+          "Song of the Three Young Men"
+        ],
+        "book": "DAG",
+        "address": "3:58-90"
+      },
+      {
+        "names": [
+          "Magnificat",
+          "Song of Mary"
+        ],
+        "book": "LUK",
+        "address": "1:46-55"
+      },
+      {
+        "names": [
+          "Benedictus",
+          "Song of Zechariah"
+        ],
+        "book": "LUK",
+        "address": "1:68-79"
+      },
+      {
+        "names": [
+          "Nunc dimittis",
+          "Song of Simeon"
+        ],
+        "book": "LUK",
+        "address": "2:29-32"
+      },
+      {
+        "names": [
+          "Lord's Prayer",
+          "Our Father"
+        ],
+        "book": "MAT",
+        "address": "6:9-13"
+      },
+      {
+        "names": [
+          "Lord's Prayer",
+          "Our Father"
+        ],
+        "book": "LUK",
+        "address": "11:2-4"
+      },
+      {
+        "names": [
+          "Beatitudes"
+        ],
+        "book": "MAT",
+        "address": "5:3-12"
+      },
+      {
+        "names": [
+          "Beatitudes"
+        ],
+        "book": "LUK",
+        "address": "6:20-23"
+      },
+      {
+        "names": [
+          "Good Samaritan"
+        ],
+        "book": "LUK",
+        "address": "10:25-37"
+      }
+    ]
+  }
+}
