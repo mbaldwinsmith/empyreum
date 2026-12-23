@@ -2,6 +2,7 @@ import './style.css'
 import { fragment, groups, parseRoute, reference, resolve } from './places'
 import { renderReferences } from './references'
 import { Shelf } from './storage'
+import { Scripture, directory } from './scripture'
 import sample from './sample.json'
 import { openLibrary } from './library'
 import { Reader, type Hit, type Place } from './reader'
@@ -15,6 +16,55 @@ const status = el('status')
 const passages = el('passages')
 let reader: Reader
 let hits: Hit[] = []
+const scripture = new Scripture(JSON.parse(document.getElementById('scripture')?.textContent || '[]'))
+let offlineReader: Reader | undefined
+const offlineCopy = () => !!reader && reader === offlineReader
+const online = () => reader?.editions === scripture.editions
+let pending: AbortController | undefined
+
+function idle() {
+  pending?.abort()
+  pending = undefined
+  el('loading').hidden = true
+  document.querySelector('main')!.inert = false
+}
+
+function resetChoices() {
+  if (!reader || el('workspace').hidden) return
+  for (const id of ['edition', 'book', 'chapter'] as const) select(id).selectedIndex = reader.place[id]
+}
+
+button('cancel').onclick = () => {
+  idle()
+  resetChoices()
+  if (!el('welcome').hidden) welcome()
+}
+
+async function loading<T>(message: string, prepare: (signal: AbortSignal) => Promise<T>,
+                          done: (value: T) => void) {
+  idle()
+  const task = new AbortController()
+  pending = task
+  el('loading').querySelector('span')!.textContent = message
+  el('loading').hidden = false
+  document.querySelector('main')!.inert = true
+  button('cancel').focus({ preventScroll: true })
+  let value: T
+  try {
+    value = await prepare(task.signal)
+  } catch {
+    if (task.signal.aborted) return
+    idle()
+    resetChoices()
+    const error = 'Unable to load or verify this reading. Check your connection and try again.'
+    if (el('workspace').hidden) status.textContent = error
+    else feedback(error)
+    return
+  }
+  if (task.signal.aborted) return
+  idle()
+  done(value)
+}
 
 function choices(id: string, labels: string[], index: number) {
   const control = select(id)
@@ -60,6 +110,17 @@ function display() {
   choices('verse', ['All', ...chapter.verses.map(v => v.label)], 0)
   el('credit').textContent = [edition.source.credit, edition.notice].filter(Boolean).join(' · ')
   source()
+  button('refs').hidden = online() || offlineCopy()
+  if (online()) {
+    const item = scripture.listings[place.edition]!
+    const link = document.createElement('a')
+    link.href = item.terms
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.textContent = 'Source notice at eBible.org ↗'
+    el('credit').textContent = edition.source.credit + ' · ' + edition.notice.split('Source notice at ')[0]
+    el('credit').append(link)
+  }
   el('byline').textContent = edition.title
   el('heading').textContent = book.name + ' ' + chapter.label
   for (const dir of [-1, 1] as const) {
@@ -95,7 +156,7 @@ function display() {
     line.append(anchor)
     if (v.kind === 'publisher-note') {
       line.className = 'note'
-      line.append('Publisher’s note · ')
+      if (!online() && !offlineCopy()) line.append('Publisher’s note · ')
     }
     line.append(text)
     content.append(line)
@@ -110,11 +171,16 @@ function locate() {
   else focus(passages.children[index] as HTMLElement, 'center')
 }
 
-function jump(place: Place) {
-  reader.go(place)
-  remember()
-  display()
-  locate()
+function jump(place: Place, control?: string) {
+  const show = () => {
+    reader.go(place)
+    remember()
+    display()
+    if (control && !reader.selected) select(control).focus({ preventScroll: true })
+    else locate()
+  }
+  if (online()) void loading('Opening chapter…', signal => scripture.read(place, signal), show)
+  else show()
 }
 
 function resume() {
@@ -194,7 +260,7 @@ function bookmarks() {
   panel.replaceChildren()
   const message = document.createElement('p')
   message.textContent = shelf.persistent
-    ? 'Bookmarks, text size and your last place stay in this browser. Reopen the same bundle to use them.'
+    ? 'Bookmarks, text size and your last place stay in this browser.'
     : 'Browser storage is unavailable. Changes last for this session only.'
   panel.append(message)
   let visible = 0
@@ -215,7 +281,7 @@ function bookmarks() {
     row.append(option(title, () => follow(place)), remove)
     panel.append(row)
   }
-  if (!visible) panel.append('No bookmarks for this bundle yet.')
+  if (!visible) panel.append('No bookmarks for these readings yet.')
   const settings = document.createElement('div')
   settings.className = 'destinations'
   const size = option(shelf.large ? 'Standard text' : 'Larger text', async () => {
@@ -234,15 +300,25 @@ function bookmarks() {
   panel.append(settings)
 }
 button('saved').onclick = () => {
-  showPanel('saved', 'Bookmarks')
-  bookmarks()
+  const show = (missing = false) => {
+    showPanel('saved', 'Bookmarks')
+    bookmarks()
+    if (missing) panel.append('Some editions could not be loaded. Try again when online.')
+  }
+  if (!online()) return show()
+  const marked = new Set([...shelf.marks].map(key => scripture.match(key)).filter(i => i >= 0))
+  void loading('Opening bookmarks…', async signal => {
+    const results = await Promise.allSettled([...marked].map(i => scripture.index(i, signal)))
+    return results.some(r => r.status === 'rejected')
+  }, show)
 }
 
 button('copy').onclick = async () => {
   const url = new URL('https://mbaldwinsmith.github.io/empyreum/')
   url.hash = fragment(reader)
-  const hint = reader.edition.source.snapshot === sample.source.snapshot
-    ? 'Opens the sample.' : 'The recipient needs the same reading file.'
+  const hint = online() || offlineCopy() ? 'Opens the passage on Empyreum.'
+    : reader.edition.source.snapshot === sample.source.snapshot ? 'Opens the sample.'
+    : 'Private readings may require the same file.'
   try {
     await navigator.clipboard.writeText(url.href)
     feedback('Link copied. ' + hint)
@@ -279,6 +355,7 @@ function welcome() {
   el('workspace').hidden = true
   el('welcome').hidden = false
   button('resume').hidden = !reader
+  button('continue').hidden = !!reader || !!location.hash || scripture.match(shelf.last) < 0
   button('ignore').hidden = !location.hash
   const route = parseRoute(location.hash)
   status.textContent = !location.hash ? '' : route
@@ -295,8 +372,9 @@ function enter(place: Place | null, replace: boolean) {
   resume()
 }
 
-function open(raw: string, explicitSample = false) {
+function open(raw: string, explicitSample = false, attachedCopy = false) {
   const next = new Reader(openLibrary(raw))
+  if (attachedCopy) offlineReader = next
   const pending = explicitSample ? '' : location.hash
   const place = resolve(next.editions, pending || shelf.last)
   reader = next
@@ -309,8 +387,53 @@ function open(raw: string, explicitSample = false) {
   enter(place, !!pending)
 }
 
+function openEdition(index: number, hash = '', fromHistory = false) {
+  const active = online() ? reader : null
+  void loading('Opening ' + scripture.listings[index]!.title + '…', async signal => {
+    await scripture.index(index, signal)
+    const selected = hash ? resolve(scripture.editions, hash) : null
+    if (hash && !selected) return null
+    const place = selected ?? active?.placeFor(index) ?? { edition: index, book: 0, chapter: 0, verse: null }
+    await scripture.read(place, signal)
+    return place
+  }, place => {
+    if (!place) {
+      welcome()
+      status.textContent = 'This passage link is unavailable in the published edition. Choose a Bible or open the original file.'
+      return
+    }
+    reader = active ?? new Reader(scripture.editions, place)
+    enter(place, fromHistory)
+  })
+}
+
+function library() {
+  if (!scripture.listings.length) return
+  el('online').hidden = false
+  el('reader').textContent = 'Choose a Bible'
+  button('continue').onclick = () => openEdition(scripture.match(shelf.last), shelf.last)
+  scripture.listings.forEach((item, i) => {
+    const b = option(item.title, () => openEdition(i))
+    const subtitle = document.createElement('small')
+    subtitle.textContent = item.count + ' books'
+    b.append(subtitle)
+    el('editions').append(b)
+    const download = document.createElement('a')
+    download.href = directory(item) + 'read.html'
+    download.download = 'Empyreum-' + item.source.id.slice(8) + '.html'
+    download.textContent = item.title + ' · ' + (item.bytes / 1000000).toFixed(1) + ' MB'
+    el('downloads').append(download)
+  })
+}
+
 function restore() {
+  idle()
   if (dialog.open) closePanel(false)
+  const index = scripture.match(location.hash)
+  if (index >= 0 && (online() || !reader || !resolve(reader.editions, location.hash))) {
+    welcome()
+    return openEdition(index, location.hash, true)
+  }
   if (location.hash && reader) {
     const place = resolve(reader.editions, location.hash)
     if (place) return enter(place, true)
@@ -343,21 +466,12 @@ button('source').onclick = () => {
 button('back').onclick = () => {
   if (reader.previous) jump(reader.previous)
 }
-select('edition').onchange = () => {
-  reader.changeEdition(select('edition').selectedIndex)
-  remember()
-  display()
-  if (reader.selected) locate()
-}
+select('edition').onchange = () => jump(reader.placeFor(select('edition').selectedIndex), 'edition')
 select('book').onchange = () => {
-  reader.go({ ...reader.place, book: select('book').selectedIndex, chapter: 0, verse: null })
-  remember()
-  display()
+  jump({ ...reader.place, book: select('book').selectedIndex, chapter: 0, verse: null }, 'book')
 }
 select('chapter').onchange = () => {
-  reader.go({ ...reader.place, chapter: select('chapter').selectedIndex, verse: null })
-  remember()
-  display()
+  jump({ ...reader.place, chapter: select('chapter').selectedIndex, verse: null }, 'chapter')
 }
 select('verse').onchange = () => {
   const index = select('verse').selectedIndex
@@ -389,7 +503,17 @@ button('clear').onclick = closeSearch
 el('find').onsubmit = event => {
   event.preventDefault()
   if (!query.value.trim()) return closeSearch()
-  hits = reader.search(query.value)
+  const input = query.value
+  if (!online()) return results(reader.search(input))
+  const matches = reader.addresses(input)
+  void loading(matches.length ? 'Opening passages…' : 'Preparing this edition for local search…', async signal => {
+    if (!matches.length) await scripture.phrases(reader.place.edition, signal)
+    else await Promise.all(matches.map(hit => scripture.read(hit.place, signal)))
+  }, () => results(reader.search(input)))
+}
+
+function results(found: Hit[]) {
+  hits = found
   el('results').hidden = false
   el('reading').hidden = true
   el('hits').replaceChildren()
@@ -419,11 +543,12 @@ file.onchange = async () => {
 async function start() {
   file.disabled = button('sample').disabled = true
   await shelf.init()
+  library()
   document.body.classList.toggle('large', shelf.large)
   window.addEventListener('hashchange', restore)
   const attached = document.getElementById('local-readings')
   if (attached?.textContent) {
-    try { open(attached.textContent) }
+    try { open(attached.textContent, false, !!document.querySelector('meta[name="scripture-copy"]')) }
     catch { status.textContent = 'The attached readings could not be opened.' }
     attached.remove()
   } else restore()

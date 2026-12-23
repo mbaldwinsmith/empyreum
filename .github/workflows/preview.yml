@@ -1,10 +1,16 @@
-name: Publish reader preview
+name: Publish Scripture alpha
 
 on:
   push:
     branches: [main]
     paths:
       - 'web/**'
+      - 'pipeline/**'
+      - 'sources/alpha/**'
+      - 'sources/editions.json'
+      - 'sources/reading-editions.json'
+      - 'sources/comparison.json'
+      - '.python-version'
       - 'contracts/catalogue.v1.json'
       - 'contracts/bundle.v1.json'
       - 'contracts/study.v1.json'
@@ -32,6 +38,13 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.node-version
+            /.python-version
+            /pipeline/
+            /sources/alpha/
+            /sources/editions.json
+            /sources/reading-editions.json
+            /sources/comparison.json
+            /dev/import-kit/eng*.zip
             /web/
             /contracts/catalogue.v1.json
             /contracts/bundle.v1.json
@@ -52,6 +65,19 @@ jobs:
         run: |
           mv ../contracts/examples "$RUNNER_TEMP/reader-fixtures"
           npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.15'
+      - name: Reconcile pinned Scripture and verify the complete upload
+        working-directory: pipeline
+        run: |
+          uv sync --locked
+          uv run --locked --offline python -m empyreum --local ../dev/import-kit --store "$RUNNER_TEMP/alpha" --ingest
+          uv run --locked --offline python -m empyreum.alpha --store "$RUNNER_TEMP/alpha"
+          uv run --locked --offline pytest -q -s verify_alpha.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist
@@ -67,6 +93,6 @@ jobs:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - name: Deploy preview
+      - name: Deploy Scripture alpha
         id: publish
         uses: actions/deploy-pages@v4

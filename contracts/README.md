@@ -45,3 +45,14 @@ The [study schema](study.v1.json) wraps a complete v1 reading bundle with verse-
 Version 1 passage fragments use `#v1/{edition ID}/{snapshot ID}/{c or v}/{segment ID}`. A chapter uses its first segment and a verse uses its own. Never guess a destination by label or array index. Reject a stale edition, unknown segment or non-initial chapter anchor. The same fragment acts as the local bookmark key.
 
 Regenerate with `uv run --locked --directory pipeline python -m empyreum.study --schema` and `npm run types --prefix web`. Regenerate this schema whenever the nested reading model changes.
+
+## Scripture alpha
+
+The build inserts an inert catalogue into the shell with an edition’s source, credit, direction, title, notice, book count, download size and SHA-256 pins for its address index and phrase data. Only the checked build can supply this catalogue. Each directory under `scripture/` uses the snapshot key without its prefix.
+
+- `index.json` contains ordered tuples of book code, name, aliases and chapters. A chapter tuple contains its label, address rows and the hash of its chapter file. Address rows contain the opaque segment UUID in hex, printed label and a note-only flag (0 or 1).
+- Numbered JSON files contain one array of strings per chapter, in source order. Numbers start at 1 within each edition and are file locators only. Stable links use the original fragment scheme.
+- `search.json` contains these same arrays in order. Gaps are excluded from searches.
+- `read.html` uses the same text-only projection inside a standalone reader. The original publisher-note slot contains a neutral gap notice for a note-only address. No original note or relationship data leaves the private store.
+
+The staged upload test verifies all representations against the [batch pins](../sources/alpha/release.json). A changed layout requires a compatible reader or a new directory version.

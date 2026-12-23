@@ -4,13 +4,11 @@
 
 [![Status: in development](https://img.shields.io/badge/status-in%20development-7253A3)](#8-development-roadmap) [![Pilot: Daniel 3](https://img.shields.io/badge/pilot-Daniel%203-AC7417)](#5-how-to-keep-connections-trustworthy) [![Proposed stack: TypeScript and Three.js](https://img.shields.io/badge/proposed%20stack-TypeScript%20%2B%20Three.js-286291)](#7-architecture-tooling-and-libraries) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-287A61)](LICENSE)
 
-[Open the reader preview](https://mbaldwinsmith.github.io/empyreum/) · [Development guide](DEVELOPING.md) · [Task board](TASKS.md) · [Research archive](dev/README.md)
+[Read Scripture](https://mbaldwinsmith.github.io/empyreum/) · [Development guide](DEVELOPING.md) · [Task board](TASKS.md) · [Research archive](dev/README.md)
 
-Choose **Open a bundle** to read an Empyreum JSON file on your device, or **Read a sample** to try the controls. Select a book, chapter and verse, or use **Find** for a reference or phrase within the current edition. Select the gold reference at the top to return to the controls. Each edition keeps its own place while the bundle is open.
+Choose **Douay–Rheims**, **Brenton Septuagint** or **WEB British** to start reading. Choose a book, chapter and verse or use **Find** for a reference or phrase within the current edition. Select the gold passage heading to return to the controls. **Save** bookmarks a chapter or verse in your browser. **Copy link** opens a published passage directly.
 
-**Save** bookmarks the current chapter or verse. **Bookmarks** lets you revisit it, enlarge the text or clear saved data. **Copy link** gives you a passage address. Anyone following it needs the same edition and revision on their device. With a study file, **References** opens the publisher’s note and shows where it leads and which notes point back here.
-
-The preview contains an original poem. Scripture and editorial proposals stay outside the public build pending review. [Prepare private reading copies](DEVELOPING.md#private-reading-copies) for the browser or for offline use.
+Use **Download for offline reading** to save a complete, self-contained edition. The [Scripture alpha](sources/alpha/README.md) includes only the three pinned texts. Cross-references and interpretation remain separate. **Open a bundle** still works for [private study files](DEVELOPING.md#private-study-copies).
 
 ## 1. The purpose of Empyreum
 

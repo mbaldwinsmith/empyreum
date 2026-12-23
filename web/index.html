@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b1224">
     <meta name="robots" content="noindex">
-    <title>Empyreum · Reader preview</title>
+    <title>Empyreum · Scripture</title>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
+    <!-- scripture-alpha -->
+    <div id="loading" hidden><span role="status"></span><button id="cancel">Cancel</button></div>
     <main>
     <div id="welcome">
       <svg viewBox="0 0 200 154" width="200" aria-hidden="true" fill="none" stroke="currentColor">
@@ -30,18 +32,25 @@
       <h1>Empyreum</h1>
       <p class="subtitle">Scripture &amp; Tradition</p>
       <section aria-labelledby="reader">
-        <h2 id="reader">Reader preview</h2>
-        <p>Open a Scripture bundle from your device, or try<br class="wide"> the reader with a short original poem.</p>
+        <h2 id="reader">Scripture reader</h2>
+        <p id="status" role="status"></p>
+        <div id="online" hidden>
+          <button id="continue" hidden>Continue reading</button>
+          <div id="editions"></div>
+          <details id="downloads">
+            <summary>Download for offline reading</summary>
+            <p>Save a complete edition as an HTML file. Open it in a browser whenever you like.</p>
+          </details>
+        </div>
         <div class="actions">
           <label class="choose">Open a bundle
             <input id="file" type="file" accept="application/json,.json" aria-describedby="privacy">
           </label>
           <button type="button" id="sample">Read a sample</button>
         </div>
-        <p id="privacy">Empyreum bundles and catalogues · JSON up to 24 MiB<br>Files stay on your device. This browser remembers your last place and bookmarks. Clear them under Bookmarks.</p>
+        <p id="privacy">Local files stay on your device. Bookmarks and your last place are saved in this browser when available.</p>
         <button hidden id="ignore">Start without this link</button>
         <button hidden id="resume">Resume reading</button>
-        <p id="status" role="status"></p>
         <noscript>Enable JavaScript to open a reading.</noscript>
       </section>
     </div>
@@ -100,7 +109,7 @@
       <div class="row"><h2 id="panelTitle"></h2><button id="dismiss" autofocus>Close</button></div>
       <div id="panelBody"></div>
     </dialog>
-    <footer>Development preview <span aria-hidden="true">✦</span> <a href="https://github.com/mbaldwinsmith/empyreum/blob/main/TASKS.md#handoff-log">Follow progress</a></footer>
+    <footer>Scripture alpha <span aria-hidden="true">✦</span> <a href="https://github.com/mbaldwinsmith/empyreum/blob/main/TASKS.md#handoff-log">Follow progress</a></footer>
     </main>
   </body>
 </html>

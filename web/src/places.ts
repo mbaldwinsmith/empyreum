@@ -32,7 +32,7 @@ export function resolve(editions: Edition[], hash: string): Place | null {
   const route = parseRoute(hash)
   if (!route) return null
   const edition = editions.findIndex(e => e.source.id === route.id && e.source.snapshot === route.snapshot)
-  if (edition === -1) return null
+  if (edition === -1 || !editions[edition]!.books.length) return null
   const p = positions(editions[edition]!).get(route.segment)
   if (!p || (route.kind === 'c' && p.verse !== 0)) return null
   return { ...p, edition, verse: route.kind === 'c' ? null : p.verse }

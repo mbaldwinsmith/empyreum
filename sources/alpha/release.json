@@ -1,0 +1,35 @@
+{
+  "engDRA": {
+    "notice": "English College, Douai. Translated from the Latin Vulgate. Public domain. Text courtesy of eBible.org. Verse layout adapted for reading. Notes and cross-references omitted. Source notice at https://ebible.org/bible/details.php?id=engDRA",
+    "batch": {
+      "snapshot": "snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15",
+      "books": 73,
+      "chapters": 1334,
+      "addresses": 35811,
+      "text": 35811,
+      "sha256": "21a022532dcfcf13fc1a612f5c5b5550cf7221f0f02f684ff865a726a449b34d"
+    }
+  },
+  "eng-Brenton": {
+    "notice": "Translated from the Greek Septuagint by Sir Lancelot Charles Lee Brenton, 1851. Public domain. Text courtesy of eBible.org. Verse layout adapted for reading. Notes and cross-references omitted. Source notice at https://ebible.org/bible/details.php?id=eng-Brenton",
+    "batch": {
+      "snapshot": "snapshot:5dc532b187457ef00ecd2514ba039cdb26d419ffda1de4486915d461c5c04074",
+      "books": 52,
+      "chapters": 1104,
+      "addresses": 28616,
+      "text": 28615,
+      "sha256": "7536dbaedb5d1f8b7bcd67cf8eebf4b1e0ca27d2b7c008d90b0e5eb9254ac17f"
+    }
+  },
+  "eng-webbe": {
+    "notice": "World English Bible British Edition with Deuterocanon. Public domain. Text courtesy of eBible.org. “World English Bible” is a trademark. Use a different name if you change the wording. Verse layout adapted for reading. Notes and cross-references omitted. Source notice at https://ebible.org/eng-webbe/copyright.htm",
+    "batch": {
+      "snapshot": "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4",
+      "books": 81,
+      "chapters": 1402,
+      "addresses": 38058,
+      "text": 38029,
+      "sha256": "e135af83ffd5515f3880a0485b938d7653c132dfa0aa5dc53d58cc6c105872ab"
+    }
+  }
+}

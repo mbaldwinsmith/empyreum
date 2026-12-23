@@ -142,7 +142,33 @@ dialog input { width: 100%; }
   .tools button { padding-inline: .18rem; font-size: .84rem; }
 }
 @container (max-width: 19rem) {
-  .tools { display: grid; grid-template-columns: 1fr 1fr; }
+  .tools:has(#refs:not([hidden])) { display: grid; grid-template-columns: 1fr 1fr; }
 }
 @container (max-width: 17rem) { .mast { position: static; } }
 @media (max-height: 28rem) { .mast { position: static; } }
+
+main:has(#online:not([hidden])):has(#workspace[hidden]) { padding-top: clamp(1rem, 4vh, 3.5rem); }
+#online { margin: 1.3rem auto 0; max-width: 32rem; }
+#editions { display: grid; gap: .65rem; }
+#editions button, #continue { display: grid; grid-template-columns: 1fr auto; text-align: left;
+  padding: .8rem 1.2rem; width: 100%; align-items: center; }
+#editions button { background: #142442; font: 1.4rem/1.3 Georgia,serif; color: #fff; }
+#editions button::after { content: '→'; grid-area: 1/2/3/3; color: var(--gold); }
+#editions small { color: var(--muted); font: .86rem/1.5 system-ui; }
+#editions button:hover { background: #1d3559; border-color: var(--gold); }
+#continue { color: var(--ink); background: var(--gold); margin-bottom: .75rem; }
+#downloads { margin-top: 1rem; color: var(--muted); font-size: .94rem; }
+#downloads summary { cursor: pointer; color: var(--gold); padding: .7rem; }
+#downloads a { display: block; padding: .72rem; }
+#online:not([hidden]) ~ .actions { margin: .55rem auto; gap: .4rem; }
+#online:not([hidden]) ~ .actions > * { font-size: .88rem; background: transparent; color: var(--muted);
+  padding: .65rem .85rem; border-color: var(--line); width: auto; }
+#privacy { max-width: 30rem; margin: 1rem auto; }
+#loading { position: fixed; inset: 0; background: #0b1224e6; display: flex; justify-content: center; align-items: center;
+  z-index: 5; gap: 1rem; padding: 1rem; }
+@media (max-width: 32rem) {
+  #welcome:has(#online:not([hidden])) svg { width: 7rem; }
+  section { margin-top: 1rem; padding-top: 1rem; }
+  #editions button { font-size: 1.2rem; padding: .72rem .9rem; }
+  #online:not([hidden]) ~ .actions { max-width: 100%; }
+}

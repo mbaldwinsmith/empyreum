@@ -105,7 +105,7 @@ uv run --locked --offline --directory pipeline python -m empyreum.portable
 
 - Open `.local/Empyreum-Readings.json` through **Open a bundle**. This works with the current preview or the local reader. Existing v1 catalogues still work.
 - Open `.local/Empyreum-Reader.html` directly in a browser for an offline copy containing both editions. The file includes the reader build at the time of packaging. Rebuild it after changing the code or the readings.
-- Keep both files private. Neither belongs in Git or the Pages upload. The public site contains no bundle of Scripture. No decisions, proposed matches, commentary or general footnote collection enter these files. A note-only address displays its publisher’s note separately and is excluded from phrase results.
+- Keep both files private. Neither belongs in Git or the Pages upload. The public site has a separate text-only build. No decisions, proposed matches, commentary or general footnote collection enter these files. A note-only address displays its publisher’s note separately and is excluded from phrase results.
 
 The [reading profiles](sources/reading-editions.json) choose the two reading editions. The two-edition bundle excludes the comparison edition. Each profile supplies its title, attribution details, language, direction and any extra aliases. The exporter checks the active revision against the registered pins, inventory, index and stored counts. It takes names from the verified USFM table of contents and orders chapters by stored sequence. `verify_import.py` compares every exported address, label, ID and reading against the database.
 
@@ -122,18 +122,26 @@ uv run --locked --offline --directory pipeline python -m empyreum.portable --stu
 
 Open `.local/Empyreum-Study.html` directly for offline reading, or select `.local/Empyreum-Study.json` in the preview. Choose WEB British, find 2 Maccabees 7:6 and open **References**. Expand the note to inspect the evidence for Deuteronomy 32:36. Follow the verse and find the referring note there. A dot beside a verse number marks available evidence. Switch to Brenton Proverbs 22:8a to inspect a discrepancy between the two source files. The publisher notes remain candidates for review. Two WEB targets without a verse anchor stay in the database. The present Douay–Rheims import supplies no cross-references.
 
-**Copy link** always points to the Pages reader. Only the versioned edition, snapshot, selection kind and segment travel in the fragment. A visitor needs a file containing the matching edition and revision. Browser history may retain addresses. Search terms, file paths, bookmarks and text are excluded from copied links. External edition links open eBible.org on request.
+**Copy link** always points to the Pages reader. Only the versioned edition, snapshot, selection kind and segment travel in the fragment. Published addresses open automatically. Other addresses require a matching file. Browser history may retain addresses. Search terms, file paths, bookmarks and text are excluded from copied links. External edition links open eBible.org on request.
 
 IndexedDB stores bookmark keys, one last place and a text size preference for this browser origin. Opening the file offline may use a separate store or session-only state. No readings are stored in IndexedDB. **Bookmarks → Clear local data** clears these records across editions. It leaves your files, address bar and browser history intact. A new navigation saves a new last place.
 
-For a repeatable check, install Python Playwright and its Chromium browser in a separate test environment. Start `npm run preview --prefix web -- --host 127.0.0.1 --strictPort --port 4392` after building. In another terminal run `python3 dev/check-study.py` from the root. Supply `--store` for a non-default directory containing both JSON bundles and the study HTML, or `--chromium` for an existing browser executable. The script uses isolated contexts, including a version 1 bookmark store to exercise migration.
+For a repeatable check, install Python Playwright and its Chromium browser in a separate test environment. Start `npm run preview --prefix web -- --host 127.0.0.1 --strictPort --port 4392` after building the reader shell with no public editions. In another terminal run `python3 dev/check-study.py` from the root. Supply `--store` for a non-default directory containing both JSON bundles and the study HTML, or `--chromium` for an existing browser executable. The script uses isolated contexts, including a version 1 bookmark store to exercise migration.
 
 ## Development preview on GitHub Pages
 
-The [preview workflow](.github/workflows/preview.yml) targets [the project subpath](https://mbaldwinsmith.github.io/empyreum/). This permission covers the development reader and its original sample poem only. The Scripture catalogue, proposed connections and release decisions remain separate. Follow the K tasks for a reviewed release.
+The [Pages workflow](.github/workflows/preview.yml) builds the [Scripture alpha](https://mbaldwinsmith.github.io/empyreum/) from the [authorised batches](sources/alpha/README.md). Only these texts and the existing reader preview are in scope. The workflow uses fresh local imports, without editorial proposals. The deploy job receives the verified static site only. Pull requests do not publish.
 
-Select **GitHub Actions** as the source in [Pages settings](https://github.com/mbaldwinsmith/empyreum/settings/pages). Use [Publish reader preview](https://github.com/mbaldwinsmith/empyreum/actions/workflows/preview.yml) on `main` to run it manually. Pushes to `main` affecting the reader, its schema, Node version or workflow also trigger it. Pull requests run checks without publication.
+To reproduce from the repository root, use a fresh store. Run private packaging and the private browser checks before adding public files to the shell. A new web build resets the output directory.
 
-The build checks out only the web project, Node version, schemas and contract examples. It tests the reader, removes the examples from the build inputs, and checks that the upload contains only the entry page and its linked CSS and JavaScript. Keep private inputs out of `web/`. Vite skips public-directory copying. The deploy job receives only the checked Pages artefact and has no checkout step.
+```sh
+python3 check.py
+cd pipeline
+uv run --locked --offline python -m empyreum --local ../dev/import-kit --store ../.local/alpha --ingest
+uv run --locked --offline python -m empyreum.alpha --store ../.local/alpha
+uv run --locked --offline pytest -q -s verify_alpha.py
+```
 
-After a successful run open the project URL in a fresh browser, choose **Read a sample** and check both lines of *First Light*. Repeat with a narrow viewport and the keyboard. Selecting a local catalogue should generate no network requests. To undo a preview change, revert the affected reader changes on `main` and verify the replacement deployment.
+Serve the packaged build with the preview command above. Run `python3 dev/check-alpha.py` from the root to exercise public links, bookmarks, failed downloads, local phrase search and standalone offline editions. Use the same Playwright setup as the private study check. On Pages, open each edition, try a copied link in a fresh tab and check the attribution. Revert the affected main-branch changes and verify the replacement deployment to roll back. A failed build leaves the previous Pages deployment in place.
+
+The landing page contains credits and file hashes. Selecting an edition fetches its address index and the requested chapter. Phrase search fetches that edition’s complete wording once per session and runs locally. The host can see requests for edition and chapter files. Search terms and bookmark keys are never sent. Each offline HTML contains one complete approved text and the reader, with no network dependency. Public file layout and verification are described in [contracts](contracts/README.md#scripture-alpha).

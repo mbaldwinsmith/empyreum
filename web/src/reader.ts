@@ -8,14 +8,13 @@ const normal = (s: string) => s.normalize('NFC').toLowerCase().trim().replace(/\
 const nameKey = (s: string) => normal(s).replaceAll('.', '')
 
 export class Reader {
-  place = start(0)
   previous: Place | undefined
   evidence: 'source' | null = null
   view: 'chapter' | 'results' = 'chapter'
   filter = ''
   private saved = new Map<number, Place>()
 
-  constructor(readonly editions: Edition[]) {
+  constructor(readonly editions: Edition[], public place = start(0)) {
     if (!editions.length) throw new Error('No readings found.')
   }
 
@@ -37,8 +36,12 @@ export class Reader {
     this.clearFilter()
   }
 
+  placeFor(index: number) {
+    return index === this.place.edition ? this.place : this.saved.get(index) ?? start(index)
+  }
+
   changeEdition(index: number) {
-    if (index !== this.place.edition) this.go(this.saved.get(index) ?? start(index))
+    if (index !== this.place.edition) this.go(this.placeFor(index))
   }
 
   neighbour(delta: -1 | 1): Place | null {
@@ -58,13 +61,7 @@ export class Reader {
     this.filter = ''
   }
 
-  search(input: string): Hit[] {
-    this.filter = input.trim()
-    if (!this.filter) {
-      this.clearFilter()
-      return []
-    }
-    this.view = 'results'
+  addresses(input: string): Hit[] {
     const query = normal(input)
     const parts = /^(.+?)\s+(\d+[a-z]?)(?:\s*:\s*([^\s]+))?$/u.exec(query)
     const hits: Hit[] = []
@@ -82,7 +79,20 @@ export class Reader {
       const label = b.name + ' ' + c.label + (verse === null ? '' : ':' + c.verses[verse]!.label)
       hits.push({ place: { edition, book, chapter, verse }, label, excerpt: c.verses[verse ?? 0]!.text })
     })
+    return hits
+  }
+
+  search(input: string): Hit[] {
+    this.filter = input.trim()
+    if (!this.filter) {
+      this.clearFilter()
+      return []
+    }
+    this.view = 'results'
+    const hits = this.addresses(input)
     if (hits.length) return hits
+    const query = normal(input)
+    const edition = this.place.edition
 
     // Literal phrase scan on submit, restricted to the open edition's running text.
     this.edition.books.forEach((b, book) => b.chapters.forEach((c, chapter) => {
