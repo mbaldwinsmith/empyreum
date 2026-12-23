@@ -8,9 +8,9 @@
 
 Choose **Douay–Rheims**, **Brenton Septuagint** or **WEB British** to start reading. Choose a book, chapter and verse or use **Find** for a reference, range or phrase within the current edition. Try **John 3:16–18** or choose **Browse named passages** and open the **Benedicite**. Select the gold passage heading to return to the controls. **Save** bookmarks a chapter, verse or range in your browser. **Copy link** opens a published passage directly.
 
-Use **Download for offline reading** to save a complete, self-contained edition. Each English download includes its text. Online, **References** opens selected parallel readings and explicit publisher references. **Cosmos** lets you explore the current chapter, its references and the wider book inventory on a two-dimensional map. **Open a bundle** still works for [private study files](DEVELOPING.md#private-study-copies).
+Use **Download for offline reading** to save a complete, self-contained edition. Each English download includes its text. In the staged build, **References** opens selected parallel readings and explicit publisher references. **Cosmos** lets you explore the current chapter, its references and the wider book inventory on a two-dimensional map. **Open a bundle** still works for [private study files](DEVELOPING.md#private-study-copies).
 
-[Explore Hebrew, Greek and Latin](https://mbaldwinsmith.github.io/empyreum/?words) online. Choose a source, open a book or search a word. Try בראשית with relaxed spelling, λόγος as a form and lemma, or Verbum in Latin. Select the first λόγος in John 1:1 to compare its Latin counterpart. See the [release notes and credits](sources/alpha/README.md).
+**On the development branch** open Word study in the [local preview](DEVELOPING.md#development-preview-on-github-pages) to explore Hebrew, Greek and Latin. The new word packs, references and map are awaiting deployment. Choose a source, open a book or search a word. Try בראשית with relaxed spelling, λόγος as a form and lemma, or Verbum in Latin. Select the first λόγος in John 1:1 to compare its Latin counterpart. See the [release notes and credits](sources/alpha/README.md).
 
 ## 1. The purpose of Empyreum
 
@@ -137,7 +137,7 @@ Select each edition in the table to open Daniel 3 and find the angels. Each edit
 | **Angels** | 3:58 | 3:59 | 3:60 |
 | **Heavens** | 3:59 | 3:58 | 3:59 |
 
-**What the pilot established.** On 22 December 2026 the SQLite pilot stored nine proposed matches from manually transcribed opening words. It kept each edition’s order and returned zero approved matches. The full imports now reproduce all nine addresses. The online reader includes these three groups of parallel invocations.
+**What the pilot established.** On 22 December 2026 the SQLite pilot stored nine proposed matches from manually transcribed opening words. It kept each edition’s order and returned zero approved matches. The full imports now reproduce all nine addresses. The staged reader includes these three groups of parallel invocations.
 
 **Roman use.** Link Daniel 3:57 onwards to [Sunday Lauds](https://www.vatican.va/content/john-paul-ii/en/audiences/2001/documents/hf_jp-ii_aud_20010502.html) in weeks I and III of the Roman Psalter. Identify the particular extract used in the office.
 

@@ -14,9 +14,9 @@ The [register](../editions.json) pins the pairs of USFM and USFX archives from 2
 
 The three binary `.ids` files are ordered sequences of previously allocated 16-byte UUIDs from the initial study edition, one per address in export order. They contain no text, bookmarks or evidence. [release.json](release.json) pins the identity, labels, order, book aliases, text and attribution together with the exact snapshot. Its digest covers the projected edition serialised as compact, key-sorted UTF-8 JSON. The packaging command refuses any mismatch. Never carry the sequence over to a changed source by position. Reconcile changes and obtain a new decision first.
 
-## Online extension · 23 December 2026
+## Staged online extension · 23 December 2026
 
-The owner subsequently authorised the existing language sources and connections. This extends the online alpha while keeping the original three standalone downloads text-only. It does not certify an independent scholarly review, approve future suggestions or release any private packets, note bodies or liturgical interpretations.
+The owner requested implementation of the existing language sources and connections. The staged build is on a development branch. Public deployment requires explicit approval of the scope below. The three standalone English downloads remain text-only. It does not certify an independent scholarly review, approve future suggestions or release any private packets, note bodies or liturgical interpretations.
 
 - [Language releases](words.json) bind the four registered witnesses to five fixed inputs, tokenisation versions, index modes, coverage and one manifest digest. Each pack carries the [source credits and licences](../languages.json). Preserve those notices, indicate changes and retain the applicable share-alike terms for adapted data. The MIT code licence does not cover the imported texts and annotations.
 - The one word comparison pairs the first λόγος with the first Verbum in the opening clause of John 1:1. The original pilot stored an illustrative local pair. This release checks the actual source forms and binds the comparison to their exact occurrence IDs. No other pairing is inferred.
