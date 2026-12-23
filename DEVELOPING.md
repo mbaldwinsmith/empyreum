@@ -184,7 +184,7 @@ For a repeatable check, install Python Playwright and its Chromium browser in a 
 
 ## Development preview on GitHub Pages
 
-The [Pages workflow](.github/workflows/preview.yml) builds the [Scripture alpha](https://mbaldwinsmith.github.io/empyreum/) from the [authorised batches](sources/alpha/README.md). On the development branch this workflow is staged for review. Merging it to main would automatically rebuild the English texts, check the pinned parallel and publisher references, fetch verified language sources and publish the combined site. Confirm explicit publication approval before merging. Private editorial records stay outside the build. The deploy job receives the verified static site only. Pull requests do not publish.
+The [Pages workflow](.github/workflows/preview.yml) builds the [Scripture alpha](https://mbaldwinsmith.github.io/empyreum/) from the [authorised batches](sources/alpha/README.md). On changes to the listed paths on main, the workflow rebuilds the English texts, checks the pinned parallel and publisher references, fetches verified language sources and publishes the combined site. Obtain explicit approval before expanding the published material or changing a release pin. Private editorial records stay outside the build. The deploy job receives the verified static site only. Pull requests do not publish.
 
 To reproduce from the repository root, use a fresh store. Run private packaging and the private browser checks before adding public files to the shell. A new web build resets the output directory.
 
