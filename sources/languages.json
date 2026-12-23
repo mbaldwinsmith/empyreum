@@ -13,7 +13,7 @@
       "references": "Native OSIS verse osisID in the WLC files",
       "tokenisation": "Preserve pointed w elements, source IDs, intervening punctuation, slash-delimited morphemes and nested variant readings. Keep each lemma and morph analysis with its source word.",
       "terms": ["https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/LICENSE.md", "https://creativecommons.org/licenses/by/4.0/"],
-      "credit": "Westminster Leningrad Codex. Lemmas and morphology by the Open Scriptures Hebrew Bible Project.",
+      "credit": "Westminster Leningrad Codex. Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb",
       "text": "WLC public domain. Preserve source credit.",
       "annotations": "OSHB CC BY 4.0. Credit the project, retain notices and identify changes.",
       "indexes": "Keep OSHB attribution and modifications with derived lemma and morphology data. No share-alike condition.",
