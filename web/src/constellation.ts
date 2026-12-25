@@ -4,6 +4,7 @@ import {
   Vector3, WebGLRenderer
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { software } from './software'
 import type { position, sky } from './cosmos'
 
 type Graph = ReturnType<typeof sky>
@@ -65,7 +66,9 @@ function galaxy() {
 }
 
 export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unavailable:()=>void) {
-  const renderer=new WebGLRenderer({canvas,alpha:true,antialias:true})
+  const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
+  const renderer=context ? new WebGLRenderer({canvas,context,alpha:true,antialias:true}) : null
+  const raster=renderer ? null : software(canvas)
   const scene=new Scene(), camera=new PerspectiveCamera(40,1,.05,30)
   camera.position.z=3.45
   const controls=new OrbitControls(camera,canvas)
@@ -73,7 +76,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
   controls.minDistance=.8
   controls.maxDistance=7
   const field=new Group(), dust=galaxy()
-  const links=new LineSegments(new BufferGeometry(),new LineBasicMaterial({color:0xc3daf7,transparent:true,opacity:.75}))
+  const links=new LineSegments(new BufferGeometry().setFromPoints([]),new LineBasicMaterial({color:0xc3daf7,transparent:true,opacity:.75}))
   const stars=batch([])
   field.add(dust,stars,links)
   scene.add(field)
@@ -89,7 +92,8 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
   let frame=0
   const draw=()=>{
     if (stopped || !width || !height) return
-    renderer.render(scene,camera)
+    if (renderer) renderer.render(scene,camera)
+    else raster!(camera,field,dust.geometry,links.geometry,stars.geometry)
     const projected=new Vector3()
     for (const dot of dots) {
       projected.copy(dot.p).applyMatrix4(field.matrixWorld).project(camera)
@@ -98,12 +102,16 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
       dot.visible=Math.abs(projected.z)<1 && dot.x>0 && dot.x<width && dot.y>0 && dot.y<height
     }
     const used:{x:number,y:number,r:number}[]=[]
+    const controlsBox=document.getElementById('camera')!.getBoundingClientRect()
+    const viewport=canvas.getBoundingClientRect()
     const priority=(d:Dot)=>d.id===hover?2:d.id===selected?1:0
     const ordered=dots.filter(d=>d.visible).sort((a,b)=>priority(b)-priority(a))
     for (const d of ordered) {
       const r=Math.min(95,8+d.name.length*4.3)
       const x=Math.max(r+2,Math.min(width-r-2,d.x)), y=d.y>height-52?d.y-30:d.y+25
-      if ((!priority(d) && (Math.abs(d.x-x)>10 || y<10 || y>height-37 ||
+      const behindControls=viewport.x+x+r>controlsBox.left && viewport.y+y>controlsBox.top-14 &&
+        viewport.y+y<controlsBox.bottom+14
+      if ((!priority(d) && (behindControls || Math.abs(d.x-x)>10 || y<10 || y>height-37 ||
           used.some(b=>Math.abs(x-b.x)<r+b.r+12 && Math.abs(y-b.y)<55) ||
           ordered.some(b=>b!==d && Math.abs(x-b.x)<r && Math.abs(y-b.y)<16))) ||
           used.some(b=>Math.abs(x-b.x)<r+b.r && Math.abs(y-b.y)<23)) continue
@@ -129,8 +137,13 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
     const scale=Math.min(1,camera.aspect)
     field.scale.set(Math.min(2,camera.aspect),Math.max(.85,scale),Math.min(1,scale+.2))
     const pixel=Math.min(devicePixelRatio,2)
-    renderer.setPixelRatio(pixel)
-    renderer.setSize(width,height,false)
+    if (renderer) {
+      renderer.setPixelRatio(pixel)
+      renderer.setSize(width,height,false)
+    } else {
+      canvas.width=Math.round(width*pixel)
+      canvas.height=Math.round(height*pixel)
+    }
     stars.material.uniforms.pixel!.value=pixel*(width<500?.78:1)
     dust.material.uniforms.pixel!.value=pixel*(width<500?.73:1)
     draw()
@@ -221,7 +234,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
     stopFlight()
     observer.disconnect()
     controls.dispose()
-    renderer.dispose()
+    renderer?.dispose()
     unavailable()
   },{once:true})
   resize()

@@ -120,3 +120,9 @@ if __name__ == "__main__":
             journey(browser, *size)
         recovery(browser)
         browser.close()
+        software = p.chromium.launch(
+            executable_path=parser.parse_args().chromium, args=["--disable-webgl"]
+        )
+        journey(software, 375, 820, True)
+        journey(software, 1024, 768, False)
+        software.close()
