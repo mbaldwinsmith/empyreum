@@ -48,6 +48,7 @@ def test_publication():
             (folder / f"{name}.json").read_bytes() for name in ("index", "search")
         ]
         assert digest(index) == item["index"] and digest(search) == item["search"]
+        assert item["contents"] == [row[:2] for row in json.loads(index)]
         phrases = json.loads(search)
         n = addresses = running = 0
         for b, (code, name, aliases, rows) in zip(

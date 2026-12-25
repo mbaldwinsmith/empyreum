@@ -197,6 +197,14 @@ uv run --locked --offline python -m empyreum.words --store ../.local/native --fe
 uv run --locked --offline pytest -q -s verify_alpha.py
 ```
 
-Serve the packaged build with the preview command above. Run `python3 dev/check-alpha.py` and `python3 dev/check-words.py` from the root to exercise public links, bookmarks, failed downloads, local phrase search and standalone offline editions. Use the same Playwright setup as the private study check. On Pages, open each edition, try a copied link in a fresh tab and check the attribution. Revert the affected main-branch changes and verify the replacement deployment to roll back. A failed build leaves the previous Pages deployment in place.
+Serve the packaged build with the preview command above. Run `python3 dev/check-alpha.py`, `python3 dev/check-constellation.py` and `python3 dev/check-words.py` from the root to exercise public links, bookmarks, failed downloads, local phrase search and standalone offline editions. Use the same Playwright setup as the private study check. On Pages, open each edition, try a copied link in a fresh tab and check the attribution. Revert the affected main-branch changes and verify the replacement deployment to roll back. A failed build leaves the previous Pages deployment in place.
 
 The landing page contains credits and file hashes. Selecting an edition fetches its address index and the requested chapter. Phrase search fetches that edition’s complete wording once per session and runs locally. The host can see requests for editions, books, chapters and numbered index partitions. A partition may narrow the set of possible search terms. Search terms and bookmark keys are never sent. Each offline HTML contains one complete approved text and the reader, with no network dependency. Public file layout and verification are described in [contracts](contracts/README.md#scripture-alpha).
+
+## Constellation and responsive reading
+
+The online shell carries the ordered code and name of each approved book. The build compares these pairs with the edition index. Opening the sky does not request any chapter text. The reader, keyboard selector and 3D renderer use the same edition-specific places. Dust is decorative. Only source links create lines. The standalone HTML copies omit the renderer request.
+
+Vite loads Three.js in a separate chunk with its licence. The upload check recognises only the linked assets and this dynamic import. The renderer draws on demand, caps pixel density at two and keeps controls on the canvas. If loading or WebGL fails, the same selector remains available. Reload to retry 3D.
+
+The reader fills viewports narrower than 700 CSS pixels and short landscape screens up to 960 by 496 at the default text size. Wider layouts give the reader its own scroll area on the right. The Playwright constellation check uses software WebGL in isolated Chromium sessions to exercise touch, keyboard, rotation, resizing, deep links and context loss. Also check a physical phone and tablet for gesture comfort.

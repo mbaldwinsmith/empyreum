@@ -1,0 +1,253 @@
+import {
+  AdditiveBlending, BufferGeometry, Float32BufferAttribute, Group, LineBasicMaterial,
+  LineSegments, PerspectiveCamera, Points, Scene, ShaderMaterial, Spherical,
+  Vector3, WebGLRenderer
+} from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import type { position, sky } from './cosmos'
+
+type Graph = ReturnType<typeof sky>
+type Dot = {id:string, name:string, p:Vector3, x:number, y:number, visible:boolean}
+
+// One draw call per population. The halo and diffraction spikes are clipped to the sprite.
+function batch(data:number[], dust=false) {
+  const geometry=new BufferGeometry()
+  geometry.setAttribute('position',new Float32BufferAttribute(data,3))
+  return new Points(geometry,new ShaderMaterial({
+    transparent:true, depthWrite:false, blending:AdditiveBlending,
+    uniforms:{pixel:{value:1}},
+    vertexShader:`
+      uniform float pixel;
+      varying float seed;
+      void main(){
+        seed=fract(dot(position,vec3(74.17,110.2,59.3)));
+        vec4 view=modelViewMatrix*vec4(position,1.);
+        gl_Position=projectionMatrix*view;
+        gl_PointSize=pixel*clamp(3.4/-view.z,0.55,1.45)*${dust?'(0.6+seed*2.6)':'42.'};
+      }`,
+    fragmentShader:`
+      varying float seed;
+      void main(){
+        vec2 p=abs(gl_PointCoord*2.-1.);
+        float r=length(p);
+        if(r>1.) discard;
+        ${dust?`
+          vec3 tint=mix(vec3(.33,.56,1.),vec3(.98,.77,.52),smoothstep(.7,1.,seed));
+          gl_FragColor=vec4(tint,(1.-r)*(.10+pow(seed,10.)*.44));
+        `:`
+          float crossLight=exp(-min(p.x,p.y)*55.)*pow(1.-r,3.);
+          vec3 halo=vec3(.34,.61,1.)*.82*exp(-r*3.9);
+          vec3 core=vec3(.97,.96,.93)*(1.-smoothstep(.085,.16,r)+1.6*crossLight);
+          gl_FragColor=vec4(halo+core,1.);
+        `}
+      }`
+  }))
+}
+
+// Decorative dust occupies a tilted disc with a diffuse, deep background.
+// None of these particles are pickable or serve as evidence for a connection.
+function galaxy() {
+  let seed=725
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+  const noise=()=>random()+random()+random()-1.5
+  const data:number[]=[]
+  for (let i=0;i<34000;i++) {
+    if (i<9000) {
+      data.push((random()-.5)*10,(random()-.5)*8,(random()-.5)*6)
+      continue
+    }
+    const radius=random()**.83*1.65
+    const phi=radius*4.4+(i%3)*2*Math.PI/3+noise()*.78
+    const x=radius*Math.cos(phi), z=radius*Math.sin(phi)
+    data.push(x, x*.24+z*.32+noise()*(.08+.25*radius), z)
+  }
+  return batch(data,true)
+}
+
+export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unavailable:()=>void) {
+  const renderer=new WebGLRenderer({canvas,alpha:true,antialias:true})
+  const scene=new Scene(), camera=new PerspectiveCamera(40,1,.05,30)
+  camera.position.z=3.45
+  const controls=new OrbitControls(camera,canvas)
+  controls.enablePan=false
+  controls.minDistance=.8
+  controls.maxDistance=7
+  const field=new Group(), dust=galaxy()
+  const links=new LineSegments(new BufferGeometry(),new LineBasicMaterial({color:0xc3daf7,transparent:true,opacity:.75}))
+  const stars=batch([])
+  field.add(dust,stars,links)
+  scene.add(field)
+  const layer=document.getElementById('labels')!
+  const labels=Array.from({length:24},()=>{
+    const label=document.createElement('span')
+    layer.append(label)
+    return label
+  })
+  let dots:Dot[]=[], selected='', hover='', width=0,height=0, stopped=false
+  let edges:Graph['edges']=[]
+  const positions=new Map<string,Vector3>()
+  let frame=0
+  const draw=()=>{
+    if (stopped || !width || !height) return
+    renderer.render(scene,camera)
+    const projected=new Vector3()
+    for (const dot of dots) {
+      projected.copy(dot.p).applyMatrix4(field.matrixWorld).project(camera)
+      dot.x=(1+projected.x)*width/2
+      dot.y=(1-projected.y)*height/2
+      dot.visible=Math.abs(projected.z)<1 && dot.x>0 && dot.x<width && dot.y>0 && dot.y<height
+    }
+    const used:{x:number,y:number,r:number}[]=[]
+    const priority=(d:Dot)=>d.id===hover?2:d.id===selected?1:0
+    const ordered=dots.filter(d=>d.visible).sort((a,b)=>priority(b)-priority(a))
+    for (const d of ordered) {
+      const r=Math.min(95,8+d.name.length*4.3)
+      const x=Math.max(r+2,Math.min(width-r-2,d.x)), y=d.y>height-52?d.y-30:d.y+25
+      if ((!priority(d) && (Math.abs(d.x-x)>10 || y<10 || y>height-37 ||
+          used.some(b=>Math.abs(x-b.x)<r+b.r+12 && Math.abs(y-b.y)<55) ||
+          ordered.some(b=>b!==d && Math.abs(x-b.x)<r && Math.abs(y-b.y)<16))) ||
+          used.some(b=>Math.abs(x-b.x)<r+b.r && Math.abs(y-b.y)<23)) continue
+      const label=labels[used.length]!
+      label.hidden=false
+      label.textContent=d.name
+      label.className=priority(d)?'highlight':''
+      label.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'
+      label.style.setProperty('--dx',d.x-x+'px')
+      label.style.setProperty('--dy',d.y-y+'px')
+      label.dataset.id=d.id
+      used.push({x,y,r})
+      if (used.length>=Math.min(labels.length,Math.max(5,Math.round(width*height/32500)))) break
+    }
+    for (let i=used.length;i<labels.length;i++) labels[i]!.hidden=true
+  }
+  function resize() {
+    width=canvas.clientWidth
+    height=canvas.clientHeight
+    if (!width || !height || stopped) return
+    camera.aspect=width/height
+    camera.updateProjectionMatrix()
+    const scale=Math.min(1,camera.aspect)
+    field.scale.set(Math.min(2,camera.aspect),Math.max(.85,scale),Math.min(1,scale+.2))
+    const pixel=Math.min(devicePixelRatio,2)
+    renderer.setPixelRatio(pixel)
+    renderer.setSize(width,height,false)
+    stars.material.uniforms.pixel!.value=pixel*(width<500?.78:1)
+    dust.material.uniforms.pixel!.value=pixel*(width<500?.73:1)
+    draw()
+  }
+  const observer=new ResizeObserver(resize)
+  observer.observe(canvas)
+  controls.addEventListener('change',draw)
+  const stopFlight=()=>cancelAnimationFrame(frame)
+  controls.addEventListener('start',stopFlight)
+  function centre() {
+    stopFlight()
+    const p=positions.get(selected)
+    if (!p) return
+    const from=controls.target.clone(), to=p.clone().multiply(field.scale)
+    const offset=camera.position.clone().sub(from)
+    const start=performance.now()
+    const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:340
+    function fly(now:number) {
+      const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1
+      controls.target.lerpVectors(from,to,t*t*(3-2*t))
+      camera.position.copy(controls.target).add(offset)
+      controls.update()
+      if (t<1) frame=requestAnimationFrame(fly)
+    }
+    fly(start)
+  }
+  function move(azimuth:number,polar:number,zoom=1) {
+    stopFlight()
+    const s=new Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+    s.theta+=azimuth
+    s.phi=Math.max(.01,Math.min(Math.PI-.01,s.phi+polar))
+    s.radius*=zoom
+    camera.position.setFromSpherical(s).add(controls.target)
+    controls.update()
+  }
+  const reset=()=>{stopFlight();controls.reset()}
+  const actions:Record<string,()=>void>={
+    ArrowLeft:()=>move(-.16,0), ArrowRight:()=>move(.16,0),
+    ArrowUp:()=>move(0,-.16), ArrowDown:()=>move(0,.16),
+    '+':()=>move(0,0,.8), '-':()=>move(0,0,1.25), Home:reset, Enter:centre
+  }
+  canvas.onkeydown=e=>{
+    const action=Object.hasOwn(actions,e.key) && actions[e.key]
+    if (action && !e.ctrlKey && !e.metaKey && !e.altKey) {e.preventDefault();action()}
+  }
+  document.getElementById('closer')!.onclick=actions['+']!
+  document.getElementById('farther')!.onclick=actions['-']!
+  document.getElementById('reset')!.onclick=reset
+
+  function nearest(e:PointerEvent) {
+    for (const label of labels) {
+      if (label.hidden) continue
+      const b=label.getBoundingClientRect()
+      if (b.left<=e.clientX && b.right>=e.clientX && b.top<=e.clientY && b.bottom>=e.clientY) return label.dataset.id!
+    }
+    let best='', distance=e.pointerType==='touch'?22:15
+    for (const d of dots) {
+      const delta=Math.hypot(d.x-e.offsetX,d.y-e.offsetY)
+      if (d.visible && delta<distance) {best=d.id; distance=delta}
+    }
+    return best
+  }
+  let press:PointerEvent | undefined
+  const highlight=(id:string)=>{
+    if (hover===id) return
+    hover=id
+    canvas.style.cursor=id?'pointer':'grab'
+    draw()
+  }
+  canvas.onpointerdown=e=>{press=e.isPrimary && e.button===0?e:undefined}
+  canvas.onpointermove=e=>{
+    if (press && Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)>6) press=undefined
+    if (e.buttons) highlight('')
+    else if (e.pointerType!=='touch') highlight(nearest(e))
+  }
+  canvas.onpointerleave=()=>highlight('')
+  canvas.onpointercancel=()=>{press=undefined}
+  canvas.onpointerup=e=>{
+    if (press && press.pointerId===e.pointerId && Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)<=6) {
+      const id=nearest(e)
+      if (id) {highlight('');open(id)}
+    }
+    press=undefined
+  }
+
+  canvas.addEventListener('webglcontextlost',()=>{
+    stopped=true
+    stopFlight()
+    observer.disconnect()
+    controls.dispose()
+    renderer.dispose()
+    unavailable()
+  },{once:true})
+  resize()
+  return {
+    update(graph:Graph, locate:typeof position) {
+      edges=graph.edges
+      if (dots.length===graph.stars.size && dots.every(d=>graph.stars.get(d.id)?.label===d.name)) return
+      stopFlight()
+      hover=''
+      positions.clear()
+      dots=Array.from(graph.stars.values(),star=>{
+        const p=new Vector3(...locate(star.id))
+        positions.set(star.id,p)
+        return {id:star.id,name:star.label,p,x:0,y:0,visible:false}
+      })
+      stars.geometry.dispose()
+      stars.geometry=new BufferGeometry().setFromPoints(dots.map(d=>d.p))
+      reset()
+    },
+    select(id:string, focus:boolean) {
+      selected=id
+      const lines=edges.filter(e=>e.from===id || e.to===id)
+      links.geometry.dispose()
+      links.geometry=new BufferGeometry().setFromPoints(lines.flatMap(e=>[positions.get(e.from)!,positions.get(e.to)!]))
+      draw()
+      if (focus || (width && height && !dots.find(d=>d.id===id)?.visible)) centre()
+    }
+  }
+}

@@ -6,9 +6,13 @@
 
 [Read Scripture](https://mbaldwinsmith.github.io/empyreum/) · [Development guide](DEVELOPING.md) · [Task board](TASKS.md) · [Research archive](dev/README.md)
 
-Choose **Douay–Rheims**, **Brenton Septuagint** or **WEB British** to start reading. Choose a book, chapter and verse or use **Find** for a reference, range or phrase within the current edition. Try **John 3:16–18** or choose **Browse named passages** and open the **Benedicite**. Select the gold passage heading to return to the controls. **Save** bookmarks a chapter, verse or range in your browser. **Copy link** opens a published passage directly.
+Empyreum opens on a 3D constellation of the books of the Douay–Rheims Bible. Drag to rotate, scroll or pinch to zoom, then select a bright star or its label to read. You can also choose from the list and press **Read**. With the sky focused, use the arrow keys to rotate, **+** and **−** to zoom, **Enter** to centre the selection and **Home** to reset. The list works without graphics.
 
-Use **Download for offline reading** to save a complete, self-contained edition. Each English download includes its text. Online, **References** opens selected parallel readings and explicit publisher references. **Cosmos** lets you explore the current chapter, its references and the wider book inventory on a two-dimensional map. **Open a bundle** still works for [private study files](DEVELOPING.md#private-study-copies).
+On phones the reader fills the screen. On tablets and desktops it opens on the right, leaving the sky interactive. **Close reader** returns to the constellation. **Library** offers **Douay–Rheims**, **Brenton Septuagint**, **WEB British**, offline downloads and local files.
+
+Select the gold passage heading to reach the controls. Choose a book, chapter and verse or use **Find** for a reference, range or phrase within the current edition. Try **John 3:16–18** or choose **Browse named passages** and open the **Benedicite**. **Save** bookmarks a chapter, verse or range in your browser. **Copy link** opens a published passage directly.
+
+Use **Download for offline reading** to save a complete, self-contained edition. Each English download includes its text. Online, **References** opens selected parallel readings and explicit publisher references. **Cosmos** lets you explore the current chapter, its references and the wider book inventory in 3D. Use the scale beside the star list to move between books, chapters and verses. **Open a bundle** still works for [private study files](DEVELOPING.md#private-study-copies).
 
 [Open Word study](https://mbaldwinsmith.github.io/empyreum/?words) to explore Hebrew, Greek and Latin online. Choose a source, open a book or search a word. Try בראשית with relaxed spelling, λόγος as a form and lemma, or Verbum in Latin. Open [the first λόγος in John 1:1](https://mbaldwinsmith.github.io/empyreum/?words#w1/f80566bff8519e240455fe52d09e304525b44801aaf6a7798881c1dd03cbb10d/John/1/b15597e257f53f7bf09d212a) and choose **Compare with** to read Verbum in the Clementine Vulgate. See the [release notes and credits](sources/alpha/README.md).
 

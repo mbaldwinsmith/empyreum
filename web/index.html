@@ -13,7 +13,41 @@
     <!-- scripture-alpha -->
     <div id="loading" hidden><span role="status"></span><button id="cancel">Cancel</button></div>
     <main>
+    <div id="atlas" hidden role="region" aria-label="Scripture constellation">
+      <div class="skyHead">
+        <h1><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor">
+          <circle cx="24" cy="24" r="17" opacity=".65"/>
+          <circle cx="24" cy="24" r="21" stroke-dasharray="1 4.5"/>
+          <path d="M11 11L37 37M11 37L37 11"/>
+          <path fill="currentColor" d="M24 0Q25 22 43 24Q25 26 24 48Q23 26 5 24Q23 22 24 0Z"/>
+        </svg>Empyreum</h1>
+        <div class="skyNav">
+          <a class="wordLink" hidden href="?words">Word study</a>
+          <button id="library" aria-controls="welcome" aria-expanded="false">Library</button>
+        </div>
+      </div>
+      <div id="firmament">
+        <canvas id="space" tabindex="0" aria-label="3D Scripture constellation. Rotate with arrow keys, zoom with plus and minus, centre with Enter and reset with Home. All stars are available in the list below."></canvas>
+        <div id="labels" aria-hidden="true"></div>
+        <div id="camera" hidden>
+          <button id="closer" title="Zoom in" aria-label="Zoom in">+</button>
+          <button id="farther" title="Zoom out" aria-label="Zoom out">−</button>
+          <button id="reset" title="Reset view" aria-label="Reset view">⟲</button>
+        </div>
+        <p id="skyState" role="status">Opening the constellation…</p>
+      </div>
+      <div id="dock">
+        <div class="caption"><span id="skyEdition"></span><button id="key">Sky key</button></div>
+        <div class="picker">
+          <select id="level" aria-label="Constellation scale"></select>
+          <select id="stars" aria-label="Choose a star"></select>
+          <button id="readStar">Read <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="related" hidden></div>
+      </div>
+    </div>
     <div id="welcome">
+      <button hidden id="closeLibrary">Close library ×</button>
       <svg viewBox="0 0 200 154" width="200" aria-hidden="true" fill="none" stroke="currentColor">
         <defs>
           <path id="star" d="M0 -24 Q1 -2 14 0 Q1 2 0 24 Q-1 2 -14 0 Q-1 -2 0 -24Z" fill="currentColor"/>
@@ -78,11 +112,11 @@
       <aside id="wordInfo" hidden></aside>
       <div id="nativeText"></div>
     </div>
-    <div id="workspace" hidden>
+    <div id="workspace" hidden role="region" aria-label="Scripture reader">
       <div class="mast">
         <header>
           <button id="home" title="Return to the library"><span aria-hidden="true">✦</span> Empyreum</button>
-          <button id="position" title="Go to chapter controls"></button>
+          <button id="position" title="Find passages and change chapter"></button>
         </header>
         <div class="tools" role="group" aria-label="Reading tools">
           <button id="save" aria-pressed="false">Save</button>
@@ -107,7 +141,7 @@
           <input id="query" type="search" aria-label="Reference, range, title or phrase in this edition" placeholder="Reference, range, title or phrase" maxlength="150">
           <button type="submit">Find</button>
         </form>
-        <div class="explore"><button type="button" id="cosmos">✦ Cosmos</button><a class="wordLink" hidden href="?words">Word study ↗</a></div>
+        <div class="explore"><button type="button" id="cosmos">✦ Cosmos</button><a class="wordLink" hidden href="?words">Word study</a></div>
         <details id="named" hidden>
           <summary>Browse named passages</summary>
           <div id="names"></div>

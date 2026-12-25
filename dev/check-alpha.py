@@ -26,6 +26,7 @@ def read(browser, width):
     expect(at("#editions button")).to_have_count(3)
     assert not any("/scripture/" in url for url in requests)
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    at("#library").click()
     at("#editions button").first.click()
     expect(at("#heading")).to_have_text("Genesis 1")
     expect(at("#passages")).to_contain_text("In the beginning God created")
@@ -68,6 +69,7 @@ def read(browser, width):
     assert not any("whosoever" in u.lower() for u in requests)
     at("#home").click()
     page.reload()
+    at("#library").click()
     at("#continue").click()
     expect(at("#position")).to_have_text("John 3:16")
     assert not errors, errors
@@ -79,6 +81,7 @@ def ranges(browser):
     page = browser.new_page(viewport={"width": 375, "height": 810})
     at = page.locator
     page.goto(URL)
+    at("#library").click()
     at("#editions button").first.click()
     at("#named summary").click()
     at("#names button").filter(has_text="Magnificat").click()
@@ -118,6 +121,7 @@ def recovery(browser):
     page.set_default_timeout(6000)
     at = page.locator
     page.goto(URL)
+    at("#library").click()
     at("#editions button").first.click()
     expect(at("#heading")).to_have_text("Genesis 1")
     page.route(
@@ -147,6 +151,7 @@ def recovery(browser):
 def downloads(browser):
     page = browser.new_page()
     page.goto(URL)
+    page.locator("#library").click()
     page.locator("#downloads summary").click()
     with TemporaryDirectory() as tmp:
         for link in page.locator("#downloads a").all():

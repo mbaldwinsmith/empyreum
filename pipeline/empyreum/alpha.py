@@ -131,6 +131,7 @@ def publish(store, dist):
                 **edition.model_dump(exclude={"books"}),
                 "terms": registry[key].terms,
                 "count": len(index),
+                "contents": [row[:2] for row in index],
                 "index": idx,
                 "search": full,
                 "bytes": len(page),

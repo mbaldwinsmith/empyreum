@@ -64,7 +64,7 @@ def check_reading(browser, store, width, offline):
     at("#panelBody button").filter(has_text="Larger text").click()
     at("#panelBody button").filter(has_text="2 Maccabees").click()
     expect(at("#position")).to_have_text("2 Maccabees 7:6")
-    assert len(requests) == (1 if offline else 3), requests
+    assert len(requests) == (1 if offline else 4), requests
     if not offline:
         page.context.grant_permissions(["clipboard-read", "clipboard-write"])
         at("#copy").click()
@@ -151,6 +151,7 @@ def check_storage(browser):
     expect(page.locator("#save")).to_have_attribute("aria-pressed", "true")
     page.locator("#passages button").first.click()
     page.goto(URL)
+    page.locator("#library").click()
     page.locator("#sample").click()
     expect(page.locator("#position")).to_have_text("First Light 1:1")
     page.close()

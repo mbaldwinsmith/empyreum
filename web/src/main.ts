@@ -1,5 +1,5 @@
 import './style.css'
-import { cosmos } from './cosmos'
+import { atlas, key } from './atlas'
 import { openWords } from './words'
 import { fragment, groups, parseRoute, reference, resolve } from './places'
 import { renderReferences } from './references'
@@ -17,6 +17,37 @@ const query = el<HTMLInputElement>('query')
 const status = el('status')
 const passages = el('passages')
 let reader: Reader
+let syncSky: ReturnType<typeof atlas> | undefined
+const libraryVisible = (show:boolean) => {
+  el('welcome').hidden = !show
+  button('library').setAttribute('aria-expanded',String(show))
+}
+function skyHome(verses=false) {
+  address('')
+  el('workspace').hidden=true
+  libraryVisible(false)
+  if (reader && verses) syncSky?.(reader,true)
+  select('stars').focus({preventScroll:true})
+}
+button('closeLibrary').onclick=()=>skyHome()
+button('library').onclick=()=>{
+  if (el('welcome').hidden) {
+    address('')
+    welcome(true)
+    button('closeLibrary').focus()
+  } else skyHome()
+}
+button('key').onclick=()=>{
+  showPanel('key','Sky key')
+  key(panel)
+}
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && syncSky && !dialog.open && !pending &&
+      (!el('workspace').hidden || !el('welcome').hidden) &&
+      !(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)) {
+    skyHome()
+  }
+})
 let hits: Hit[] = []
 const scripture = new Scripture(JSON.parse(document.getElementById('scripture')?.textContent || '[]'))
 let offlineReader: Reader | undefined
@@ -39,7 +70,7 @@ function resetChoices() {
 button('cancel').onclick = () => {
   idle()
   resetChoices()
-  if (!el('welcome').hidden) welcome()
+  if (!el('welcome').hidden) welcome(true)
 }
 
 async function loading<T>(message: string, prepare: (signal: AbortSignal) => Promise<T>,
@@ -59,7 +90,7 @@ async function loading<T>(message: string, prepare: (signal: AbortSignal) => Pro
     idle()
     resetChoices()
     const error = 'Unable to load or verify this reading. Check your connection and try again.'
-    if (el('workspace').hidden) status.textContent = error
+    if (el('workspace').hidden) { welcome(true); status.textContent = error }
     else feedback(error)
     return
   }
@@ -81,6 +112,7 @@ function focus(target: HTMLElement, block: ScrollLogicalPosition = 'start') {
 
 function controls() {
   select('edition').focus({ preventScroll: true })
+  el('workspace').scrollTop = 0
   window.scrollTo(0, 0)
 }
 
@@ -90,6 +122,7 @@ function source() {
 }
 
 function mark() {
+  syncSky?.(reader)
   tools()
   const { place } = reader
   select('verse').selectedIndex = (place.verse ?? -1) + 1
@@ -198,9 +231,9 @@ function jump(place: Place, control?: string) {
 }
 
 function resume() {
-  el('welcome').hidden = true
+  libraryVisible(false)
   el('workspace').hidden = false
-  if (reader.place.verse === null) controls()
+  if (reader.place.verse === null && !syncSky) controls()
   else locate()
 }
 
@@ -257,10 +290,7 @@ function follow(place: Place) {
   jump(place)
 }
 
-button('cosmos').onclick = () => {
-  showPanel('cosmos', 'Scripture cosmos')
-  cosmos(panel,reader,follow)
-}
+button('cosmos').onclick = () => skyHome(true)
 
 button('refs').onclick = () => {
   showPanel('refs', 'References')
@@ -400,9 +430,9 @@ function remember(replace = false) {
   void shelf.remember(key)
 }
 
-function welcome() {
+function welcome(show=false) {
   el('workspace').hidden = true
-  el('welcome').hidden = false
+  libraryVisible(show || !syncSky || !!location.hash)
   button('resume').hidden = !reader
   button('continue').hidden = !!reader || !!location.hash || scripture.match(shelf.last) < 0
   button('ignore').hidden = !location.hash
@@ -428,6 +458,7 @@ function open(raw: string, explicitSample = false, attachedCopy = false) {
   const place = resolve(next.editions, pending || shelf.last)
   reader = next
   if (pending && !place) {
+    syncSky?.(reader)
     welcome()
     status.textContent = 'This link does not match the selected file. Choose another file or start without the link.'
     button('resume').hidden = true
@@ -436,13 +467,13 @@ function open(raw: string, explicitSample = false, attachedCopy = false) {
   enter(place, !!pending)
 }
 
-function openEdition(index: number, hash = '', fromHistory = false) {
+function openEdition(index: number, hash = '', fromHistory = false, target?: Place) {
   const active = online() ? reader : null
   void loading('Opening ' + scripture.listings[index]!.title + '…', async signal => {
     await scripture.index(index, signal)
     const selected = hash ? resolve(scripture.editions, hash) : null
     if (hash && !selected) return null
-    const place = selected ?? active?.placeFor(index) ?? { edition: index, book: 0, chapter: 0, verse: null }
+    const place = target ?? selected ?? active?.placeFor(index) ?? { edition: index, book: 0, chapter: 0, verse: null }
     await scripture.read(place, signal)
     return place
   }, place => {
@@ -502,6 +533,7 @@ button('ignore').onclick = () => {
 button('sample').onclick = () => open(JSON.stringify(sample), true)
 button('resume').onclick = () => enter(null, false)
 button('home').onclick = () => {
+  if (syncSky) return skyHome()
   reader.clearFilter()
   address('')
   welcome()
@@ -605,7 +637,23 @@ async function start() {
     try { open(attached.textContent, false, !!document.querySelector('meta[name="scripture-copy"]')) }
     catch { status.textContent = 'The attached readings could not be opened.' }
     attached.remove()
-  } else restore()
+  } else {
+    const preview = new Reader(openLibrary(JSON.stringify(sample)))
+    syncSky = atlas(scripture.listings[0],preview,place=>{
+      if (!reader && scripture.listings.length) return openEdition(place.edition,'',false,place)
+      if (!reader) reader=preview
+      if (el('workspace').hidden) {
+        if (online()) return openEdition(place.edition,'',false,place)
+        return enter(place,false)
+      }
+      jump(place)
+    })
+    button('home').title='Close reader and return to the constellation'
+    button('home').textContent='× Close reader'
+    button('closeLibrary').hidden=false
+    restore()
+  }
+  button('cosmos').hidden=!syncSky
   file.disabled = button('sample').disabled = false
 }
 

@@ -1,4 +1,4 @@
-"""Test the actual language packages, connections and SVG map on Pages preview."""
+"""Test the actual language packages, connections and constellation on Pages preview."""
 
 import argparse
 import time
@@ -17,7 +17,7 @@ def check(browser, width):
     p.on("pageerror", lambda e: errors.append(str(e)))
     at = p.locator
     p.goto(URL)
-    at("#online .wordLink").click()
+    at("#atlas .wordLink").click()
     expect(at("#nativeTitle")).to_have_text("Gen 1")
     expect(at("#nativeText p").first).to_have_attribute("dir", "rtl")
 
@@ -71,7 +71,7 @@ def check(browser, width):
     at("#lookup button").click()
     expect(at("#wordStatus")).to_contain_text("unavailable")
     p.goto(URL)
-    at("#editions button").first.click()
+    at("#readStar").click()
     at("#query").fill("Daniel 3:58")
     at("#query").press("Enter")
     at("#hits button").first.click()
@@ -89,15 +89,18 @@ def check(browser, width):
     assert at("#panelBody details").count()
     at("#dismiss").click()
     at("#cosmos").click()
-    at("#panelBody").evaluate("e=>e.style.filter='grayscale(1)'")
-    expect(at(".sky div")).to_contain_text("32:36")
-    expect(at(".sky line").first).to_be_attached()
-    at("#panelBody summary").click()
-    expect(at("#panelBody details")).to_contain_text("Scripture")
-    at("#panelBody select").first.select_option(index=0)
-    expect(at(".sky circle")).to_have_count(81)
-    at("#panelBody select").last.select_option(label="Ruth")
-    at("#panelBody button").filter(has_text="Open reading").click()
+    at("#atlas").evaluate("e=>e.style.filter='grayscale(1)'")
+    expect(at("#stars option:checked")).to_contain_text("32:36")
+    at("#related button").filter(has_text="Hebrews 10:30").click()
+    expect(at("#position")).to_have_text("Hebrews 10:30")
+    at("#home").click()
+    at("#key").click()
+    expect(at("#panelBody")).to_contain_text("Scripture")
+    at("#dismiss").click()
+    at("#level").select_option(index=0)
+    expect(at("#stars option")).to_have_count(81)
+    at("#stars").select_option(label="Ruth")
+    at("#readStar").click()
     expect(at("#heading")).to_have_text("Ruth 1")
     assert not errors, errors
     print(width, "passed, first and warm searches (ms)", cold, warm, link)
