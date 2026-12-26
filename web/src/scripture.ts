@@ -39,7 +39,6 @@ function fill(chapter: Chapter, words: string[]) {
 export class Scripture {
   readonly editions: Edition[]
   private files = new WeakMap<Chapter, { name: string, hash: string }>()
-  private complete = new Set<number>()
 
   constructor(readonly listings: Listing[]) {
     this.editions = listings.map(item => ({ ...item, books: [] }))
@@ -75,15 +74,5 @@ export class Scripture {
     const { name, hash } = this.files.get(c)!
     const url = directory(this.listings[p.edition]!) + name
     fill(c, await checked<string[]>(url, hash, signal))
-  }
-
-  async phrases(i: number, signal: AbortSignal) {
-    if (this.complete.has(i)) return
-    const item = this.listings[i]!
-    const rows = await checked<string[][]>(directory(item) + 'search.json', item.search, signal)
-    const chapters = this.editions[i]!.books.flatMap(b => b.chapters)
-    if (chapters.length !== rows.length) throw new Error('Incomplete search')
-    chapters.forEach((c, n) => fill(c, rows[n]!))
-    this.complete.add(i)
   }
 }

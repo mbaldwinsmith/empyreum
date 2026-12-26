@@ -37,7 +37,7 @@
         <p id="skyState" role="status">Opening the constellation…</p>
       </div>
       <div id="dock">
-        <div class="caption"><span id="skyEdition"></span><button id="key">Sky key</button></div>
+        <div class="caption"><span id="skyEdition"></span><button hidden id="skyFind">Find</button><button id="key">Sky key</button></div>
         <div class="picker">
           <select id="level" aria-label="Constellation scale"></select>
           <select id="stars" aria-label="Choose a star"></select>
@@ -119,6 +119,7 @@
           <button id="position" title="Find passages and change chapter"></button>
         </header>
         <div class="tools" role="group" aria-label="Reading tools">
+          <button id="lectio" title="Lectio Divina">Lectio</button>
           <button id="save" aria-pressed="false">Save</button>
           <button id="saved">Bookmarks</button>
           <button id="copy">Copy link</button>
@@ -141,6 +142,10 @@
           <input id="query" type="search" aria-label="Reference, range, title or phrase in this edition" placeholder="Reference, range, title or phrase" maxlength="150">
           <button type="submit">Find</button>
         </form>
+        <div id="phraseOptions" hidden>
+          <select id="area" aria-label="Search scope"><option>This edition</option><option>All English editions</option></select>
+          <select id="match" aria-label="Phrase matching"><option>Ignore punctuation</option><option>Exact punctuation</option></select>
+        </div>
         <div class="explore"><button type="button" id="cosmos">✦ Cosmos</button><a class="wordLink" hidden href="?words">Word study</a></div>
         <details id="named" hidden>
           <summary>Browse named passages</summary>
@@ -168,6 +173,25 @@
         </nav>
       </article>
     </div>
+    <dialog id="quiet" aria-labelledby="quietTitle">
+      <div class="quietBar">
+        <button id="quietExit" autofocus>← Return</button>
+        <button id="quietSize" aria-label="Toggle larger text">Aa</button>
+        <button id="quietPrint">Print</button>
+      </div>
+      <article>
+        <div id="quietEdition"></div>
+        <h2 id="quietTitle"></h2>
+        <div id="quietText"></div>
+        <p id="quietCredit"></p>
+        <details id="quietNotes">
+          <summary>References and trail</summary>
+          <button id="trailToggle"></button><button id="clearTrail">Clear trail</button>
+          <h3 id="trailTitle">Reading trail</h3><div id="trail"></div>
+          <div id="quietRefs"></div>
+        </details>
+      </article>
+    </dialog>
     <dialog id="panel" aria-labelledby="panelTitle">
       <div class="row"><h2 id="panelTitle"></h2><button id="dismiss" autofocus>Close</button></div>
       <div id="panelBody"></div>

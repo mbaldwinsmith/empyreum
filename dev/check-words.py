@@ -92,6 +92,8 @@ def check(browser, width):
     at("#atlas").evaluate("e=>e.style.filter='grayscale(1)'")
     expect(at("#stars option:checked")).to_contain_text("32:36")
     at("#related button").filter(has_text="Hebrews 10:30").click()
+    expect(at("#panelBody details[open]")).to_contain_text("publisher")
+    at("#panelBody details[open] button").filter(has_text="Hebrews 10:30").click()
     expect(at("#position")).to_have_text("Hebrews 10:30")
     at("#home").click()
     at("#key").click()

@@ -1,0 +1,36 @@
+{
+  "open.zip": {
+    "snapshot": "2026-12-21",
+    "system": "OpenBible OSIS-style source addresses, 66-book inventory. No edition mapping assumed.",
+    "credit": "Cross references from OpenBible.info, https://www.openbible.info/labs/cross-references/ (CC BY).",
+    "terms": "https://www.openbible.info/labs/cross-references/",
+    "changes": "Split range endpoints, retain direction and votes. No Bible wording or vote-based validation.",
+    "expected": {
+      "rows": 344799,
+      "ranges": 88150,
+      "accepted": 344799,
+      "malformed": 0,
+      "unresolved": 0
+    },
+    "url": "https://a.openbible.info/data/cross-references.zip",
+    "sha256": "eb555c29fd4e27c1c6bde5c8271a20147e834ba9dcdba93101ae8b36aca49192",
+    "status": "private-candidates"
+  },
+  "TIPNR.txt": {
+    "snapshot": "5de0a47f35f0fc13dfe1430d104e5db8a4285f9c",
+    "system": "STEP Standard English versification with occurrence suffixes and explicit LXX prefixes.",
+    "credit": "Data created by www.STEPBible.org based on work at Tyndale House Cambridge (CC BY 4.0)",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Extract identity and form rows, preserve types and separate occurrence references. No articles, summaries, generated biographies or Bible text.",
+    "expected": {
+      "entities": 4248,
+      "forms": 5590,
+      "excluded": 11,
+      "occurrences": 35279,
+      "unresolved": 4
+    },
+    "url": "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt",
+    "sha256": "d595b9163d32a400bb0ef96b27a6de58335a63da840b82531fe9f5e1d16a318c",
+    "status": "private-candidates"
+  }
+}

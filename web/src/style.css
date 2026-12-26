@@ -320,3 +320,49 @@ body main:has(#atlas:not([hidden])) {
   #workspace .tools { display:flex; }
   #workspace { scroll-padding-top:7rem; }
 }
+
+#labels .neighbour { color:#bde3ff; background:#081329d9; padding:.1rem .25rem; border-radius:.2rem; }
+#skyEdition { margin-right:auto; }
+#skyFind { border:0; font-size:.92rem; padding:.4rem .6rem; }
+#phraseOptions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.5rem; margin-top:.5rem; }
+#phraseOptions select { padding:.35rem; font-size:.84rem; }
+#panelBody form input { min-width:0; }
+#panelBody select { margin-top:.6rem; }
+.skyResults button { display:block; width:100%; text-align:left; font:1.13rem/1.5 Georgia,serif; color:inherit; }
+.skyResults strong { display:block; font:600 .95rem/1.6 system-ui; color:var(--gold); }
+@container (max-width:25rem) {
+  .tools:has(#refs:not([hidden])) { display:flex; justify-content:space-between; }
+  .tools button { padding-inline:.12rem; font-size:.76rem; }
+  #skyFind { padding-inline:.2rem; }
+  #phraseOptions { grid-template-columns:1fr; }
+}
+#quiet {
+  width:100%; height:100%; max-width:none; max-height:none; border:0; border-radius:0;
+  padding:0 max(5%,(100% - 38rem)/2) 5rem; color:#f6f1e7; background:#101726;
+}
+#quiet::backdrop { background:#101726; }
+.quietBar { display:flex; position:sticky; top:0; padding:.5rem 0; gap:.5rem; background:#101726; }
+.quietBar button { border:none; font-size:.96rem; }
+#quietExit { margin-right:auto; }
+#quietEdition { color:#e1c488; font-size:.85rem; margin:6vh auto .6rem; text-align:center; }
+#quietTitle { font-size:2.15rem; text-align:center; }
+#quietText { font:1.38rem/1.88 Georgia,serif; margin-block:2.2rem 3.2rem; }
+#quietText p { margin:.42em 0; }
+#quietText .note { font-style:italic; }
+#quiet.larger #quietText { font-size:1.75rem; }
+#quietCredit, #trail { font-size:.87rem; color:#b8c5dc; }
+#quiet summary { cursor:pointer; padding:.85rem 0; }
+#quietNotes { margin-top:1rem; border-top:1px solid var(--line); }
+@media print {
+  html:has(#quiet[open]),body:has(#quiet[open]),body main:has(#quiet[open]),#quiet[open] {
+    position:static; overflow:visible; display:block; width:auto; height:auto; max-height:none;
+    padding:0; margin:0; color:black; background:white; container-type:normal; color-scheme:light;
+  }
+  main:has(#quiet[open]) > :not(#quiet), #quiet button, .quietBar, #quietNotes>summary { display:none!important; }
+  #quiet::backdrop { display:none; }
+  #quiet * { color:black; border:none; }
+  #quiet #quietText { font-size:13pt; line-height:1.55; }
+  #quiet .citation::after { content:' ' attr(href); }
+}
+
+#lineHint { position:absolute; color:#f2dcad; background:#0b1224; padding:.2rem .45rem; max-width:11rem; font-size:.9rem; border-radius:.3rem; }

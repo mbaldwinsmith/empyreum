@@ -48,7 +48,7 @@ def check_reading(browser, store, width, offline):
         == "https://ebible.org/eng-webbe/"
     )
     assert page.evaluate("document.body.scrollWidth <= window.innerWidth")
-    assert at("dialog").evaluate("el => el.scrollWidth <= el.clientWidth")
+    assert at("#panel[open]").evaluate("el => el.scrollWidth <= el.clientWidth")
     at("#panelBody details[open] button").click()
     expect(at("#position")).to_have_text("Deuteronomy 32:36")
     at("#refs").click()

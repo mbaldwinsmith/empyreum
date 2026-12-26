@@ -5,7 +5,7 @@ import {
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { software } from './software'
-import type { position, sky } from './cosmos'
+import { pickLines, type position, type sky, type Edge } from './cosmos'
 
 type Graph = ReturnType<typeof sky>
 type Dot = {id:string, name:string, p:Vector3, x:number, y:number, visible:boolean}
@@ -65,7 +65,7 @@ function galaxy() {
   return batch(data,true)
 }
 
-export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unavailable:()=>void) {
+export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, inspect:(edges:Edge[])=>void, unavailable:()=>void) {
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
   const renderer=context ? new WebGLRenderer({canvas,context,alpha:true,antialias:true}) : null
   const raster=renderer ? null : software(canvas)
@@ -88,6 +88,11 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
   })
   let dots:Dot[]=[], selected='', hover='', width=0,height=0, stopped=false
   let edges:Graph['edges']=[]
+  let visible:Edge[]=[]
+  const neighbours=new Map<string,number>()
+  const projectedDots=new Map<string,Dot>()
+  let inventory=''
+  const cameras=new Map<string,{target:Vector3,eye:Vector3}>()
   const positions=new Map<string,Vector3>()
   let frame=0
   const draw=()=>{
@@ -104,7 +109,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
     const used:{x:number,y:number,r:number}[]=[]
     const controlsBox=document.getElementById('camera')!.getBoundingClientRect()
     const viewport=canvas.getBoundingClientRect()
-    const priority=(d:Dot)=>d.id===hover?2:d.id===selected?1:0
+    const priority=(d:Dot)=>d.id===hover?3:d.id===selected?2:neighbours.has(d.id)?1:0
     const ordered=dots.filter(d=>d.visible).sort((a,b)=>priority(b)-priority(a))
     for (const d of ordered) {
       const r=Math.min(95,8+d.name.length*4.3)
@@ -117,8 +122,9 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
           used.some(b=>Math.abs(x-b.x)<r+b.r && Math.abs(y-b.y)<23)) continue
       const label=labels[used.length]!
       label.hidden=false
-      label.textContent=d.name
-      label.className=priority(d)?'highlight':''
+      const n=neighbours.get(d.id)
+      label.textContent=(n?n+' · ':'')+d.name
+      label.className=priority(d)>1?'highlight':n?'neighbour':''
       label.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'
       label.style.setProperty('--dx',d.x-x+'px')
       label.style.setProperty('--dy',d.y-y+'px')
@@ -206,6 +212,13 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
     }
     return best
   }
+  function linesAt(e:PointerEvent) {
+    return pickLines(visible,projectedDots,e.offsetX,e.offsetY,e.pointerType==='touch'?12:6)
+  }
+  const hint=document.createElement('div')
+  hint.id='lineHint'
+  hint.hidden=true
+  layer.append(hint)
   let press:PointerEvent | undefined
   const highlight=(id:string)=>{
     if (hover===id) return
@@ -215,16 +228,33 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
   }
   canvas.onpointerdown=e=>{press=e.isPrimary && e.button===0?e:undefined}
   canvas.onpointermove=e=>{
+    hint.hidden=true
     if (press && Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)>6) press=undefined
     if (e.buttons) highlight('')
-    else if (e.pointerType!=='touch') highlight(nearest(e))
+    else if (e.pointerType!=='touch') {
+      const id=nearest(e)
+      highlight(id)
+      const lines=id?[]:linesAt(e)
+      canvas.style.cursor=id || lines.length?'pointer':'grab'
+      if (lines.length) {
+        hint.textContent=lines.map(edge=>(visible.indexOf(edge)+1)+' · '+
+          (edge.from===selected?'Refers to':'Referenced by')).join(' / ')
+        hint.style.left=Math.max(0,Math.min(width-175,e.offsetX+8))+'px'
+        hint.style.top=Math.max(0,e.offsetY-40)+'px'
+        hint.hidden=false
+      }
+    }
   }
-  canvas.onpointerleave=()=>highlight('')
+  canvas.onpointerleave=()=>{hint.hidden=true;highlight('')}
   canvas.onpointercancel=()=>{press=undefined}
   canvas.onpointerup=e=>{
     if (press && press.pointerId===e.pointerId && Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)<=6) {
       const id=nearest(e)
       if (id) {highlight('');open(id)}
+      else {
+        const chosen=linesAt(e)
+        if (chosen.length) inspect(chosen)
+      }
     }
     press=undefined
   }
@@ -244,6 +274,12 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
       if (dots.length===graph.stars.size && dots.every(d=>graph.stars.get(d.id)?.label===d.name)) return
       stopFlight()
       hover=''
+      if (inventory) {
+        cameras.set(inventory,{target:controls.target.clone(),eye:camera.position.clone()})
+        if (cameras.size>24) cameras.delete(cameras.keys().next().value!)
+      }
+      inventory=JSON.stringify([...graph.stars.keys()])
+      projectedDots.clear()
       positions.clear()
       dots=Array.from(graph.stars.values(),star=>{
         const p=new Vector3(...locate(star.id))
@@ -252,13 +288,23 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, unav
       })
       stars.geometry.dispose()
       stars.geometry=new BufferGeometry().setFromPoints(dots.map(d=>d.p))
-      reset()
+      for (const dot of dots) projectedDots.set(dot.id,dot)
+      const saved=cameras.get(inventory)
+      if (!saved) reset()
+      else {
+        camera.position.copy(saved.eye)
+        controls.target.copy(saved.target)
+        controls.update()
+      }
     },
     select(id:string, focus:boolean) {
+      hint.hidden=true
       selected=id
-      const lines=edges.filter(e=>e.from===id || e.to===id)
+      visible=edges.filter(e=>e.from===id || e.to===id)
+      neighbours.clear()
+      visible.forEach((e,i)=>neighbours.set(e.from===id?e.to:e.from,i+1))
       links.geometry.dispose()
-      links.geometry=new BufferGeometry().setFromPoints(lines.flatMap(e=>[positions.get(e.from)!,positions.get(e.to)!]))
+      links.geometry=new BufferGeometry().setFromPoints(visible.flatMap(e=>[positions.get(e.from)!,positions.get(e.to)!]))
       draw()
       if (focus || (width && height && !dots.find(d=>d.id===id)?.visible)) centre()
     }

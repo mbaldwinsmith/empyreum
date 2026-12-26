@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "checked": "2026-12-26",
+  "scope": "Bibliography only. No text, search index or public connections. Confirm reuse rights for the actual digital edition before importing extracts.",
+  "records": [
+    {
+      "id": "chrysostom-john-02",
+      "author": "John Chrysostom",
+      "work": "Homilies on the Gospel of John",
+      "section": "Homily 2, opening lemma on John 1:1 and opening paragraphs",
+      "edition": "Nicene and Post-Nicene Fathers, First Series, vol. 14, ed. Philip Schaff, Buffalo, Christian Literature Publishing Co., 1889",
+      "translator": "Charles Marriott",
+      "intermediary": "New Advent digital revision and editing by Kevin Knight. Continuous homily in translation.",
+      "url": "https://www.newadvent.org/fathers/240102.htm",
+      "rights": "citation-only",
+      "discovery": {
+        "index": "BiblIndex",
+        "entry": "In Iohannem homiliae 1–88, IO.HOM",
+        "url": "https://www.biblindex.org/en/work-editions/work-edition-f3c2a057"
+      }
+    },
+    {
+      "id": "justin-first-apology-66",
+      "author": "Justin Martyr",
+      "work": "First Apology",
+      "section": "Chapter 66, Of the Eucharist. Read chapters 65–67 together.",
+      "edition": "Ante-Nicene Fathers, vol. 1, eds. Alexander Roberts, James Donaldson and A. Cleveland Coxe, Buffalo, Christian Literature Publishing Co., 1885",
+      "translator": "Marcus Dods and George Reith",
+      "intermediary": "New Advent digital revision and editing by Kevin Knight. Continuous apology in translation.",
+      "url": "https://www.newadvent.org/fathers/0126.htm",
+      "rights": "citation-only",
+      "discovery": {
+        "index": "BiblIndex",
+        "entry": "Apologiae, APOL, Sources Chrétiennes 507",
+        "url": "https://www.biblindex.org/index.php/en/work-editions/apologie-pour-les-chretiens"
+      }
+    }
+  ]
+}

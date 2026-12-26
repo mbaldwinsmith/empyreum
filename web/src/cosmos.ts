@@ -68,3 +68,16 @@ export function sky(r:Reader, level:number) {
   }
   return {stars,edges,selected}
 }
+
+type Projected = {x:number,y:number,visible:boolean}
+
+// Hit-test only visible links in screen pixels. Do not guess between coincident lines.
+export function pickLines(lines:Edge[], dots:Map<string,Projected>, x:number,y:number,tolerance:number) {
+  return lines.filter(({from,to})=>{
+    const a=dots.get(from), b=dots.get(to)
+    if (!a?.visible || !b?.visible) return false
+    const dx=b.x-a.x, dy=b.y-a.y
+    const t=((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy)
+    return t>0 && t<1 && Math.hypot(x-a.x-t*dx,y-a.y-t*dy)<=tolerance
+  })
+}

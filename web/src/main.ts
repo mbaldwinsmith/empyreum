@@ -1,4 +1,6 @@
 import './style.css'
+import { lectio } from './lectio'
+import { search } from './search'
 import { atlas, key } from './atlas'
 import { openWords } from './words'
 import { fragment, groups, parseRoute, reference, resolve } from './places'
@@ -42,7 +44,7 @@ button('key').onclick=()=>{
   key(panel)
 }
 document.addEventListener('keydown',event=>{
-  if (event.key==='Escape' && syncSky && !dialog.open && !pending &&
+  if (event.key==='Escape' && !quiet.open && syncSky && !dialog.open && !pending &&
       (!el('workspace').hidden || !el('welcome').hidden) &&
       !(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)) {
     skyHome()
@@ -158,6 +160,7 @@ function display() {
   el('credit').textContent = [edition.source.credit, edition.notice].filter(Boolean).join(' · ')
   source()
   button('refs').hidden = offlineCopy()
+  el('phraseOptions').hidden = !online()
   if (online()) {
     const item = scripture.listings[place.edition]!
     const link = document.createElement('a')
@@ -240,6 +243,7 @@ function resume() {
 const shelf = new Shelf()
 const dialog = el<HTMLDialogElement>('panel')
 const panel = el('panelBody')
+const quiet = el<HTMLDialogElement>('quiet')
 let opener: HTMLElement | null = null
 let notice: number | undefined
 
@@ -275,6 +279,7 @@ function showPanel(id: string, title: string) {
 }
 
 function closePanel(restore = true) {
+  cancelSkySearch()
   dialog.close()
   if (restore) opener?.focus({ preventScroll: true })
 }
@@ -294,8 +299,16 @@ button('cosmos').onclick = () => skyHome(true)
 
 button('refs').onclick = () => {
   showPanel('refs', 'References')
+  evidence(panel)
+}
+button('lectio').onclick=()=>lectio(reader,evidence)
+
+function evidence(panel:HTMLElement) {
   const related=parallels()
-  renderReferences(reader, panel, follow, online(), !!related.length)
+  renderReferences(reader, panel, p=>{
+    if (quiet.open) { quiet.close(); jump(p) }
+    else follow(p)
+  }, online(), !!related.length)
   for(const group of related) {
     const origin=group.find(row=>row[0]===reader.edition.source.id)!
     const heading=document.createElement('h3')
@@ -305,7 +318,8 @@ button('refs').onclick = () => {
       const i=scripture.listings.findIndex(item=>item.source.id===source)
       const item=scripture.listings[i]!
       if (source!==origin[0]) panel.append(option(item.title+' · '+label,()=>{
-        closePanel(false)
+        if (quiet.open) quiet.close()
+        else closePanel(false)
         openEdition(i,['#v1',source,item.source.snapshot,'v',id].join('/'))
       }))
       const citation=document.createElement('a')
@@ -489,6 +503,7 @@ function openEdition(index: number, hash = '', fromHistory = false, target?: Pla
 
 function library() {
   if (!scripture.listings.length) return
+  button('skyFind').hidden=false
   el('online').hidden = false
   el('reader').textContent = 'Choose a Bible'
   button('continue').onclick = () => openEdition(scripture.match(shelf.last), shelf.last)
@@ -507,6 +522,7 @@ function library() {
 }
 
 function restore() {
+  if (quiet.open) quiet.close()
   idle()
   if (dialog.open) closePanel(false)
   const index = scripture.match(location.hash)
@@ -586,19 +602,103 @@ el('find').onsubmit = event => {
   if (!query.value.trim()) return closeSearch()
   const input = query.value
   if (!online()) return results(reader.search(input))
-  const matches = reader.addresses(input)
-  void loading(matches.length ? 'Opening passages…' : 'Preparing this edition for local search…', async signal => {
-    if (!matches.length) await scripture.phrases(reader.place.edition, signal)
-    else if (matches.length <= 4) await Promise.all(matches.map(hit => scripture.read(hit.place, signal)))
-  }, () => results(reader.search(input)))
+  const all=select('area').selectedIndex===1
+  const ids=all?scripture.listings.map((_,i)=>i):[reader.place.edition]
+  void loading('Searching Scripture…', async signal => {
+    const response=await search(scripture,ids,input,select('match').selectedIndex===1,signal)
+    if (response.missing.length===ids.length) throw Error()
+    return response
+  }, ({hits,missing})=>results(hits,missing))
 }
 
-function results(found: Hit[]) {
+let skyJob:AbortController|undefined
+function cancelSkySearch() {
+  skyJob?.abort()
+  skyJob=undefined
+}
+
+button('skyFind').onclick=()=>{
+  showPanel('skyFind','Find a passage')
+  const form=document.createElement('form')
+  const input=document.createElement('input')
+  input.type='search'
+  input.maxLength=150
+  input.required=true
+  input.placeholder='Reference, title or phrase'
+  input.setAttribute('aria-label',input.placeholder)
+  const submit=document.createElement('button')
+  submit.textContent='Find'
+  form.append(input,submit)
+  const match=select('match').cloneNode(true) as HTMLSelectElement
+  match.removeAttribute('id')
+  const state=document.createElement('p')
+  state.setAttribute('role','status')
+  const rows=document.createElement('div')
+  rows.className='skyResults'
+  const ids=scripture.listings.map((_,i)=>i)
+  const area=document.createElement('select')
+  area.setAttribute('aria-label','Search editions')
+  area.append(new Option('All English editions'),...scripture.listings.map(e=>new Option(e.title)))
+  panel.append(form,area,match,state,rows)
+  if (document.querySelector('meta[name="word-release"]')) {
+    const native=document.createElement('a')
+    native.href='?words'
+    native.textContent='Hebrew, Greek and Latin · word and lemma search'
+    panel.append(native)
+  }
+  function clear() {
+    cancelSkySearch()
+    state.textContent=''
+    rows.replaceChildren()
+  }
+  input.oninput=area.onchange=match.onchange=clear
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    clear()
+    if (!input.value.trim()) return
+    skyJob=new AbortController()
+    const {signal}=skyJob
+    state.textContent='Searching Scripture…'
+    const scope=area.selectedIndex?[area.selectedIndex-1]:ids
+    try {
+      const {hits,missing}=await search(scripture,scope,input.value,match.selectedIndex===1,signal)
+      if (signal.aborted) return
+      state.textContent=summary(hits,missing)
+      let index=0
+      function next() {
+        for (const hit of hits.slice(index,index+25)) {
+          const row=option('',()=>{
+            closePanel(false)
+            openEdition(hit.place.edition,'',false,hit.place)
+          })
+          const label=document.createElement('strong')
+          label.textContent=hit.label
+          row.append(label,hit.excerpt)
+          rows.append(row)
+          index++
+        }
+        if (index<hits.length) {
+          const more=option('More results',()=>{more.remove();next()})
+          rows.append(more)
+        }
+      }
+      next()
+    } catch { if (!signal.aborted) state.textContent='Search unavailable. Please try again.' }
+  }
+  input.focus()
+}
+function summary(found:Hit[], missing:string[]) {
+  const count=found.length+' '+(found.length===1?'result':'results')
+  if (missing.length) return 'Incomplete search · '+count+'. Unavailable: '+missing.join(', ')
+  return found.length?count:'No matches'
+}
+
+function results(found: Hit[], missing:string[]=[]) {
   hits = found
   el('results').hidden = false
   el('reading').hidden = true
   el('hits').replaceChildren()
-  el('count').textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'No matches in this edition'
+  el('count').textContent = summary(found,missing)
   more()
   focus(el('count'))
 }
@@ -647,6 +747,15 @@ async function start() {
         return enter(place,false)
       }
       jump(place)
+    },(context,edges,trigger)=>{
+      showPanel('stars','References')
+      opener=trigger
+      renderReferences(context,panel,p=>{
+        closePanel(false)
+        if (!el('workspace').hidden) return jump(p)
+        if (online()) openEdition(p.edition,'',false,p)
+        else enter(p,false)
+      },online(),false,edges)
     })
     button('home').title='Close reader and return to the constellation'
     button('home').textContent='× Close reader'

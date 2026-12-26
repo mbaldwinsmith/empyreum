@@ -1,4 +1,5 @@
 import type { Reader, Place } from './reader'
+import type { Edge } from './cosmos'
 import type { Pointer } from './study.d'
 import { endpoint, groups, reference } from './places'
 
@@ -15,7 +16,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
   return el
 }
 
-export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) => void, published=false, parallels=false) {
+export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) => void, published=false, parallels=false, filter?:Edge[]) {
   const { incoming, outgoing, unresolved } = groups(r)
   const label = (id: string) => reference(r.editions, endpoint(r, id))
   const button = (id: string) => {
@@ -45,6 +46,7 @@ export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) =
   }
   panel.append(element('p', published ? 'These links follow the publisher’s explicit reference tags. A tag does not establish a quotation.' : 'These are publisher notes awaiting review. A reference alone does not establish a quotation.'))
   function group(title: string, rows: Pointer[], reverse = false) {
+    if (filter) rows=rows.filter(r=>filter.some(e=>e.from===r.origin && r.targets.includes(e.to)))
     if (!rows.length) return
     panel.append(element('h3', title))
     for (const ref of rows) {
@@ -52,6 +54,7 @@ export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) =
       const where = last ? label(ref.targets[0]!) + (ref.targets.length > 1 ? ' – ' + label(last) : '') : ref.printed
       const origin = label(ref.origin)
       const item = document.createElement('details')
+      item.open=!!filter
       item.append(element('summary', reverse ? where + ' is referred to by the note at ' + origin
         : 'Note at ' + origin + ' refers to ' + where))
       if (!published) item.append(element('blockquote', ref.note))
