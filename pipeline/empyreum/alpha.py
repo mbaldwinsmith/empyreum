@@ -7,6 +7,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
+from . import network
 from .bundle import ROOT, Bundle, Profile, build
 from .connections import project_links
 from .guide import compile_guide
@@ -77,7 +78,7 @@ def authorised(store):
     return Bundle.model_validate(readings.model_dump()), registry
 
 
-def publish(store, dist):
+def publish(store, dist, fetch=False):
     readings, registry = authorised(store)
     html = (dist / "index.html").read_text(encoding="utf-8")
     marker = "<!-- scripture-alpha -->"
@@ -178,10 +179,17 @@ def publish(store, dist):
     script += f'<script type="application/json" id="threads">{payload}</script>'
     guide = encode(compile_guide(PINS, readings, paths)).decode().replace("<", r"\u003c")
     script += f'<script type="application/json" id="guide">{guide}</script>'
+    links = encode(network.publish(store, dist / "network", fetch, encode, digest))
+    if digest(links) != json.loads((PINS / "network.json").read_bytes())["sha256"]:
+        raise ValueError("Source network differs from the pinned batch")
+    data = links.decode().replace("<", r"\u003c")
+    script += f'<script type="application/json" id="network">{data}</script>'
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--store", type=Path, required=True)
-    publish(parser.parse_args().store, ROOT / "web/dist")
+    parser.add_argument("--fetch", action="store_true")
+    args = parser.parse_args()
+    publish(args.store, ROOT / "web/dist", args.fetch)

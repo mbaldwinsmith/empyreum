@@ -5,6 +5,7 @@ import { thread } from './thread'
 import './style.css'
 import { lectio } from './lectio'
 import { search } from './search'
+import { networkPanel } from './network-panel'
 import { atlas, key } from './atlas'
 import { openWords } from './words'
 import { fragment, groups, parseRoute, reference, resolve } from './places'
@@ -312,6 +313,7 @@ function showPanel(id: string, title: string) {
   dialog.scrollTop = 0
 }
 
+let linkTask:AbortController|undefined
 let endCompare:(()=>void)|undefined
 button('compare').onclick=()=>{
   if (!guide || !online()) return
@@ -343,6 +345,7 @@ button('thread').hidden=!threads
 button('thread').onclick=()=>traceThread()
 
 function closePanel(restore = true) {
+  linkTask?.abort()
   if (endCompare) {
     endCompare()
     endCompare=undefined
@@ -823,7 +826,7 @@ async function start() {
     attached.remove()
   } else {
     const preview = new Reader(openLibrary(JSON.stringify(sample)))
-    syncSky = atlas(scripture.listings[0],preview,place=>{
+    syncSky = atlas(scripture,preview,place=>{
       if (!reader && scripture.listings.length) return openEdition(place.edition,'',false,place)
       if (!reader) reader=preview
       if (el('workspace').hidden) {
@@ -831,15 +834,30 @@ async function start() {
         return enter(place,false)
       }
       jump(place)
-    },(context,edges,trigger)=>{
+    },(context,edges,trigger,place,network)=>{
       showPanel('stars','References')
       opener=trigger
+      const notes=edges.flatMap(e=>e.notes??[])
+      const groups=edges.flatMap(e=>e.group?[e.group]:[])
+      if (network && groups.length) {
+        linkTask=new AbortController()
+        if (context && notes.length) renderReferences(context,panel,p=>{
+          closePanel(false)
+          openEdition(p.edition,'',false,p)
+        },true,false,notes)
+        void networkPanel(panel,network,groups,scripture,place,linkTask.signal,p=>{
+          closePanel(false)
+          openEdition(p.edition,'',false,p)
+        })
+        return
+      }
+      if (!context) return
       renderReferences(context,panel,p=>{
         closePanel(false)
         if (!el('workspace').hidden) return jump(p)
         if (online()) openEdition(p.edition,'',false,p)
         else enter(p,false)
-      },online(),false,edges)
+      },online(),false,notes)
     })
     button('home').title='Close reader and return to the constellation'
     button('home').textContent='× Close reader'

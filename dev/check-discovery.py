@@ -52,6 +52,12 @@ def check(browser, width):
     print(width, status.inner_text())
     at("#dismiss").click()
     page.goto(URL + HEB)
+    expect(at("#workspace")).to_be_visible()
+    if width < 400:
+        at("#home").click()
+    at("#direction").select_option("off")
+    if width < 400:
+        at("#readStar").click()
     expect(at("#related button")).to_have_count(3)
     if width > 900:
         expect(at("#labels .neighbour:visible").first).to_be_visible()

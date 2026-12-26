@@ -109,7 +109,7 @@ Start with downloadable editions and a small set of reviewed references. Record 
 | --- | --- | --- |
 | **[Douay–Rheims](https://ebible.org/bible/details.php?id=engDRA)** | Base Catholic text in English. Import the 1899 USFM files. | Public domain. Keep its book names and add modern search aliases. |
 | **[Brenton’s Septuagint](https://ebible.org/bible/details.php?id=eng-Brenton)** | English witness to the Greek Old Testament, including Psalm 151. | Public domain. Check the inventory against each Orthodox edition. |
-| **[OpenBible.info](https://www.openbible.info/labs/cross-references/)** | Seed passage links from about 340,000 cross-references. | Credit under CC BY. Import references only. Audit gaps in the Deuterocanon. |
+| **[OpenBible.info](https://www.openbible.info/labs/cross-references/)** | Explore [344,799 source rows](sources/alpha/README.md#openbible-network--26-december-2026) at book, chapter and verse scale. | Credit under CC BY. Import references only. Audit gaps in the Deuterocanon. |
 | **[SermonIndex](https://huggingface.co/datasets/sermonindex/early-church-fathers)** | Find patristic excerpts by verse and work. | CC BY 4.0 alignment covers 66 books. Check excerpt rights and attributions. |
 | **[Catena](https://huggingface.co/datasets/TheAlvaroBalbin/catena)** | Connect the Vulgate, Catena Aurea and Summa to Scripture. | Check paired verse keys and editions. Identify the compiler of each extract. |
 | **[BiblIndex](https://www.biblindex.org/en/overview)** | Trace quotations and allusions in Eastern and Western works. | Use as a research index. Confirm permission before any bulk reuse. |

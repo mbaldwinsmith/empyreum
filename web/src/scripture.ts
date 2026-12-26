@@ -19,7 +19,7 @@ export function directory(entry: Listing) {
   return './scripture/' + entry.source.snapshot.slice('snapshot:'.length) + '/'
 }
 
-async function checked<T>(url: string, hash: string, signal: AbortSignal): Promise<T> {
+export async function checked<T>(url: string, hash: string, signal: AbortSignal): Promise<T> {
   const response = await fetch(url, { signal, referrerPolicy: 'no-referrer', redirect: 'error' })
   if (!response.ok) throw new Error('Reading unavailable')
   const bytes = await response.arrayBuffer()

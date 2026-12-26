@@ -43,6 +43,16 @@
           <select id="stars" aria-label="Choose a star"></select>
           <button id="readStar">Read <span aria-hidden="true">→</span></button>
         </div>
+        <div id="networkTools" hidden>
+          <select id="direction" aria-label="Cross-reference direction and layer">
+            <option value="both">All links</option><option value="out">Outgoing</option>
+            <option value="in">Incoming</option><option value="off">Publisher only</option>
+          </select>
+          <span id="linkCount" role="status"></span>
+          <button id="retryLinks" hidden>Retry</button>
+          <button id="prevLinks" aria-label="Previous connections">‹</button>
+          <button id="nextLinks" aria-label="Next connections">›</button>
+        </div>
         <div id="related" hidden></div>
       </div>
     </div>

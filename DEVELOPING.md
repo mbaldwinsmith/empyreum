@@ -192,14 +192,22 @@ To reproduce from the repository root, use a fresh store. Run private packaging 
 python3 check.py
 cd pipeline
 uv run --locked --offline python -m empyreum --local ../dev/import-kit --store ../.local/alpha --ingest
-uv run --locked --offline python -m empyreum.alpha --store ../.local/alpha
+uv run --locked --offline python -m empyreum.alpha --store ../.local/alpha --fetch
 uv run --locked --offline python -m empyreum.words --store ../.local/native --fetch --publish
 uv run --locked --offline pytest -q -s verify_alpha.py
 ```
 
-Serve the packaged build with the preview command above. Run `python3 dev/check-alpha.py`, `python3 dev/check-constellation.py`, `python3 dev/check-words.py` and `python3 dev/check-discovery.py` (requires `pdftotext`) from the root to exercise public links, bookmarks, failed downloads, local phrase search and standalone offline editions. Use the same Playwright setup as the private study check. On Pages, open each edition, try a copied link in a fresh tab and check the attribution. Revert the affected main-branch changes and verify the replacement deployment to roll back. A failed build leaves the previous Pages deployment in place.
+Serve the packaged build with the preview command above. Run `python3 dev/check-network.py`, `python3 dev/check-alpha.py`, `python3 dev/check-constellation.py`, `python3 dev/check-words.py` and `python3 dev/check-discovery.py` (requires `pdftotext`) from the root to exercise public links, bookmarks, failed downloads, local phrase search and standalone offline editions. Use the same Playwright setup as the private study check. On Pages, open each edition, try a copied link in a fresh tab and check the attribution. Revert the affected main-branch changes and verify the replacement deployment to roll back. A failed build leaves the previous Pages deployment in place.
 
 The landing page contains credits and file hashes. Selecting an edition fetches its address index and the requested chapter. Phrase search loads one verified edition at a time into an inline MiniSearch worker. Only the latest partition stays indexed. Searching several editions may reload earlier files from the HTTP cache or network. Changing the sky query cancels pending work. Book titles and references use the address index. Offline files keep their self-contained reader search. The host can see requests for editions, books, chapters and numbered index partitions. A partition may narrow the set of possible search terms. Search terms and bookmark keys are never sent. Each offline HTML contains one complete approved text and the reader, with no network dependency. Public file layout and verification are described in [contracts](contracts/README.md#scripture-alpha).
+
+## Source cross-references
+
+The [OpenBible network](sources/alpha/network.json) uses the archived ZIP and a pinned STEP numbering file fetched during packaging. Omit the alpha command’s `--fetch` when the private store already has `TVTMS.txt`. The build regenerates its private concordance, checks the three text revisions and refuses a changed network digest. The [format](contracts/README.md#source-network-v1) records direction, range and line identity. The staged test independently checks both copies against the ZIP, reconciles every pair count and visits every navigable member in the released address indexes.
+
+On the opening sky select Genesis, switch from **All books** to chapters and inspect Job 26. Then choose the verse scale and **Outgoing**. Page to John 1:2, open the Genesis 1:1 reference and read John 1:1–3. Select John 1:2 with **Incoming** to trace the same source line back. A book connection can include uncertain locations. **Matching addresses** isolates rows that can open in this edition. **Publisher only** keeps publisher evidence available separately at verse scale.
+
+The book summary is part of the page. Evidence and finer scales fetch one checked file for the focused book. A host may infer that book from its filename. The client retains at most three such files in memory. Stale loads are cancelled. Rebuild the known good commit to roll back the HTML and all corresponding files together.
 
 ## Constellation and responsive reading
 

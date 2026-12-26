@@ -200,6 +200,9 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
   document.getElementById('reset')!.onclick=reset
 
   function nearest(e:PointerEvent) {
+    // In short viewports a neighbouring caption can cover the centred star.
+    const target=projectedDots.get(selected)
+    if (target?.visible && Math.hypot(target.x-e.offsetX,target.y-e.offsetY)<9) return selected
     for (const label of labels) {
       if (label.hidden) continue
       const b=label.getBoundingClientRect()
@@ -238,7 +241,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
       canvas.style.cursor=id || lines.length?'pointer':'grab'
       if (lines.length) {
         hint.textContent=lines.map(edge=>(visible.indexOf(edge)+1)+' · '+
-          (edge.from===selected?'Refers to':'Referenced by')).join(' / ')
+          ((edge as import('./network').Connection).caption??'Reference')).join(' / ')
         hint.style.left=Math.max(0,Math.min(width-175,e.offsetX+8))+'px'
         hint.style.top=Math.max(0,e.offsetY-40)+'px'
         hint.hidden=false
@@ -269,7 +272,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
   },{once:true})
   resize()
   return {
-    update(graph:Graph, locate:typeof position) {
+    update(graph:Graph, locate:typeof position, base=Array.from(graph.stars.keys())) {
       edges=graph.edges
       if (dots.length===graph.stars.size && dots.every(d=>graph.stars.get(d.id)?.label===d.name)) return
       stopFlight()
@@ -278,7 +281,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
         cameras.set(inventory,{target:controls.target.clone(),eye:camera.position.clone()})
         if (cameras.size>24) cameras.delete(cameras.keys().next().value!)
       }
-      inventory=JSON.stringify([...graph.stars.keys()])
+      inventory=JSON.stringify(base)
       projectedDots.clear()
       positions.clear()
       dots=Array.from(graph.stars.values(),star=>{

@@ -266,7 +266,7 @@ body main:has(#atlas:not([hidden])) {
 .picker select { text-overflow:ellipsis; background-color:#091428; }
 #readStar { background:var(--gold); color:#0b1224; white-space:nowrap; padding-inline:1.4rem; }
 #readStar:hover { background:#ffeabc; }
-#related { max-height:16vh; overflow:auto; margin-top:.4rem; }
+#related { overflow:auto; margin-top:.4rem; }
 #related button { border:0; font-size:.85rem; padding:.35rem; }
 #atlas:not([hidden]) ~ :is(#workspace,#welcome) {
   container-type:inline-size; overflow:auto; overscroll-behavior:contain; scroll-padding-top:8rem;
@@ -442,3 +442,25 @@ body main:has(#atlas:not([hidden])) {
 .pairEvidence .correction[open] { width:100%; }
 .comparison .pairControls select { text-overflow:ellipsis; }
 @media print { .correction { display:none!important; } }
+
+#networkTools { display:flex; align-items:center; gap:.25rem; margin-top:.35rem; }
+#networkTools select { width:auto; font-size:.85rem; padding:.25rem; }
+#networkTools button { min-width:44px; padding:.2rem; }
+#prevLinks,#nextLinks { font-size:1.25rem; }
+#linkCount { flex:1; font-size:.82rem; color:#c2dbff; text-align:center; }
+#panelBody .sourceRow { padding-block:.8rem; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+.sourceRow small { display:block; margin-bottom:.4rem; color:var(--muted); }
+.sourceRow button { margin:.15rem; }
+#panelBody p a { overflow-wrap:anywhere; }
+@container (max-width:25rem) {
+  #networkTools select { max-width:6.4rem; }
+  #linkCount { font-size:.76rem; }
+}
+#related { display:flex; flex-wrap:wrap; gap:.2rem; max-height:calc(88px + .25rem); }
+#related button { color:#dbebff; background:#7aaff411; padding-inline:.5rem; text-align:left; }
+#related button:hover { background:#7aaff42e; }
+#panelBody .sourceRow summary { font-size:.85rem; }
+@media (max-height:32rem) {
+  #related { max-height:44px; }
+  #networkTools { margin-top:.1rem; }
+}

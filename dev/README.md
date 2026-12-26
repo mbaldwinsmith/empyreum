@@ -39,7 +39,7 @@ uv run --locked --offline python -m empyreum.discovery --store ../.local/discove
 uv run --locked --offline pytest -q tests/test_discovery.py
 ```
 
-[Source pins and credits](../sources/discovery.json) include expected counts. A changed hash or a coverage mismatch fails before replacement of the previous SQLite file. Keep the database and raw STEP file private. Neither is part of the Pages build.
+[Source pins and credits](../sources/discovery.json) include expected counts. A changed hash or a coverage mismatch fails before replacement of the previous SQLite file. Keep the database and raw STEP file private. Neither file is part of the Pages upload.
 
 - The `candidate` table has 344,799 directed rows including 88,150 ranges. The source line, native endpoints, printed target and votes survive. Accepted here means syntactically parsed. No edition match, quotation or editorial decision follows. Inspect `issue` for format failures. Use G05 for edition reconciliation.
 - The `entity` table retains 4,248 source identities including 11 marked excluded. Keep those excluded from suggestions. Look up the canonical `entity.name` and alternate `form.alias` independently. Join `form.entity` to the full native ID, then `occurrence.line` to `form.line`. The 5,590 forms have 35,279 occurrence entries. Four “etc” entries have null addresses. Never expand them by guessing. Keep mixed categories and LXX prefixes. A name or Strong’s number alone cannot merge identities.
@@ -131,3 +131,7 @@ One comparison row groups one or more consecutive local labels per edition. The 
 | John 1 and 6 | Douay and WEB British | Douay 6:51–52 correspond together to WEB 6:51. Follow the shifted labels through the end of this chapter only. |
 
 The [conditional trial](../sources/numbering-trial.json) selects the applicable traditions from the [registered STEP revision](../sources/numbering.json). The trial checks the final printed label, existence and explicitly inspected pre-verse headings. An unknown test cannot authorise a conversion. The result preserves the complete rule line, condition, STEP target, edition snapshot and issued source segment for each candidate. Of 51 investigated groups, 45 agree at verse level, two are headings, one is a grouped boundary and three require review. The comparison also includes 156 groups checked directly in the two New Testament chapters and Exodus. Reproduction instructions are in [DEVELOPING.md](../DEVELOPING.md#cross-edition-comparison-and-corrections).
+
+### Checking the published OpenBible layer
+
+The private reconciliation remains reproducible independently. Only the [source network projection](../contracts/README.md#source-network-v1) goes into the online sky. Follow the [build and browser checks](../DEVELOPING.md#source-cross-references). Keep the [batch totals and limits](../sources/alpha/README.md#openbible-network--26-december-2026) with any new report. To investigate a correction, match its archive digest and line number to `candidate`, look up all three `resolution` rows and inspect `caution` for each affected chapter. Recheck the complete range before proposing any exception.

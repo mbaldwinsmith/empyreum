@@ -12,6 +12,9 @@ on:
       - 'sources/editions.json'
       - 'sources/reading-editions.json'
       - 'sources/comparison.json'
+      - 'sources/numbering.json'
+      - 'sources/discovery.json'
+      - 'dev/import-kit/open.zip'
       - '.python-version'
       - 'contracts/catalogue.v1.json'
       - 'contracts/bundle.v1.json'
@@ -48,6 +51,9 @@ jobs:
             /sources/editions.json
             /sources/reading-editions.json
             /sources/comparison.json
+            /sources/numbering.json
+            /sources/discovery.json
+            /dev/import-kit/open.zip
             /dev/import-kit/eng*.zip
             /web/
             /contracts/catalogue.v1.json
@@ -80,7 +86,7 @@ jobs:
         run: |
           uv sync --locked
           uv run --locked --offline python -m empyreum --local ../dev/import-kit --store "$RUNNER_TEMP/alpha" --ingest
-          uv run --locked --offline python -m empyreum.alpha --store "$RUNNER_TEMP/alpha"
+          uv run --locked --offline python -m empyreum.alpha --store "$RUNNER_TEMP/alpha" --fetch
           uv run --locked --offline python -m empyreum.words --store "$RUNNER_TEMP/native" --fetch --publish
           uv run --locked --offline pytest -q -s verify_alpha.py
       - uses: actions/upload-pages-artifact@v4

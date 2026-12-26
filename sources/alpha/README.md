@@ -28,3 +28,19 @@ The owner explicitly authorised public GitHub Pages deployment of all four langu
 The owner reviewed and accepted both profile tables and the twelve individually identified proposals from the two guided readings. The [release record](guide-release.json) identifies the exact revisions. Public [guide data](guide.json) contains the summaries, passage links, bibliographic credits and the Catholic USCCB and Orthodox Liturgical English Bible profiles. The latter follows the cited edition and leaves local differences visible. No additional reviewer identities, denominational endorsements or permission to reproduce whole commentaries are implied.
 
 The comparison pilot records 207 groups of checked textual correspondences. [STEP Bible](https://STEPBible.github.io/STEPBible-Data) data created by www.STEPBible.org based on work at Tyndale House Cambridge, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected numbering rules were compared with the supplied editions and adapted to preserve grouped verse boundaries. See [exceptions and attribution](../../dev/README.md#reading-guide-and-numbering-trial). The reader does not apply unverified STEP rules to other passages. The English offline files retain their original text-only scope.
+
+## OpenBible network · 26 December 2026
+
+The owner requested reconciliation and visualisation of the 344,799 source cross-references, including book and chapter connections. This [batch](network.json) exposes attributable navigation suggestions in the online constellation. It supplies no independent judgement about quotations, textual equivalence or doctrine. The original publisher layer stays separate. The online network is omitted from standalone downloads.
+
+Cross references from [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC BY), archived 21 December 2026. We retain source line, direction, endpoints and votes. We split ranges for lookup and group by neighbour, without importing Bible wording or ranking by votes. [STEPBible data](https://STEPBible.github.io/STEPBible-Data) created by www.STEPBible.org based on work at Tyndale House Cambridge ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We use chapters on either side of the 22,874 expanded TVTMS rules as cautions. See [source pins](../discovery.json) and [numbering pins](../numbering.json).
+
+- 344,781 rows form 3,971 directed book groups. These include 80,123 rows within a book. The other 264,658 rows span 2,036 distinct pairs of books when counting each pair once in either direction. Each edition displays only books it contains. The source covers 66 books, leaving the Deuterocanon outside this layer.
+- 18 target ranges span books. All remain in the audit and are withheld from the map. For example, line 30,650 spans the end of Leviticus and the beginning of Numbers.
+- 145,732 distinct rows have complete readable addresses in one or more editions. The edition counts overlap. A further 199,049 are book-only. Chapter and verse links require matching labels across the entire range, excluding cautioned chapters, broken sequences, gaps and note-only addresses. A matching address can still differ in sense. Never infer a verse offset or a translation from it.
+
+| Edition | Readable rows | Numbering review | Absent book | Irregular chapter | Missing label | Note only | Cross-book target |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Douay–Rheims | 145,649 | 199,029 | 0 | 0 | 103 | 0 | 18 |
+| Brenton | 59,337 | 113,351 | 148,018 | 23,674 | 399 | 2 | 18 |
+| WEB British | 145,732 | 199,049 | 0 | 0 | 0 | 0 | 18 |

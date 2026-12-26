@@ -27,6 +27,7 @@ def test_publication():
         "index.html",
         "scripture",
         "words",
+        "network",
     }
     root = DIST / "scripture"
     assert {p.name for p in root.iterdir()} == {
@@ -185,3 +186,81 @@ def test_public_connections():
     assert attached(site, "threads") == thread_data(PINS, endpoints, items)
     combined = Bundle(format="empyreum.readings.v1", editions=editions)
     assert attached(site, "guide") == compile_guide(PINS, combined, projection)
+
+
+def test_source_network():
+    """Re-read the original rows independently and verify both ends of every shard."""
+    import zipfile
+    from collections import Counter
+
+    site = (DIST / "index.html").read_text(encoding="utf8")
+    net = attached(site, "network")
+    pins = json.loads((PINS / "network.json").read_bytes())
+    assert net["version"] == 1 and digest(encode(net)) == pins["sha256"]
+    assert net["report"] == pins["report"]
+    books = net["books"]
+    native = {}
+    for item in attached(site, "scripture"):
+        snapshot = item["source"]["snapshot"]
+        path = DIST / "scripture" / snapshot.split(":")[1]
+        assert b'id="network"' not in (path / "read.html").read_bytes()
+        native[snapshot] = {
+            (code, int(ch)): labels
+            for code, _, _, chapters in json.loads((path / "index.json").read_bytes())
+            for ch, labels, _ in chapters
+            if ch.isdecimal()
+        }
+    assert set(native) == set(net["snapshots"])
+    root = DIST / "network"
+    assert len(net["hashes"]) == len(books) == 66
+    assert {p.name for p in root.iterdir()} == {h + ".json" for h in net["hashes"]}
+    archive = ROOT / "dev/import-kit/open.zip"
+    assert digest(archive.read_bytes()) == net["source"]["sha256"]
+    with zipfile.ZipFile(archive) as z:
+        original = z.read("cross_references.txt").decode().splitlines()
+    copies, pairs, eligible = {}, Counter(), Counter()
+    matched = 0
+    for book, sha in enumerate(net["hashes"]):
+        data = (root / (sha + ".json")).read_bytes()
+        assert digest(data) == sha
+        prior = 1
+        for row in json.loads(data):
+            line, votes, bits, a, c, v, b, d, w, e, u = row
+            assert line > prior and book in (a, b) and 0 <= bits < 8
+            prior = line
+            if line in copies:
+                assert copies.pop(line) == row
+            elif a != b:
+                copies[line] = row
+            if book != a:
+                continue
+            pairs[a, b] += 1
+            start = f"{books[a][0]}.{c}.{v}"
+            target = f"{books[b][0]}.{d}.{w}"
+            if (d, w) != (e, u):
+                target += f"-{books[b][0]}.{e}.{u}"
+            assert original[line - 1] == f"{start}\t{target}\t{votes}"
+            matched += bool(bits)
+            for bit, snapshot in enumerate(net["snapshots"]):
+                if bits & (1 << bit):
+                    eligible[snapshot] += 1
+                    lookup = native[snapshot]
+                    assert lookup[books[a][1], c][v - 1][1:] == [str(v), 0]
+                    assert d <= e
+                    for chapter in range(d, e + 1):
+                        labels = lookup[books[b][1], chapter]
+                        lo = w if chapter == d else 1
+                        hi = u if chapter == e else len(labels)
+                        assert lo <= hi
+                        for i in range(lo, hi + 1):
+                            assert labels[i - 1][1:] == [str(i), 0]
+    assert not copies and net["pairs"] == [
+        [a, b, n] for (a, b), n in sorted(pairs.items())
+    ]
+    assert sum(pairs.values()) + net["crossBook"] == len(original) - 1 == 344799
+    assert matched == net["matched"] == 145732
+    config = json.loads((ROOT / "sources/numbering.json").read_bytes())
+    for key, record in config["editions"].items():
+        assert eligible[record["snapshot"]] == pins["report"][key]["candidate"]
+        assert sum(pins["report"][key].values()) == len(original) - 1
+    print(matched, "readable source rows,", len(pairs), "directed book groups")

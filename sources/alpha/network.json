@@ -1,0 +1,28 @@
+{
+  "sha256": "e7bfd219bfbee591d4f000a946df88177085baa087acdbec532425f229a1c904",
+  "scope": "OpenBible.info 2026-12-21 source citations and conservative address navigation only. No text, interpretive claims or vote ranking.",
+  "matched": 145732,
+  "crossBook": 18,
+  "report": {
+    "eng-Brenton": {
+      "absent-book": 148018,
+      "candidate": 59337,
+      "cross-book": 18,
+      "irregular-chapter": 23674,
+      "missing-label": 399,
+      "note-only": 2,
+      "numbering-review": 113351
+    },
+    "eng-webbe": {
+      "candidate": 145732,
+      "cross-book": 18,
+      "numbering-review": 199049
+    },
+    "engDRA": {
+      "candidate": 145649,
+      "cross-book": 18,
+      "missing-label": 103,
+      "numbering-review": 199029
+    }
+  }
+}
