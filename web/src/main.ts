@@ -1,3 +1,4 @@
+import { publisherPanel } from './publisher'
 import { compare } from './compare'
 import { browse, dual, trails, type Guide } from './guide'
 import { correction } from './correction'
@@ -839,13 +840,18 @@ async function start() {
       opener=trigger
       const notes=edges.flatMap(e=>e.notes??[])
       const groups=edges.flatMap(e=>e.group?[e.group]:[])
-      if (network && groups.length) {
+      const refs=new Set(edges.flatMap(e=>e.published?[...e.published.refs]:[]))
+      if (network && (groups.length || refs.size)) {
         linkTask=new AbortController()
         if (context && notes.length) renderReferences(context,panel,p=>{
           closePanel(false)
           openEdition(p.edition,'',false,p)
         },true,false,notes)
-        void networkPanel(panel,network,groups,scripture,place,linkTask.signal,p=>{
+        if (refs.size) void publisherPanel(panel,network,refs,scripture,linkTask.signal,p=>{
+          closePanel(false)
+          openEdition(p.edition,'',false,p)
+        })
+        if (groups.length) void networkPanel(panel,network,groups,scripture,place,linkTask.signal,p=>{
           closePanel(false)
           openEdition(p.edition,'',false,p)
         })

@@ -55,8 +55,16 @@ def journey(browser, width):
     at("#prevLinks").click()
     at("#related button").first.click()
     expect(at(".sourceRow")).to_have_count(8)
-    expect(at(".sourceRow").first).to_contain_text("Book connection only")
-    expect(at(".sourceRow").first.locator("button")).to_have_count(0)
+    expect(at(".sourceRow").first).to_contain_text("Ps.104.24")
+    expect(at(".sourceRow").first).to_contain_text("Psalms 103:24")
+    other = at(".sourceRow").filter(has_text="Book connection only").first
+    for _ in range(10):
+        if other.count():
+            break
+        at("#panelBody").get_by_role("button", name="Next", exact=True).click()
+    expect(other).to_be_visible()
+    other.get_by_role("button", name="Show in WEB British", exact=False).click()
+    expect(other).to_contain_text("Reading in WEB British")
     at("#panelBody").get_by_role(
         "button", name="Matching addresses", exact=False
     ).click()
@@ -73,7 +81,11 @@ def journey(browser, width):
     expect(at("#related")).to_be_hidden()
     at("#direction").select_option("both")
     at("#stars").select_option(label="Tobit")
-    expect(at("#linkCount")).to_have_text("Outside OpenBible")
+    expect(at("#linkCount")).to_contain_text("WEB notes")
+    at("#related button").filter(has_text="2 Kings").click()
+    expect(at("#panelBody")).to_contain_text("2 Kings 17:23")
+    expect(at("#panelBody")).to_contain_text("continues a list")
+    at("#dismiss").click()
     at("#stars").select_option(label="Genesis")
     at("#level").select_option(index=1)
     expect(at("#related")).to_contain_text("Job 26")
@@ -115,6 +127,54 @@ def journey(browser, width):
     print(width, "three levels, direction, evidence, range and correction passed")
 
 
+def traditions(browser, width):
+    page = browser.new_page(
+        viewport={"width": width, "height": 850}, reduced_motion="reduce"
+    )
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    at = page.locator
+    page.goto(URL)
+    at("#stars").select_option(label="Psalms")
+    expect(at("#related")).to_contain_text("Wisdom of Solomon")
+    at("#level").select_option(index=1)
+    at("#stars").select_option(label="Psalms 50")
+    expect(at("#related")).to_contain_text("2 Samuel 11")
+    at("#level").select_option(index=2)
+    at("#stars").select_option(label="Psalms 50:3")
+    at("#related button").filter(has_text="2 Samuel 11:4").click()
+    expect(at(".sourceRow").first).to_contain_text("Ps.51.1–Ps.51.19")
+    at(".sourceRow").first.get_by_role("button", name="Psalms 50:3–21").click()
+    expect(at("#position")).to_contain_text("Psalms 50:3–21")
+    at("#home").click()
+    at("#level").select_option(index=0)
+    at("#stars").select_option(label="2 Maccabees")
+    at("#level").select_option(index=1)
+    expect(at("#linkCount")).to_have_text("No local notes")
+    at("#bookLinks").click()
+    at("#related button").filter(has_text="Deuteronomy").click()
+    expect(at("#panelBody")).to_contain_text("WEB British")
+    expect(at("#panelBody")).to_contain_text("Deuteronomy 32:36")
+    at(".sourceRow").last.get_by_role("button", name="2 Maccabees 7:6").click()
+    expect(at("#position")).to_have_text("2 Maccabees 7:6")
+    at("#refs").click()
+    expect(at("#panelBody")).to_contain_text("Deuteronomy 32:36")
+    at("#dismiss").click()
+    at("#home").click()
+    expect(at("#related")).to_contain_text("Deuteronomy 32:36")
+    at("#level").select_option(index=1)
+    at("#related button").filter(has_text="Deuteronomy 32").click()
+    at(".sourceRow").get_by_role("button", name="Deuteronomy 32:36").click()
+    expect(at("#position")).to_contain_text("Deuteronomy 32:36")
+    at("#home").click()
+    expect(at("#related")).to_contain_text("2 Maccabees 7:6")
+    assert not errors, errors
+    page.close()
+    print(
+        width, "Miserere, Wisdom, Deuterocanon across editions and reverse links passed"
+    )
+
+
 def recovery(browser):
     page = browser.new_page()
     at = page.locator
@@ -141,5 +201,6 @@ if __name__ == "__main__":
         )
         for width in (1366, 320):
             journey(browser, width)
+            traditions(browser, width)
         recovery(browser)
         browser.close()

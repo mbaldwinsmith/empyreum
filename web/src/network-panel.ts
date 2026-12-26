@@ -1,5 +1,5 @@
 import { correction } from './correction'
-import { bookEvidence, citation, mask, nativePlace, shard, type Group, type Network, type Row } from './network'
+import { bookEvidence, citation, mask, nativePlace, projection, shard, type Group, type Network, type Row } from './network'
 import { Reader, type Place } from './reader'
 import { reference } from './places'
 import type { Scripture } from './scripture'
@@ -11,7 +11,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag:K,text:string) {
 }
 
 export function credits(panel:HTMLElement,net:Network) {
-  const info=element('p','Grouped by book and checked against numbering cautions. ')
+  const info=element('p','Grouped by book. We used STEP numbering rules, edition checks and passage comparisons to locate readings. ')
   for (const [title,url] of [[net.source.credit,net.source.terms],[net.numbering.credit,net.numbering.source],
     ['CC BY 4.0',net.numbering.terms]] as const) {
     const link=element('a',title)
@@ -27,8 +27,8 @@ export async function networkPanel(panel:HTMLElement,net:Network,groups:Group[],
   focus:Place,signal:AbortSignal,go:(p:Place)=>void) {
   const edition=scripture.editions[focus.edition]!
   panel.append(element('h3','OpenBible.info · '+net.source.snapshot),element('p',
-    'Source suggestions in their original direction. Buttons open matching addresses in '+edition.title+
-    '. Numbering and wording can differ. Votes are recorded for provenance only.'))
+    'Source suggestions in their original direction. The addresses below open in '+edition.title+
+    ' unless another edition is named. Numbering and wording can differ. Votes are recorded for provenance only.'))
   credits(panel,net)
   const body=element('section','Checking references…')
   panel.append(body)
@@ -46,7 +46,6 @@ export async function networkPanel(panel:HTMLElement,net:Network,groups:Group[],
     const matching=all.filter(row=>row[2]&bit)
     if (matching.length) await scripture.index(focus.edition,signal)
     signal.throwIfAborted()
-    const r=new Reader(scripture.editions,focus)
     let entries=all
     const nav=element('div','')
     nav.className='row'
@@ -72,11 +71,24 @@ export async function networkPanel(panel:HTMLElement,net:Network,groups:Group[],
       status.textContent=(offset+1)+'–'+Math.min(offset+8,entries.length)+' of '+entries.length
       list.replaceChildren()
       for (const row of entries.slice(offset,offset+8)) {
-        const [line,votes,bits,a,c,v,b,d,w,e,u]=row
+        const [line,votes,bits,a,c,,b,d,w,e,u]=row
         const card=element('div','')
         card.className='sourceRow'
         card.append(element('strong',citation(net,row)),element('small','Source line '+line+' · Votes '+votes))
-        if (bits&bit) {
+        for (const [code,ch,start,end,note] of net.cautions) {
+          const v=row[5]
+          if ((net.books[a]![1]===code && c===ch && v>=start && v<=end) ||
+            (net.books[b]![1]===code && ch>=d && ch<=e && (ch>d||w<=end) && (ch<e||u>=start))) {
+            card.append(element('small',note))
+          }
+        }
+        function readings(index:number) {
+          const r=new Reader(scripture.editions,{edition:index,book:0,chapter:0,verse:null})
+          const dest=projection(net,r.edition.source.snapshot)(row)
+          const [,,,a,c,v,b,d,w,e,u]=dest
+          if (index!==focus.edition || dest.some((n,i)=>n!==row[i])) {
+            card.append(element('small','Reading in '+r.edition.title+' · native numbering'))
+          }
           function read(place:Place) {
             const button=element('button',reference(r.editions,place))
             button.onclick=()=>go(place)
@@ -90,7 +102,28 @@ export async function networkPanel(panel:HTMLElement,net:Network,groups:Group[],
             if (end>p.verse!) p.end=end
             read(p)
           }
-        } else card.append(element('p','Book connection only. Verse numbering or coverage needs review in this edition.'))
+        }
+        if (bits&bit) readings(focus.edition)
+        else {
+          card.append(element('p','Book connection only here. Numbering or coverage needs review in this edition.'))
+          for (const [index,item] of scripture.listings.entries()) {
+            if (!(bits&mask(net,item.source.snapshot))) continue
+            const alternate=element('button','Show in '+item.title)
+            alternate.onclick=async()=>{
+              alternate.disabled=true
+              try {
+                await scripture.index(index,signal)
+                if (signal.aborted || !card.isConnected) return
+                readings(index)
+                alternate.remove()
+              } catch {
+                alternate.disabled=false
+                alternate.textContent='Retry '+item.title
+              }
+            }
+            card.append(alternate)
+          }
+        }
         card.append(correction({id:'openbible/'+line,revision:net.source.sha256,claim:citation(net,row)}))
         list.append(card)
       }

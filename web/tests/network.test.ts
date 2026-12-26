@@ -7,7 +7,7 @@ import data from '../../contracts/examples/study.json'
 
 const r=new Reader(openLibrary(JSON.stringify(data)))
 const net:Network={
-  version:1, books:[['Sea','AAA'],['Sun','BBB']],snapshots:['other',r.edition.source.snapshot],hashes:[],
+  version:2, moves:[[],[]],cautions:[],publisher:{snapshot:"",extra:[],pairs:[]}, books:[['Sea','AAA'],['Sun','BBB']],snapshots:['other',r.edition.source.snapshot],hashes:[],
   pairs:[[0,1,2],[1,0,1],[0,0,1]],source:{credit:'',terms:'',snapshot:'',sha256:''},
   numbering:{credit:'',source:'',terms:''}
 }
@@ -43,4 +43,17 @@ it('keeps range identity across chapters, folds reciprocals and excludes other r
   expect(neighbours(net,1,rows,r,2,'out')).toEqual([])
   r.go({edition:0,book:0,chapter:1,verse:2})
   expect(neighbours(net,1,rows,r,2,'in')).toEqual([])
+})
+
+it('projects both ends before looking up a star and keeps the source row for corrections',()=>{
+  const other:Network={...net,moves:[[],[[0,1,2,2,2,3],[1,1,2,3,2,1]]]}
+  const citationRow:Row=[7,9,2,0,1,2,1,1,2,1,3]
+  const reader=new Reader(r.editions,{edition:0,book:1,chapter:1,verse:2})
+  expect(neighbours(other,0,[citationRow],reader,2,'out').map(g=>g.star.id)).toEqual(['BBB21','BBB22'])
+  reader.go({edition:0,book:0,chapter:1,verse:1})
+  const back=neighbours(other,1,[citationRow],reader,2,'in')
+  expect(back[0]!.star.id).toBe('AAA23')
+  expect(citation(other,back[0]!.rows[0]!)).toBe('Sea.1.2 → Sun.1.2–Sun.1.3')
+  reader.go({edition:0,book:0,chapter:0,verse:1})
+  expect(neighbours(other,1,[citationRow],reader,2,'in')).toEqual([])
 })

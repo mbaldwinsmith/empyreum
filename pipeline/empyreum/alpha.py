@@ -9,7 +9,7 @@ from pydantic import TypeAdapter
 
 from . import network
 from .bundle import ROOT, Bundle, Profile, build
-from .connections import project_links
+from .connections import project_links, publisher_network
 from .guide import compile_guide
 from .portable import inline
 from .publication import addresses, thread_data
@@ -177,9 +177,15 @@ def publish(store, dist, fetch=False):
     graph = thread_data(PINS, set(addresses(readings).values()), catalogue)
     payload = encode(graph).decode().replace("<", r"\u003c")
     script += f'<script type="application/json" id="threads">{payload}</script>'
-    guide = encode(compile_guide(PINS, readings, paths)).decode().replace("<", r"\u003c")
+    guide = (
+        encode(compile_guide(PINS, readings, paths)).decode().replace("<", r"\u003c")
+    )
     script += f'<script type="application/json" id="guide">{guide}</script>'
-    links = encode(network.publish(store, dist / "network", fetch, encode, digest))
+    info = network.publish(store, dist / "network", fetch, encode, digest, readings)
+    info["publisher"] = publisher_network(
+        store, readings, catalogue, PINS, {b for _, b in info["books"]}
+    )
+    links = encode(info)
     if digest(links) != json.loads((PINS / "network.json").read_bytes())["sha256"]:
         raise ValueError("Source network differs from the pinned batch")
     data = links.decode().replace("<", r"\u003c")

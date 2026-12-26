@@ -134,4 +134,27 @@ The [conditional trial](../sources/numbering-trial.json) selects the applicable 
 
 ### Checking the published OpenBible layer
 
-The private reconciliation remains reproducible independently. Only the [source network projection](../contracts/README.md#source-network-v1) goes into the online sky. Follow the [build and browser checks](../DEVELOPING.md#source-cross-references). Keep the [batch totals and limits](../sources/alpha/README.md#openbible-network--26-december-2026) with any new report. To investigate a correction, match its archive digest and line number to `candidate`, look up all three `resolution` rows and inspect `caution` for each affected chapter. Recheck the complete range before proposing any exception.
+The private reconciliation remains reproducible independently. Only the [source network projection](../contracts/README.md#source-network-v2) goes into the online sky. Follow the [build and browser checks](../DEVELOPING.md#source-cross-references). Keep the [batch totals and limits](../sources/alpha/README.md#openbible-network--26-december-2026) with any new report. To investigate a correction, match its archive digest and line number to `candidate`, look up all three `resolution` rows and inspect `caution` for each affected chapter. Recheck the complete range before proposing any exception.
+
+### Second pass checks
+
+The alpha command rebuilds the original private concordance as a baseline. It then adds `navigation(line, original, eligible)` for each single-book target. Each integer is a set of edition bits in [register](../sources/numbering.json) order. Join by archive line. The original `resolution`, `inbound` and `adjacent` tables intentionally describe only the first pass. The current reader uses the [version 2 projection](../contracts/README.md#source-network-v2).
+
+1. Recover chapter extents from both ends of all source rows. Compare all 1,189 chapter maxima (31,103 possible numeric positions) against the standard edition. These are observations of this archive. The [navigation register](../sources/alpha/navigation.json) identifies the three exceptional extents, whole-range constraints, excluded addresses and checked changes. A different release needs another comparison.
+2. Resolve each address within the exact snapshot. Check regular native labels and running text. In the Psalter, restrict STEP to the specified tradition, single numeric renumberings and supported existence, last-verse and title tests. The registered editions with numbered headings were checked against their source files. Decline competing destinations and unsupported conditions. Use individually checked one-to-one guide runs and registered exceptions separately. Withhold disputed divisions such as the first two verses of source Psalm 115.
+3. For additional cautioned chapters in the other editions, use the STEP Psalm proposal or an unchanged address in a chapter with matching extent. Require at least two shared five-character word prefixes (words of four letters contribute all four), after a small stop list, and a strictly better overlap than the two neighbouring verses on each side. This heuristic can veto a proposed address. It cannot select another position, establish a translation or verify a quotation. It will miss paraphrases and may admit similar passages.
+4. Walk every target member in source order. A missing or blank slot, reversed order or jump blocks that edition. Permit special groups only as part of a complete range. The stored eligibility bits gate access to the run table, including reverse membership. The upload test independently expands all runs against the issued labels and checks every source row in both endpoint files.
+5. Inspect the [printed address supplement](../sources/alpha/continuations.json) separately. The independent source check used both WEB British exports. Match the zero-based book note ordinal, both origin labels, literal locator, pinned snapshot and readable destinations. Do not expand “etc.” or apply the carry-forward logic to unrelated notes. Keep the original 553-tag projection and saved Golden Thread links stable.
+
+From the alpha store, reproduce the recovery counts in SQLite with
+
+```sql
+SELECT count(*) AS recovered,
+       sum(c.origin LIKE 'Ps.%' OR c.first LIKE 'Ps.%') AS psalm_rows
+FROM navigation n JOIN candidate c USING(line)
+WHERE n.original=0 AND n.eligible<>0;
+```
+
+Expect 199,049 and 52,769 respectively. The other 18 source rows have targets spanning books and stay in the first-pass audit. Check line 122853 against Douay Psalm 67:32 and line 187613 against Jeremiah 37:12. For a negative control, DRA Psalm 108:17 contains persecution, while source Psalm 109:17 concerns cursing. The matching number would mislead. Do not convert the whole Psalter with a single offset.
+
+Run `python3 dev/check-network.py` on the packaged preview. The browser tests exercise the alternate edition controls, numbered headings, the Miserere range in both directions, printed notes in Tobit, Wisdom and 2 Maccabees, book and chapter selection, keyboard evidence and recovery after a bad download. For the prior version use the [v1 implementation](https://github.com/mbaldwinsmith/empyreum/commit/d61e40fb4d828036a3c6b01d168eabc386c38049) and rebuild the full site together.

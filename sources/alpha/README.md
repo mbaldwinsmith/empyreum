@@ -33,14 +33,44 @@ The comparison pilot records 207 groups of checked textual correspondences. [STE
 
 The owner requested reconciliation and visualisation of the 344,799 source cross-references, including book and chapter connections. This [batch](network.json) exposes attributable navigation suggestions in the online constellation. It supplies no independent judgement about quotations, textual equivalence or doctrine. The original publisher layer stays separate. The online network is omitted from standalone downloads.
 
-Cross references from [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC BY), archived 21 December 2026. We retain source line, direction, endpoints and votes. We split ranges for lookup and group by neighbour, without importing Bible wording or ranking by votes. [STEPBible data](https://STEPBible.github.io/STEPBible-Data) created by www.STEPBible.org based on work at Tyndale House Cambridge ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We use chapters on either side of the 22,874 expanded TVTMS rules as cautions. See [source pins](../discovery.json) and [numbering pins](../numbering.json).
+Cross references from [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC BY), archived 21 December 2026. We retain source line, direction, endpoints and votes. We split ranges for lookup and group by neighbour, without importing Bible wording or ranking by votes. [STEPBible data](https://STEPBible.github.io/STEPBible-Data) created by www.STEPBible.org based on work at Tyndale House Cambridge ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The initial pass used chapters on either side of the 22,874 expanded TVTMS rules as cautions. The [second pass](#edition-routing-and-deuterocanonical-notes) operates on individual addresses and complete ranges. See [source pins](../discovery.json) and [numbering pins](../numbering.json).
 
 - 344,781 rows form 3,971 directed book groups. These include 80,123 rows within a book. The other 264,658 rows span 2,036 distinct pairs of books when counting each pair once in either direction. Each edition displays only books it contains. The source covers 66 books, leaving the Deuterocanon outside this layer.
 - 18 target ranges span books. All remain in the audit and are withheld from the map. For example, line 30,650 spans the end of Leviticus and the beginning of Numbers.
-- 145,732 distinct rows have complete readable addresses in one or more editions. The edition counts overlap. A further 199,049 are book-only. Chapter and verse links require matching labels across the entire range, excluding cautioned chapters, broken sequences, gaps and note-only addresses. A matching address can still differ in sense. Never infer a verse offset or a translation from it.
+- The first pass found 145,732 distinct navigable rows. The 199,049 remaining book-only rows went through the second pass below. The following table preserves the initial baseline for comparison.
 
 | Edition | Readable rows | Numbering review | Absent book | Irregular chapter | Missing label | Note only | Cross-book target |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Douay–Rheims | 145,649 | 199,029 | 0 | 0 | 103 | 0 | 18 |
 | Brenton | 59,337 | 113,351 | 148,018 | 23,674 | 399 | 2 | 18 |
 | WEB British | 145,732 | 199,049 | 0 | 0 | 0 | 0 | 18 |
+
+### Edition routing and Deuterocanonical notes
+
+The owner requested the remaining 199,049 source references and wider Deuterocanonical coverage. The [v2 digest](network.json) covers source navigation only. No interpretive claim or human review decision is implied.
+
+**344,781 of 344,799 source rows** now have a readable location in at least one edition. The 199,049 additional rows include 52,769 touching the Psalms. The 18 cross-book targets remain outside the projection. Eligibility counts overlap, as each row can have several routes.
+
+| Edition | Navigable | Numbering or range review | Missing book | Cross-book target |
+| --- | ---: | ---: | ---: | ---: |
+| Douay–Rheims | 294,505 | 50,276 | 0 | 18 |
+| Brenton | 96,608 | 79,077 | 169,096 | 18 |
+| WEB British | 344,725 | 56 | 0 | 18 |
+
+The [numbering profile](navigation.json) records the exceptions and supporting evidence. The OpenBible archive supplies addresses in all 1,189 chapters. Its highest observed numbers agree with the final labels in WEB British in 1,186 chapters. The doxology moves from Romans 16:25–27 to 14:24–26. The final greetings share 3 John 14. The two motives in Philippians 1:16–17 occur in opposite orders. We keep the original reference, show the destination and withhold any range whose members cannot be followed in order. Check the shore clause across Revelation 12–13 in context.
+
+Of the 56 rows unavailable in WEB British, 41 contain blank slots in Acts or Luke and 15 encounter the Philippians reversal. Douay–Rheims supplies the necessary complete ranges. Targeted checks included the accusation at Jeremiah 37:12 and Egypt and Ethiopia at Psalm 67:32. See [technical checks](../../dev/README.md#second-pass-checks). A readable location gives no assurance that wording, divisions or meaning agree.
+
+**WEB British publisher notes.** The [supplement](continuations.json) records 23 additional targets from 18 notes. We extracted literal locators, resolved continued lists and carried names forward only in specific checked notes. No extension is inferred from “etc.”. The two Daniel heading references still lack an anchored verse. Printed targets remain as issued, including 2 Maccabees 12:35 pointing to 1 Maccabees 5:65. The possible Marisa variant in the following verse deserves separate review.
+
+| Source book in WEB British | Reference parts |
+| --- | ---: |
+| 1 and 2 Maccabees | 64 and 34 |
+| 1 and 2 Esdras | 31 and 4 |
+| Wisdom of Solomon | 7 |
+| Tobit | 4 |
+| Judith and Sirach | 3 each |
+| Baruch | 2 |
+| Greek Esther | 1 |
+
+These ten books in the wider inventory yield 153 reference parts, 166 directed verse pairs and 165 distinct pairs. Two notes refer from 1 Maccabees 1:54 to 1:59. Book groupings use 39 directed pairs including internal links. The selection of these books follows publisher coverage. Catholic and Orthodox inventories differ. There are still no anchored publisher references for 3 or 4 Maccabees in this layer. All extra references open in [WEB British via eBible.org](https://ebible.org/eng-webbe/), including those discovered from another edition’s book sky.

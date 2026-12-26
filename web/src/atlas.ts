@@ -1,3 +1,4 @@
+import { attachPublisher, publisherEdges } from './publisher'
 import { books, position, sky, styles, subjects } from './cosmos'
 import { bookGroups, mask, neighbours, shard, type Connection, type Direction, type Group, type Network } from './network'
 import { credits } from './network-panel'
@@ -18,7 +19,7 @@ const next=el('nextLinks') as HTMLButtonElement
 
 export function key(panel:HTMLElement) {
   const intro = document.createElement('p')
-  intro.textContent = 'Each bright star opens a reading. The faint dust is decorative. A ring marks the selection. Choose a line or its numbered reference for evidence. Publisher notes appear at verse scale.'
+  intro.textContent = 'Each bright star opens a reading. The faint dust is decorative. A ring marks the selection. Choose a line or its numbered reference for evidence. WEB British notes also connect Deuterocanonical books. Choose a WEB note to open it in that edition.'
   panel.append(intro)
   if (net) {
     const note=document.createElement('p')
@@ -43,6 +44,7 @@ export function key(panel:HTMLElement) {
 }
 
 export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, inspect:(r:Reader|undefined,edges:Connection[],opener:HTMLElement,p:Place,network?:Network)=>void) {
+  if (net) attachPublisher(net,scripture)
   const first=scripture.listings[0]
   let reader:Reader | undefined = first ? undefined : sample
   let graph = first ? books(first.source.id,first.contents,0) : sky(sample,0)
@@ -81,10 +83,17 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     const code=focus?.book.code??first!.contents[base.get(id)!.place.book]![0]
     const index=net?.books.findIndex(b=>b[1]===code)??-1
     el('networkTools').hidden=!enabled
+    const published=net && enabled?publisherEdges(net,scripture,base,id,code,scale,mode,focus):new Map<string,Connection>()
+    const bookLinks=el('bookLinks')
+    bookLinks.hidden=!enabled || !scale || index>=0 || !net?.publisher.pairs.some(([a,b])=>a===code||b===code)
+    bookLinks.onclick=()=>{
+      refresh(0)
+      list.focus({preventScroll:true})
+    }
     const publisher=graph.edges.filter(e=>(e.from===id && mode!=='in') || (e.to===id && mode!=='out'))
     el('retryLinks').hidden=true
     function draw(groups:Group[],notice='') {
-      const byStar=new Map<string,Connection>()
+      const byStar=new Map(published)
       for (const note of publisher) {
         const other=note.from===id?note.to:note.from
         const edge:Connection=byStar.get(other)??{...note,notes:[]}
@@ -108,24 +117,26 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
         next.onclick=()=>page(offset+size)
         const count=edges.length
         el('linkCount').textContent=notice || (count ?
-          (groups.length?'OpenBible'+(publisher.length?' + notes':''):'Publisher')+' · '+
+          (groups.length?'OpenBible'+(publisher.length||published.size?' + notes':''):published.size?'WEB notes':'Publisher')+' · '+
           (count>size?(offset+1)+'–'+Math.min(count,offset+size)+' / ':'')+count :
-          mode==='off'?'No notes here':index<0?'Outside OpenBible':'No matching links')
+          !bookLinks.hidden?'No local notes':mode==='off'?'No notes here':index<0?'Outside OpenBible':'No matching links')
+        if (count) bookLinks.hidden=true
         graph.stars=new Map(base)
         graph.edges=shown.filter(e=>e.from!==e.to)
         related.replaceChildren()
         related.scrollTop=0
         for (const edge of shown) {
-          const g=edge.group
+          const g=edge.group, pub=edge.published
+          if (pub) graph.stars.set(pub.star.id,pub.star)
           if (g) graph.stars.set(g.star.id,g.star)
           const other=graph.stars.get(edge.from===id?edge.to:edge.from)!
           const link=document.createElement('button')
-          const out=g?.out || edge.notes?.some(n=>n.from===id)
-          const into=g?.into || edge.notes?.some(n=>n.to===id)
+          const out=pub?.out || g?.out || edge.notes?.some(n=>n.from===id)
+          const into=pub?.into || g?.into || edge.notes?.some(n=>n.to===id)
           const number=other.id===id?'':(related.childElementCount+1)+' '
           const label=other.id===id?'Within':out && into?'Both ways':out?'Refers to':'Referenced by'
           const arrow=other.id===id?'Within':out && into?'↔':out?'→':'←'
-          const suffix=(g?' · '+(g.out+g.into).toLocaleString('en-GB'):'')+(edge.notes?' · Note':'')
+          const suffix=(g?' · '+(g.out+g.into).toLocaleString('en-GB'):'')+(edge.notes?' · Note':'')+(pub?' · WEB '+pub.refs.size:'')
           edge.caption=label+' '+other.label+suffix
           link.title=edge.caption
           link.textContent=number+arrow+' '+other.label+suffix

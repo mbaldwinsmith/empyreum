@@ -1,4 +1,5 @@
 import { checked } from './scripture'
+import type { Pointer } from './study.d'
 import { reference } from './places'
 import type { Star, Edge } from './cosmos'
 import type { Reader, Place } from './reader'
@@ -7,13 +8,16 @@ import type { Reader, Place } from './reader'
 export type Row = [line:number,votes:number,mask:number,book:number,ch:number,v:number,
   target:number,startCh:number,start:number,endCh:number,end:number]
 export type Network = {
-  version:1, books:[string,string][], snapshots:string[], hashes:string[], pairs:[number,number,number][],
+  version:2, moves:[number,number,number,number,number,number][][],
+  cautions:[string,number,number,number,string][],
+  publisher:{snapshot:string,extra:Pointer[],pairs:[string,string,number][]},
+  books:[string,string][], snapshots:string[], hashes:string[], pairs:[number,number,number][],
   source:{credit:string,terms:string,snapshot:string,sha256:string},numbering:{credit:string,source:string,terms:string}
 }
 export type Group = {
   star:Star, out:number, into:number, rows:Row[], source:number, other:number
 }
-export type Connection = Edge & { group?:Group, notes?:Edge[], caption?:string }
+export type Connection = Edge & { group?:Group, notes?:Edge[], caption?:string, published?:{star:Star,refs:Set<number>,out:boolean,into:boolean} }
 export type Direction = 'both'|'out'|'in'|'off'
 const cache = new Map<string,Row[]>()
 export async function shard(net:Network, book:number, signal:AbortSignal) {
@@ -29,6 +33,28 @@ export async function shard(net:Network, book:number, signal:AbortSignal) {
 export function mask(net:Network,snapshot:string) {
   const index=net.snapshots.indexOf(snapshot)
   return index<0?0:1<<index
+}
+
+// Map source labels before selection, on both ends. Evidence always retains the source row.
+const tables=new WeakMap<Network,Map<string,Map<string,[number,number]>>>()
+export function projection(net:Network,snapshot:string) {
+  let table=tables.get(net)
+  if (!table) tables.set(net,table=new Map())
+  let moves=table.get(snapshot)
+  if (!moves) {
+    moves=new Map()
+    for (const [b,h,lo,hi,c,v] of net.moves[net.snapshots.indexOf(snapshot)]??[]) {
+      for (let i=lo;i<=hi;i++) moves.set(b+'.'+h+'.'+i,[c,v+i-lo])
+    }
+    table.set(snapshot,moves)
+  }
+  function address(b:number,h:number,v:number):[number,number] {
+    return moves!.get(b+'.'+h+'.'+v)??[h,v]
+  }
+  return (row:Row):Row=>{
+    const [line,votes,bits,a,c,v,b,d,w,e,u]=row
+    return [line,votes,bits,a,...address(a,c,v),b,...address(b,d,w),...address(b,e,u)]
+  }
 }
 
 export function nativePlace(net:Network,r:Reader,b:number,c:number,v:number|null):Place {
@@ -77,6 +103,7 @@ export function bookEvidence(rows:Row[],g:Group) {
 
 export function neighbours(net:Network,source:number,rows:Row[],r:Reader,level:number,direction:Direction) {
   const result=groups(source,direction)
+  const translate=projection(net,r.edition.source.snapshot)
   const enabled=mask(net,r.edition.source.snapshot)
   const ch=Number(r.chapter.label), verse=level===1?null:Number((r.selected??r.chapter.verses[0]!).label)
   const stars=new Map<string,Star>()
@@ -93,7 +120,7 @@ export function neighbours(net:Network,source:number,rows:Row[],r:Reader,level:n
   }
   for (const row of rows) {
     if (!(row[2]&enabled)) continue
-    const [,,,a,c,v,b,d,w,e,u]=row
+    const [,,,a,c,v,b,d,w,e,u]=translate(row)
     if (a===source && c===ch && (verse===null || verse===v) && direction!=='in') {
       for (let j=d;j<=e;j++) {
         const chapter=star(b,j,null)

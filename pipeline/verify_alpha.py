@@ -196,7 +196,7 @@ def test_source_network():
     site = (DIST / "index.html").read_text(encoding="utf8")
     net = attached(site, "network")
     pins = json.loads((PINS / "network.json").read_bytes())
-    assert net["version"] == 1 and digest(encode(net)) == pins["sha256"]
+    assert net["version"] == 2 and digest(encode(net)) == pins["sha256"]
     assert net["report"] == pins["report"]
     books = net["books"]
     native = {}
@@ -218,6 +218,20 @@ def test_source_network():
     assert digest(archive.read_bytes()) == net["source"]["sha256"]
     with zipfile.ZipFile(archive) as z:
         original = z.read("cross_references.txt").decode().splitlines()
+    limits = Counter()
+    for raw in original[1:]:
+        origin, target, _ = raw.split("\t")
+        for loc in [origin, *target.split("-")]:
+            code, ch, v = loc.split(".")
+            limits[code, int(ch)] = max(int(v), limits[code, int(ch)])
+    moves = {}
+    for snapshot, runs in zip(net["snapshots"], net["moves"], strict=True):
+        table = moves[snapshot] = {}
+        for index, h, lo, hi, k, start in runs:
+            assert 0 < lo <= hi and 0 < start
+            for v in range(lo, hi + 1):
+                assert (index, h, v) not in table
+                table[index, h, v] = k, start + v - lo
     copies, pairs, eligible = {}, Counter(), Counter()
     matched = 0
     for book, sha in enumerate(net["hashes"]):
@@ -245,22 +259,83 @@ def test_source_network():
                 if bits & (1 << bit):
                     eligible[snapshot] += 1
                     lookup = native[snapshot]
-                    assert lookup[books[a][1], c][v - 1][1:] == [str(v), 0]
+                    table = moves[snapshot]
+                    ch, verse = table.get((a, c, v), (c, v))
+                    assert lookup[books[a][1], ch][verse - 1][1:] == [str(verse), 0]
                     assert d <= e
+                    prev = None
                     for chapter in range(d, e + 1):
-                        labels = lookup[books[b][1], chapter]
                         lo = w if chapter == d else 1
-                        hi = u if chapter == e else len(labels)
+                        hi = u if chapter == e else limits[books[b][0], chapter]
                         assert lo <= hi
                         for i in range(lo, hi + 1):
-                            assert labels[i - 1][1:] == [str(i), 0]
+                            h, j = table.get((b, chapter, i), (chapter, i))
+                            labels = lookup[books[b][1], h]
+                            assert labels[j - 1][1:] == [str(j), 0]
+                            if prev:
+                                assert (h, j) == prev
+                            prev = (h, j + 1) if j < len(labels) else (h + 1, 1)
     assert not copies and net["pairs"] == [
         [a, b, n] for (a, b), n in sorted(pairs.items())
     ]
     assert sum(pairs.values()) + net["crossBook"] == len(original) - 1 == 344799
-    assert matched == net["matched"] == 145732
+    assert matched == net["matched"] == pins["matched"] == 344781
+    assert matched - 145732 == net["recovered"] == pins["recovered"] == 199049
     config = json.loads((ROOT / "sources/numbering.json").read_bytes())
     for key, record in config["editions"].items():
         assert eligible[record["snapshot"]] == pins["report"][key]["candidate"]
         assert sum(pins["report"][key].values()) == len(original) - 1
     print(matched, "readable source rows,", len(pairs), "directed book groups")
+
+
+def test_moved_readings_and_publisher_coverage():
+    site = (DIST / "index.html").read_text(encoding="utf8")
+    net = attached(site, "network")
+    editions = {i["source"]["id"]: i for i in attached(site, "scripture")}
+    pub = net["publisher"]
+    web = editions["edition:eng-webbe"]
+    assert web["source"]["snapshot"] == pub["snapshot"]
+    refs = web["references"] + pub["extra"]
+    path = DIST / "scripture" / pub["snapshot"].split(":")[1] / "index.json"
+    lookup = {
+        "segment:" + sid: (b, h, v)
+        for b, _, _, chapters in json.loads(path.read_bytes())
+        for h, vs, _ in chapters
+        for sid, v, note in vs
+        if not note
+    }
+    dc = set()
+    assert len(pub["pairs"]) == 153
+    assert len(pub["extra"]) == 23
+    for a, b, i in pub["pairs"]:
+        ref = refs[i]
+        start = lookup[ref["origin"]]
+        assert start[0] == a
+        for end in ref["targets"]:
+            assert lookup[end][0] == b
+            dc.add((start, lookup[end]))
+    assert len(dc) == 165
+    assert (("2MA", "7", "6"), ("DEU", "32", "36")) in dc
+    assert (("TOB", "1", "2"), ("2KI", "17", "23")) in dc
+    assert all(
+        not t["note"] and t["method"] in {"inherited", "list", "printed"}
+        for t in pub["extra"]
+    )
+    by_code = {b: i for i, (_, b) in enumerate(net["books"])}
+    for key in ["edition:engDRA", "edition:eng-Brenton"]:
+        bit = net["snapshots"].index(editions[key]["source"]["snapshot"])
+        ps = by_code["PSA"]
+        moves = {
+            (h, v): (c, w + v - lo)
+            for b, h, lo, hi, c, w in net["moves"][bit]
+            if b == ps
+            for v in range(lo, hi + 1)
+        }
+        assert moves[51, 1] == (50, 3)
+        assert moves[23, 1] == (22, 1)
+        assert moves[78, 24] == (77, 24)
+        assert moves[114, 8] == (113, 8)
+        assert moves[115, 3] == (113, 11)
+        assert (115, 1) not in moves
+        assert (115, 2) not in moves
+        assert moves[68, 31] == (67, 32)

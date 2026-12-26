@@ -1,0 +1,25 @@
+{
+  "edition":"eng-webbe",
+  "snapshot":"snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4",
+  "scope":"Additional printed address navigation in WEB British. Preserve the printed wording of each locator and identify carried book or chapter names. No interpretation or quotation claim.",
+  "records":[
+    ["TOB",0,"1:2","2 Kings 17:3, 23","list",["2KI.17.23"]],
+    ["TOB",4,"1:21","verse 22","inherited",["TOB.1.22"]],
+    ["JDT",2,"6:1","ver. 5","inherited",["JDT.6.5"]],
+    ["JDT",3,"6:2","ver. 5","inherited",["JDT.6.5"]],
+    ["ESG",20,"8:13","Luke 22. 25","printed",["LUK.22.25"]],
+    ["1MA",4,"1:14","2 Maccabees 4:9, 12","list",["2MA.4.12"]],
+    ["1MA",18,"1:63","2 Maccabees 6:19 and 7:1","inherited",["2MA.7.1"]],
+    ["1MA",57,"7:17","Psalms 79:2, 3","list",["PSA.79.3"]],
+    ["1MA",79,"12:7","ver. 20","inherited",["1MA.12.20"]],
+    ["1MA",85,"13:43","1 Maccabees 14:7, 34; 15:28; 16:1","list",["1MA.14.34","1MA.15.28","1MA.16.1"]],
+    ["2MA",2,"2:11","Leviticus 10:16 and 9:24","inherited",["LEV.9.24"]],
+    ["2MA",10,"4:19","ver. 9","inherited",["2MA.4.9"]],
+    ["2MA",17,"5:23","2 Maccabees 4:9, 19; 9:19","list",["2MA.4.19","2MA.9.19"]],
+    ["2MA",31,"7:6","Deuteronomy 31:21 and 32:36","inherited",["DEU.32.36"]],
+    ["2MA",78,"10:32","ver. 37","inherited",["2MA.10.37"]],
+    ["2MA",99,"12:21","1 Maccabees 5:26, 43, 44","list",["1MA.5.43","1MA.5.44"]],
+    ["2MA",102,"12:26","1 Maccabees 5:26, 43, 44","list",["1MA.5.43","1MA.5.44"]],
+    ["1ES",8,"2:1","2 Chronicles 36:22,23","list",["2CH.36.23"]]
+  ]
+}

@@ -4,10 +4,10 @@ import type { Edge } from './cosmos'
 import type { Pointer } from './study.d'
 import { endpoint, groups, reference } from './places'
 
-const basis = {
+export const basis = {
   tag: 'The publisher tagged this reference.',
   list: 'This address continues a list in the printed reference.',
-  inherited: 'The book name is inferred from the preceding reference in the note.',
+  inherited: 'The book or chapter is inferred from the printed note and its location.',
   printed: 'The printed citation has no confirmed destination in this edition.'
 }
 
@@ -45,7 +45,7 @@ export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) =
     }
     return
   }
-  panel.append(element('p', published ? 'These links follow the publisher’s explicit reference tags. A tag does not establish a quotation.' : 'These are publisher notes awaiting review. A reference alone does not establish a quotation.'))
+  panel.append(element('p', published ? 'These links follow the publisher’s notes and printed references. A tag does not establish a quotation.' : 'These are publisher notes awaiting review. A reference alone does not establish a quotation.'))
   function group(title: string, rows: Pointer[], reverse = false) {
     if (filter) rows=rows.filter(r=>filter.some(e=>e.from===r.origin && r.targets.includes(e.to)))
     if (!rows.length) return
@@ -59,7 +59,7 @@ export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) =
       item.append(element('summary', reverse ? where + ' is referred to by the note at ' + origin
         : 'Note at ' + origin + ' refers to ' + where))
       if (!published) item.append(element('blockquote', ref.note))
-      item.append(element('p', basis[ref.method]),
+      item.append(element('p', ref.method==='printed' && ref.targets.length?'The note prints this address without a structured tag.':basis[ref.method]),
         element('p', 'Printed reference · ' + ref.printed),
         element('p', r.edition.source.credit + ' · Note at ' + origin))
       if (ref.difference) {
