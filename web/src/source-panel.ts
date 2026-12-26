@@ -1,5 +1,5 @@
 import { action, tag } from './guide'
-import { browseSources, type Reception } from './reception'
+import { browseSources, type Reception, type MapSource } from './reception'
 import { reference } from './places'
 import type { Reader } from './reader'
 import { checked, type Scripture } from './scripture'
@@ -23,7 +23,7 @@ export async function verifyPacket(text:string,scripture:Scripture) {
   return data
 }
 
-export function sourcePanel(scripture:Scripture,open:(hash:string)=>void) {
+export function sourcePanel(scripture:Scripture,open:(hash:string)=>void,map:MapSource) {
   const release=document.querySelector<HTMLMetaElement>('meta[name="reception-release"]')?.content
   const published=release===packet.sha256 && new URLSearchParams(location.search).get('sources')!=='local'
   let data:Reception|undefined
@@ -32,6 +32,16 @@ export function sourcePanel(scripture:Scripture,open:(hash:string)=>void) {
     task?.abort()
     task=undefined
   }
+  async function load(signal:AbortSignal) {
+    if (!published) throw Error('No published index')
+    if (data) return data
+    const pack=await checked<Reception>('./reception-'+release+'.json',release!,signal)
+    if (pack.version!==packet.version || !scripture.listings.some(e=>e.source.id===pack.edition && e.source.snapshot===pack.snapshot))
+      throw Error('Edition unavailable')
+    data=pack
+    return pack
+  }
+  const sky=published?{load,map}:undefined
   function show(root:HTMLElement,r?:Reader) {
     cancel()
     const host=tag('div')
@@ -42,11 +52,8 @@ export function sourcePanel(scripture:Scripture,open:(hash:string)=>void) {
       const state=tag('p','Opening the Scripture index and reading room…')
       state.setAttribute('role','status')
       host.append(state)
-      void checked<Reception>('./reception-'+release+'.json',release,active.signal).then(pack=>{
+      void load(active.signal).then(()=>{
         if (active.signal.aborted || !host.isConnected) return
-        if (pack.version!==packet.version || !scripture.listings.some(e=>e.source.id===pack.edition && e.source.snapshot===pack.snapshot))
-          throw Error('Edition unavailable')
-        data=pack
         show(root,r)
         root.querySelector('input')?.focus({preventScroll:true})
       }).catch(()=>{
@@ -90,9 +97,9 @@ export function sourcePanel(scripture:Scripture,open:(hash:string)=>void) {
     if (r && matching) {
       const {verse,end}=r.place
       const verses=verse===null?r.chapter.verses:r.chapter.verses.slice(verse,(end??verse)+1)
-      browseSources(host,data,open,{label:reference(r.editions,r.place),limit:new Set(verses.map(v=>v.id))})
+      browseSources(host,data,open,{label:reference(r.editions,r.place),limit:new Set(verses.map(v=>v.id))},sky?.map)
     } else {
-      browseSources(host,data,open)
+      browseSources(host,data,open,undefined,sky?.map)
       if (r) host.prepend(tag('p','This index compares printed addresses in '+data.editionName+' only. Showing all entries.'))
     }
     if (!published) root.prepend(action('Remove local index',()=>{
@@ -101,5 +108,5 @@ export function sourcePanel(scripture:Scripture,open:(hash:string)=>void) {
       root.querySelector('input')?.focus()
     }))
   }
-  return {show,cancel,published,available:()=>published || !!data}
+  return {sky,show,cancel,published,available:()=>published || !!data}
 }

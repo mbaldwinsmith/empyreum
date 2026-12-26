@@ -155,7 +155,9 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
       const label=labels[used.length]!
       label.hidden=false
       const n=neighbours.get(d.id)
-      label.textContent=(n?n+' · ':'')+d.name
+      // Long collection titles and intermediary chains remain complete in the list.
+      const name=d.colour && d.name.length>44?d.name.slice(0,43)+'…':d.name
+      label.textContent=(n?n+' · ':'')+name
       label.style.color=d.colour
       label.style.maxWidth=d.colour?2*r+'px':''
       label.className=priority(d)>1?'highlight':n?'neighbour':''

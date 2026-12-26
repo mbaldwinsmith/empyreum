@@ -1,4 +1,5 @@
-import { layers } from './layers'
+import type { MapSource } from './reception'
+import { layers, type SourceAccess } from './layers'
 import { external, tag, type Guide } from './guide'
 import { bookOrder, rings, scope, type Orbit } from './empyrean'
 import { attachPublisher, publisherEdges } from './publisher'
@@ -24,6 +25,9 @@ export function key(panel:HTMLElement) {
   const intro = document.createElement('p')
   intro.textContent = 'Choose Scripture, Figures, Shared wording, Patristics, Tradition or Liturgy. Select a subject to see its readings. Choose a line to inspect the match or a passage star to read. Figures and worship searches find exact terms in a verse. Check the context for namesakes and local liturgical use. The faint dust is decorative. A ring marks the selection. WEB British notes also connect Deuterocanonical books. Choose a WEB note to open it in that edition.'
   panel.append(intro)
+  if (document.querySelector('#layer option[value="citations"]')) {
+    panel.append(tag('p','In Citations, filter by attribution, work or passage. A verse shows the labels indexed there. × counts entries on the same line. In Reading room, lines group documents by collection. Choose a line for its source. Neither view implies agreement or endorsement.'))
+  }
   if (!el('layouts').hidden) {
     panel.append(tag('p','Empyrean follows your chosen book order clockwise from the top, from inner to outer rings. Select a book star for chapters, then a chapter for verses. Use Read to open the selection. The gold Christ symbol opens readings about the Son. Ring distance expresses reading order only.'))
   }
@@ -50,7 +54,7 @@ export function key(panel:HTMLElement) {
 }
 
 export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, inspect:(r:Reader|undefined,edges:Connection[],opener:HTMLElement,p:Place,network?:Network)=>void,
-  guide:Guide|null,openHash:(hash:string)=>void,show:(title:string,trigger:HTMLElement)=>HTMLElement) {
+  guide:Guide|null,openHash:(hash:string)=>void,show:(title:string,trigger:HTMLElement)=>HTMLElement,sources?:SourceAccess) {
   if (net) attachPublisher(net,scripture)
   const first=scripture.listings[0]
   let reader:Reader | undefined = first ? undefined : sample
@@ -71,9 +75,10 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   let task:AbortController|undefined
   const explore=guide && first?layers(guide,scripture,openHash,show,(data,id)=>{
     task?.abort()
-    graphics?.update(data,position)
+    if (graphics) hint()
+    graphics?.update(data,data.locate??position)
     graphics?.select(id,false)
-  },()=>refresh()):undefined
+  },()=>refresh(),sources):undefined
   function evidence(edges:Connection[],opener:HTMLElement) {
     if (explore?.active()) return explore.details(opener,edges)
     const place=graph.stars.get(graph.selected)!.place
@@ -125,6 +130,11 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
 
   function hint() {
     if (!graphics) return
+    const view=(el('layer') as HTMLSelectElement).value
+    if (view==='citations' || view==='documents') {
+      state.textContent=view==='citations'?'SermonIndex · Search by name, work or verse':'Choose a document to see its source'
+      return
+    }
     state.textContent=!concentric?cosmosHint:[
       'Choose a book to unfold its chapters',
       'Choose a chapter to unfold its verses',
@@ -325,7 +335,16 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     })
   }
   el('readStar').onclick=()=>explore?.active()?explore.details(el('readStar')):read(list.value)
-  if (explore && new URLSearchParams(location.search).get('view')==='empyrean') layout(true)
+  const showSource:MapSource=(view,query,id,neighbour)=>{
+    if (!sources || !explore) return
+    if (concentric) layout(false)
+    explore.showSource(view,query,id,neighbour)
+  }
+  const params=new URLSearchParams(location.search)
+  const view=params.get('view')
+  if (explore && view==='empyrean') layout(true)
+  else if (!location.hash && explore && sources && (view==='citations' || view==='documents'))
+    showSource(view,(params.get('q')??'').slice(0,300),'')
   else refresh()
   function unavailable() {
     graphics=undefined
@@ -360,7 +379,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     else if (next.place.chapter>0 && level.selectedIndex===0) refresh(1)
     else refresh()
   }
-  return Object.assign(sync,{showTopic:(id:string)=>{
+  return Object.assign(sync,{showSource,showTopic:(id:string)=>{
     if (concentric) layout(false)
     explore?.show(id)
   }})

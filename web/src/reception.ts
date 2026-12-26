@@ -1,6 +1,6 @@
 // Input comes only from the build-time register or a digest-checked private file.
-type Entry=[id:number,author:number,work:number]
-type Group=[book:string,code:string,chapter:number,verse:number,sid:string,entries:Entry[]]
+export type Entry=[id:number,author:number,work:number]
+export type Group=[book:string,code:string,chapter:number,verse:number,sid:string,entries:Entry[]]
 export type Reception={
   version:1, edition:string, editionName:string, snapshot:string, register:string,
   authors:string[],works:string[],groups:Group[],
@@ -10,25 +10,28 @@ export type Reception={
 type Filter={text:string,author:string,limit?:Set<string>}
 const number=(n:number)=>n.toLocaleString('en-GB')
 const norm=(s:string)=>s.normalize('NFKC').toLowerCase().replaceAll('æ','ae').replace(/\s+/g,' ').trim()
-const label=(g:Group)=>g[0]+' '+g[2]+':'+g[3]
+export const label=(g:Group)=>g[0]+' '+g[2]+':'+g[3]
 
 export function catalogue(data:Reception) {
   const authors=data.authors.map(norm),works=data.works.map(norm)
   const names=data.groups.map(g=>norm(label(g)+' '+g[1]+' '+g[2]+':'+g[3]))
   const books=new Set(data.groups.flatMap(g=>[norm(g[0]),norm(g[1])]))
   const total=data.groups.reduce((n,g)=>n+g[5].length,0)
+  function parse(query:string) {
+    const match=/^(.+?)\s+(\d+)(?::(\d+))?$/.exec(query)
+    return match && books.has(match[1]!)?match:null
+  }
   function search({text,author,limit}:Filter) {
     const query=norm(text)
-    const exact=/^(.+?)\s+(\d+)(?::(\d+))?$/.exec(query)
-    const scripture=exact && books.has(exact[1]!)
+    const exact=parse(query)
     const match=authors.map(a=>a.includes(query))
     const source=works.map(w=>w.includes(query))
     const found:{group:Group,entry:Entry}[]=[]
     data.groups.forEach((g,i)=>{
       if (limit && (!g[4] || !limit.has('segment:'+g[4]))) return
       const address=exact?(norm(g[0])===exact[1] || norm(g[1])===exact[1]):false
-      if (scripture && (!address || Number(exact[2])!==g[2] || (exact[3] && Number(exact[3])!==g[3]))) return
-      const all=scripture || names[i]!.includes(query)
+      if (exact && (!address || Number(exact[2])!==g[2] || (exact[3] && Number(exact[3])!==g[3]))) return
+      const all=exact || names[i]!.includes(query)
       for (const entry of g[5]) {
         const [id,a,w]=entry
         if (author && data.authors[a]!==author) continue
@@ -37,7 +40,7 @@ export function catalogue(data:Reception) {
     })
     return found.sort((x,y)=>x.entry[0]-y.entry[0])
   }
-  return {total,search}
+  return {total,search,isVerse:(text:string)=>!!parse(norm(text))?.[3]}
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(name:K,text='') {
@@ -69,7 +72,46 @@ function box(text:string) {
   p.className='sourceNote'
   return p
 }
-export function browseSources(root:HTMLElement,data:Reception,open?:((hash:string)=>void),passage?:{label:string,limit:Set<string>}) {
+export type SourceView='citations'|'documents'
+export type MapSource=(view:SourceView,query:string,id:string,neighbour?:string)=>void
+export const authorId=(index:number)=>'attribution/'+index
+export const collectionId=(family:string)=>'collection/'+family
+
+export function documentsFor(data:Reception,text:string,family='') {
+  const query=norm(text)
+  return data.links.filter(row=>(!family || family===row[0]) && norm(row.slice(0,3).join(' ')).includes(query))
+}
+
+export function sourceCredits(data:Reception) {
+  const credit=el('details')
+  credit.append(el('summary','Sources and limitations'),link(data.index.credit,data.index.source),
+    el('p',data.index.changes),link('CC BY 4.0',data.index.license),
+    el('p','The index covers '+number(data.groups.length)+' addresses. Attribution labels include collections, reported speech and extracts transmitted through compilers. An entry alone cannot establish authorship or endorsement. Read the whole source.'),
+    el('p','Reading room links open external editions. CCEL section pages may require Next for the text. Letters, editorial notes and later explanations have their own authors. Inclusion under a council does not give every document conciliar authority.'),
+    el('small','Register '+data.register))
+  return credit
+}
+
+export function citationCard(data:Reception,g:Group,[id,a,w]:Entry,open?:((hash:string)=>void)) {
+  const card=el('article')
+  card.append(el('small',label(g)+'  ·  SermonIndex #'+id),el('h3',data.authors[a]),
+    el('p',data.works[w] || 'Work unconfirmed'),
+    link('Source chapter','https://www.sermonindex.net/commentary/ecf/'+g[1]+'/'+g[2]+'/'))
+  if (g[4]) {
+    const hash=['#v1',data.edition,data.snapshot,'v','segment:'+g[4]].join('/')
+    const name=data.editionName+' · '+label(g)
+    card.append(open?control(name,()=>open(hash)):link(name,'https://mbaldwinsmith.github.io/empyreum/'+hash))
+  } else card.append(el('p','No running verse at this address in '+data.editionName+'.'))
+  return card
+}
+
+export function documentCard([family,edition,title,url]:Reception['links'][number]) {
+  const card=el('article')
+  card.append(el('small',family),el('h3',title),el('p',edition),link('Open source',url))
+  return card
+}
+
+export function browseSources(root:HTMLElement,data:Reception,open?:((hash:string)=>void),passage?:{label:string,limit:Set<string>},map?:MapSource) {
   const cat=catalogue(data)
   const body=el('div')
   body.className='reception'
@@ -78,12 +120,7 @@ export function browseSources(root:HTMLElement,data:Reception,open?:((hash:strin
   const citations=control('Scripture index',()=>view(true))
   const documents=control('Reading room',()=>view(false))
   tabs.append(citations,documents)
-  const credit=el('details')
-  credit.append(el('summary','Sources and limitations'),link(data.index.credit,data.index.source),
-    el('p',data.index.changes),link('CC BY 4.0',data.index.license),
-    el('p','The index covers '+number(data.groups.length)+' addresses. Attribution labels include collections, reported speech and extracts transmitted through compilers. An entry alone cannot establish authorship or endorsement. Read the whole source.'),
-    el('p','Reading room links open external editions. CCEL section pages may require Next for the text. Letters, editorial notes and later explanations have their own authors. Inclusion under a council does not give every document conciliar authority.'),
-    el('small','Register '+data.register))
+  const credit=sourceCredits(data)
   const filter=el('input')
   filter.type='search'
   filter.placeholder='Try John 1:1, Didache or #27944'
@@ -119,16 +156,9 @@ export function browseSources(root:HTMLElement,data:Reception,open?:((hash:strin
       number(offset+1)+'–'+number(Math.min(matches.length,offset+size))+' of '+number(matches.length)+' entries':
       'No index entries here. Check the source numbering or try a different filter.'
     results.replaceChildren()
-    for (const {group:g,entry:[id,a,w]} of matches.slice(offset,offset+size)) {
-      const card=el('article')
-      card.append(el('small',label(g)+'  ·  SermonIndex #'+id),el('h3',data.authors[a]),
-        el('p',data.works[w] || 'Work unconfirmed'),
-        link('Source chapter','https://www.sermonindex.net/commentary/ecf/'+g[1]+'/'+g[2]+'/'))
-      if (g[4]) {
-        const hash=['#v1',data.edition,data.snapshot,'v','segment:'+g[4]].join('/')
-        const name=data.editionName+' · '+label(g)
-        card.append(open?control(name,()=>open(hash)):link(name,'https://mbaldwinsmith.github.io/empyreum/'+hash))
-      } else card.append(el('p','No running verse at this address in '+data.editionName+'.'))
+    for (const {group:g,entry} of matches.slice(offset,offset+size)) {
+      const card=citationCard(data,g,entry,open)
+      if (map) card.append(control('Show in sky',()=>map('citations',label(g),'',authorId(entry[1]))))
       results.append(card)
     }
     if (step) {
@@ -148,12 +178,11 @@ export function browseSources(root:HTMLElement,data:Reception,open?:((hash:strin
     } else {
       note.textContent='Explore the seven councils, creeds, liturgies and other sources. Check each document’s title and context before citing it.'
       pager.hidden=true
-      const rows=data.links.filter(row=>(!collection.value || collection.value===row[0]) &&
-        norm(row.slice(0,3).join(' ')).includes(norm(filter.value)))
+      const rows=documentsFor(data,filter.value,collection.value)
       message.textContent=rows.length?rows.length+' of '+data.links.length+' source links':'No matching sources.'
-      for (const [family,edition,title,url] of rows) {
-        const card=el('article')
-        card.append(el('small',family),el('h3',title),el('p',edition),link('Open source',url))
+      for (const row of rows) {
+        const card=documentCard(row)
+        if (map) card.append(control('Show in sky',()=>map('documents',row[2],collectionId(row[0]))))
         results.append(card)
       }
     }

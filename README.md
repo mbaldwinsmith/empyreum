@@ -18,6 +18,10 @@ In **Cosmos**, change **Scripture** to **Figures**. Try **The Virgin Mary**, cho
 
 [**Fathers and Tradition**](https://mbaldwinsmith.github.io/empyreum/?sources) opens a searchable index of 68,240 entries from [SermonIndex](https://huggingface.co/datasets/sermonindex/early-church-fathers) and a reading room with 38 source links. You can also enter from **Library**, **Golden Thread** or the reader’s **References**. Search **John 1:1**, inspect the source chapter and open the same printed address in WEB British. Return through **References** to see entries for the verse. Other editions open the full index for manual comparison.
 
+Choose **Show in sky** on an index entry or open [**John 1:1 in Citations**](https://mbaldwinsmith.github.io/empyreum/?view=citations&q=John%201%3A1). Its 100 entries form 35 lines, one per attribution label. Browse eight at a time using the arrows. **Augustine of Hippo × 12** opens twelve source records. Choose **All addresses for this attribution** to explore further, then **All at** a verse to compare other witnesses. A shared address alone cannot establish agreement.
+
+Explore [**Councils in the sky**](https://mbaldwinsmith.github.io/empyreum/?view=documents&q=Councils) or select **Reading room** from the layer menu to see all nine collections. Each line connects a collection to one of its listed sources. Choose a document or its numbered button to inspect the title, edition and external link.
+
 In **Reading room**, choose **Councils** for 15 sections covering the seven Ecumenical Councils. A letter, a decree and a later editor’s comments have distinct authors and authority. Preserve that distinction when following the links. The [catalogue](dev/README.md#fathers-and-tradition-import) retains reported attributions, including transmissions through Aquinas. Quotations stay with their sources. Verse numbering can differ.
 
 **Patristics** opens the Fathers and their transmission. **Tradition** shows the complete set of guide cards from the two reviewed trails. Choose **Details** for the role of the witness, source links and any attribution caveats. In **Golden Thread** filter by author or source, work and tradition. Each hidden step keeps its place in the sequence.
@@ -108,6 +112,8 @@ Draw on Byzantine mosaics, illuminated manuscripts and the celestial spheres of 
 | ![Ruby](https://img.shields.io/badge/Ruby-FF788A?style=flat-square) | `#FF788A` | Sacraments and liturgy. The Eucharist, offices, feasts and canticles. |
 | ![Emerald](https://img.shields.io/badge/Emerald-58DBAA?style=flat-square) | `#58DBAA` | Creation and sacred geography. The Jordan, Sinai and the heavens. |
 | ![Amber](https://img.shields.io/badge/Amber-FF9E50?style=flat-square) | `#FF9E50` | Typology and theological themes. New creation, theosis and divine wisdom. |
+
+The catalogue adds five symbols to the sky key. A lavender ◇ marks an attribution label, a turquoise ▣ a council document, an apricot ✧ a creed and a pale blue ▤ a general reading collection. A grey ○ marks an index address with no running verse available for comparison. The text list keeps the full labels, including qualifications and intermediaries.
 
 ### How to read the sky
 

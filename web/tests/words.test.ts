@@ -32,8 +32,13 @@ describe('cosmos foundations',()=>{
     expect(chapter.edges.length).toBeGreaterThan(0)
     expect(r.chapter.verses.every(v=>chapter.stars.has(v.id))).toBe(true)
   })
-  it('distinguishes all seven layers without colour',()=>{
-    expect(new Set(Object.values(subjects).map(s=>s[2])).size).toBe(7)
+  it('distinguishes every subject without colour',()=>{
+    expect(Object.keys(subjects).sort()).toEqual([
+      'address','attribution','collection','council','creation','creed','fathers',
+      'persons','revelation','scripture','theme','worship'
+    ])
+    const symbols=Object.values(subjects).map(s=>s[2])
+    expect(new Set(symbols).size).toBe(symbols.length)
     expect(new Set(Object.values(styles)).size).toBe(3)
   })
 })

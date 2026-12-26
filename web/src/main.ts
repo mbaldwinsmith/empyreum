@@ -334,7 +334,12 @@ function openGuide(hash:string) {
   if (dialog.open) closePanel(false)
   openEdition(index,hash)
 }
-const sources=sourcePanel(scripture,openGuide)
+const sources=sourcePanel(scripture,openGuide,(view,query,id,neighbour)=>{
+  if (quiet.open) quiet.close()
+  if (dialog.open) closePanel(false)
+  skyHome()
+  syncSky?.showSource(view,query,id,neighbour)
+})
 function sourceIndex(trigger:HTMLElement,r?:Reader) {
   showPanel('sourceIndex','Fathers and Tradition')
   opener=trigger
@@ -904,7 +909,7 @@ async function start() {
       showPanel('stars',title)
       opener=trigger
       return panel
-    })
+    },sources.sky)
     button('home').title='Close reader and return to the constellation'
     button('home').textContent='× Close reader'
     button('closeLibrary').hidden=false

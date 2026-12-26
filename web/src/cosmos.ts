@@ -6,6 +6,11 @@ export const subjects = {
   scripture: ['Scripture','#F6F4EC','●'],
   persons: ['Saints and biblical people','#83B8FF','◆'],
   fathers: ['Patristic writings','#C4A0FF','■'],
+  attribution: ['Index attribution','#DEC3FF','◇'],
+  council: ['Council documents','#73E7EB','▣'],
+  creed: ['Creeds','#FFC080','✧'],
+  collection: ['Reading room collections','#AED0FF','▤'],
+  address: ['Index address without a verse jump','#C0C8D8','○'],
   worship: ['Sacraments and liturgy','#FF788A','✚'],
   creation: ['Creation and places','#58DBAA','▲'],
   theme: ['Theological themes','#FF9E50','⬡']
