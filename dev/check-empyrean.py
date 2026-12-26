@@ -44,7 +44,10 @@ def journey(browser, width, graphics=True):
         if not graphics:
             at("#unfold").press("Enter")
             return
-        expect(marker).to_be_visible()
+        # Opening the link list changes the canvas height. Take coordinates
+        # from the settled sky and verify the target before tapping.
+        expect(at("#linkCount")).to_contain_text("OpenBible", timeout=12000)
+        expect(marker).to_have_text(at(selected).text_content())
         x, y = (
             marker.evaluate("""e=>{const r=e.getBoundingClientRect(), f=k=>parseFloat(e.style.getPropertyValue(k));
           return [r.x+r.width/2+f('--dx'), r.y+r.height/2+f('--dy')]}""")
@@ -92,6 +95,7 @@ def journey(browser, width, graphics=True):
     expect(at("#skyEdition")).to_contain_text("Group 3 of 3")
     advance()
     expect(at("#unfold")).to_be_hidden()
+    expect(at(selected)).to_have_text("Psalms 118:1")
     stars.select_option(label="Psalms 118:176")
     expect(at("#skyEdition")).to_contain_text("Group 3 of 3")
     if graphics:
