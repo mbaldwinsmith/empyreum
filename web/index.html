@@ -127,51 +127,53 @@
         </div>
         <p id="feedback" role="status"></p>
       </div>
-      <div id="controls">
-        <div class="row">
-          <label class="edition">Edition<select id="edition"></select></label>
-          <button id="source" aria-expanded="false" aria-controls="credit">Source</button>
+      <div id="readerBody">
+        <div id="controls">
+          <div class="row">
+            <label class="edition">Edition<select id="edition"></select></label>
+            <button id="source" aria-expanded="false" aria-controls="credit">Source</button>
+          </div>
+          <aside hidden id="credit"></aside>
+          <div class="selectors">
+            <label>Book<select id="book"></select></label>
+            <label>Chapter<select id="chapter"></select></label>
+            <label>Verse<select id="verse"></select></label>
+          </div>
+          <form id="find" role="search">
+            <input id="query" type="search" aria-label="Reference, range, title or phrase in this edition" placeholder="Reference, range, title or phrase" maxlength="150">
+            <button type="submit">Find</button>
+          </form>
+          <div id="phraseOptions" hidden>
+            <select id="area" aria-label="Search scope"><option>This edition</option><option>All English editions</option></select>
+            <select id="match" aria-label="Phrase matching"><option>Ignore punctuation</option><option>Exact punctuation</option></select>
+          </div>
+          <div class="explore"><button type="button" id="cosmos">✦ Cosmos</button><a class="wordLink" hidden href="?words">Word study</a></div>
+          <details id="named" hidden>
+            <summary>Browse named passages</summary>
+            <div id="names"></div>
+          </details>
         </div>
-        <aside hidden id="credit"></aside>
-        <div class="selectors">
-          <label>Book<select id="book"></select></label>
-          <label>Chapter<select id="chapter"></select></label>
-          <label>Verse<select id="verse"></select></label>
+        <div id="results" hidden>
+          <div class="row"><h2 id="count" tabindex="-1"></h2><button id="clear">Close search</button></div>
+          <div id="hits"></div>
+          <button id="more">More results</button>
         </div>
-        <form id="find" role="search">
-          <input id="query" type="search" aria-label="Reference, range, title or phrase in this edition" placeholder="Reference, range, title or phrase" maxlength="150">
-          <button type="submit">Find</button>
-        </form>
-        <div id="phraseOptions" hidden>
-          <select id="area" aria-label="Search scope"><option>This edition</option><option>All English editions</option></select>
-          <select id="match" aria-label="Phrase matching"><option>Ignore punctuation</option><option>Exact punctuation</option></select>
-        </div>
-        <div class="explore"><button type="button" id="cosmos">✦ Cosmos</button><a class="wordLink" hidden href="?words">Word study</a></div>
-        <details id="named" hidden>
-          <summary>Browse named passages</summary>
-          <div id="names"></div>
-        </details>
+        <article id="reading" aria-labelledby="heading">
+          <nav aria-label="Chapter navigation">
+            <button class="prev" aria-label="Previous chapter">← Prev</button>
+            <button id="back" disabled>Go back</button>
+            <button class="next" aria-label="Next chapter">Next →</button>
+          </nav>
+          <div id="byline"></div>
+          <h2 id="heading" tabindex="-1"></h2>
+          <div id="passages"></div>
+          <nav aria-label="Continue reading">
+            <button class="prev">← Previous</button>
+            <button id="top">Top ↑</button>
+            <button class="next">Next →</button>
+          </nav>
+        </article>
       </div>
-      <div id="results" hidden>
-        <div class="row"><h2 id="count" tabindex="-1"></h2><button id="clear">Close search</button></div>
-        <div id="hits"></div>
-        <button id="more">More results</button>
-      </div>
-      <article id="reading" aria-labelledby="heading">
-        <nav aria-label="Chapter navigation">
-          <button class="prev" aria-label="Previous chapter">← Prev</button>
-          <button id="back" disabled>Go back</button>
-          <button class="next" aria-label="Next chapter">Next →</button>
-        </nav>
-        <div id="byline"></div>
-        <h2 id="heading" tabindex="-1"></h2>
-        <div id="passages"></div>
-        <nav aria-label="Continue reading">
-          <button class="prev">← Previous</button>
-          <button id="top">Top ↑</button>
-          <button class="next">Next →</button>
-        </nav>
-      </article>
     </div>
     <dialog id="quiet" aria-labelledby="quietTitle">
       <div class="quietBar">

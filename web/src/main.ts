@@ -114,6 +114,7 @@ function focus(target: HTMLElement, block: ScrollLogicalPosition = 'start') {
 
 function controls() {
   select('edition').focus({ preventScroll: true })
+  el('readerBody').scrollTop = 0
   el('workspace').scrollTop = 0
   window.scrollTo(0, 0)
 }
@@ -130,12 +131,25 @@ function mark() {
   select('verse').selectedIndex = (place.verse ?? -1) + 1
   el('position').textContent = reference(reader.editions, place)
   button('back').disabled = !reader.previous
+  passages.querySelector('.skipTools')?.remove()
   passages.querySelector('[aria-current]')?.removeAttribute('aria-current')
   passages.querySelectorAll('.in-range').forEach(line => line.classList.remove('in-range'))
   if (place.end !== undefined) {
     for (let i = place.verse! + 1; i <= place.end; i++) passages.children[i]!.classList.add('in-range')
   }
-  if (place.verse !== null) passages.children[place.verse]!.setAttribute('aria-current', 'location')
+  if (place.verse !== null) {
+    const current = passages.children[place.verse]!
+    current.setAttribute('aria-current', 'location')
+    const skip = document.createElement('a')
+    skip.href = '#position'
+    skip.className = 'skipTools'
+    skip.textContent = 'Reading tools ↑'
+    skip.onclick = event => {
+      event.preventDefault()
+      button('position').focus()
+    }
+    current.append(skip)
+  }
 }
 
 function display() {

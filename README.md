@@ -14,7 +14,7 @@ Use **Find** beneath the sky to search all three English editions or choose one.
 
 Select the gold passage heading to reach the controls. Choose a book, chapter and verse or use **Find** for a reference, range or phrase within the current edition or across the three online editions. Try **John 3:16–18** or choose **Browse named passages** and open the **Benedicite**. **Save** bookmarks a chapter, verse or range in your browser. **Copy link** opens a published passage directly.
 
-Choose a line in the sky or the matching numbered entry to inspect the publisher’s reference before following it. **Lectio** opens the selected passage in quiet reading. Use **References and trail** to inspect its sources and add a reading to the current session’s trail. **Print** includes the passage, credits, trail and references. **Return** takes you back to your place.
+Choose a line in the sky or the matching numbered entry to inspect the publisher’s reference before following it. From a selected verse, use Tab to reach **Reading tools ↑** and jump back to the toolbar. **Lectio** opens the selected passage in quiet reading. Use **References and trail** to inspect its sources and add a reading to the current session’s trail. **Print** includes the passage, credits, trail and references. **Return** takes you back to your place.
 
 Use **Download for offline reading** to save a complete, self-contained edition. Each English download includes its text. Online, **References** opens selected parallel readings and explicit publisher references. **Cosmos** lets you explore the current chapter, its references and the wider book inventory in 3D. Use the scale beside the star list to move between books, chapters and verses. **Open a bundle** still works for [private study files](DEVELOPING.md#private-study-copies).
 
@@ -235,7 +235,7 @@ Archive eBible’s USFM and read its XML (USFX) alongside it. Reconcile book, ch
 
 ### A test for the Deuterocanon
 
-The [note at 2 Maccabees 7:6](https://ebible.org/eng-webbe/2MA07.htm) in WEB British points to [Deuteronomy 31:21](https://ebible.org/eng-webbe/DEU31.htm) and [32:36](https://ebible.org/eng-webbe/DEU32.htm). Both links await import of the target verses. The first passage describes how the song bears witness. The second speaks of compassion for God’s servants, words the brothers use in the midst of their suffering.
+The [note at 2 Maccabees 7:6](https://ebible.org/eng-webbe/2MA07.htm) in WEB British points to [Deuteronomy 31:21](https://ebible.org/eng-webbe/DEU31.htm) and [32:36](https://ebible.org/eng-webbe/DEU32.htm). Both targets now resolve in the private catalogue. The first has an explicit publisher tag. The second inherits the book name from that tag. The first passage describes how the song bears witness. The second speaks of compassion for God’s servants, words the brothers use in the midst of their suffering.
 
 **Question for reviewers.** Which words, if any, would justify labelling either connection a direct quotation? If the evidence goes no further than a footnote, the reader should see “The editor refers to…” and be able to open that note.
 

@@ -211,3 +211,9 @@ The reader fills viewports narrower than 700 CSS pixels and short landscape scre
 
 
 The discovery browser check exercises range searches, cancelled requests, partial results, a picked reference and its matching list entry, Lectio focus restoration and multi-page print output. The camera cache retains up to 24 star inventories per tab. The trail contains only explicit choices, stays in memory and resets when opening a different library. Use the [private research instructions](dev/README.md#private-candidate-indexes) to reproduce the independent candidate store. It has no public export.
+
+### Accessibility regression
+
+After the local alpha is packaged and served on port 4392, run `python3 dev/check-access.py` with the same optional Chromium argument. The test injects the development-only axe-core dependency into the local page. It checks the sky, search, Daniel 3:58, the references dialogue and Lectio after following the angels into Brenton 3:59. It also interrupts an index request and retries. The keyboard route checks visible focus and the skip link. The phone route checks the activated controls at 320 CSS pixels. These automated checks do not replace screen-reader and device testing.
+
+The initial mouse audit found the sticky toolbar obscuring a verse target. The phone route found a 38-pixel Find button. Keyboard navigation through long chapters required traversing many verse buttons to return to the toolbar. The revised layout confines scrolling to the reading area, reserves at least 44 pixels for the main touch controls and offers a focus-visible link from the selected verse. The reduced-motion journey returns to the same reference without a camera flight. Rerun the same paths whenever the reader layout changes.

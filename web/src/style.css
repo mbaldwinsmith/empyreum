@@ -323,7 +323,7 @@ body main:has(#atlas:not([hidden])) {
 
 #labels .neighbour { color:#bde3ff; background:#081329d9; padding:.1rem .25rem; border-radius:.2rem; }
 #skyEdition { margin-right:auto; }
-#skyFind { border:0; font-size:.92rem; padding:.4rem .6rem; }
+#skyFind { min-width:44px; border:0; font-size:.92rem; padding:.4rem .6rem; }
 #phraseOptions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.5rem; margin-top:.5rem; }
 #phraseOptions select { padding:.35rem; font-size:.84rem; }
 #panelBody form input { min-width:0; }
@@ -366,3 +366,20 @@ body main:has(#atlas:not([hidden])) {
 }
 
 #lineHint { position:absolute; color:#f2dcad; background:#0b1224; padding:.2rem .45rem; max-width:11rem; font-size:.9rem; border-radius:.3rem; }
+
+/* Keep long readings below the toolbar, even as its buttons wrap. */
+#atlas:not([hidden]) ~ #workspace {
+  display:flex; flex-direction:column; overflow:hidden;
+}
+#workspace .mast { flex:none; }
+#readerBody { min-height:0; }
+#atlas:not([hidden]) ~ #workspace #readerBody {
+  overflow:auto; overscroll-behavior:contain; scroll-padding-block:.65rem;
+  margin-inline:-.45rem; padding-inline:.45rem; padding-bottom:2rem;
+}
+#workspace .tools button { min-width:44px; }
+.skipTools { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.skipTools:focus {
+  top:.2rem; left:3.5rem; width:auto; height:auto; clip-path:none;
+  padding:.6rem; background:var(--ink); color:var(--gold); font:1rem system-ui;
+}

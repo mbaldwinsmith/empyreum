@@ -66,7 +66,12 @@ class Critique(Input):
 def put(db, record):
     data = json.dumps(record, ensure_ascii=False, sort_keys=True)
     sid = "witness:" + hashlib.sha256(data.encode()).hexdigest()
-    db.execute("INSERT OR IGNORE INTO witnesses VALUES (?,?)", (sid, data))
+    # A repeat run over an existing queue should also work on a read-only copy.
+    old = db.execute("SELECT witness FROM witnesses WHERE id=?", (sid,)).fetchone()
+    if old is None:
+        db.execute("INSERT INTO witnesses VALUES (?,?)", (sid, data))
+    elif old[0] != data:
+        raise ValueError("Stored witness no longer matches its identity")
     return sid
 
 
