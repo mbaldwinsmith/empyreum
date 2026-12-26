@@ -220,7 +220,7 @@ The initial mouse audit found the sticky toolbar obscuring a verse target. The p
 
 ## Cross-edition comparison and corrections
 
-After staging the full alpha on port 4392, run `python3 dev/check-compare.py` and `python3 dev/check-thread.py` with the optional `--chromium /path/to/chromium` argument. The comparison suite intercepts external HTTPS requests and inspects the draft GitHub issue locally. Do not test by filing a public issue. The fixture and staged tests check exact labels, missing targets, group boundaries, manual mode, profile availability, source links, keyboard focus, preview privacy and accessibility.
+After staging the full alpha on port 4392, run `python3 dev/check-compare.py`, `python3 dev/check-alignments.py` and `python3 dev/check-thread.py` with the optional `--chromium /path/to/chromium` argument. Run from the repository root. The alignment check compares every displayed group in both directions with the packaged chapter text and tests recovery after a failed index download. The comparison suite intercepts external HTTPS requests and inspects the draft GitHub issue locally. Do not test by filing a public issue. The fixture and staged tests check exact labels, missing targets, group boundaries, manual mode, profile availability, source links, keyboard focus, preview privacy and accessibility.
 
 From the repository root run the private numbering trial after importing the three English editions. Include `--fetch` the first time to retrieve the checksum-pinned STEP file. Remove it for an offline repeat.
 
