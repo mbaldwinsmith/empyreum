@@ -85,7 +85,7 @@ def journey(browser, mode):
     activate("#refs")
     expect(at("#panelBody")).to_contain_text("Brenton")
     audit("references")
-    activate("#panelBody button")
+    activate('#panelBody button:has-text("Brenton")')
     expect(at("#position")).to_contain_text("3:59")
     selected = page.url
     if keyboard:

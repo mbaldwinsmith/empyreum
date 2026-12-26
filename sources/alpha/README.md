@@ -92,3 +92,24 @@ The [layer register](layers.json) specifies literal, case-sensitive searches acr
 These are separate from publisher references. Independent readings checked the baptismal formula, the two Marys, the sons of Zebedee and shared wording in 3 and 4 Maccabees. In WEB British compare 3 Maccabees 6:6 with Greek Daniel 3:50, and 4 Maccabees 18:17 with Ezekiel 37:3. Context matters. In 4 Maccabees 18 the mother recalls the father’s instruction. A phrase match cannot establish the speaker, dependence, historical identity or a specific rite. No new interpretive claims or TIPNR entries were published. G07 remains open.
 
 Patristics and Tradition point only to the twelve existing guide revisions, with five in the patristic selection including the Catena’s attributed excerpt. Author or source identifies the work consulted. In particular the OCA supplies the English creed text and Aquinas compiles the Catena. Read the individual card for the attribution.
+
+### Fathers and Tradition metadata
+
+On 26 December 2026 the owner approved publishing the exact [reviewed batch](reception-release.json) as citation metadata and external source links. The scope allows readers to locate and compare witnesses while retaining missing work labels, intermediary attributions and unresolved addresses. The decision excludes quotation fields, inferred theology, attribution judgements, automatic verse equivalences and liturgical assignments. New revisions require a new decision.
+
+Credit [SermonIndex, Early Church Fathers · Scripture Citation Index](https://huggingface.co/datasets/sermonindex/early-church-fathers) (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Empyreum groups entries by reference, omits quotation fields, marks two contaminated work labels unconfirmed and adds same-address jumps to WEB British. The other bibliography links identify their providers. [Sources and exception checks](../../dev/README.md#fathers-and-tradition-import).
+
+The approved file is gzip-compressed in Git to keep the private inputs out of the deployment job. After reproducing the private build, check that the decompressed bytes match the accepted digest. From the repository root with Python 3.12 run
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import gzip, hashlib, json
+root = Path("sources/alpha")
+data = gzip.decompress((root / "reception.json.gz").read_bytes())
+assert data == Path(".local/fathers/reception.json").read_bytes()
+assert hashlib.sha256(data).hexdigest() == json.loads((root / "reception-release.json").read_bytes())["accepted"]
+PY
+```
+
+The site serves a separate hash-named JSON asset. The published guide cards, private audit database and reading copies remain separate. A withdrawn or altered release fails the build. Remove the release and its discovery links together when withdrawing a live batch, then verify the replacement deployment.

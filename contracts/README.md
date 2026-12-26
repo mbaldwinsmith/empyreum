@@ -85,7 +85,9 @@ Version 3 adds `spans` keyed by archive line. Each value holds the two ordered r
 
 The guide’s `layers` field holds version 1, `searches`, `hits`, `cards` and `centre`. The Empyrean centre names a released revelation search key. The staged check confirms that it opens the Son. Displaying rings creates no new evidence edges. Each search is [key, subject, display label, clauses]. Each clause requires every term within one verse, with exact case, punctuation and word boundaries. Use the first matching clause. Hits keyed by search are [catalogue index, issued segment ID, native display label, clause index]. Resolve the index against the accompanying pinned catalogue before opening a snapshot-specific link. These searches supply no entity IDs. Each card key must be a released witness ID. Values give subject, author or source, work, tradition and role. Rebuild the entire guide with the corresponding release pins. Online layers are excluded from standalone editions.
 
-## Local reception index v1
+## Reception index v1
+
+The [publication record](../sources/alpha/reception-release.json) pins the approved projection, register and edition index. The packager checks scope, revocation and hashes before writing `reception-{sha256}.json`. It advertises the digest in the online page only. Check that file before loading it into the panel. The reader starts without downloading the index and can continue to read Scripture if verification fails.
 
 A private HTML review copy wraps one inert JSON element with ID `reception-data`. Verify its exact UTF-8 bytes against the local [packet digest](../web/src/packet.json) and its edition and snapshot against the current listings before use. The app reads the JSON substring only. Never render the wrapper in the app.
 

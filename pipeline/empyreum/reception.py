@@ -1,6 +1,7 @@
 """Build the private, citation-only reception index. No publication side effects."""
 
 import argparse
+import gzip
 import hashlib
 import html
 import json
@@ -226,6 +227,38 @@ def build(cfg, store, site, db):
     payload = encode(data)
     audit["sha256"] = digest(payload)
     return payload, audit
+
+
+def release(pins, dist, catalogue):
+    """Publish only the exact approved metadata file, separate from the page."""
+    approval = json.loads((pins / "reception-release.json").read_bytes())
+    sha = approval["accepted"]
+    if (
+        approval["version"] != 1
+        or approval["scope"] != "citation-metadata-and-links"
+        or not sha
+        or sha in approval["withdrawn"]
+    ):
+        raise ValueError("No active reception release")
+    raw = gzip.decompress((pins / "reception.json.gz").read_bytes())
+    if digest(raw) != sha:
+        raise ValueError("Unapproved reception revision")
+    data = json.loads(raw)
+    [item] = [e for e in catalogue if e["source"]["id"] == data["edition"]]
+    reader_pin = json.loads((ROOT / "web/src/packet.json").read_bytes())
+    if (
+        reader_pin != {"version": 1, "sha256": sha}
+        or data["version"] != 1
+        or data["register"] != approval["register"]
+        or item["source"]["snapshot"] != data["snapshot"]
+        or item["index"] != approval["index"]
+        or len(data["groups"]) != approval["addresses"]
+        or len(data["links"]) != approval["links"]
+        or sum(len(group[5]) for group in data["groups"]) != approval["rows"]
+    ):
+        raise ValueError("Reception release and reader differ")
+    (dist / f"reception-{sha}.json").write_bytes(raw)
+    return f'<meta name="reception-release" content="{sha}">'
 
 
 def preview(payload):

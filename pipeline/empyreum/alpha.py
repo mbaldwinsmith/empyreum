@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from . import network
+from . import network, reception
 from .bundle import ROOT, Bundle, Profile, build
 from .connections import project_links, publisher_network
 from .guide import compile_guide
@@ -190,6 +190,7 @@ def publish(store, dist, fetch=False):
         raise ValueError("Source network differs from the pinned batch")
     data = links.decode().replace("<", r"\u003c")
     script += f'<script type="application/json" id="network">{data}</script>'
+    script += reception.release(PINS, dist, catalogue)
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 

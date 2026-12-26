@@ -2,10 +2,9 @@ import { action, tag } from './guide'
 import { browseSources, type Reception } from './reception'
 import { reference } from './places'
 import type { Reader } from './reader'
-import type { Scripture } from './scripture'
+import { checked, type Scripture } from './scripture'
 import './reception.css'
 
-// A pin permits local inspection only. No third-party data ships in the reader.
 import packet from './packet.json'
 
 export async function verifyPacket(text:string,scripture:Scripture) {
@@ -25,11 +24,41 @@ export async function verifyPacket(text:string,scripture:Scripture) {
 }
 
 export function sourcePanel(scripture:Scripture,open:(hash:string)=>void) {
+  const release=document.querySelector<HTMLMetaElement>('meta[name="reception-release"]')?.content
+  const published=release===packet.sha256 && new URLSearchParams(location.search).get('sources')!=='local'
   let data:Reception|undefined
+  let task:AbortController|undefined
+  function cancel() {
+    task?.abort()
+    task=undefined
+  }
   function show(root:HTMLElement,r?:Reader) {
+    cancel()
     const host=tag('div')
     root.replaceChildren(host)
+    if (!data && published) {
+      const active=new AbortController()
+      task=active
+      const state=tag('p','Opening the Scripture index and reading room…')
+      state.setAttribute('role','status')
+      host.append(state)
+      void checked<Reception>('./reception-'+release+'.json',release,active.signal).then(pack=>{
+        if (active.signal.aborted || !host.isConnected) return
+        if (pack.version!==packet.version || !scripture.listings.some(e=>e.source.id===pack.edition && e.source.snapshot===pack.snapshot))
+          throw Error('Edition unavailable')
+        data=pack
+        show(root,r)
+        root.querySelector('input')?.focus({preventScroll:true})
+      }).catch(()=>{
+        if (active.signal.aborted || !host.isConnected) return
+        state.textContent='The index could not be verified. You can close this panel and keep reading.'
+        host.append(action('Retry index',()=>show(root,r)))
+      })
+      return
+    }
     if (!data) {
+      const active=new AbortController()
+      task=active
       const input=tag('input')
       input.type='file'
       input.accept='.html'
@@ -44,7 +73,7 @@ export function sourcePanel(scripture:Scripture,open:(hash:string)=>void) {
         try {
           if (file.size>8*1024*1024) throw Error('Large file')
           const pack=await verifyPacket(await file.text(),scripture)
-          if (!host.isConnected) return
+          if (active.signal.aborted || !host.isConnected) return
           data=pack
           show(root,r)
           root.querySelector('button')?.focus()
@@ -66,11 +95,11 @@ export function sourcePanel(scripture:Scripture,open:(hash:string)=>void) {
       browseSources(host,data,open)
       if (r) host.prepend(tag('p','This index compares printed addresses in '+data.editionName+' only. Showing all entries.'))
     }
-    root.prepend(action('Remove local index',()=>{
+    if (!published) root.prepend(action('Remove local index',()=>{
       data=undefined
       show(root,r)
       root.querySelector('input')?.focus()
     }))
   }
-  return {show,loaded:()=>!!data}
+  return {show,cancel,published,available:()=>published || !!data}
 }

@@ -340,21 +340,28 @@ function sourceIndex(trigger:HTMLElement,r?:Reader) {
   opener=trigger
   sources.show(panel,r)
 }
+if (sources.published) button('sourceIndex').textContent='Fathers and Tradition'
 button('sourceIndex').onclick=()=>sourceIndex(button('sourceIndex'))
 const threads = document.getElementById('threads')?.textContent
 let endThread: (()=>void) | undefined
 function traceThread(hash='') {
   if (!threads) return
   showPanel('thread','Golden Thread')
+  const guided=guide?trails(guide,openGuide):undefined
+  if (guided && sources.published) guided.prepend(option('Browse Fathers and Tradition',()=>{
+    closePanel(false)
+    sourceIndex(button('thread'))
+  }))
   endThread=thread(panel,scripture,JSON.parse(threads),hash,address,p=>{
     closePanel(false)
     openEdition(p.edition,'',false,p)
-  },guide?trails(guide,openGuide):undefined)
+  },guided)
 }
 button('thread').hidden=!threads
 button('thread').onclick=()=>traceThread()
 
 function closePanel(restore = true) {
+  sources.cancel()
   linkTask?.abort()
   if (endCompare) {
     endCompare()
@@ -387,8 +394,8 @@ button('cosmos').onclick = () => skyHome(true)
 button('refs').onclick = () => {
   showPanel('refs', 'References')
   evidence(panel)
-  if (online() && sources.loaded()) {
-    const browse=option('Fathers and Tradition · local index',()=>{
+  if (online() && sources.available()) {
+    const browse=option(sources.published?'Fathers and Tradition':'Fathers and Tradition · local index',()=>{
       closePanel(false)
       sourceIndex(button('refs'),reader)
     })

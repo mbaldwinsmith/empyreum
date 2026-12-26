@@ -28,6 +28,9 @@ def test_publication():
         "scripture",
         "words",
         "network",
+        "reception-"
+        + json.loads((PINS / "reception-release.json").read_bytes())["accepted"]
+        + ".json",
     }
     root = DIST / "scripture"
     assert {p.name for p in root.iterdir()} == {
@@ -406,12 +409,45 @@ def test_figure_and_wording_layers():
     assert {(2, "4 Maccabees 18:17"), (2, "Ezekiel 37:3")} <= seen["bones"]
 
 
-def test_reception_index_stays_private():
+def test_reception_metadata_only():
+    approval = json.loads((PINS / "reception-release.json").read_bytes())
+    sha = approval["accepted"]
+    assert sha and sha not in approval["withdrawn"]
+    raw = (DIST / f"reception-{sha}.json").read_bytes()
+    assert digest(raw) == sha
+    data = json.loads(raw)
+    assert set(data) == {
+        "authors",
+        "works",
+        "groups",
+        "version",
+        "links",
+        "register",
+        "index",
+        "edition",
+        "editionName",
+        "snapshot",
+    }
+    assert (
+        len(data["groups"]) == 18656
+        and len(data["authors"]) == 349
+        and len(data["links"]) == 38
+    )
+    rows = [entry for group in data["groups"] for entry in group[5]]
+    assert len(rows) == len({entry[0] for entry in rows}) == 68240
+    assert sum(not data["works"][w] for _, _, w in rows) == 642
+    assert sum(len(g[5]) for g in data["groups"] if not g[4]) == 117
+    assert all(link[3].startswith("https://") for link in data["links"])
+    assert b'"quotation":' not in raw
+    assert b"CC BY" in raw or b"creativecommons.org/licenses/by/4.0/" in raw
+    assert (
+        f'name="reception-release" content="{sha}"' in (DIST / "index.html").read_text()
+    )
     site = (DIST / "index.html").read_bytes()
     assert b'id="reception-data"' not in site
-    assert b'Empyreum-Sources.html' not in site
+    assert b"Empyreum-Sources.html" not in site
     for path in (DIST / "assets").iterdir():
         # The loader may know a digest. No dictionary, label list or external
-        # catalogue payload belongs in the publicly downloadable app.
+        # catalogue payload belongs in the initial reader bundle.
         assert b"www.sermonindex.net/commentary/ecf/JHN/1/" not in path.read_bytes()
         assert b'"authors":["Jerome","Augustine of Hippo"' not in path.read_bytes()

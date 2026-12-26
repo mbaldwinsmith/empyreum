@@ -118,3 +118,36 @@ def test_drift_rejected(tmp_path, problem):
     path.write_bytes(b"\n".join(map(index.encode, lines)))
     with pytest.raises((sqlite3.IntegrityError, ValueError)):
         index.build(cfg, tmp_path, tmp_path, sqlite3.connect(":memory:"))
+
+
+def test_only_approved_release(tmp_path):
+    import gzip
+    from shutil import copyfile
+
+    pins = index.ROOT / "sources/alpha"
+    for name in ("reception-release.json", "reception.json.gz"):
+        copyfile(pins / name, tmp_path / name)
+    release = tmp_path / "reception-release.json"
+    entry = json.loads(release.read_bytes())
+    payload = tmp_path / "reception.json.gz"
+    data = json.loads(gzip.decompress(payload.read_bytes()))
+    site = tmp_path / "site"
+    site.mkdir()
+    catalogue = [
+        {
+            "source": {"id": data["edition"], "snapshot": data["snapshot"]},
+            "index": entry["index"],
+        }
+    ]
+    assert entry["accepted"] in index.release(tmp_path, site, catalogue)
+    [artifact] = site.iterdir()
+    assert index.digest(artifact.read_bytes()) == entry["accepted"]
+    artifact.unlink()
+    release.write_bytes(index.encode({**entry, "withdrawn": [entry["accepted"]]}))
+    with pytest.raises(ValueError, match="active"):
+        index.release(tmp_path, site, catalogue)
+    release.write_bytes(index.encode(entry))
+    payload.write_bytes(gzip.compress(index.encode({**data, "private": "marker"})))
+    with pytest.raises(ValueError, match="Unapproved"):
+        index.release(tmp_path, site, catalogue)
+    assert not list(site.iterdir())
