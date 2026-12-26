@@ -1,3 +1,4 @@
+import { correction } from './correction'
 import ThreadWorker from './thread.worker?worker&inline'
 import type { Edge, Kind, Result } from './path'
 import type { Scripture } from './scripture'
@@ -54,7 +55,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag:K,text='') {
 }
 
 export function thread(panel:HTMLElement, s:Scripture, data:Release, hash:string,
-  address:(hash:string,replace?:boolean)=>void, read:(place:Place)=>void) {
+  address:(hash:string,replace?:boolean)=>void, read:(place:Place)=>void, guided?:HTMLElement) {
   const active = new AbortController()
   let worker:Worker|undefined
   panel.textContent = 'Checking the published address indexes…'
@@ -85,6 +86,7 @@ export function thread(panel:HTMLElement, s:Scripture, data:Release, hash:string
     const output=element('div')
     output.setAttribute('aria-live','polite')
     panel.replaceChildren(element('p','Trace up to six steps between verses with published links. A route shows connections, not a theological conclusion.'),controls,output)
+    if (guided) panel.prepend(guided)
     const choices=ids.map(id=>[id,label(id)] as const).sort((a,b)=>a[1].localeCompare(b[1],'en',{numeric:true}))
     function picker(title:string,id:string) {
       const select=element('select')
@@ -187,6 +189,8 @@ export function thread(panel:HTMLElement, s:Scripture, data:Release, hash:string
             anchor.className='citation'
             details.append(anchor)
           }
+          details.append(correction({id:'edge/'+id,revision:data.release,
+            claim:label(e.from)+' → '+label(e.to)+' · '+info.text}))
           output.append(element('h3','Step '+(i+1)),passage(next),details)
         })
       }

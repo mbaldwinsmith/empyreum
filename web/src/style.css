@@ -396,3 +396,49 @@ body main:has(#atlas:not([hidden])) {
   .caption { flex-wrap:wrap; gap:.15rem; }
   #skyEdition { flex-basis:100%; margin-top:.4rem; }
 }
+
+#profileBox { margin-block:.7rem; }
+#profileBox summary,.correction summary { cursor:pointer; color:var(--gold); padding-block:.55rem; }
+#profiles select,#profiles button { margin-bottom:.5rem; width:100%; text-overflow:ellipsis; }
+#profiles p:empty { display:none; }
+#numbering,#singleCopy { font-size:.9rem; color:var(--muted); }
+.correction { font: .9rem/1.5 system-ui; padding-block:.25rem; }
+.correction pre { font:inherit; padding:.7rem; border-left:2px solid var(--gold);
+  white-space:pre-wrap; overflow-wrap:anywhere; background:var(--ink); }
+.correction textarea { font:inherit; display:block; width:100%; min-height:6rem;
+  border:1px solid #9facbd; border-radius:.45rem; padding:.65rem; background:#0c1529; color:inherit; }
+.correction button,.trails button,.pairControls button { margin-right:.3rem; }
+.trails section { text-align:left; padding-top:.2rem; }
+.trails h3 { color:var(--gold); }
+.trails p { line-height:1.6; }
+#panel.comparison { width:min(96%,68rem); padding-inline:clamp(.65rem,2.5vw,2rem); }
+.comparison .row { z-index:1; }
+.pairControls { display:flex; flex-wrap:wrap; gap:.6rem; align-items:baseline; }
+.pairControls select { min-width:0; flex:1 1 13rem; }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1.5rem;
+  padding:1rem 0; border-top:1px solid var(--line); }
+.pair > div:not(.pairEvidence) { padding:.8rem; background:#0b182b; border-radius:.6rem; }
+.pair small { display:block; color:var(--muted); font-size:.8rem; }
+.pair button { text-align:left; color:var(--gold); max-width:100%; }
+.pair p { margin:.5rem 0; font:1.23rem/1.55 Georgia,serif; }
+.pair sup { color:var(--gold); font: .76rem system-ui; }
+.pairEvidence { grid-column:1/-1; }
+.pairEvidence .correction { border:0; padding:0; }
+.pairEvidence summary { padding-block:.35rem; }
+@media (max-width:40rem) {
+  .pair { grid-template-columns:minmax(0,1fr); }
+  .comparison h2 { font-size:1.2rem; }
+}
+
+@container (max-width: 30rem) {
+  #workspace .tools:has(#compare:not([hidden])) {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  }
+  #workspace .tools:has(#compare:not([hidden])) button { min-height:44px; font-size:.84rem; }
+}
+.pair > div > small:first-child { display:inline; margin-right:.6rem; }
+.pair > div > button { border:0; padding:.2rem 0; font-size:.94rem; }
+.pairEvidence { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.4rem; }
+.pairEvidence .correction[open] { width:100%; }
+.comparison .pairControls select { text-overflow:ellipsis; }
+@media print { .correction { display:none!important; } }

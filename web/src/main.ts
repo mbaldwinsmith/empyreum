@@ -1,3 +1,6 @@
+import { compare } from './compare'
+import { browse, dual, trails, type Guide } from './guide'
+import { correction } from './correction'
 import { thread } from './thread'
 import './style.css'
 import { lectio } from './lectio'
@@ -55,6 +58,7 @@ let hits: Hit[] = []
 const scripture = new Scripture(JSON.parse(document.getElementById('scripture')?.textContent || '[]'))
 let offlineReader: Reader | undefined
 const offlineCopy = () => !!reader && reader === offlineReader
+const guide:Guide|null=JSON.parse(document.getElementById('guide')?.textContent||'null')
 const online = () => reader?.editions === scripture.editions
 let pending: AbortController | undefined
 
@@ -128,6 +132,17 @@ function source() {
 function mark() {
   syncSky?.(reader)
   tools()
+  el('amend').replaceChildren()
+  el('numbering').hidden=true
+  if (online() && guide) {
+    const label=dual(guide,scripture,reader)
+    el('numbering').hidden=!label
+    el('numbering').textContent='Also numbered · '+label
+    const v=reader.selected
+    el('amend').append(correction({id:fragment(reader),revision:reader.edition.source.snapshot,
+      claim:reader.edition.title+' · '+reference(reader.editions,reader.place)+
+        (v && reader.place.end===undefined?' · '+v.text:'')}))
+  }
   const { place } = reader
   select('verse').selectedIndex = (place.verse ?? -1) + 1
   el('position').textContent = reference(reader.editions, place)
@@ -175,6 +190,10 @@ function display() {
   el('credit').textContent = [edition.source.credit, edition.notice].filter(Boolean).join(' · ')
   source()
   button('refs').hidden = offlineCopy()
+  button('compare').hidden=el('profileBox').hidden=!online() || !guide
+  el('singleCopy').hidden=!offlineCopy()
+  if (guide && online()) browse(guide,reader,el('profiles'),(book,chapter)=>
+    jump({edition:reader.place.edition,book,chapter,verse:null}))
   el('phraseOptions').hidden = !online()
   if (online()) {
     const item = scripture.listings[place.edition]!
@@ -293,6 +312,23 @@ function showPanel(id: string, title: string) {
   dialog.scrollTop = 0
 }
 
+let endCompare:(()=>void)|undefined
+button('compare').onclick=()=>{
+  if (!guide || !online()) return
+  showPanel('compare','Compare editions')
+  dialog.classList.add('comparison')
+  endCompare=compare(panel,guide,reader,scripture,p=>{
+    closePanel(false)
+    openEdition(p.edition,'',false,p)
+  })
+}
+function openGuide(hash:string) {
+  const index=scripture.match(hash)
+  if (index<0) return
+  if (quiet.open) quiet.close()
+  if (dialog.open) closePanel(false)
+  openEdition(index,hash)
+}
 const threads = document.getElementById('threads')?.textContent
 let endThread: (()=>void) | undefined
 function traceThread(hash='') {
@@ -301,12 +337,17 @@ function traceThread(hash='') {
   endThread=thread(panel,scripture,JSON.parse(threads),hash,address,p=>{
     closePanel(false)
     openEdition(p.edition,'',false,p)
-  })
+  },guide?trails(guide,openGuide):undefined)
 }
 button('thread').hidden=!threads
 button('thread').onclick=()=>traceThread()
 
 function closePanel(restore = true) {
+  if (endCompare) {
+    endCompare()
+    endCompare=undefined
+    dialog.classList.remove('comparison')
+  }
   if (endThread) {
     endThread()
     endThread=undefined
@@ -363,6 +404,11 @@ function evidence(panel:HTMLElement) {
       citation.className='citation'
       panel.append(citation)
     }
+    panel.append(correction({id:'parallel/'+origin[1],revision:reader.edition.source.snapshot,
+      claim:group.map(row=>row[0]+' '+row[2]).join(' ↔ ')}))
+  }
+  if (online() && guide) {
+    panel.append(trails(guide,openGuide,reader))
   }
 }
 

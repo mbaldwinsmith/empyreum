@@ -10,6 +10,12 @@ Empyreum opens on a 3D constellation of the books of the Douay–Rheims Bible. D
 
 On phones the reader fills the screen. On tablets and desktops it opens on the right, leaving the sky interactive. **Close reader** returns to the constellation. **Library** offers **Douay–Rheims**, **Brenton Septuagint**, **WEB British**, offline downloads and local files.
 
+Try [the opening prayer of the Miserere](https://mbaldwinsmith.github.io/empyreum/#v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/v/segment:584ea07ad17d42c2848bc368b87a7623) and choose **Compare**. Douay–Rheims and Brenton number the heading, so their Psalm 50 verse 3 corresponds to WEB British Psalm 51 verse 1. Search **Miserere** to see all three. Where a verse crosses a boundary, Compare keeps the whole group together. Use **Choose a chapter manually** for any other pair of chapters. On phones the two readings stack in pairs.
+
+**Browse by tradition** in the reader offers the Catholic USCCB order and the Orthodox Liturgical English Bible order for the selected edition. It identifies missing books and variant divisions. The normal book selector and search retain the complete native edition. **Suggest a correction** opens a local preview beneath a reading, match or claim. Copy it or continue to GitHub, where you can decide whether to post it publicly.
+
+In **Golden Thread**, expand **The Word in the beginning** or **From manna to the Eucharist** to follow the guided readings and inspect the sources. Relevant entries also appear in **References**. The guided readings preserve each witness’s interpretation separately from publisher cross-references.
+
 Choose **Golden Thread** beneath the sky to explore a route between two verses. Filter by book, verse or edition, select the endpoints and press **Trace thread**. Open **Source** at each step to see which way a reference points. You can disable reverse steps. **Copy thread link** preserves the route and filters for this release. Only verses with published connections appear here. Use **Find** for the rest of Scripture.
 
 Use **Find** beneath the sky to search all three English editions or choose one. Phrases match consecutive words within a verse. You can require exact punctuation. Missing editions are identified in the results.

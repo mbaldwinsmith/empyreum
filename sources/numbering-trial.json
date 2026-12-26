@@ -1,0 +1,8 @@
+{
+  "standard": "eng-webbe",
+  "books": {"PSA":"Psa", "DAN":"Dan", "DAG":"Dan"},
+  "types": {"engDRA":"Latin", "eng-Brenton":"Greek", "eng-webbe":"Greek"},
+  "titleChecks": {"engDRA":["Psa.50"], "eng-Brenton":["Psa.50"]},
+  "evidence": "The pinned Douay and Brenton USFX Psalters start Psalm 50 with a numbered heading, without unnumbered text before verse one. WEB Psalm 51 has an unnumbered heading. Treat WEB Psalms as the independently read comparison, not a STEP rule source.",
+  "standardBooks": ["PSA"]
+}

@@ -1,3 +1,4 @@
+import { correction } from './correction'
 import type { Reader, Place } from './reader'
 import type { Edge } from './cosmos'
 import type { Pointer } from './study.d'
@@ -77,6 +78,8 @@ export function renderReferences(r: Reader, panel: HTMLElement, go: (p: Place) =
       options.className = 'destinations'
       for (const id of reverse ? [ref.origin] : ref.targets) options.append(button(id))
       item.append(options)
+      if (published) item.append(correction({id:ref.origin+'/'+r.edition.references!.indexOf(ref),
+        revision:r.edition.source.snapshot,claim:origin+' · '+ref.printed}))
       panel.append(item)
     }
   }

@@ -123,6 +123,7 @@
           <button id="save" aria-pressed="false">Save</button>
           <button id="saved">Bookmarks</button>
           <button id="copy">Copy link</button>
+          <button id="compare" hidden>Compare</button>
           <button id="refs">References</button>
         </div>
         <p id="feedback" role="status"></p>
@@ -133,12 +134,14 @@
             <label class="edition">Edition<select id="edition"></select></label>
             <button id="source" aria-expanded="false" aria-controls="credit">Source</button>
           </div>
+          <p hidden id="singleCopy">Edition comparison and guided trails are available in the online reader.</p>
           <aside hidden id="credit"></aside>
           <div class="selectors">
             <label>Book<select id="book"></select></label>
             <label>Chapter<select id="chapter"></select></label>
             <label>Verse<select id="verse"></select></label>
           </div>
+          <details id="profileBox" hidden><summary>Browse by tradition</summary><div id="profiles"></div></details>
           <form id="find" role="search">
             <input id="query" type="search" aria-label="Reference, range, title or phrase in this edition" placeholder="Reference, range, title or phrase" maxlength="150">
             <button type="submit">Find</button>
@@ -166,7 +169,9 @@
           </nav>
           <div id="byline"></div>
           <h2 id="heading" tabindex="-1"></h2>
+          <p id="numbering" hidden></p>
           <div id="passages"></div>
+          <div id="amend"></div>
           <nav aria-label="Continue reading">
             <button class="prev">← Previous</button>
             <button id="top">Top ↑</button>

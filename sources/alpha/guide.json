@@ -1,0 +1,1228 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "key": "catholic",
+      "title": "Catholic · USCCB Bible",
+      "url": "https://www.usccb.org/offices/new-american-bible/books-bible",
+      "status": "accepted",
+      "books": [
+        [
+          "GEN",
+          "Genesis"
+        ],
+        [
+          "EXO",
+          "Exodus"
+        ],
+        [
+          "LEV",
+          "Leviticus"
+        ],
+        [
+          "NUM",
+          "Numbers"
+        ],
+        [
+          "DEU",
+          "Deuteronomy"
+        ],
+        [
+          "JOS",
+          "Joshua"
+        ],
+        [
+          "JDG",
+          "Judges"
+        ],
+        [
+          "RUT",
+          "Ruth"
+        ],
+        [
+          "1SA",
+          "1 Samuel"
+        ],
+        [
+          "2SA",
+          "2 Samuel"
+        ],
+        [
+          "1KI",
+          "1 Kings"
+        ],
+        [
+          "2KI",
+          "2 Kings"
+        ],
+        [
+          "1CH",
+          "1 Chronicles"
+        ],
+        [
+          "2CH",
+          "2 Chronicles"
+        ],
+        [
+          "EZR",
+          "Ezra"
+        ],
+        [
+          "NEH",
+          "Nehemiah"
+        ],
+        [
+          "TOB",
+          "Tobit"
+        ],
+        [
+          "JDT",
+          "Judith"
+        ],
+        [
+          "EST",
+          "Esther"
+        ],
+        [
+          "1MA",
+          "1 Maccabees"
+        ],
+        [
+          "2MA",
+          "2 Maccabees"
+        ],
+        [
+          "JOB",
+          "Job"
+        ],
+        [
+          "PSA",
+          "Psalms"
+        ],
+        [
+          "PRO",
+          "Proverbs"
+        ],
+        [
+          "ECC",
+          "Ecclesiastes"
+        ],
+        [
+          "SNG",
+          "Song of Songs"
+        ],
+        [
+          "WIS",
+          "Wisdom"
+        ],
+        [
+          "SIR",
+          "Sirach"
+        ],
+        [
+          "ISA",
+          "Isaiah"
+        ],
+        [
+          "JER",
+          "Jeremiah"
+        ],
+        [
+          "LAM",
+          "Lamentations"
+        ],
+        [
+          "BAR",
+          "Baruch"
+        ],
+        [
+          "EZK",
+          "Ezekiel"
+        ],
+        [
+          "DAN",
+          "Daniel"
+        ],
+        [
+          "HOS",
+          "Hosea"
+        ],
+        [
+          "JOL",
+          "Joel"
+        ],
+        [
+          "AMO",
+          "Amos"
+        ],
+        [
+          "OBA",
+          "Obadiah"
+        ],
+        [
+          "JON",
+          "Jonah"
+        ],
+        [
+          "MIC",
+          "Micah"
+        ],
+        [
+          "NAM",
+          "Nahum"
+        ],
+        [
+          "HAB",
+          "Habakkuk"
+        ],
+        [
+          "ZEP",
+          "Zephaniah"
+        ],
+        [
+          "HAG",
+          "Haggai"
+        ],
+        [
+          "ZEC",
+          "Zechariah"
+        ],
+        [
+          "MAL",
+          "Malachi"
+        ],
+        [
+          "MAT",
+          "Matthew"
+        ],
+        [
+          "MRK",
+          "Mark"
+        ],
+        [
+          "LUK",
+          "Luke"
+        ],
+        [
+          "JHN",
+          "John"
+        ],
+        [
+          "ACT",
+          "Acts"
+        ],
+        [
+          "ROM",
+          "Romans"
+        ],
+        [
+          "1CO",
+          "1 Corinthians"
+        ],
+        [
+          "2CO",
+          "2 Corinthians"
+        ],
+        [
+          "GAL",
+          "Galatians"
+        ],
+        [
+          "EPH",
+          "Ephesians"
+        ],
+        [
+          "PHP",
+          "Philippians"
+        ],
+        [
+          "COL",
+          "Colossians"
+        ],
+        [
+          "1TH",
+          "1 Thessalonians"
+        ],
+        [
+          "2TH",
+          "2 Thessalonians"
+        ],
+        [
+          "1TI",
+          "1 Timothy"
+        ],
+        [
+          "2TI",
+          "2 Timothy"
+        ],
+        [
+          "TIT",
+          "Titus"
+        ],
+        [
+          "PHM",
+          "Philemon"
+        ],
+        [
+          "HEB",
+          "Hebrews"
+        ],
+        [
+          "JAS",
+          "James"
+        ],
+        [
+          "1PE",
+          "1 Peter"
+        ],
+        [
+          "2PE",
+          "2 Peter"
+        ],
+        [
+          "1JN",
+          "1 John"
+        ],
+        [
+          "2JN",
+          "2 John"
+        ],
+        [
+          "3JN",
+          "3 John"
+        ],
+        [
+          "JUD",
+          "Jude"
+        ],
+        [
+          "REV",
+          "Revelation"
+        ]
+      ],
+      "aliases": {
+        "SIR": [
+          "Ecclesiasticus"
+        ],
+        "EZR": [
+          "1 Esdras (Douay naming)"
+        ],
+        "NEH": [
+          "2 Esdras (Douay naming)"
+        ],
+        "SNG": [
+          "Canticles"
+        ]
+      },
+      "appendix": [],
+      "disputed": []
+    },
+    {
+      "key": "oleb",
+      "title": "Eastern Orthodox · Orthodox Liturgical English Bible",
+      "url": "https://oleb.bible/read/",
+      "status": "accepted",
+      "books": [
+        [
+          "GEN",
+          "Genesis"
+        ],
+        [
+          "EXO",
+          "Exodus"
+        ],
+        [
+          "LEV",
+          "Leviticus"
+        ],
+        [
+          "NUM",
+          "Numbers"
+        ],
+        [
+          "DEU",
+          "Deuteronomy"
+        ],
+        [
+          "JOS",
+          "Jesus"
+        ],
+        [
+          "JDG",
+          "Judges"
+        ],
+        [
+          "RUT",
+          "Ruth"
+        ],
+        [
+          "1SA",
+          "1 Kingdoms"
+        ],
+        [
+          "2SA",
+          "2 Kingdoms"
+        ],
+        [
+          "1KI",
+          "3 Kingdoms"
+        ],
+        [
+          "2KI",
+          "4 Kingdoms"
+        ],
+        [
+          "1CH",
+          "1 Chronicles"
+        ],
+        [
+          "2CH",
+          "2 Chronicles"
+        ],
+        [
+          "MAN",
+          "Prayer of Manasses"
+        ],
+        [
+          "1ES",
+          "1 Esdras"
+        ],
+        [
+          "EZR",
+          "2 Esdras"
+        ],
+        [
+          "NEH",
+          "Nehemias"
+        ],
+        [
+          "TOB",
+          "Tobit"
+        ],
+        [
+          "JDT",
+          "Judith"
+        ],
+        [
+          "EST",
+          "Esther"
+        ],
+        [
+          "1MA",
+          "1 Maccabees"
+        ],
+        [
+          "2MA",
+          "2 Maccabees"
+        ],
+        [
+          "3MA",
+          "3 Maccabees"
+        ],
+        [
+          "4MA",
+          "4 Maccabees"
+        ],
+        [
+          "PSA",
+          "Psalms"
+        ],
+        [
+          "JOB",
+          "Job"
+        ],
+        [
+          "PRO",
+          "Proverbs"
+        ],
+        [
+          "ECC",
+          "Ecclesiastes"
+        ],
+        [
+          "SNG",
+          "Song of Songs"
+        ],
+        [
+          "WIS",
+          "Wisdom of Solomon"
+        ],
+        [
+          "SIR",
+          "Sirach"
+        ],
+        [
+          "HOS",
+          "Hosea"
+        ],
+        [
+          "AMO",
+          "Amos"
+        ],
+        [
+          "MIC",
+          "Michaias"
+        ],
+        [
+          "JOL",
+          "Joel"
+        ],
+        [
+          "OBA",
+          "Abdias"
+        ],
+        [
+          "JON",
+          "Jonas"
+        ],
+        [
+          "NAM",
+          "Nahum"
+        ],
+        [
+          "HAB",
+          "Abbacum"
+        ],
+        [
+          "ZEP",
+          "Sophonias"
+        ],
+        [
+          "HAG",
+          "Aggeus"
+        ],
+        [
+          "ZEC",
+          "Zacharias"
+        ],
+        [
+          "MAL",
+          "Malachias"
+        ],
+        [
+          "ISA",
+          "Esaias"
+        ],
+        [
+          "JER",
+          "Jeremias"
+        ],
+        [
+          "BAR",
+          "Baruch"
+        ],
+        [
+          "LAM",
+          "Lamentations"
+        ],
+        [
+          "LJE",
+          "Epistle of Jeremias"
+        ],
+        [
+          "EZK",
+          "Ezekiel"
+        ],
+        [
+          "DAN",
+          "Daniel"
+        ],
+        [
+          "MAT",
+          "Matthew"
+        ],
+        [
+          "MRK",
+          "Mark"
+        ],
+        [
+          "LUK",
+          "Luke"
+        ],
+        [
+          "JHN",
+          "John"
+        ],
+        [
+          "ACT",
+          "Acts"
+        ],
+        [
+          "ROM",
+          "Romans"
+        ],
+        [
+          "1CO",
+          "1 Corinthians"
+        ],
+        [
+          "2CO",
+          "2 Corinthians"
+        ],
+        [
+          "GAL",
+          "Galatians"
+        ],
+        [
+          "EPH",
+          "Ephesians"
+        ],
+        [
+          "PHP",
+          "Philippians"
+        ],
+        [
+          "COL",
+          "Colossians"
+        ],
+        [
+          "1TH",
+          "1 Thessalonians"
+        ],
+        [
+          "2TH",
+          "2 Thessalonians"
+        ],
+        [
+          "1TI",
+          "1 Timothy"
+        ],
+        [
+          "2TI",
+          "2 Timothy"
+        ],
+        [
+          "TIT",
+          "Titus"
+        ],
+        [
+          "PHM",
+          "Philemon"
+        ],
+        [
+          "HEB",
+          "Hebrews"
+        ],
+        [
+          "JAS",
+          "James"
+        ],
+        [
+          "1PE",
+          "1 Peter"
+        ],
+        [
+          "2PE",
+          "2 Peter"
+        ],
+        [
+          "1JN",
+          "1 John"
+        ],
+        [
+          "2JN",
+          "2 John"
+        ],
+        [
+          "3JN",
+          "3 John"
+        ],
+        [
+          "JUD",
+          "Jude"
+        ],
+        [
+          "REV",
+          "Revelation"
+        ]
+      ],
+      "aliases": {
+        "JOS": [
+          "Joshua"
+        ],
+        "EZR": [
+          "Ezra"
+        ],
+        "NEH": [
+          "Nehemiah"
+        ],
+        "1SA": [
+          "1 Samuel"
+        ],
+        "2SA": [
+          "2 Samuel"
+        ],
+        "1KI": [
+          "1 Kings"
+        ],
+        "2KI": [
+          "2 Kings"
+        ],
+        "MAN": [
+          "Prayer of Manasseh"
+        ],
+        "LJE": [
+          "Letter of Jeremiah"
+        ]
+      },
+      "appendix": [],
+      "disputed": [
+        "4MA"
+      ]
+    }
+  ],
+  "divisions": {
+    "engDRA": {
+      "EST": [
+        [
+          "EST"
+        ],
+        "Includes the additions through chapter 16. Order differs from Greek Esther."
+      ],
+      "DAN": [
+        [
+          "DAN"
+        ],
+        "Includes the song in 3, Susanna in 13 and Bel in 14."
+      ],
+      "BAR": [
+        [
+          "BAR"
+        ],
+        "Letter of Jeremiah in chapter 6."
+      ],
+      "LJE": [
+        [
+          "BAR"
+        ],
+        "Part of Baruch, chapter 6."
+      ],
+      "PSA": [
+        [
+          "PSA"
+        ],
+        "Ends at 150. Psalm 151 unavailable for the OLEB profile."
+      ]
+    },
+    "eng-Brenton": {
+      "EZR": [
+        [
+          "EZR"
+        ],
+        "First ten chapters of combined Ezra and Nehemiah."
+      ],
+      "NEH": [
+        [
+          "EZR"
+        ],
+        "Chapters 11–23 in the combined book."
+      ],
+      "EST": [
+        [
+          "ESG"
+        ],
+        "Greek Esther in ten chapters. Do not align by chapter count."
+      ],
+      "DAN": [
+        [
+          "DAG",
+          "SUS",
+          "BEL"
+        ],
+        "Greek Daniel including the song, with Susanna and Bel filed separately."
+      ],
+      "BAR": [
+        [
+          "BAR",
+          "LJE"
+        ],
+        "Letter of Jeremiah is a separate book."
+      ],
+      "PSA": [
+        [
+          "PSA"
+        ],
+        "Includes the supernumerary Psalm 151 beyond the Catholic sequence."
+      ]
+    },
+    "eng-webbe": {
+      "EST": [
+        [
+          "ESG"
+        ],
+        "Greek Esther selected for review. The shorter Esther remains separately searchable."
+      ],
+      "DAN": [
+        [
+          "DAG"
+        ],
+        "Greek Daniel with the additions. The shorter Daniel remains separately searchable."
+      ],
+      "BAR": [
+        [
+          "BAR"
+        ],
+        "Letter of Jeremiah in chapter 6."
+      ],
+      "LJE": [
+        [
+          "BAR"
+        ],
+        "Part of Baruch, chapter 6."
+      ],
+      "PSA": [
+        [
+          "PSA",
+          "PS2"
+        ],
+        "Psalm 151 appears separately."
+      ]
+    }
+  },
+  "series": [
+    {
+      "name": "Miserere · numbered heading, no numbered WEB counterpart",
+      "book": "PSA",
+      "spans": {
+        "engDRA": "50:1-2",
+        "eng-Brenton": "50:1-2"
+      },
+      "group": false,
+      "unnumbered": "eng-webbe"
+    },
+    {
+      "name": "Miserere",
+      "book": "PSA",
+      "spans": {
+        "engDRA": "50:3-21",
+        "eng-Brenton": "50:3-21",
+        "eng-webbe": "51:1-19"
+      },
+      "group": false
+    },
+    {
+      "name": "The manna psalm",
+      "book": "PSA",
+      "spans": {
+        "engDRA": "77:24-25",
+        "eng-Brenton": "77:24-25",
+        "eng-webbe": "78:24-25"
+      },
+      "group": false
+    },
+    {
+      "name": "When Israel went out",
+      "book": "PSA",
+      "spans": {
+        "engDRA": "113:1-8",
+        "eng-Brenton": "113:1-8",
+        "eng-webbe": "114:1-8"
+      },
+      "group": false
+    },
+    {
+      "name": "Mercy and truth cross a verse boundary",
+      "book": "PSA",
+      "spans": {
+        "engDRA": "113:9-10",
+        "eng-Brenton": "113:9-10",
+        "eng-webbe": "115:1-2"
+      },
+      "group": true
+    },
+    {
+      "name": "Not to us",
+      "book": "PSA",
+      "spans": {
+        "engDRA": "113:11-26",
+        "eng-Brenton": "113:11-26",
+        "eng-webbe": "115:3-18"
+      },
+      "group": false
+    },
+    {
+      "name": "The Word",
+      "book": "JHN",
+      "spans": {
+        "engDRA": "1:1-51",
+        "eng-webbe": "1:1-51"
+      },
+      "group": false
+    },
+    {
+      "name": "Bread of life",
+      "book": "JHN",
+      "spans": {
+        "engDRA": "6:1-50",
+        "eng-webbe": "6:1-50"
+      },
+      "group": false
+    },
+    {
+      "name": "Living bread · divided verse",
+      "book": "JHN",
+      "spans": {
+        "engDRA": "6:51-52",
+        "eng-webbe": "6:51"
+      },
+      "group": true
+    },
+    {
+      "name": "Bread of life",
+      "book": "JHN",
+      "spans": {
+        "engDRA": "6:53-72",
+        "eng-webbe": "6:52-71"
+      },
+      "group": false
+    },
+    {
+      "name": "Daily provision",
+      "book": "EXO",
+      "spans": {
+        "engDRA": "16:1-12",
+        "eng-Brenton": "16:1-12",
+        "eng-webbe": "16:1-12"
+      },
+      "group": false
+    },
+    {
+      "name": "Morning dew",
+      "book": "EXO",
+      "spans": {
+        "engDRA": "16:13-14",
+        "eng-Brenton": "16:13-14",
+        "eng-webbe": "16:13-14"
+      },
+      "group": true
+    },
+    {
+      "name": "Moses identifies the bread",
+      "book": "EXO",
+      "spans": {
+        "engDRA": "16:15-16",
+        "eng-Brenton": "16:15-16",
+        "eng-webbe": "16:15-16"
+      },
+      "group": true
+    },
+    {
+      "name": "Gathering manna",
+      "book": "EXO",
+      "spans": {
+        "engDRA": "16:17-36",
+        "eng-Brenton": "16:17-36",
+        "eng-webbe": "16:17-36"
+      },
+      "group": false
+    }
+  ],
+  "trails": [
+    {
+      "title": "The Word in the beginning",
+      "cards": [
+        {
+          "id": "W1",
+          "revision": "dce300ff40ce",
+          "title": "John’s prologue introduces the Word",
+          "body": "The narrator presents the Word as with God and as God. Verse 3 speaks of creation by or through the Word. Verse 14 supplies the explicit turn to the flesh.",
+          "refs": [
+            [
+              "Douay · John 1:1–3",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:d65127f602ee4827ad9166126b0bf0ee/segment:8074d8b9db824926bd03e6c7659abde2"
+            ],
+            [
+              "WEB · John 1:1–3",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:1bd33157ddd94edf9fb05fd3eadf35c5/segment:293c759a2b79487191981eeff83fabda"
+            ],
+            [
+              "Douay · John 1:14",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/v/segment:65d95174a39c4d5eb479e518137e636c"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "id": "W2",
+          "revision": "e2975c542d55",
+          "title": "Chrysostom comments on John 1:1",
+          "body": "In Homily 2 §§7–9 Chrysostom speaks of generation without change, the revelation of the Father and the eternity conveyed by “was”. This is an identifiable continuous exposition.",
+          "refs": [
+            [
+              "Douay · John 1:1–3",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:d65127f602ee4827ad9166126b0bf0ee/segment:8074d8b9db824926bd03e6c7659abde2"
+            ],
+            [
+              "WEB · John 1:1–3",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:1bd33157ddd94edf9fb05fd3eadf35c5/segment:293c759a2b79487191981eeff83fabda"
+            ]
+          ],
+          "links": [
+            [
+              "Chrysostom · Homily 2, §§7–9",
+              "https://www.newadvent.org/fathers/240102.htm"
+            ]
+          ]
+        },
+        {
+          "id": "W3",
+          "revision": "93637e961d35",
+          "title": "Attributed to Chrysostom in the Catena Aurea",
+          "body": "Under John 1:1, the opening Chrysostom excerpt contrasts the starting points of the evangelists. Aquinas’s compilation cites Hom. iv [iii.]. A similar question occurs in Homily 4 §1. The compilation condenses the argument and changes its form. Direct authorship of that exact English wording remains unconfirmed.",
+          "refs": [
+            [
+              "Douay · John 1:1–3",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:d65127f602ee4827ad9166126b0bf0ee/segment:8074d8b9db824926bd03e6c7659abde2"
+            ],
+            [
+              "WEB · John 1:1–3",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:1bd33157ddd94edf9fb05fd3eadf35c5/segment:293c759a2b79487191981eeff83fabda"
+            ]
+          ],
+          "links": [
+            [
+              "Catena · John 1, verse 1, first Chrysostom entry",
+              "https://www.ecatholic2000.com/catena/untitled-89.shtml"
+            ],
+            [
+              "Homily 4 §1",
+              "https://www.newadvent.org/fathers/240104.htm"
+            ]
+          ]
+        },
+        {
+          "id": "W4",
+          "revision": "46ab00eabe6c",
+          "title": "The creed confesses the Son’s divinity",
+          "body": "The Son clause printed by the Orthodox Church in America confesses “true God of true God” and “of one essence with the Father”. Read beside John 1:1–3 as a doctrinal correspondence. This witness is an English presentation of the creed.",
+          "refs": [
+            [
+              "Douay · John 1:1–3",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:d65127f602ee4827ad9166126b0bf0ee/segment:8074d8b9db824926bd03e6c7659abde2"
+            ],
+            [
+              "WEB · John 1:1–3",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:1bd33157ddd94edf9fb05fd3eadf35c5/segment:293c759a2b79487191981eeff83fabda"
+            ]
+          ],
+          "links": [
+            [
+              "OCA · The Nicene Creed, paragraph on the Son",
+              "https://www.oca.org/orthodoxy/the-orthodox-faith/doctrine-scripture/the-symbol-of-faith/nicene-creed"
+            ]
+          ]
+        },
+        {
+          "id": "W5",
+          "revision": "d5b3139c5f44",
+          "title": "A modern Orthodox explanation cites John",
+          "body": "The OCA’s separate Son of God chapter explicitly reads John 1:1 in relation to the Son. The identification inserted in square brackets belongs to the catechetical explanation.",
+          "refs": [
+            [
+              "Douay · John 1:1–3",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:d65127f602ee4827ad9166126b0bf0ee/segment:8074d8b9db824926bd03e6c7659abde2"
+            ],
+            [
+              "WEB · John 1:1–3",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:1bd33157ddd94edf9fb05fd3eadf35c5/segment:293c759a2b79487191981eeff83fabda"
+            ]
+          ],
+          "links": [
+            [
+              "OCA · Son of God, block quotation marked Jn 1.1",
+              "https://www.oca.org/orthodoxy/the-orthodox-faith/doctrine-scripture/the-symbol-of-faith/son-of-god"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "From manna to the Eucharist",
+      "cards": [
+        {
+          "id": "B1",
+          "revision": "2a23d0b30454",
+          "title": "Exodus tells of daily provision",
+          "body": "The Lord addresses Moses after the people complain. The promised provision comes with a test of obedience. At verse 15 the people ask what they see. Moses identifies it as the Lord’s gift.",
+          "refs": [
+            [
+              "Douay · Exodus 16:4",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/v/segment:920f7fb6a05e4d2ab7aa19dfd92ca739"
+            ],
+            [
+              "WEB · Exodus 16:4",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:267ca522866c47e183ea08d7212d9b2c"
+            ],
+            [
+              "Douay · Exodus 16:15",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/v/segment:94922bd6bd55415084fc0a9cffc12877"
+            ],
+            [
+              "WEB · Exodus 16:15",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:723036a7512747e6bd7859facf3731b9"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "id": "B2",
+          "revision": "fedb0cd7b844",
+          "title": "The psalm remembers the gift",
+          "body": "The psalmist retells the feeding in the context of distrust. The Douay and WEB Psalters number the same passage differently. The reference to angels occurs in the next verse.",
+          "refs": [
+            [
+              "Douay · Psalms 77:24–25",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:eb884790c7204640af3934c5a91160c1/segment:d971ecedb3384d4a8db2436bf990d715"
+            ],
+            [
+              "WEB · Psalms 78:24–25",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:f6a935367dba4ff5a593cce8fb5ba665/segment:2c4b25ad7c2c4835b1e3c9307ed908b8"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "id": "B3",
+          "revision": "65996d9b01a9",
+          "title": "The crowd invokes a scriptural witness",
+          "body": "John 6:30–31 recalls the wilderness feeding. A quotation formula is explicit. Which single passage supplied the wording remains disputed. Exodus 16:4 promises provision in the future. The crowd describes a past gift, closer in form to the psalm. Nehemiah 9:15 is another parallel.",
+          "refs": [
+            [
+              "Douay · John 6:30–35",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:340f05d1367c4a09951d29993a6b854c/segment:37656a6cfdc94bddb6f97ffc05057fa1"
+            ],
+            [
+              "WEB · John 6:30–35",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:62966a14388e4e91a13c2d67ad396ceb/segment:438bbaf977634476a83e169d608c59c9"
+            ],
+            [
+              "WEB · Nehemiah 9:15",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:3065770762f84dd5b61cc5235544872c"
+            ]
+          ],
+          "links": [
+            [
+              "WEB British · publisher’s note at 6:31",
+              "https://www.ebible.org/eng-webbe/JHN06.htm"
+            ]
+          ]
+        },
+        {
+          "id": "B4",
+          "revision": "423a71bde13b",
+          "title": "Jesus contrasts manna and living bread",
+          "body": "The discourse contrasts mortality with the life offered in him. The objection interrupts Jesus’ speech. The transition to eating and drinking invites interpretation. The word Eucharist is a later interpretive label here.",
+          "refs": [
+            [
+              "Douay · John 6:48–59",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:fd6ba842438f4355901fc34c10d94373/segment:70f341de55e648edadd6518bfb2ab708"
+            ],
+            [
+              "WEB · John 6:48–58",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:655fcc6da5b649dc864483ebf5c73135/segment:63e6920b1c854d5080d6bb6c12d17dc4"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "id": "B5",
+          "revision": "6f04613c3b1e",
+          "title": "Augustine reads the signs together",
+          "body": "Tractate 26 §§11–13 compares the different visible signs and their shared spiritual reality through 1 Corinthians 10. His account of sacramental participation points to unity in Christ’s body. §18 returns to mutual abiding.",
+          "refs": [
+            [
+              "Douay · John 6:48–59",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:fd6ba842438f4355901fc34c10d94373/segment:70f341de55e648edadd6518bfb2ab708"
+            ],
+            [
+              "WEB · John 6:48–58",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:655fcc6da5b649dc864483ebf5c73135/segment:63e6920b1c854d5080d6bb6c12d17dc4"
+            ],
+            [
+              "WEB · 1 Corinthians 10:1–4",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:cc22032eda8144f8a1e862c341e66862/segment:ae1ed9a64d194f8ca91e4dd6248e550b"
+            ]
+          ],
+          "links": [
+            [
+              "Augustine · Tractate 26, §§1, 11–15, 18, 20",
+              "https://www.newadvent.org/fathers/1701026.htm"
+            ]
+          ]
+        },
+        {
+          "id": "B6",
+          "revision": "a9c148fae9bb",
+          "title": "Chrysostom distinguishes manna from Christ’s gift",
+          "body": "Homily 46 §1 allows teaching and faith or the body of Christ when explaining bread. §2 contrasts the results of the two foods. §§3–4 develop the sacramental reading and bodily union.",
+          "refs": [
+            [
+              "Douay · John 6:48–59",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:fd6ba842438f4355901fc34c10d94373/segment:70f341de55e648edadd6518bfb2ab708"
+            ],
+            [
+              "WEB · John 6:48–58",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:655fcc6da5b649dc864483ebf5c73135/segment:63e6920b1c854d5080d6bb6c12d17dc4"
+            ]
+          ],
+          "links": [
+            [
+              "Chrysostom · Homily 46, §§1–4",
+              "https://www.newadvent.org/fathers/240146.htm"
+            ]
+          ]
+        },
+        {
+          "id": "B7",
+          "revision": "c1f7017ae6e6",
+          "title": "Chrysostom continues with the Mysteries",
+          "body": "Homily 47 §1 treats the subsequent saying about eating and drinking as a teaching about the Mysteries. This gives the Eucharistic reading a named witness for the next part of the discourse.",
+          "refs": [
+            [
+              "Douay · John 6:48–59",
+              "v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/r/segment:fd6ba842438f4355901fc34c10d94373/segment:70f341de55e648edadd6518bfb2ab708"
+            ],
+            [
+              "WEB · John 6:48–58",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:655fcc6da5b649dc864483ebf5c73135/segment:63e6920b1c854d5080d6bb6c12d17dc4"
+            ],
+            [
+              "WEB · John 6:53–58",
+              "v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:229ff4b0f9bb474d83b89822d71a7aa1/segment:63e6920b1c854d5080d6bb6c12d17dc4"
+            ]
+          ],
+          "links": [
+            [
+              "Chrysostom · Homily 47 §1",
+              "https://www.newadvent.org/fathers/240147.htm"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "credits": [
+    "John Chrysostom, Homilies on John, translated by Charles Marriott, Nicene and Post-Nicene Fathers, first series 14 (1889). Augustine, Tractates on John, translated by John Gibb, first series 7 (1888). Both edited by Philip Schaff, online texts revised by Kevin Knight for New Advent.",
+    "Catena Aurea, Thomas Aquinas, compiler. Oxford English edition, vol. IV on John, edited by John Henry Newman (1845). Individual translator for this section unconfirmed. The OCA passages come from Thomas Hopko’s The Orthodox Faith, vol. I, The Symbol of Faith, in the online edition."
+  ],
+  "step": {
+    "url": "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification/TVTMS%20-%20Translators%20Versification%20Traditions%20with%20Methodology%20for%20Standardisation%20for%20Eng%2BHeb%2BLat%2BGrk%2BOthers%20-%20STEPBible.org%20CC%20BY.txt",
+    "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+    "credit": "Data created by www.STEPBible.org based on work at Tyndale House Cambridge (CC BY 4.0)",
+    "source": "https://STEPBible.github.io/STEPBible-Data",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Flag chapters on either side of expanded rules. No automatic renumbering. Preserve line numbers for inspection.",
+    "expected": 22874
+  },
+  "starts": {
+    "eng-Brenton": {
+      "NEH/EZR": "11"
+    },
+    "engDRA": {
+      "LJE/BAR": "6"
+    },
+    "eng-webbe": {
+      "LJE/BAR": "6"
+    }
+  }
+}

@@ -35,6 +35,7 @@ export function lectio(reader:Reader, evidence:(container:HTMLElement)=>void) {
   }
   refs.replaceChildren()
   evidence(refs)
+  refs.querySelectorAll('.correction').forEach(d=>d.remove())
   refs.querySelectorAll('details').forEach(d=>d.open=true)
   const details=el('quietNotes') as HTMLDetailsElement
   details.open=false

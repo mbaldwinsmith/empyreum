@@ -5,7 +5,7 @@
       "key": "catholic",
       "title": "Catholic · USCCB Bible",
       "url": "https://www.usccb.org/offices/new-american-bible/books-bible",
-      "status": "draft",
+      "status": "accepted",
       "books": [
         ["GEN", "Genesis"],
         ["EXO", "Exodus"],
@@ -102,7 +102,7 @@
       "key": "oleb",
       "title": "Eastern Orthodox · Orthodox Liturgical English Bible",
       "url": "https://oleb.bible/read/",
-      "status": "draft",
+      "status": "accepted",
       "books": [
         ["GEN", "Genesis"],
         ["EXO", "Exodus"],

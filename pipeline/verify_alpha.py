@@ -4,6 +4,7 @@ import json
 
 from empyreum.alpha import GAP, PINS, ROOT, digest, encode
 from empyreum.bundle import Bundle
+from empyreum.guide import compile_guide
 from empyreum.publication import thread_data
 from empyreum.registry import load_registry
 
@@ -141,6 +142,7 @@ def test_public_connections():
     items = attached((DIST / "index.html").read_text(encoding="utf8"), "scripture")
     projection = {"version": 1, "tags": {}, "parallels": {}}
     approved = json.loads((PINS / "connections.json").read_bytes())
+    editions = []
     endpoints = set()
     groups = []
     for item in items:
@@ -153,6 +155,11 @@ def test_public_connections():
             for v in ch[1]
             if not v[2]
         }
+        private_copy = (folder / "read.html").read_text(encoding="utf8")
+        assert 'id="guide"' not in private_copy
+        editions.extend(
+            Bundle.model_validate(attached(private_copy, "local-readings")).editions
+        )
         endpoints.update(ids)
         for point in item["references"]:
             assert (
@@ -176,3 +183,5 @@ def test_public_connections():
     assert digest(encode(projection)) == approved["sha256"]
     site = (DIST / "index.html").read_text(encoding="utf8")
     assert attached(site, "threads") == thread_data(PINS, endpoints, items)
+    combined = Bundle(format="empyreum.readings.v1", editions=editions)
+    assert attached(site, "guide") == compile_guide(PINS, combined, projection)

@@ -217,3 +217,15 @@ The discovery browser check exercises range searches, cancelled requests, partia
 After the local alpha is packaged and served on port 4392, run `python3 dev/check-access.py` with the same optional Chromium argument. The test injects the development-only axe-core dependency into the local page. It checks the sky, search, Daniel 3:58, the references dialogue and Lectio after following the angels into Brenton 3:59. It also interrupts an index request and retries. The keyboard route checks visible focus and the skip link. The phone route checks the activated controls at 320 CSS pixels. These automated checks do not replace screen-reader and device testing.
 
 The initial mouse audit found the sticky toolbar obscuring a verse target. The phone route found a 38-pixel Find button. Keyboard navigation through long chapters required traversing many verse buttons to return to the toolbar. The revised layout confines scrolling to the reading area, reserves at least 44 pixels for the main touch controls and offers a focus-visible link from the selected verse. The reduced-motion journey returns to the same reference without a camera flight. Rerun the same paths whenever the reader layout changes.
+
+## Cross-edition comparison and corrections
+
+After staging the full alpha on port 4392, run `python3 dev/check-compare.py` and `python3 dev/check-thread.py` with the optional `--chromium /path/to/chromium` argument. The comparison suite intercepts external HTTPS requests and inspects the draft GitHub issue locally. Do not test by filing a public issue. The fixture and staged tests check exact labels, missing targets, group boundaries, manual mode, profile availability, source links, keyboard focus, preview privacy and accessibility.
+
+From the repository root run the private numbering trial after importing the three English editions. Include `--fetch` the first time to retrieve the checksum-pinned STEP file. Remove it for an offline repeat.
+
+```sh
+(cd pipeline && uv run --locked --offline python -m empyreum.trial --store ../.local/full --fetch) > .local/numbering-review.json
+```
+
+See the [trial scope and exceptions](dev/README.md#reading-guide-and-numbering-trial). The build never reads the private report or downloads STEP. To revise the guide, update the ordered source profiles and divisions alongside the accepted projection. The full test suite checks equality with the source records. Keep the sparse Pages build self-contained in `sources/alpha`. Reconcile against the issued readings and record clearance for every changed item before updating the guide release digest.

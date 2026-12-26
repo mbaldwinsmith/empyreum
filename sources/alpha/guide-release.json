@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "guide": "88150ab1f889a330f01aa041e6c7472a73838fdc22a2d64ab51ccbcd1e728794",
+  "readings": "a55e621d84677490d602131f8d4ad33e3d294d6c45d351c62479793cea4d3d7e",
+  "accepted": {
+    "W1": "dce300ff40ce",
+    "W2": "e2975c542d55",
+    "W3": "93637e961d35",
+    "W4": "46ab00eabe6c",
+    "W5": "d5b3139c5f44",
+    "B1": "2a23d0b30454",
+    "B2": "fedb0cd7b844",
+    "B3": "65996d9b01a9",
+    "B4": "423a71bde13b",
+    "B5": "6f04613c3b1e",
+    "B6": "a9c148fae9bb",
+    "B7": "c1f7017ae6e6"
+  },
+  "withdrawn": []
+}

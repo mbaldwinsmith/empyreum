@@ -72,6 +72,16 @@
         ],
         "book": "LUK",
         "address": "10:25-37"
+      },
+      {
+        "names": [
+          "Miserere",
+          "Miserere mei Deus",
+          "Psalm 50 (51)",
+          "Psalm 51 (50)"
+        ],
+        "book": "PSA",
+        "address": "50"
       }
     ],
     "snapshot:5dc532b187457ef00ecd2514ba039cdb26d419ffda1de4486915d461c5c04074": [
@@ -84,6 +94,16 @@
         ],
         "book": "DAG",
         "address": "3:57-90"
+      },
+      {
+        "names": [
+          "Miserere",
+          "Miserere mei Deus",
+          "Psalm 50 (51)",
+          "Psalm 51 (50)"
+        ],
+        "book": "PSA",
+        "address": "50"
       }
     ],
     "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4": [
@@ -157,6 +177,16 @@
         ],
         "book": "LUK",
         "address": "10:25-37"
+      },
+      {
+        "names": [
+          "Miserere",
+          "Miserere mei Deus",
+          "Psalm 50 (51)",
+          "Psalm 51 (50)"
+        ],
+        "book": "PSA",
+        "address": "51"
       }
     ]
   }

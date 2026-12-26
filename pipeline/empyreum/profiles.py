@@ -1,10 +1,10 @@
-"""Draft tables of contents and inventory audit. Never consulted by Pages."""
+"""Edition-specific tables of contents and inventory audit."""
 
 import argparse
 import json
 from pathlib import Path
 
-from .alpha import ROOT, authorised
+from .bundle import ROOT
 
 SOURCES = ROOT / "sources"
 
@@ -99,6 +99,8 @@ def compare(profile, books, divisions):
 def audit(store):
     # authorised rebuilds from both inventories, checks book counts and
     # reconciles each non-empty search body and source ID in both directions.
+    from .alpha import authorised
+
     readings, _ = authorised(store)
     rules = json.loads((SOURCES / "divisions.json").read_bytes())
     profiles = load()
