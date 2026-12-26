@@ -1,0 +1,90 @@
+import { action, tag } from './guide'
+import { readHistory, historyView, type Archive } from './history'
+import { reference } from './places'
+import type { Reader } from './reader'
+import { checked, type Scripture } from './scripture'
+import pin from './history-pin.json'
+import './history.css'
+
+export function historyReader(scripture:Scripture,open:(hash:string)=>void) {
+  const release=document.querySelector<HTMLMetaElement>('meta[name="history-release"]')?.content
+  const published=release===pin.directory && new URLSearchParams(location.search).get('history')!=='local'
+  let task:AbortController|undefined
+  const cancel=()=>{ task?.abort(); task=undefined }
+  let archive:Awaited<ReturnType<typeof readHistory>>|undefined
+  function show(root:HTMLElement,r?:Reader) {
+    cancel()
+    const active=new AbortController()
+    task=active
+    const {signal}=active
+    const host=tag('div')
+    root.replaceChildren(host)
+    if (published && !archive) {
+      const state=tag('p','Opening History and the Fathers…')
+      state.setAttribute('role','status')
+      host.append(state)
+      void checked<Archive>('./history/index-'+pin.directory+'.json',pin.directory,signal).then(data=>{
+        if (signal.aborted || !host.isConnected) return
+        if (data.version!==1 || !scripture.listings.some(e=>e.source.id===data.edition && e.source.snapshot===data.snapshot))
+          throw Error('Edition unavailable')
+        archive=data
+        show(root,r)
+      }).catch(()=>{
+        if (signal.aborted || !host.isConnected) return
+        state.textContent='History could not be verified. You can still read Scripture.'
+        host.append(action('Retry History',()=>show(root,r)))
+      })
+      return
+    }
+    if (archive) {
+      const place=r?.place
+      const selection=r && place?{
+        edition:r.edition.source.id,snapshot:r.edition.source.snapshot,label:reference(r.editions,place),
+        ids:new Set((place.verse===null?r.chapter.verses:r.chapter.verses.slice(place.verse,(place.end??place.verse)+1)).map(v=>v.id))
+      }:undefined
+      if (!published) root.prepend(action('Remove local history',()=>{archive=undefined;show(root,r);root.querySelector('input')?.focus()}))
+      const data=archive
+      historyView(host,data,open,selection,published?async unit=>{
+        if (unit) {
+          if (!unit.body) throw Error('Missing text')
+          unit.paragraphs=await checked<string[]>('./history/'+unit.body+'.json',unit.body,signal)
+        } else {
+          const full=await checked<Archive>('./history/collection-'+pin.sha256+'.json',pin.sha256,signal)
+          // The pinned directory is derived from these units in the same order.
+          data.units.forEach((u,i)=>{u.paragraphs=full.units[i]!.paragraphs})
+        }
+      }:undefined)
+      return
+    }
+    const field=tag('input')
+    field.type='file'
+    field.accept='.html'
+    field.setAttribute('aria-label','Open Empyreum-History.html')
+    const status=tag('p')
+    status.setAttribute('role','status')
+    host.append(tag('p','Open Empyreum-History.html to read the private collection and explore the timeline. The file stays in this tab until you remove it or reload.'),field,status)
+    field.onchange=async()=>{
+      const file=field.files?.[0]
+      if (!file) return
+      field.disabled=true
+      status.textContent='Checking the collection…'
+      try {
+        if (file.size>32*1024*1024) throw Error()
+        // Treat the wrapper as plain text. Never run imported scripts.
+        const text=await file.text()
+        const marker='<script type="application/json" id="history-data">'
+        const i=text.indexOf(marker),j=text.indexOf('</script>',i+marker.length)
+        if (i<0 || j<0) throw Error()
+        const verified=await readHistory(text.slice(i+marker.length,j))
+        if (signal.aborted || !host.isConnected || !host.closest('dialog[open]')) return
+        archive=verified
+        show(root,r)
+      } catch {
+        field.value=''
+        field.disabled=false
+        status.textContent='This file is damaged or from a different release. Choose the original review file.'
+      }
+    }
+  }
+  return {show,cancel,published,available:()=>published || !!archive}
+}

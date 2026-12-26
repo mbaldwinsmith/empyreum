@@ -1,0 +1,20 @@
+.hist { overflow-wrap:anywhere; line-height:1.6; padding-block:1rem; }
+.hist .hist-row { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-block:.7rem }
+.hist :is(input,select,button,summary) { max-width:100%; min-width:0; min-height:44px; white-space:normal; cursor:pointer; }
+.hist input { flex:1 1 14rem; cursor:text }
+.hist select { width:100%; margin-block:.6rem; text-overflow:ellipsis; white-space:nowrap }
+.hist h2 { font:normal 2rem Georgia,serif; color:#ffda83; margin-block:1rem .4rem }
+.hist h3 { font:normal 1.25rem Georgia,serif; margin:.35rem 0 .7rem; }
+.hist article { border-block-start:1px solid #425572; padding:1rem 0; margin:.6rem 0; }
+.hist article p { margin:.4rem 0; color:#bed0e4 }
+.hist article.event h3,.hist strong { color:#ffda83 }
+.hist small { color:#c6d4e7; font:500 .85rem system-ui; letter-spacing:.04em }
+.hist a { color:#addefe; text-underline-offset:.18em }
+.hist .hist-track { position:relative; margin:1rem .4rem; height:.24rem; background:#485977; border-radius:1rem }
+.hist-track div { position:absolute; top:-.25rem; min-width:.75rem; height:.75rem; background:#91e6d0; border-radius:.65rem; margin-left:-.35rem }
+.hist .event .hist-track div { background:#ffda83 }
+.hist-text { font:1.2rem/1.75 Georgia,serif; max-width:68ch; margin-inline:auto }
+.hist-text > * { scroll-margin-top:7rem }
+.hist mark { background:#ffda83; color:#162235 }
+.hist .event .hist-track div { border-radius:0; transform:rotate(45deg) }
+.hist .alternative div { background:#101e35; border:2px solid #91e6d0 }

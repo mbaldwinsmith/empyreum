@@ -28,6 +28,7 @@ def test_publication():
         "scripture",
         "words",
         "network",
+        "history",
         "reception-"
         + json.loads((PINS / "reception-release.json").read_bytes())["accepted"]
         + ".json",
@@ -451,3 +452,61 @@ def test_reception_metadata_only():
         # catalogue payload belongs in the initial reader bundle.
         assert b"www.sermonindex.net/commentary/ecf/JHN/1/" not in path.read_bytes()
         assert b'"authors":["Jerome","Augustine of Hippo"' not in path.read_bytes()
+
+
+def test_history_projection():
+    """Reassemble all public text shards and compare with the reviewed projection."""
+    root = DIST / "history"
+    record = json.loads((PINS / "history-release.json").read_bytes())
+    pin = json.loads((ROOT / "web/src/history-pin.json").read_bytes())
+    assert (
+        pin["sha256"]
+        == record["accepted"]
+        == "ae7f221f7f151404a3a1d2f0f4aacbafa6195179dfe39c02ef22ce4ab8b18c73"
+    )
+    assert pin["sha256"] not in record["withdrawn"]
+    index = pin["directory"]
+    page = (DIST / "index.html").read_text()
+    assert f'name="history-release" content="{index}"' in page
+    assert 'id="history-data"' not in page
+    directory = root / f"index-{index}.json"
+    bulk = root / f"collection-{pin['sha256']}.json"
+    assert digest(bulk.read_bytes()) == record["accepted"]
+    assert digest(directory.read_bytes()) == index
+    data = json.loads(directory.read_bytes())
+    assert len(data["exceptions"]) == 46
+    assert len(data["units"]) == 1027
+    assert len([p for p in data["periods"] if p["kind"] == "event"]) == 7
+    files = {directory, bulk}
+    refs = []
+    index_rows = json.loads(
+        (
+            DIST / "scripture" / data["snapshot"].split(":")[1] / "index.json"
+        ).read_bytes()
+    )
+    addresses = {
+        "segment:" + sid: f"{book} {c}:{v}"
+        for book, _, _, chapters in index_rows
+        for c, verses, _ in chapters
+        for sid, v, note in verses
+        if not note
+    }
+    for u in data["units"]:
+        assert not u["paragraphs"]
+        key = u.pop("body")
+        path = root / (key + ".json")
+        files.add(path)
+        body = path.read_bytes()
+        assert digest(body) == key
+        u["paragraphs"] = json.loads(body)
+        assert u["paragraphs"]
+        if u["ref"]:
+            assert not u["conflict"]
+            ref = u["ref"]
+            assert addresses[ref["sid"]] == ref["label"]
+            assert u["paragraphs"][0].startswith(ref["printed"])
+            refs.append(ref["sid"])
+    assert len(refs) == 528 and len(set(refs)) == 479
+    assert len([u for u in data["units"] if u["conflict"]]) == 8
+    assert files == set(root.iterdir())
+    assert data == json.loads(bulk.read_bytes())

@@ -209,3 +209,32 @@ H14 uses the H13 metadata projection unchanged. The layers and **Show in sky** r
 - With one filtered result, the current page of neighbours spreads around it, retaining depth derived from the source ID. With several results, the usual Cosmos layout applies. The list and renderer use the same eight connections per page. Long labels can be shortened on the canvas. Inspect the full wording in the list or evidence panel.
 
 Run `python3 check.py` for the model tests and the full projection count. After packaging and serving the alpha on port 4392 run `python3 dev/check-source-sky.py`. Check [John 1:1](https://mbaldwinsmith.github.io/empyreum/?view=citations&q=John%201%3A1), [the councils](https://mbaldwinsmith.github.io/empyreum/?view=documents&q=Councils), Daniel 13:1, #45943 and #27944. The browser test covers star and list selection, a correction preview, bidirectional paging, the text fallback, retry, local isolation and the return journey. New searches stay in the tab and do not update the incoming URL.
+
+### History and full-text review
+
+The [selection register](../sources/history.json) limits this experiment to 29 named series and 16 volumes of the Nicene and Post-Nicene Fathers. Use the historical English translations in the [Writings Database](https://github.com/HistoricalChristianFaith/Writings-Database/tree/918777ebb8ab0973235d00d163488bc853e161d0). The repository describes its works as public domain and also holds recent machine translations. Its general statement alone cannot settle rights for a digital edition. Do not import the whole archive. Use CCEL ThML as a comparison witness only. These are two digital witnesses to the same edition, so matching them cannot independently establish authorship.
+
+After building the Scripture alpha and installing the locked web dependencies, run from the repository root with network access for the two download steps. Keep all downloaded files and review artefacts under the ignored directory.
+
+```sh
+mkdir -p .local/history
+curl --fail --location https://codeload.github.com/HistoricalChristianFaith/Writings-Database/zip/918777ebb8ab0973235d00d163488bc853e161d0 -o .local/history/writings.zip
+for v in 101 102 103 104 106 107 108 109 110 111 112 113 114 207 208 212
+do
+  curl --fail --location "https://ccel.org/ccel/s/schaff/npnf$v.xml" -o ".local/history/npnf$v.xml"
+done
+(cd pipeline && uv run --locked python -m empyreum.history)
+python3 dev/history-review.py
+```
+
+The importer checks the archive revision, combined path and digest inventory, comparison volume digests and WEB British index. It stores decisions and match scores in history.sqlite and the [review projection](../contracts/README.md#history-review-v1) in review.json. The wrapper checks the [pin](../web/src/history-pin.json) before creating Empyreum-History.html. A changed digest requires investigation and new review. Never copy these files into the public build.
+
+- Extract text from articles, remove heading duplicates, superscript note markers, note sections and four opening bibliographies. Normalise whitespace and preserve paragraph order. Historical editorial headings and summaries may remain. Count an abridged Psalm as a selection. Count the 83 books of four longer works as component books.
+- Compare overlapping sequences of seven English words with the expected volume, excluding note bodies. Ignore ambiguous sequences shared across sections. Require an opening and closing match within the outer 100 sequences and at least 90% overlap in both directions to three decimal places. Limit repeated phrases to their frequency in the witness. A match is a screening result. It cannot prove a complete or error-free text.
+- Of 1,073 files, 38 diverged, four were outside the numbered series, three further lectures require attribution review and one lacked a comparable section. The other 1,027 appear in the private reader. Of 536 recognised opening addresses, 272 agree with the structured comparison index and 256 have only a printed heading. Eight conflicts have no jump. Neither Psalm numbering nor unprinted ranges are inferred.
+- The timeline shows opening years for seven councils. Four sermon series have proposed dates covering 186 texts. Other dates remain unknown here. The [H16 decision](../sources/alpha/README.md#history-and-patristic-texts) covers this exact batch. The earlier H13 decision covers discovery metadata only.
+
+Serve the packaged reader on port 4392 with `npm run preview --prefix web -- --port 4392`. Run `python3 dev/check-history.py --chromium /path/to/chromium` separately. Test offline search, chapter navigation, disputed headings, damaged files, removal, keyboard use, narrow screens and returning to John 1:1. The app verifies the JSON before parsing, never executes the supplied HTML and retains the collection only in the open tab. The standalone file is executable HTML. Open only a trusted copy.
+
+
+The public reader opens with `?history`. For the local attachment test use `?history=local`. The approved archive in `sources/alpha` is the only input to public packaging for this collection. Compare its uncompressed bytes with the local projection before proposing a new revision. Each new revision needs a new decision. Run the History journey on the staged build with the original review file present. Check that the first page makes no History requests, a verse search needs only the directory and opening a single text avoids a collection download. Corrupt each response in turn and verify recovery.

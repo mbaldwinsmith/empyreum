@@ -113,3 +113,11 @@ PY
 ```
 
 The site serves a separate hash-named JSON asset. The published guide cards, private audit database and reading copies remain separate. A withdrawn or altered release fails the build. Remove the release and its discovery links together when withdrawing a live batch, then verify the replacement deployment.
+
+## History and patristic texts
+
+On 26 December 2026 the owner confirmed checking the sources and content and approved integration of the [H16 batch](history-release.json) in the public reader. The decision covers public reading, downloading the selected text data, local search, historical context and links by printed address for this exact projection. It preserves the stated limits on attribution, the abridged Psalm selections and uncertain dates. It grants no approval for new translations, interpretations, excluded files or disputed jumps.
+
+The [register](../history.json) identifies the 29 series, English translation credits, dates and digital witnesses. [Historical Christian Faith](https://github.com/HistoricalChristianFaith/Writings-Database/tree/918777ebb8ab0973235d00d163488bc853e161d0) identifies the historical texts as public domain. CCEL XML is used only for comparison. Retain credits and source links. The code licence does not cover third-party texts. See [method and exceptions](../../dev/README.md#history-and-full-text-review).
+
+The release archive contains only the approved JSON. Verify the uncompressed SHA-256 against both the decision and the reader pin. Directory and individual files are derived from those exact bytes. The staged check reconstructs the entire projection and resolves all 528 jumps. An altered batch, missing decision or withdrawn digest stops packaging. To withdraw a batch, disable its release in the build and reader, remove its public data and redeploy the checked site. Previously downloaded copies cannot be recalled.

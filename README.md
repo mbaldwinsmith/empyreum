@@ -24,6 +24,8 @@ Explore [**Councils in the sky**](https://mbaldwinsmith.github.io/empyreum/?view
 
 In **Reading room**, choose **Councils** for 15 sections covering the seven Ecumenical Councils. A letter, a decree and a later editor’s comments have distinct authors and authority. Preserve that distinction when following the links. The [catalogue](dev/README.md#fathers-and-tradition-import) retains reported attributions, including transmissions through Aquinas. Quotations stay with their sources. Verse numbering can differ.
 
+[**History & writings**](https://mbaldwinsmith.github.io/empyreum/?history) opens a timeline and 1,027 texts from six Fathers. Choose **Writings**, search for John 1:1 and open **Tractate 1**. Follow the WEB British link, then choose **References → History** to find the other writings that open at the same address. **Find titles & verses** uses the small directory. **Search full text** retrieves the collection on first use. [Sources and scope](sources/alpha/README.md#history-and-patristic-texts) explain the abridged Psalms, uncertain dates and withheld verse links.
+
 **Patristics** opens the Fathers and their transmission. **Tradition** shows the complete set of guide cards from the two reviewed trails. Choose **Details** for the role of the witness, source links and any attribution caveats. In **Golden Thread** filter by author or source, work and tradition. Each hidden step keeps its place in the sequence.
 
 On phones the reader fills the screen. On tablets and desktops it opens on the right, leaving the sky interactive. **Close reader** returns to the constellation. **Library** offers **Douay–Rheims**, **Brenton Septuagint**, **WEB British**, offline downloads and local files.

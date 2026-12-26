@@ -1,0 +1,256 @@
+import { action, external, select, tag } from './guide'
+import pin from './history-pin.json'
+
+type Dating={start:number,end:number,approx:boolean,credit:string,url:string}
+type Period={name:string,kind:'event'|'reception'|'edition'|'manuscript',dates:Dating[]}
+type Unit={body?:string,number:number,title:string,period:number,volume:number,credit:string,section:string,
+  digest:string,url:string,conflict:string|null,compared:boolean,paragraphs:string[],ref:null|{label:string,printed:string,sid:string}}
+export type Archive={version:number,edition:string,snapshot:string,periods:Period[],units:Unit[],books:Record<string,string>,
+  exceptions:{reason:string,path:string,url:string}[]}
+type Selection={label:string,ids:Set<string>,edition:string,snapshot:string}
+
+export async function readHistory(json:string):Promise<Archive> {
+  const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(json))
+  if (Array.from(new Uint8Array(raw),v=>v.toString(16).padStart(2,'0')).join('')!==pin.sha256)
+    throw Error('Changed history packet')
+  return JSON.parse(json)
+}
+
+export const dateLabel=(d:Dating)=>(d.approx?'c. ':'')+d.start+(d.end===d.start?'':'–'+d.end)+' AD'
+const kinds={event:'Event',reception:'Reception · series',edition:'Edition',manuscript:'Manuscript'}
+function when(p:Period) {
+  const box=tag('div')
+  box.append(tag('small',kinds[p.kind]+(p.dates.length?'':' · Date unknown in this collection')))
+  for (const [i,d] of p.dates.entries()) {
+    const line=tag('div')
+    line.append(tag('strong',(i?'Alternative · ':'')+dateLabel(d)),tag('span',' · '),external(d.credit,d.url))
+    box.append(line)
+  }
+  return box
+}
+function top(el:HTMLElement) {
+  el.tabIndex=-1
+  el.focus({preventScroll:true})
+  const dialog=el.closest('dialog')
+  if (dialog) dialog.scrollTop=0
+  else window.scrollTo(0,0)
+}
+function group(...items:HTMLElement[]) {
+  const row=tag('div')
+  row.className='hist-row'
+  row.append(...items)
+  return row
+}
+export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>void,selection?:Selection,load?:(unit?:Unit)=>Promise<void>) {
+  const {periods,units,exceptions}=data
+  const address=(label:string)=>label.replace(/^\S+/,code=>data.books[code]??code)
+  const period=(u:Unit)=>periods[u.period]!
+  const same=selection && selection.edition===data.edition && selection.snapshot===data.snapshot
+  let limit=same?selection:undefined
+  let fullText=!load
+  let query='',collection='',offset=0,era:number|undefined
+  const pageSize=12
+  const content=tag('div')
+  root.className='hist'
+  const reset=()=>{fullText=!load;query='';collection='';offset=0;era=undefined;limit=undefined}
+  root.replaceChildren(group(action('Timeline',()=>{reset();timeline()}),
+    action('Writings',()=>{reset();list()}),action('Sources & exceptions',review)),content)
+  const series=Array.from(new Set(units.map(u=>period(u).name)))
+  const dated=periods.filter(p=>p.dates.length)
+  const years=dated.flatMap(p=>p.dates.flatMap(d=>[d.start,d.end]))
+  const start=Math.min(...years),finish=Math.max(...years)
+  function timeline() {
+    const heading=tag('h2','History')
+    content.replaceChildren(heading,tag('p',units.length.toLocaleString('en-GB')+' texts · '+series.length+' collections'),
+      tag('p','Council dates give context. A series date describes the preaching or writing, never the biblical event, manuscript or translation. Each bar spans a proposed date range.'),
+      tag('small','Timeline from '+start+' to '+finish+' AD'))
+    for (const p of dated.sort((a,b)=>a.dates[0]!.start-b.dates[0]!.start)) {
+      const card=tag('article')
+      card.className=p.kind
+      card.append(tag('h3',p.name),when(p))
+      for (const [index,d] of p.dates.entries()) {
+        const track=tag('div'),mark=tag('div')
+        track.className='hist-track'+(index?' alternative':'')
+        track.setAttribute('aria-hidden','true')
+        mark.style.left=100*(d.start-start)/(finish-start+1)+'%'
+        mark.style.width=100*(d.end-d.start+1)/(finish-start+1)+'%'
+        track.append(mark)
+        card.append(track)
+      }
+      const id=periods.indexOf(p)
+      const count=units.filter(u=>u.period===id).length
+      if (count) card.append(action('Browse '+count+' texts',()=>{era=id;collection=p.name;list()}))
+      content.append(card)
+    }
+    const count=units.filter(u=>!period(u).dates.length).length
+    content.append(tag('h3','Outside the timeline'),action('Browse '+count+' undated texts',()=>{era=-1;list()}))
+    top(heading)
+  }
+  function review() {
+    const title=tag('h2','Sources & exceptions')
+    content.replaceChildren(title,tag('p','Historical English translations from the Nicene and Post-Nicene Fathers (NPNF), edited by Philip Schaff and, in series II, Henry Wace.'),
+      external('Historical Christian Faith · Writings Database','https://github.com/HistoricalChristianFaith/Writings-Database'),
+      tag('p','The repository identifies the texts as public domain. This selection was reviewed for Empyreum. CCEL volumes serve as comparison witnesses only.'),
+      tag('p','Each item passed a two-way comparison of seven-word sequences. Transcription errors may remain. Titles and attributions follow the sources. Notes and modern bibliographies are omitted. Older summaries, headings and editorial comments can remain in the text. The Psalm selections are condensed.'),
+      tag('p','Only the first explicit verse in a recognised heading is linked by printed address to WEB British. This does not establish a quotation, interpretation or identical numbering across editions.'),
+      tag('h3',exceptions.length+' files withheld'))
+    for (const x of exceptions) {
+      const line=tag('p',x.reason+' · ')
+      line.append(external(x.path,x.url))
+      content.append(line)
+    }
+    const held=units.filter(u=>u.conflict)
+    content.append(tag('h3',held.length+' verse links withheld'))
+    for (const u of held) {
+      const line=tag('p',u.conflict+' · ')
+      line.append(action(period(u).name+' · '+u.title,()=>read(u,true)))
+      content.append(line)
+    }
+    top(title)
+  }
+  function read(u:Unit,reviewing=false) {
+    if (!u.paragraphs.length && load) {
+      const state=tag('p','Opening '+u.title+'…')
+      state.setAttribute('role','status')
+      content.replaceChildren(state,action('Back to results',()=>reviewing?review():list(u)))
+      top(state)
+      void load(u).then(()=>{
+        if (state.isConnected) read(u,reviewing)
+      }).catch(()=>{
+        if (!state.isConnected) return
+        state.textContent='This text could not be verified.'
+        content.append(action('Retry text',()=>read(u,reviewing)))
+      })
+      return
+    }
+    const p=period(u)
+    const heading=tag('h2',u.title)
+    const back=()=>reviewing?review():list(u)
+    const adjacent=units.filter(v=>period(v).name===p.name)
+    const index=adjacent.indexOf(u)
+    const nav=group(action('Back to results',back))
+    for (const i of [index-1,index+1]) {
+      const v=adjacent[i]
+      if (v) nav.append(action((i<index?'Previous':'Next')+' · '+v.title,()=>read(v)))
+    }
+    content.replaceChildren(nav,tag('p',p.name),heading,when(p))
+    if (u.conflict) content.append(tag('p','Verse link withheld · '+u.conflict))
+    if (u.ref) {
+      const hash=['#v1',data.edition,data.snapshot,'v',u.ref.sid].join('/')
+      const text='WEB British · '+address(u.ref.label)
+      content.append(tag('p','Opening address “'+u.ref.printed+'” · '+(u.compared?'comparison index agrees':'printed heading only')),
+        open?action(text,()=>open(hash)):external(text,'https://mbaldwinsmith.github.io/empyreum/'+hash))
+    }
+    const v=String(u.volume)
+    const detail=tag('details')
+    detail.append(tag('summary','Edition & evidence'),tag('p','NPNF '+v[0]+'.'+Number(v.slice(1))+' · '+u.credit),
+      external('Source transcription',u.url),tag('p','SHA-256 · '+u.digest),
+      external('Compare section '+u.section,'https://ccel.org/ccel/s/schaff/npnf'+v+'.xml#'+u.section),
+      tag('p','Historical translation. Editorial summaries may be present. Footnotes omitted.'))
+    const body=tag('div')
+    body.className='hist-text'
+    const jump=select('Jump to a paragraph or chapter')
+    jump.add(new Option('Jump to a paragraph or chapter',''))
+    const matches:HTMLElement[]=[]
+    u.paragraphs.forEach((line,i)=>{
+      const chapter=/^chapter\s+/i.test(line)
+      const block=tag(chapter && line.length<240?'h3':'p')
+      jump.add(new Option((i+1)+' · '+line.slice(0,58),String(i)))
+      const k=query?line.toLowerCase().indexOf(query):-1
+      if (k>=0) {
+        block.append(line.slice(0,k),tag('mark',line.slice(k,k+query.length)),line.slice(k+query.length))
+        matches.push(block)
+      } else block.textContent=line
+      body.append(block)
+    })
+    function move(to:Element) {
+      const el=to as HTMLElement
+      el.tabIndex=-1
+      el.focus({preventScroll:true})
+      el.scrollIntoView({block:'start'})
+    }
+    jump.onchange=()=>{if (jump.value) move(body.children[Number(jump.value)]!)}
+    content.append(detail,jump)
+    if (matches.length) content.append(action('First matching paragraph · '+matches.length+' found',()=>move(matches[0]!)))
+    content.append(body,action('Back to results',back))
+    top(heading)
+  }
+  function list(returnTo?:Unit) {
+    const title=tag('h2','Writings')
+    const search=tag('input')
+    search.type='search'
+    search.placeholder=load?'Title, author, passage or phrase':'Search titles, passages or full text'
+    search.setAttribute('aria-label',search.placeholder)
+    search.value=query
+    const choose=select('Collection')
+    choose.add(new Option('All collections',''))
+    for (const s of series) choose.add(new Option(s,s))
+    choose.value=collection
+    const form=tag('form')
+    const submit=tag('button','Search')
+    submit.textContent=load?'Find titles & verses':'Search'
+    form.append(choose,group(search,submit))
+    if (load) {
+      const full=action('Search full text',()=>run(true))
+      full.type='button'
+      form.append(group(full,tag('small','Search all writings · up to 27 MB on first use')))
+    }
+    const status=tag('p')
+    status.setAttribute('role','status')
+    const results=tag('div')
+    content.replaceChildren(title)
+    if (limit) content.append(tag('p','Opening addresses in '+limit.label+' · WEB British'))
+    else if (selection && !same) content.append(tag('p','Passage lookup uses WEB British only. Showing the library.'))
+    if (era!==undefined) content.append(era===-1?tag('p','Date unknown'):when(periods[era]!))
+    content.append(form,action('Clear filters',()=>{reset();list()}),status,results)
+    let request=0
+    function render() {
+      const turn=++request
+      if (load && query && fullText && units.some(u=>!u.paragraphs.length)) {
+        status.textContent='Opening the full collection for search…'
+        results.replaceChildren()
+        void load().then(()=>{
+          if (turn===request && results.isConnected) render()
+        }).catch(()=>{
+          if (turn===request && results.isConnected) status.textContent='Full text unavailable. Try again or search titles and verses.'
+        })
+        return
+      }
+      const matched=units.filter(u=>{
+        const p=period(u)
+        if (limit && (!u.ref || !limit.ids.has(u.ref.sid))) return false
+        if (era!==undefined && (era===-1?p.dates.length>0:u.period!==era)) return false
+        if (collection && p.name!==collection) return false
+        if (!query) return true
+        const label=u.ref?address(u.ref.label):''
+        if (/^.+ \d+:\d+$/.test(query)) return [label,u.ref?.label].some(t=>t?.toLowerCase()===query)
+        return (p.name+' '+u.title).toLowerCase().includes(query) || (fullText && u.paragraphs.some(t=>t.toLowerCase().includes(query)))
+      })
+      status.textContent=matched.length?(offset+1)+'–'+Math.min(offset+pageSize,matched.length)+' of '+matched.length+' texts':'No matching texts in this selection.'
+      results.replaceChildren()
+      if (load && query && !fullText && !matched.length) status.textContent+=' Try Search full text to look inside the writings.'
+      for (const u of matched.slice(offset,offset+pageSize)) {
+        const card=tag('article')
+        const b=action(u.title,()=>read(u))
+        card.append(tag('h3',period(u).name),b,tag('p',(u.ref?address(u.ref.label)+' · ':'')+(period(u).dates.map(dateLabel).join(' or ')||'Date unknown')))
+        results.append(card)
+        if (u===returnTo) b.focus()
+      }
+      for (const to of [offset-pageSize,offset+pageSize]) if (to>=0 && to<matched.length)
+        results.append(action(to<offset?'Previous page':'Next page',()=>{offset=to;render();top(title)}))
+    }
+    function run(all:boolean) {
+      fullText=all
+      offset=0
+      query=search.value.trim().toLowerCase()
+      render()
+    }
+    form.onsubmit=e=>{e.preventDefault();run(!load)}
+    choose.onchange=()=>{collection=choose.value;offset=0;render()}
+    render()
+    if (!returnTo || !results.contains(document.activeElement)) top(title)
+    returnTo=undefined
+  }
+  if (selection) list()
+  else timeline()
+}

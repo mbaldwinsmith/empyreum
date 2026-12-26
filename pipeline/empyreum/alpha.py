@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from . import network, reception
+from . import history_release, network, reception
 from .bundle import ROOT, Bundle, Profile, build
 from .connections import project_links, publisher_network
 from .guide import compile_guide
@@ -191,6 +191,7 @@ def publish(store, dist, fetch=False):
     data = links.decode().replace("<", r"\u003c")
     script += f'<script type="application/json" id="network">{data}</script>'
     script += reception.release(PINS, dist, catalogue)
+    script += history_release.release(PINS, dist, catalogue)
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 

@@ -1,3 +1,4 @@
+import { historyReader } from './history-panel'
 import { sourcePanel } from './source-panel'
 import { reverseTopics } from './layers'
 import { publisherPanel } from './publisher'
@@ -334,6 +335,13 @@ function openGuide(hash:string) {
   if (dialog.open) closePanel(false)
   openEdition(index,hash)
 }
+const historyPanel=historyReader(scripture,openGuide)
+if (historyPanel.published) button('openHistory').textContent='History & writings'
+function showHistory(r?:Reader) {
+  showPanel(r?'refs':'openHistory','History')
+  historyPanel.show(panel,r)
+}
+button('openHistory').onclick=()=>showHistory()
 const sources=sourcePanel(scripture,openGuide,(view,query,id,neighbour)=>{
   if (quiet.open) quiet.close()
   if (dialog.open) closePanel(false)
@@ -367,6 +375,7 @@ button('thread').onclick=()=>traceThread()
 
 function closePanel(restore = true) {
   sources.cancel()
+  historyPanel.cancel()
   linkTask?.abort()
   if (endCompare) {
     endCompare()
@@ -399,6 +408,10 @@ button('cosmos').onclick = () => skyHome(true)
 button('refs').onclick = () => {
   showPanel('refs', 'References')
   evidence(panel)
+  if (online() && historyPanel.available()) panel.prepend(option('History · read the Fathers',()=>{
+    closePanel(false)
+    showHistory(reader)
+  }))
   if (online() && sources.available()) {
     const browse=option(sources.published?'Fathers and Tradition':'Fathers and Tradition · local index',()=>{
       closePanel(false)
@@ -914,7 +927,10 @@ async function start() {
     button('home').textContent='× Close reader'
     button('closeLibrary').hidden=false
     restore()
-    if (guide && !location.hash && new URLSearchParams(location.search).has('sources')) {
+    if (!location.hash && new URLSearchParams(location.search).has('history')) {
+      welcome(true)
+      showHistory()
+    } else if (guide && !location.hash && new URLSearchParams(location.search).has('sources')) {
       welcome(true)
       sourceIndex(button('sourceIndex'))
     }
