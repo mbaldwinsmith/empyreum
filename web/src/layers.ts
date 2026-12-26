@@ -57,9 +57,8 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   let page=0
   const active=()=>layer.value!=='scripture'
   const caution='Exact terms in the same verse. Check namesakes, speakers and context. Shared words alone cannot establish identity, quotation or liturgical use.'
-  function details(trigger:HTMLElement,lines?:Edge[]) {
-    if (!selected) return
-    const item=selected
+  function details(trigger:HTMLElement,lines?:Edge[],item=selected) {
+    if (!item) return
     const root=panel(item.label,trigger)
     root.append(tag('p',subjects[item.kind][0]+' · '+item.refs.length+' readings'))
     if (item.card) {
@@ -126,7 +125,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   layer.hidden=false
   layer.onchange=()=>switchLayer()
   filter.oninput=()=>render(selected?.id)
-  return {active,details,redraw:()=>render(selected?.id,page),
+  return {active,details,christ:(trigger:HTMLElement)=>details(trigger,undefined,all.find(t=>t.id===g.layers.centre)),redraw:()=>render(selected?.id,page),
     leave:()=>{layer.value='scripture';switchLayer()},
     show:(id:string)=>{
       layer.value=all.find(t=>t.id===id)!.layer

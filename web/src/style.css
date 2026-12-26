@@ -323,7 +323,7 @@ body main:has(#atlas:not([hidden])) {
 
 #labels .neighbour { color:#bde3ff; background:#081329d9; padding:.1rem .25rem; border-radius:.2rem; }
 #skyEdition { margin-right:auto; }
-#skyFind { min-width:44px; border:0; font-size:.92rem; padding:.4rem .6rem; }
+#skyFind { white-space:nowrap; min-width:44px; border:0; font-size:.92rem; padding:.4rem .6rem; }
 #phraseOptions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.5rem; margin-top:.5rem; }
 #phraseOptions select { padding:.35rem; font-size:.84rem; }
 #panelBody form input { min-width:0; }
@@ -489,4 +489,76 @@ body main:has(#atlas:not([hidden])) {
 @container (max-width:25rem) {
   #starFilter { font-size:.78rem; padding-inline:.2rem; }
   #stars { padding-inline:.2rem; }
+}
+
+/* The two views share their reader, camera controls and evidence dock. */
+#layouts {
+  display:flex; gap:.2rem; padding:.18rem; border-radius:2rem;
+  background:#091329; border:1px solid #b9d2ff42;
+}
+#layouts button {
+  border:1px solid transparent; border-radius:2rem; color:#c4d3ed;
+  font:.94rem Georgia,serif; letter-spacing:.03em; padding:.4rem 1.2rem;
+}
+#layouts button[aria-pressed=true] {
+  background:linear-gradient(110deg,#443730,#2a2732); color:#ffdf99; border-color:#e5bc685c;
+}
+.empyrean #firmament {
+  container-type:size; overflow:hidden;
+  background:radial-gradient(ellipse at center,#ac794c35,transparent 28%,#144c8515 49%,transparent 70%);
+}
+#christ {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:clamp(44px,min(15cqw,16cqh),94px); aspect-ratio:1; padding:0; border:0;
+  border-radius:50%; background:radial-gradient(#fff2bf45,#e2a24230 54%,transparent 72%);
+  color:#ffdf96; box-shadow:0 0 52px #ffbe4e45;
+}
+#christ svg { display:block; width:100%; filter:drop-shadow(0 0 5px #ffc86499); }
+#christ::before {
+  content:''; position:absolute; inset:-85%; pointer-events:none;
+  background:repeating-conic-gradient(#ffd97655 0deg .5deg, transparent .8deg 5deg);
+  mask-image:radial-gradient(transparent 25%,black 27%,transparent 66%);
+}
+#christ span {
+  white-space:nowrap; position:absolute; top:103%; left:50%; transform:translateX(-50%);
+  font:clamp(.68rem,1.6vh,.95rem) Georgia,serif; letter-spacing:.18em;
+  text-transform:uppercase; color:#ffe1a0; text-shadow:0 1px 4px #0a1020;
+}
+#christ:hover { color:white; box-shadow:0 0 68px #ffbe4e90; }
+.empyrean #skyState.fallback { inset:auto 5% 0; font-size:1rem; }
+#ringProfile { width:auto; max-width:9rem; padding:.3rem .1rem; color:var(--gold); font-size:.88rem; border:0; }
+#orderInfo { min-width:44px; padding:0; border:0; }
+#unfold { white-space:nowrap; padding-inline:.65rem; }
+@container (max-width:44rem) {
+  .skyHead { flex-wrap:wrap; row-gap:.25rem; padding-block:.4rem; }
+  #layouts { order:3; margin:auto; }
+  #layouts button { padding-inline:1rem; }
+  .empyrean .caption { flex-wrap:wrap; gap:.1rem; }
+  .empyrean #skyEdition { flex:1; text-align:right; font-size:.78rem; }
+}
+@container (max-width:34rem) {
+  #ringProfile { max-width:8rem; font-size:.8rem; }
+  #unfold { font-size:.8rem; padding-inline:.25rem; }
+  .empyrean #skyEdition { flex-basis:38%; }
+  .empyrean #readStar { padding-inline:.45rem; }
+  .empyrean #readStar span { display:none; }
+}
+@container (max-height:20rem) {
+  #christ span { display:none; }
+}
+@container (max-width:23rem) {
+  .empyrean #skyEdition { flex-basis:26%; font-size:.73rem; }
+  #ringProfile { max-width:7rem; }
+}
+@media (max-height:45rem) {
+  .empyrean #related { max-height:44px; }
+}
+@media (max-height:32rem) {
+  .empyrean #skyState.fallback { font-size:.8rem; }
+  #layouts button { padding-inline:.6rem; }
+  .skyNav { gap:.5rem; }
+  .skyHead h1 { font-size:1.25rem; }
+  .skyHead svg { display:none; }
+  #layouts { margin:auto; order:0; }
+  .skyHead { padding-block:0; }
 }

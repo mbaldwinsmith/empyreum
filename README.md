@@ -8,7 +8,11 @@
 
 Empyreum opens on a 3D constellation of the books of the Douay–Rheims Bible. Drag to rotate, scroll or pinch to zoom, then select a bright star or its label to read. You can also choose from the list and press **Read**. With the sky focused, use the arrow keys to rotate, **+** and **−** to zoom, **Enter** to centre the selection and **Home** to reset. The list works without graphics.
 
-Change **Scripture** to **Figures** in the constellation. Try **The Virgin Mary**, choose a numbered reading and inspect the exact words before opening the verse. In the reader, **References** takes you back to matching subjects. The gold stars mark divine names and the blue diamonds mark people. Searches are deliberately selective. A name alone can refer to several people.
+Choose [**Empyrean**](https://mbaldwinsmith.github.io/empyreum/?view=empyrean) for a Christ-centred view. Start at the top of the innermost ring and read clockwise. Choose a book star to see its chapters, a chapter to see its verses and a verse to read. With the picker, use **Chapters** and **Verses** to explore or **Read** to open the selection. Try Psalms 118 in the Douay–Rheims. Its 176 verses appear in three groups. The picker reaches all three.
+
+The gold Chi-Rho opens readings matched by the existing search for the Son. Ring position expresses reading order only. Choose **Catholic** or **Eastern Orthodox** and use **ⓘ** for the specific source, local variations, combined volumes and missing books. The dotted rim holds other volumes in the edition or linked passages beyond the displayed group. Switch back to **Cosmos** to explore the other layers.
+
+In **Cosmos**, change **Scripture** to **Figures**. Try **The Virgin Mary**, choose a numbered reading and inspect the exact words before opening the verse. In the reader, **References** takes you back to matching subjects. The gold stars mark divine names and the blue diamonds mark people. Searches are deliberately selective. A name alone can refer to several people.
 
 **Shared wording** includes 3 and 4 Maccabees. Try **Moisture in the furnace** and compare 3 Maccabees 6:6 with Greek Daniel 3:50. **Liturgy** finds biblical wording about prayer, the breaking of bread and the Lord’s supper. These text matches leave questions of influence and use by a particular Church open.
 

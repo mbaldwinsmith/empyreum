@@ -7,7 +7,10 @@ from collections import defaultdict
 
 def compile_layers(bundle, folder, guide):
     config = json.loads((folder / "layers.json").read_bytes())
-    if config.keys() != {"version", "searches", "cards"} or config["version"] != 1:
+    if (
+        config.keys() != {"version", "searches", "cards", "centre"}
+        or config["version"] != 1
+    ):
         raise ValueError("Unexpected layer configuration")
     if {c["id"] for t in guide["trails"] for c in t["cards"]} != config["cards"].keys():
         raise ValueError("Missing or unpublished guide card")
@@ -16,6 +19,10 @@ def compile_layers(bundle, folder, guide):
             (who, work, tradition, role)
         ):
             raise ValueError("Missing trail metadata")
+    if config["centre"] not in {
+        key for key, kind, *_ in config["searches"] if kind == "revelation"
+    }:
+        raise ValueError("The centre must resolve to a published divine name")
     config["hits"] = concordance(bundle, config["searches"])
     return config
 

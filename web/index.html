@@ -21,6 +21,10 @@
           <path d="M11 11L37 37M11 37L37 11"/>
           <path fill="currentColor" d="M24 0Q25 22 43 24Q25 26 24 48Q23 26 5 24Q23 22 24 0Z"/>
         </svg>Empyreum</h1>
+        <div hidden id="layouts" role="group" aria-label="Sky layout">
+          <button id="freeSky" aria-pressed="true">Cosmos</button>
+          <button id="rings" aria-pressed="false">Empyrean</button>
+        </div>
         <div class="skyNav">
           <a class="wordLink" hidden href="?words">Word study</a>
           <button id="library" aria-controls="welcome" aria-expanded="false">Library</button>
@@ -29,6 +33,15 @@
       <div id="firmament">
         <canvas id="space" tabindex="0" aria-label="3D Scripture constellation. Rotate with arrow keys, zoom with plus and minus, centre with Enter and reset with Home. All stars are available in the list below."></canvas>
         <div id="labels" aria-hidden="true"></div>
+        <button id="christ" hidden aria-label="Christ · explore readings about the Son" title="Readings about Christ">
+          <svg viewBox="-60 -60 120 120" aria-hidden="true" fill="none" stroke="currentColor">
+            <circle r="54" stroke-dasharray="1 3.71" stroke-width="3"/>
+            <circle r="48" opacity=".6"/><circle r="43" stroke-width="1.5"/>
+            <path d="M0 32V-30C28-34 28-5 0-5M-19-18L19 23M19-18L-19 23" stroke-width="4" stroke-linecap="round"/>
+            <path d="M0-59V-40M59 0H40M0 59V40M-59 0H-40" stroke-width="2"/>
+          </svg>
+          <span>Christ</span>
+        </button>
         <div id="camera" hidden>
           <button id="closer" title="Zoom in" aria-label="Zoom in">+</button>
           <button id="farther" title="Zoom out" aria-label="Zoom out">−</button>
@@ -37,7 +50,10 @@
         <p id="skyState" role="status">Opening the constellation…</p>
       </div>
       <div id="dock">
-        <div class="caption"><select hidden id="layer" aria-label="Constellation layer">
+        <div class="caption">
+          <select id="ringProfile" hidden aria-label="Empyrean book order"></select>
+          <button id="orderInfo" hidden aria-label="About this book order" title="About this book order">ⓘ</button>
+          <select hidden id="layer" aria-label="Constellation layer">
           <option value="scripture">Scripture</option>
           <option value="figures">Figures</option>
           <option value="phrases">Shared wording</option>
@@ -49,6 +65,7 @@
           <input hidden id="starFilter" type="search" aria-label="Filter stars" placeholder="Filter">
           <select id="level" aria-label="Constellation scale"></select>
           <select id="stars" aria-label="Choose a star"></select>
+          <button id="unfold" hidden>Chapters</button>
           <button id="readStar">Read <span aria-hidden="true">→</span></button>
         </div>
         <div id="networkTools" hidden>

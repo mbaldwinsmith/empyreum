@@ -4,6 +4,7 @@ import {
   Vector3, WebGLRenderer
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { orbitalPoint, ringPositions, type Orbit } from './empyrean'
 import { software } from './software'
 import { pickLines, type position, type Edge } from './cosmos'
 import type { SkyData as Graph } from './layers'
@@ -68,6 +69,19 @@ function galaxy() {
   return batch(data,true)
 }
 
+// Decorative guides share the star coordinates, but never enter link hit testing.
+function tracks(bands:Orbit[]) {
+  const coords:number[]=[]
+  for (const {radius,extra} of bands) {
+    const step=Math.PI*2/240
+    for (let i=0;i<240;i++) {
+      if (!extra || i%2===0) coords.push(...orbitalPoint(radius,i*step),...orbitalPoint(radius,(i+1)*step))
+      if (!extra && i%10===0) coords.push(...orbitalPoint(radius-.013,i*step),...orbitalPoint(radius+.013,i*step))
+    }
+  }
+  return new BufferGeometry().setAttribute('position',new Float32BufferAttribute(coords,3))
+}
+
 export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, inspect:(edges:Edge[])=>void, unavailable:()=>void) {
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
   const renderer=context ? new WebGLRenderer({canvas,context,alpha:true,antialias:true}) : null
@@ -81,7 +95,10 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
   const field=new Group(), dust=galaxy()
   const links=new LineSegments(new BufferGeometry().setFromPoints([]),new LineBasicMaterial({color:0xc3daf7,transparent:true,opacity:.75}))
   const stars=batch([])
-  field.add(dust,stars,links)
+  const rails=new LineSegments(tracks([]),new LineBasicMaterial({color:0x97bff2,transparent:true,opacity:.33}))
+  const christ=document.getElementById('christ')!
+  let inRings=false
+  field.add(dust,rails,stars,links)
   scene.add(field)
   const layer=document.getElementById('labels')!
   const labels=Array.from({length:24},()=>{
@@ -101,8 +118,13 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
   const draw=()=>{
     if (stopped || !width || !height) return
     if (renderer) renderer.render(scene,camera)
-    else raster!(camera,field,dust.geometry,links.geometry,stars.geometry)
-    const projected=new Vector3()
+    else raster!(camera,field,dust.geometry,rails.geometry,links.geometry,stars.geometry)
+    const projected=new Vector3().project(camera)
+    const cx=(1+projected.x)*width/2, cy=(1-projected.y)*height/2
+    if (inRings) {
+      christ.style.left=Math.max(28,Math.min(width-28,cx))+'px'
+      christ.style.top=Math.max(28,Math.min(height-28,cy))+'px'
+    }
     for (const dot of dots) {
       projected.copy(dot.p).applyMatrix4(field.matrixWorld).project(camera)
       dot.x=(1+projected.x)*width/2
@@ -115,7 +137,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
     const priority=(d:Dot)=>d.id===hover?3:d.id===selected?2:neighbours.has(d.id)?1:0
     const ordered=dots.filter(d=>d.visible).sort((a,b)=>priority(b)-priority(a))
     for (const d of ordered) {
-      const y=d.y>height-52?d.y-30:d.y+25
+      const y=d.y>height-52 || (inRings && d.y<cy && d.y>40)?d.y-25:d.y+25
       // Reserve space for the camera on long subject labels, including narrow phones.
       const room=d.colour && controlsBox.width && viewport.y+y>controlsBox.top-30 &&
         viewport.y+y<controlsBox.bottom+30 ? controlsBox.left-viewport.x-5 : width
@@ -123,6 +145,9 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
       const x=Math.max(r+2,Math.min(room-r-2,d.x))
       const behindControls=viewport.x+x+r>controlsBox.left && viewport.y+y>controlsBox.top-14 &&
         viewport.y+y<controlsBox.bottom+14
+      if (inRings && priority(d)<2 && (behindControls || y<10 || y>height-35 ||
+          (Math.abs(x-cx)<r+40 && Math.abs(y-cy)<60) ||
+          ordered.some(b=>b!==d && Math.abs(x-b.x)<r && Math.abs(y-b.y)<11))) continue
       if ((!priority(d) && (behindControls || Math.abs(d.x-x)>10 || y<10 || y>height-37 ||
           used.some(b=>Math.abs(x-b.x)<r+b.r+12 && Math.abs(y-b.y)<55) ||
           ordered.some(b=>b!==d && Math.abs(x-b.x)<r && Math.abs(y-b.y)<16))) ||
@@ -143,14 +168,22 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
     }
     for (let i=used.length;i<labels.length;i++) labels[i]!.hidden=true
   }
+  function scaleScene() {
+    const scale=Math.min(1,camera.aspect)
+    if (inRings) field.scale.set(Math.min(2,camera.aspect)*.95,Math.max(.8,scale)*.9,.85)
+    else field.scale.set(Math.min(2,camera.aspect),Math.max(.85,scale),Math.min(1,scale+.2))
+  }
+  function scaleStars(pixel:number) {
+    const factor=inRings?Math.max(.48,Math.min(1,width/510,height/390)):width<500?.78:1
+    stars.material.uniforms.pixel!.value=pixel*factor
+  }
   function resize() {
     width=canvas.clientWidth
     height=canvas.clientHeight
     if (!width || !height || stopped) return
     camera.aspect=width/height
     camera.updateProjectionMatrix()
-    const scale=Math.min(1,camera.aspect)
-    field.scale.set(Math.min(2,camera.aspect),Math.max(.85,scale),Math.min(1,scale+.2))
+    scaleScene()
     const pixel=Math.min(devicePixelRatio,2)
     if (renderer) {
       renderer.setPixelRatio(pixel)
@@ -159,7 +192,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
       canvas.width=Math.round(width*pixel)
       canvas.height=Math.round(height*pixel)
     }
-    stars.material.uniforms.pixel!.value=pixel*(width<500?.78:1)
+    scaleStars(pixel)
     dust.material.uniforms.pixel!.value=pixel*(width<500?.73:1)
     draw()
   }
@@ -281,20 +314,28 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
   },{once:true})
   resize()
   return {
-    update(graph:Graph, locate:typeof position, base=Array.from(graph.stars.keys())) {
+    update(graph:Graph, locate:typeof position, base=Array.from(graph.stars.keys()), bands?:Orbit[]) {
       edges=graph.edges
-      if (dots.length===graph.stars.size && dots.every(d=>graph.stars.get(d.id)?.label===d.name)) return
+      const key=JSON.stringify([!!bands,base])
+      if (inventory===key && dots.length===graph.stars.size && dots.every(d=>graph.stars.get(d.id)?.label===d.name)) return
       stopFlight()
       hover=''
       if (inventory) {
         cameras.set(inventory,{target:controls.target.clone(),eye:camera.position.clone()})
         if (cameras.size>24) cameras.delete(cameras.keys().next().value!)
       }
-      inventory=JSON.stringify(base)
+      inventory=key
+      inRings=!!bands
+      scaleScene()
+      scaleStars(Math.min(devicePixelRatio,2))
+      dust.geometry.setDrawRange(0,bands?12000:34000)
+      rails.geometry.dispose()
+      rails.geometry=tracks(bands??[])
+      const points=bands && ringPositions(bands)
       projectedDots.clear()
       positions.clear()
       dots=Array.from(graph.stars.values(),star=>{
-        const p=new Vector3(...locate(star.id))
+        const p=new Vector3(...(points?.get(star.id)??locate(star.id)))
         positions.set(star.id,p)
         return {id:star.id,name:star.label,colour:star.colour??'',p,x:0,y:0,visible:false}
       })
@@ -320,7 +361,10 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
       links.geometry.dispose()
       links.geometry=new BufferGeometry().setFromPoints(visible.flatMap(e=>[positions.get(e.from)!,positions.get(e.to)!]))
       draw()
-      if (focus || (width && height && !dots.find(d=>d.id===id)?.visible)) centre()
+      if (focus || (width && height && !dots.find(d=>d.id===id)?.visible)) {
+        if (inRings) reset()
+        else centre()
+      }
     }
   }
 }

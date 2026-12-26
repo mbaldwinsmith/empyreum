@@ -366,6 +366,9 @@ def test_figure_and_wording_layers():
 
     site = (DIST / "index.html").read_text(encoding="utf8")
     layers = attached(site, "guide")["layers"]
+    assert [row[1:3] for row in layers["searches"] if row[0] == layers["centre"]] == [
+        ["revelation", "The Son · Jesus Christ"]
+    ]
     assert (
         digest(encode(layers))
         == json.loads((PINS / "guide-release.json").read_bytes())["layers"]

@@ -1,5 +1,6 @@
 import { layers } from './layers'
-import type { Guide } from './guide'
+import { external, tag, type Guide } from './guide'
+import { bookOrder, rings, scope, type Orbit } from './empyrean'
 import { attachPublisher, publisherEdges } from './publisher'
 import { books, position, sky, styles, subjects } from './cosmos'
 import { bookGroups, mask, neighbours, shard, type Connection, type Direction, type Group, type Network } from './network'
@@ -23,6 +24,9 @@ export function key(panel:HTMLElement) {
   const intro = document.createElement('p')
   intro.textContent = 'Choose Scripture, Figures, Shared wording, Patristics, Tradition or Liturgy. Select a subject to see its readings. Choose a line to inspect the match or a passage star to read. Figures and worship searches find exact terms in a verse. Check the context for namesakes and local liturgical use. The faint dust is decorative. A ring marks the selection. WEB British notes also connect Deuterocanonical books. Choose a WEB note to open it in that edition.'
   panel.append(intro)
+  if (!el('layouts').hidden) {
+    panel.append(tag('p','Empyrean follows your chosen book order clockwise from the top, from inner to outer rings. Select a book star for chapters, then a chapter for verses. Use Read to open the selection. The gold Christ symbol opens readings about the Son. Ring distance expresses reading order only.'))
+  }
   if (net) {
     const note=document.createElement('p')
     note.textContent='Book links count OpenBible source rows, including uncertain numbering. Chapters and verses show only readable address matches in this edition. A range can connect several stars. Arrows point from source to target. ↔ means both directions. “Within” lists references inside the selection. Use the arrows to browse more connections.'
@@ -55,6 +59,14 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   const canvas=el('space') as HTMLCanvasElement
   el('atlas').hidden=false
 
+  const profile=el('ringProfile') as HTMLSelectElement
+  const christ=el('christ')
+  const unfold=el('unfold') as HTMLButtonElement
+  const cosmosHint='Drag to rotate · Scroll or pinch to zoom · Select a star to read'
+  let concentric=false
+  let orbits:Orbit[]|undefined
+  let visibleStars=graph.stars
+  let inventory:string[]=[]
   let focus=reader
   let task:AbortController|undefined
   const explore=guide && first?layers(guide,scripture,openHash,show,(data,id)=>{
@@ -66,6 +78,58 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     if (explore?.active()) return explore.details(opener,edges)
     const place=graph.stars.get(graph.selected)!.place
     inspect(reader && new Reader(reader.editions,place),edges,opener,place,net)
+  }
+  function layout(enabled:boolean) {
+    if (enabled===concentric) return
+    concentric=enabled
+    el('atlas').classList.toggle('empyrean',enabled)
+    el('rings').setAttribute('aria-pressed',String(enabled))
+    el('freeSky').setAttribute('aria-pressed',String(!enabled))
+    christ.hidden=profile.hidden=el('orderInfo').hidden=!enabled
+    el('layer').hidden=enabled || !explore
+    if (explore?.active()) explore.leave()
+    else refresh()
+  }
+  if (guide && explore) {
+    el('layouts').hidden=false
+    el('freeSky').onclick=()=>layout(false)
+    el('rings').onclick=()=>layout(true)
+    christ.onclick=()=>explore.christ(christ)
+    profile.append(...guide.profiles.map(p=>{
+      const option=new Option(p.title.split(' · ')[0],p.key)
+      option.title=p.title
+      return option
+    }))
+    profile.onchange=()=>{
+      const other=document.querySelector<HTMLSelectElement>('#profiles select')
+      if (other && other.value!==profile.value) {
+        other.value=profile.value
+        other.dispatchEvent(new Event('change'))
+      }
+      if (concentric) refresh()
+    }
+    el('orderInfo').onclick=()=>{
+      const p=guide.profiles[profile.selectedIndex]!
+      const edition=focus?.edition??first!
+      const rows=guide.catalogues[edition.source.id.slice(8)]![p.key]!
+      const info=show(p.title,el('orderInfo'))
+      info.append(tag('p',edition.title+' · Each printed volume appears once, in the order of its first profile entry. Follow the rings clockwise from the top. The outer rim also holds volumes outside the profile, or linked passages beyond the current group.'),
+        external('Profile source',p.url))
+      for (const row of rows) {
+        if (row.included && row.sources.length && !row.note && !row.disputed && !row.appendix) continue
+        const details=[!row.included?'Outside profile':'',!row.sources.length?'Missing in this edition':'',row.disputed?'Local variation':'',row.appendix?'Appendix':'',row.note]
+        info.append(tag('p',[row.title,...details].filter(Boolean).join(' · ')))
+      }
+    }
+  }
+
+  function hint() {
+    if (!graphics) return
+    state.textContent=!concentric?cosmosHint:[
+      'Choose a book to unfold its chapters',
+      'Choose a chapter to unfold its verses',
+      'Choose a verse to read'
+    ][level.selectedIndex]!
   }
   function refresh(s=level.selectedIndex,centre=false) {
     task?.abort()
@@ -84,6 +148,9 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       level.add(new Option(chosen.label+' · verses'))
     }
     const scale=level.selectedIndex
+    unfold.hidden=!concentric || scale===2
+    unfold.textContent=scale===0?'Chapters ›':'Verses ›'
+    hint()
     const base=graph.stars, id=graph.selected
     const edition=focus?.edition??first!
     const source=edition.source
@@ -156,11 +223,49 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
         related.hidden=!shown.length
         const units=['book','chapter','star'][scale]!
         const total=graph.stars.size
-        el('skyEdition').textContent=edition.title+' · '+total+' '+units+(total===1?'':'s')
-        list.replaceChildren(...Array.from(graph.stars.values(),star=>new Option(star.label,star.id)))
+        inventory=Array.from(base.keys())
+        orbits=undefined
+        list.replaceChildren()
+        if (concentric && guide) {
+          const place=base.get(id)!.place
+          const rows=guide.catalogues[source.id.slice(8)]![profile.value]!
+          const {local,extra}=scale?{local:scope(base,place,scale),extra:[]}:bookOrder(base,source.id,rows)
+          const neighbours=graph.edges.map(e=>graph.stars.get(e.from===id?e.to:e.from)!)
+          const result=rings(local,extra,id,neighbours,scale===0)
+          orbits=result.bands
+          const localIds=new Set(local.map(star=>star.id))
+          inventory=[source.snapshot,profile.value,String(scale),String(result.page),...localIds]
+          const current=result.pages[result.page]??[]
+          for (const group of result.pages) {
+            const options=group.map(star=>new Option(star.label,star.id))
+            if (result.pages.length===1) list.append(...options)
+            else {
+              const block=tag('optgroup')
+              block.label=group[0]!.label+' – '+group.at(-1)!.label
+              block.append(...options)
+              list.append(block)
+            }
+          }
+          const others=result.outer.filter(star=>!localIds.has(star.id))
+          if (others.length) {
+            const block=tag('optgroup')
+            block.label=scale?'Linked readings':'Outside profile'
+            block.append(...others.map(star=>new Option(star.label,star.id)))
+            list.append(block)
+          }
+          const title=edition.title.split(' · ')[0]!
+          const count=result.pages.length>1?'Group '+(result.page+1)+' of '+result.pages.length:
+            !localIds.has(id)?'Outside profile':local.length+' '+units+(local.length===1?'':'s')
+          el('skyEdition').textContent=title+' · '+count
+          visibleStars=new Map([...current,...result.outer].map(star=>[star.id,star]))
+        } else {
+          el('skyEdition').textContent=edition.title+' · '+total+' '+units+(total===1?'':'s')
+          list.append(...Array.from(graph.stars.values(),star=>new Option(star.label,star.id)))
+          visibleStars=graph.stars
+        }
+        graphics?.update({stars:visibleStars,edges:graph.edges},position,inventory,orbits)
         list.value=id
-        graphics?.update(graph,position,Array.from(base.keys()))
-        graphics?.select(id,centre)
+        graphics?.select(id,centre && !concentric)
         centre=false
       }
       page(0)
@@ -177,24 +282,32 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       el('retryLinks').hidden=false
     })
   }
-  function read(id:string) {
+  function read(id:string,expand=false) {
     if (explore?.active()) return explore.choose(id)
+    if (expand && concentric && level.selectedIndex<2) {
+      if (id!==graph.selected) choose(id)
+      drill(level.selectedIndex+1)
+      return
+    }
     const place=graph.stars.get(id)!.place
     const current=reader?.place
-    open(current?.end!==undefined && current.book===place.book &&
+    open(current?.end!==undefined && current.edition===place.edition && current.book===place.book &&
       current.chapter===place.chapter && current.verse===place.verse ? current : place)
   }
-  list.onchange=()=>{
-    if (explore?.active()) return explore.choose(list.value,true)
-    const star=graph.stars.get(list.value)!
+  list.onchange=()=>explore?.active()?explore.choose(list.value,true):choose(list.value)
+  function choose(id:string) {
+    if (id===graph.selected) return
+    const star=graph.stars.get(id)!
     if (reader) focus=new Reader(reader.editions,star.place)
     else graph=books(first!.source.id,first!.contents,0,star.place.book)
     refresh(level.selectedIndex,true)
   }
   direction.onchange=el('retryLinks').onclick=()=>refresh()
-  level.onchange=()=>{
-    const scale=level.selectedIndex
-    if (focus || !scale) return refresh()
+  level.onchange=()=>drill(level.selectedIndex)
+  unfold.onclick=()=>drill(level.selectedIndex+1)
+  function drill(scale:number) {
+    if (concentric) list.focus({preventScroll:true})
+    if (focus || !scale) return refresh(scale)
     // Drill down from the landing sky without opening the reader or fetching text.
     task?.abort()
     const load=new AbortController()
@@ -212,9 +325,11 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     })
   }
   el('readStar').onclick=()=>explore?.active()?explore.details(el('readStar')):read(list.value)
-  refresh()
+  if (explore && new URLSearchParams(location.search).get('view')==='empyrean') layout(true)
+  else refresh()
   function unavailable() {
     graphics=undefined
+    christ.style.cssText=''
     el('camera').hidden=canvas.hidden=true
     el('labels').replaceChildren()
     state.textContent='3D is unavailable. Choose a reading from the list below or open the library.'
@@ -222,19 +337,21 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   }
   // No scene, graphics dependency or network request is required by a standalone copy.
   void import('./constellation').then(({renderSky})=>{
-    graphics=renderSky(canvas,read,edges=>evidence(edges,canvas),unavailable)
+    graphics=renderSky(canvas,id=>read(id,true),edges=>evidence(edges,canvas),unavailable)
     if (explore?.active()) explore.redraw()
     else {
-      graphics.update(graph,position)
+      graphics.update({stars:visibleStars,edges:graph.edges},position,inventory,orbits)
       graphics.select(graph.selected,false)
     }
     el('camera').hidden=false
-    state.textContent='Drag to rotate · Scroll or pinch to zoom · Select a star to read'
+    hint()
   }).catch(unavailable)
   function sync(next:Reader,verses=false) {
     focus=reader=next
     const external=next.editions!==scripture.editions
-    el('layer').hidden=external || !explore
+    if (external && concentric) layout(false)
+    el('layouts').hidden=external || !explore
+    el('layer').hidden=concentric || external || !explore
     if (explore?.active()) {
       if (!external && !verses) return
       explore.leave()
@@ -243,5 +360,8 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     else if (next.place.chapter>0 && level.selectedIndex===0) refresh(1)
     else refresh()
   }
-  return Object.assign(sync,{showTopic:explore?.show})
+  return Object.assign(sync,{showTopic:(id:string)=>{
+    if (concentric) layout(false)
+    explore?.show(id)
+  }})
 }

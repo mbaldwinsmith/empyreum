@@ -5,12 +5,12 @@ import { correction } from './correction'
 
 export type Cell=[string,string,string,string[]]
 export type Alignment={name:string,cells:Cell[],unnumbered?:string}
-type Member={title:string,code:string,sources:string[],aliases:string[],included:boolean,disputed:boolean,appendix:boolean,note:string}
+export type Member={title:string,code:string,sources:string[],aliases:string[],included:boolean,disputed:boolean,appendix:boolean,note:string}
 export type Card={id:string,revision:string,title:string,body:string,refs:[string,string][],links:[string,string][]}
 type Facet=[subject:'fathers'|'theme'|'scripture'|'worship',author:string,work:string,tradition:string,role:string]
 export type Guide={
   layers:{
-    version:1, cards:Record<string,Facet>,
+    version:1, centre:string, cards:Record<string,Facet>,
     searches:[string,'revelation'|'persons'|'theme'|'worship',string,string[][]][],
     hits:Record<string,[edition:number,segment:string,label:string,clause:number][]>
   },
@@ -121,7 +121,8 @@ export function browse(g:Guide,r:Reader,root:HTMLElement,open:(book:number,chapt
   const profile=select('Canon profile')
   const book=select('Profile book')
   const result=tag('div')
-  const previous=root.querySelector('select')?.value
+  const order=document.getElementById('ringProfile') as HTMLSelectElement|null
+  const previous=order?.value || root.querySelector('select')?.value
   profile.append(...g.profiles.map(p=>new Option(p.title,p.key)))
   if (previous) profile.value=previous
   root.replaceChildren(profile,book,result)
@@ -130,7 +131,14 @@ export function browse(g:Guide,r:Reader,root:HTMLElement,open:(book:number,chapt
     const rows=g.catalogues[key]![p.key]!
     book.replaceChildren(...rows.map((v,i)=>new Option(v.title+
       (!v.included?' · outside profile':!v.sources.length?' · missing in edition':v.disputed?' · local variation':v.appendix?' · appendix':''),String(i))))
-    const active=rows.findIndex(v=>v.sources.includes(r.book.code))
+    let active=-1
+    rows.forEach((v,n)=>{
+      if (!v.sources.includes(r.book.code)) return
+      const start=g.starts[key]?.[v.code+'/'+r.book.code]
+      if (!start) { active=n; return }
+      const i=r.book.chapters.findIndex(c=>c.label===start)
+      if (i>=0 && r.place.chapter>=i) active=n
+    })
     book.selectedIndex=Math.max(0,active)
     function describe() {
       const v=rows[book.selectedIndex]!
@@ -151,7 +159,13 @@ export function browse(g:Guide,r:Reader,root:HTMLElement,open:(book:number,chapt
     book.onchange=describe
     describe()
   }
-  profile.onchange=populate
+  profile.onchange=()=>{
+    populate()
+    if (order && order.value!==profile.value) {
+      order.value=profile.value
+      order.dispatchEvent(new Event('change'))
+    }
+  }
   populate()
 }
 

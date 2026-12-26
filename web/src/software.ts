@@ -20,7 +20,7 @@ export function software(canvas:HTMLCanvasElement) {
   pen.fill(new Path2D('M48 12 L50 46 L84 48 L50 50 L48 84 L46 50 L12 48 L46 46Z'))
 
   const view=new Matrix4(), point=new Vector3()
-  return (camera:PerspectiveCamera,field:Group,dust:BufferGeometry,links:BufferGeometry,stars:BufferGeometry)=>{
+  return (camera:PerspectiveCamera,field:Group,dust:BufferGeometry,rails:BufferGeometry,links:BufferGeometry,stars:BufferGeometry)=>{
     camera.updateMatrixWorld()
     field.updateMatrixWorld()
     view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(field.matrixWorld)
@@ -36,26 +36,30 @@ export function software(canvas:HTMLCanvasElement) {
     }
     const tones=['#adcfff43','#f2cd8c5c','#88acdc45','#86aeef37']
     // Thin the decorative cloud, keeping every navigable star and reference.
-    for (let i=0;i<dust.getAttribute('position').count;i+=2) {
+    for (let i=0;i<Math.min(dust.drawRange.count,dust.getAttribute('position').count);i+=2) {
       if (!project(dust,i) || point.x<0 || point.x>width || point.y<0 || point.y>height) continue
       ctx.fillStyle=tones[(i/2)%4]!
       const size=pixel*(i%7===0?1.6:.85)
       ctx.fillRect(point.x,point.y,size,size)
     }
-    ctx.strokeStyle='#bbd2ece0'
     ctx.lineWidth=pixel
-    ctx.beginPath()
-    for (let i=0;i<links.getAttribute('position').count;i+=2) {
-      if (!project(links,i)) continue
-      ctx.moveTo(point.x,point.y)
-      if (project(links,i+1)) ctx.lineTo(point.x,point.y)
+    for (const lines of [rails,links]) {
+      ctx.strokeStyle=lines===rails?'#97bff254':'#bbd2ece0'
+      ctx.beginPath()
+      for (let i=0;i<lines.getAttribute('position').count;i+=2) {
+        if (!project(lines,i)) continue
+        ctx.moveTo(point.x,point.y)
+        if (project(lines,i+1)) ctx.lineTo(point.x,point.y)
+      }
+      ctx.stroke()
     }
-    ctx.stroke()
+    const scale=rails.getAttribute('position').count?
+      Math.max(.48,Math.min(1,canvas.clientWidth/510,canvas.clientHeight/390)):canvas.clientWidth<500?.78:1
     for (let i=0;i<stars.getAttribute('position').count;i++) {
       if (!project(stars,i)) continue
       const depth=2*camera.near*camera.far/
         (camera.far+camera.near-point.z*(camera.far-camera.near))
-      const size=pixel*(canvas.clientWidth<500?31:40)*Math.max(.65,Math.min(1.4,3.45/depth))
+      const size=pixel*40*scale*Math.max(.65,Math.min(1.4,3.45/depth))
       ctx.drawImage(sprite,point.x-size/2,point.y-size/2,size,size)
       const hue=stars.getAttribute('hue')
       if (hue && hue.getX(i)>=0) {
