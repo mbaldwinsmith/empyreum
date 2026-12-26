@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "files": {
+    "quotation.jsonl": {
+      "url": "https://huggingface.co/datasets/sermonindex/early-church-fathers/resolve/76d829ef1578526fa59c2e021d1a972ba6d53e3d/quotation.jsonl",
+      "sha256": "41ec25f1e2ff895934e18e1b5feb35362d92d2d1521eed2b9ca439edbe9d554b"
+    },
+    "father.jsonl": {
+      "url": "https://huggingface.co/datasets/sermonindex/early-church-fathers/resolve/76d829ef1578526fa59c2e021d1a972ba6d53e3d/father.jsonl",
+      "sha256": "da4582cab6c719d81f218faadc3db5eed579669e12d77d8555b995e51721944d"
+    },
+    "README.md": {
+      "url": "https://huggingface.co/datasets/sermonindex/early-church-fathers/resolve/76d829ef1578526fa59c2e021d1a972ba6d53e3d/README.md",
+      "sha256": "c36442dbc2fc17abedceb6fcc2285018ce3e0eb5fa8cbf4ae1c68a2cb9199063"
+    },
+    "anf01.xml": {
+      "url": "https://ccel.org/ccel/s/schaff/anf01.xml",
+      "sha256": "8012ea0e35b497d2fbd783f9d4fd7b3a27d98c6dc66fd427b50d7312e6dd45af"
+    },
+    "anf07.xml": {
+      "url": "https://ccel.org/ccel/s/schaff/anf07.xml",
+      "sha256": "2a06bbed738de15a688512d4f51c9f28b6543e33284cfa2c28d55632952e8d83"
+    },
+    "npnf211.xml": {
+      "url": "https://ccel.org/ccel/s/schaff/npnf211.xml",
+      "sha256": "4ca2fa69fc584c8a697884454a3d95453b044e7548b48ff44a1d95605741a5b2"
+    },
+    "npnf214.xml": {
+      "url": "https://ccel.org/ccel/s/schaff/npnf214.xml",
+      "sha256": "4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4"
+    },
+    "npnf209.xml": {
+      "url": "https://ccel.org/ccel/s/schaff/npnf209.xml",
+      "sha256": "b07e2fac0851444a42d2bbd11d39eb7384c518f6fd79e64b7f7bdc404e8a3cc7"
+    }
+  },
+  "index": {
+    "credit": "SermonIndex · Early Church Fathers, Scripture Citation Index (2026)",
+    "source": "https://huggingface.co/datasets/sermonindex/early-church-fathers",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Grouped by verse with local address comparisons. Attribution labels retained. Missing or contaminated work labels marked. Quotation fields excluded."
+  },
+  "volumes": {
+    "anf01": "Ante-Nicene Fathers I",
+    "anf07": "Ante-Nicene Fathers VII",
+    "npnf211": "Nicene and Post-Nicene Fathers II.11",
+    "npnf214": "H. R. Percival · Nicene and Post-Nicene Fathers II.14",
+    "npnf209": "Nicene and Post-Nicene Fathers II.9"
+  },
+  "shelf": [
+    [
+      "Apostolic Fathers",
+      "anf01",
+      "ii.ii"
+    ],
+    [
+      "Apostolic Fathers",
+      "anf01",
+      "iii.ii"
+    ],
+    [
+      "Apostolic Fathers",
+      "anf01",
+      "iv.ii"
+    ],
+    [
+      "Apostolic Fathers",
+      "anf01",
+      "iv.iv"
+    ],
+    [
+      "Apostolic Fathers",
+      "anf01",
+      "v.ii"
+    ],
+    [
+      "Apostolic Fathers",
+      "anf01",
+      "v.vii"
+    ],
+    [
+      "Apostolic Fathers",
+      "anf07",
+      "viii.iii"
+    ],
+    [
+      "Early theology",
+      "anf01",
+      "viii.ii.lxvi"
+    ],
+    [
+      "Early theology",
+      "anf01",
+      "viii.ii.lxvii"
+    ],
+    [
+      "Early theology",
+      "anf01",
+      "ix.ii"
+    ],
+    [
+      "Early theology",
+      "anf01",
+      "ix.vi"
+    ],
+    [
+      "Creeds",
+      "anf07",
+      "xi"
+    ],
+    [
+      "Early liturgies",
+      "anf07",
+      "xii.ii"
+    ],
+    [
+      "Early liturgies",
+      "anf07",
+      "xii.iii"
+    ],
+    [
+      "Early liturgies",
+      "anf07",
+      "xii.iv"
+    ],
+    [
+      "Monastic tradition",
+      "npnf211",
+      "iv.iv.x"
+    ],
+    [
+      "Monastic tradition",
+      "npnf211",
+      "iv.iv.xi"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "vii.iii"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "vii.vi"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "ix.iii"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "ix.viii"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "x.viii"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "x.ix"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "x.xvi"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "xi.xiii"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "xi.xviii"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "xii.vi"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "xii.vii"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "xiii.x"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "xiii.xii"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "xvi.xii"
+    ],
+    [
+      "Councils",
+      "npnf214",
+      "xvi.xiv"
+    ],
+    [
+      "Medieval theology",
+      "npnf209",
+      "iii.iv.iv.xiii"
+    ],
+    [
+      "Medieval theology",
+      "npnf209",
+      "iii.iv.iv.xvi"
+    ]
+  ],
+  "links": [
+    [
+      "Roman liturgy",
+      "USCCB",
+      "Order of Mass · Liturgy of the Eucharist",
+      "https://www.usccb.org/prayer-and-worship/the-mass/order-of-mass/liturgy-of-the-eucharist"
+    ],
+    [
+      "Byzantine liturgy",
+      "Orthodox Church in America",
+      "The Orthodox Faith II · The Divine Liturgy",
+      "https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-divine-liturgy/the-divine-liturgy"
+    ],
+    [
+      "Monastic tradition",
+      "Orthodox Church in America",
+      "Synkletika (Syncletica) of Alexandria · Life",
+      "https://www.oca.org/saints/lives/2026/01/05/100099-venerable-synkletika-of-alexandria"
+    ],
+    [
+      "Medieval theology",
+      "Thomas Aquinas · CCEL",
+      "Summa Theologica III, q. 73 · The Eucharist",
+      "https://www.ccel.org/a/aquinas/summa/TP/TP073.html"
+    ]
+  ],
+  "edition": "edition:eng-webbe",
+  "aliases": {
+    "NAH": "NAM",
+    "SOS": "SNG"
+  },
+  "index_sha256": "b055f02407ccb0eaf2b89736f621095faabc58025c8b06d74c32eab3ad601aa9",
+  "snapshot": "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4",
+  "withholdWork": [
+    45943,
+    54152
+  ],
+  "labels": {
+    "npnf214": {
+      "vii": "Nicaea I",
+      "ix": "Constantinople I",
+      "x": "Ephesus",
+      "xi": "Chalcedon",
+      "xii": "Constantinople II",
+      "xiii": "Constantinople III",
+      "xvi": "Nicaea II"
+    }
+  },
+  "editionName": "WEB British"
+}

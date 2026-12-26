@@ -404,3 +404,14 @@ def test_figure_and_wording_layers():
         assert (i, "Matthew 27:56") not in seen["james-z"]
     assert {(2, "3 Maccabees 6:6"), (2, "Daniel (Greek) 3:50")} <= seen["furnace"]
     assert {(2, "4 Maccabees 18:17"), (2, "Ezekiel 37:3")} <= seen["bones"]
+
+
+def test_reception_index_stays_private():
+    site = (DIST / "index.html").read_bytes()
+    assert b'id="reception-data"' not in site
+    assert b'Empyreum-Sources.html' not in site
+    for path in (DIST / "assets").iterdir():
+        # The loader may know a digest. No dictionary, label list or external
+        # catalogue payload belongs in the publicly downloadable app.
+        assert b"www.sermonindex.net/commentary/ecf/JHN/1/" not in path.read_bytes()
+        assert b'"authors":["Jerome","Augustine of Hippo"' not in path.read_bytes()

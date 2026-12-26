@@ -1,3 +1,4 @@
+import { sourcePanel } from './source-panel'
 import { reverseTopics } from './layers'
 import { publisherPanel } from './publisher'
 import { compare } from './compare'
@@ -333,6 +334,13 @@ function openGuide(hash:string) {
   if (dialog.open) closePanel(false)
   openEdition(index,hash)
 }
+const sources=sourcePanel(scripture,openGuide)
+function sourceIndex(trigger:HTMLElement,r?:Reader) {
+  showPanel('sourceIndex','Fathers and Tradition')
+  opener=trigger
+  sources.show(panel,r)
+}
+button('sourceIndex').onclick=()=>sourceIndex(button('sourceIndex'))
 const threads = document.getElementById('threads')?.textContent
 let endThread: (()=>void) | undefined
 function traceThread(hash='') {
@@ -379,6 +387,13 @@ button('cosmos').onclick = () => skyHome(true)
 button('refs').onclick = () => {
   showPanel('refs', 'References')
   evidence(panel)
+  if (online() && sources.loaded()) {
+    const browse=option('Fathers and Tradition · local index',()=>{
+      closePanel(false)
+      sourceIndex(button('refs'),reader)
+    })
+    panel.prepend(browse)
+  }
 }
 button('lectio').onclick=()=>lectio(reader,evidence)
 
@@ -887,6 +902,10 @@ async function start() {
     button('home').textContent='× Close reader'
     button('closeLibrary').hidden=false
     restore()
+    if (guide && !location.hash && new URLSearchParams(location.search).has('sources')) {
+      welcome(true)
+      sourceIndex(button('sourceIndex'))
+    }
   }
   button('cosmos').hidden=!syncSky
   file.disabled = button('sample').disabled = false

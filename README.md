@@ -16,6 +16,8 @@ In **Cosmos**, change **Scripture** to **Figures**. Try **The Virgin Mary**, cho
 
 **Shared wording** includes 3 and 4 Maccabees. Try **Moisture in the furnace** and compare 3 Maccabees 6:6 with Greek Daniel 3:50. **Liturgy** finds biblical wording about prayer, the breaking of bread and the Lord’s supper. These text matches leave questions of influence and use by a particular Church open.
 
+Reviewers with a copy of `Empyreum-Sources.html` can open it offline or choose [**Library → Open local Tradition index**](https://mbaldwinsmith.github.io/empyreum/?sources). Search **John 1:1**, inspect the source, then open the same printed address in WEB British. **References → Fathers and Tradition** leads back to the index for that passage. In **Reading room**, select **Councils**. The [metadata catalogue](dev/README.md#fathers-and-tradition-import) stays in the current tab and has a separate review process from the published trails.
+
 **Patristics** opens the Fathers and their transmission. **Tradition** shows the complete set of guide cards from the two reviewed trails. Choose **Details** for the role of the witness, source links and any attribution caveats. In **Golden Thread** filter by author or source, work and tradition. Each hidden step keeps its place in the sequence.
 
 On phones the reader fills the screen. On tablets and desktops it opens on the right, leaving the sky interactive. **Close reader** returns to the constellation. **Library** offers **Douay–Rheims**, **Brenton Septuagint**, **WEB British**, offline downloads and local files.

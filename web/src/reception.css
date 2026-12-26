@@ -1,0 +1,21 @@
+.reception { text-align:left; overflow-wrap:anywhere; color:#eaf0fd; }
+.reception .sourceNote, .reception [role=status] { color:#c2d3eb; font:.91rem/1.5 system-ui; margin:1rem 0; }
+.reception :is(button,select,input), .sourceFile {
+  font:inherit; padding:.55rem .75rem; border:1px solid #657798; border-radius:.5rem;
+  color:inherit; background:#0a152b; max-width:100%; min-width:0; min-height:44px;
+}
+.reception button, .reception summary, .reception a { color:#ffda83; cursor:pointer; }
+.reception a { display:inline-block; margin:.3rem .85rem .3rem 0; padding:.4rem 0; text-underline-offset:.25em; }
+.reception button:hover { background:#283957; }
+.reception button[aria-pressed=true] { background:#ffda83; color:#101e35; }
+.reception button:disabled { opacity:.55; }
+.reception :focus-visible { outline:3px solid #97cbff; outline-offset:2px; }
+.reception .sourceTabs { display:flex; flex-wrap:wrap; gap:.4rem; }
+.reception .sourceTabs button { flex:1; margin:0; }
+.reception .sourceFilters { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem; margin-top:.55rem; align-items:center; }
+.reception .sourceFilters select { grid-column:1/-1; width:100%; margin:0; text-overflow:ellipsis; }
+.reception article { margin:1rem 0; border:1px solid #415678; border-left:3px solid #c4a0ff; border-radius:.75rem; background:#14233d; padding:1rem; }
+.reception h3 { font:1.25rem/1.35 Georgia,serif; color:#f8f4ee; margin:.4rem 0; }
+.reception article p { margin:.3rem 0; color:#c6d6f1; }
+.reception small { color:#dec3ff; }
+.reception details { margin-block:1.25rem; }

@@ -174,3 +174,28 @@ The first book sky uses the issued contents list. The first expansion requests t
 All books remain in view. Longer chapter and verse lists split into consecutive groups of at most 72 local stars. Choose another group from the complete address picker. The dotted rim shows extra books or linked neighbours. Verify that the numbered evidence buttons still match the selection. The renderer reuses its label pool, disposes of replaced star, track and line buffers and limits saved camera positions to 24 inventories. Check repeated view changes on Psalms 50:3–21 and verify the original range link after descending from books again.
 
 The Christ button opens the released search named by `centre`. Check the [layer pins](../sources/alpha/guide-release.json) when changing this key. The decorative tracks cannot be selected as citations. The profile’s order carries no claim of theological precedence.
+
+### Fathers and Tradition import
+
+After building the [packaged Scripture preview](../DEVELOPING.md), run these commands in `pipeline/`. Use a fresh private folder. The first command downloads about 110 MB from the registered sources. Omit `--fetch` to reproduce the build offline from those files. Keep the Node dependencies installed for the offline viewer.
+
+```sh
+uv run --locked python -m empyreum.reception --fetch --store ../.local/fathers
+uv run --locked pytest -q verify_reception.py
+```
+
+From the project root, serve the packaged preview at `http://127.0.0.1:4392/empyreum/` and run `python3 dev/check-reception.py`. The browser test covers both the file and the reader. The local store contains the eight unmodified sources, `reception.sqlite`, `audit.json`, the metadata projection `reception.json` and a self-contained review copy. Rebuild in a new directory when changing a source or digest. The live CCEL XML URLs can change. A mismatched hash stops the import. Keep prior files for reproducibility.
+
+#### Sources and scope
+
+- [SermonIndex, Early Church Fathers · Scripture Citation Index](https://huggingface.co/datasets/sermonindex/early-church-fathers/tree/76d829ef1578526fa59c2e021d1a972ba6d53e3d) (2026). The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) alignment supplies the address, attribution, work label and source chapter URL. Preserve the supplied names. The importer groups by address and adds a comparison against one pinned edition. It drops the quotation column. No excerpt rights are inferred from the alignment licence.
+- [CCEL](https://www.ccel.org/about/copyright.html) supplies five ThML volumes, ANF I and VII and NPNF second series IX, XI and XIV. Record the hierarchy of section IDs privately. For the 34 selected links preserve section context, including a letter’s author where named. Earlier translations and later digital editing have different provenance. The reading room links out to CCEL. Some landing pages require **Next** for the first chapter.
+- Four other links identify a USCCB guide, two OCA resources and a question in Aquinas. These are named reading suggestions. They supply no feast assignments or claims of liturgical consensus. See the [source register](../sources/reception.json) for URLs, revisions and digests.
+
+#### Batch checks
+
+The catalogue has 68,240 entries, 349 attribution labels and 18,656 address keys across 66 book codes. We count each source ID once even when a title repeats. The 20,253 distinct attribution and work pairs include missing titles. Do not count these as distinct works. The source's numeric order is zero on 659 rows. Use explicit codes and the registered aliases. Without a verified versification map the only navigation offered is a comparison of the printed address against WEB British. In particular, check Daniel 3 before drawing any conclusion. The comparison leaves 108 rows without a native label and nine at notes. Daniel 13 and 14 account for 79 of the 117 exceptions. Source chapter links remain available.
+
+Independent review found 8,086 attribution labels counted by row containing “as quoted”. The remaining labels may also refer to compilations or disputed works. Inspect #27944 (Ephesus through Aquinas), #76 (a writer describing another group’s beliefs) and #2402 (an intermediary in the work field). Compare John 1:1 in the index and in the continuous homily. An index entry cannot settle authorship or establish what someone affirmed. Two work fields, #45943 and #54152, continue the prose of a quotation. Both fields are withheld and appear as unconfirmed alongside 640 blank work fields. The test checks for leakage from both. The council section for Ephesus retains Cyril’s letter and the following twelve anathemas as separate locators.
+
+Run the independent reconciliation on the actual edition and source files for every revision. Review the audit’s exception IDs, first and last entries, named transmissions, all council locators and the copyright notices. Compare the 38 destinations manually when sources change. Never transfer an earlier editorial decision to a changed digest. The source panel accepts only the matching private file. No approval record is created by attachment. H13 covers only the named metadata release. Future extracts, new doctrinal assertions and specific liturgical uses each require separate review.
