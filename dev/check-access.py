@@ -56,6 +56,11 @@ def journey(browser, mode):
 
     expect(at("#skyFind")).to_be_visible()
     audit("sky")
+    activate("#thread")
+    expect(at(".thread + div details").first).to_be_visible(timeout=12000)
+    audit("Golden Thread")
+    press("Escape")
+    expect(at("#thread")).to_be_focused()
     activate("#skyFind")
     q = at("#panelBody input")
     expect(q).to_be_focused()

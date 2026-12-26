@@ -4,6 +4,7 @@ import json
 
 from empyreum.alpha import GAP, PINS, ROOT, digest, encode
 from empyreum.bundle import Bundle
+from empyreum.publication import thread_data
 from empyreum.registry import load_registry
 
 DIST = ROOT / "web/dist"
@@ -34,6 +35,7 @@ def test_publication():
         batch = pin["batch"]
         folder = root / batch["snapshot"].split(":")[1]
         page = (folder / "read.html").read_bytes()
+        assert b'id="threads"' not in page
         assert len(page) == item["bytes"]
         [e] = Bundle.model_validate(attached(page.decode(), "local-readings")).editions
         assert digest(encode(e.model_dump())) == batch["sha256"]
@@ -59,9 +61,10 @@ def test_publication():
                 n += 1
                 chapter = (folder / f"{n}.json").read_bytes()
                 assert digest(chapter) == sha and label == c.label
-                assert (
-                    json.loads(chapter) == phrases[n - 1] == [v.text for v in c.verses]
-                )
+                assert json.loads(chapter) == [v.text for v in c.verses]
+                assert phrases[n - 1] == [
+                    v.text if v.kind == "text" else "" for v in c.verses
+                ]
                 for v, (sid, num, note) in zip(c.verses, labels, strict=True):
                     assert v.id == "segment:" + sid and num == v.label
                     assert note == int(v.kind == "publisher-note")
@@ -138,6 +141,7 @@ def test_public_connections():
     items = attached((DIST / "index.html").read_text(encoding="utf8"), "scripture")
     projection = {"version": 1, "tags": {}, "parallels": {}}
     approved = json.loads((PINS / "connections.json").read_bytes())
+    endpoints = set()
     groups = []
     for item in items:
         source = item["source"]["id"]
@@ -149,6 +153,7 @@ def test_public_connections():
             for v in ch[1]
             if not v[2]
         }
+        endpoints.update(ids)
         for point in item["references"]:
             assert (
                 point["edition"] == source
@@ -169,3 +174,5 @@ def test_public_connections():
         (key,) = {row["passage"] for row in mappings if row["evidence"] == group[0][3]}
         projection["parallels"][key] = group
     assert digest(encode(projection)) == approved["sha256"]
+    site = (DIST / "index.html").read_text(encoding="utf8")
+    assert attached(site, "threads") == thread_data(PINS, endpoints, items)

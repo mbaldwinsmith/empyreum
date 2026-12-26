@@ -10,6 +10,8 @@ Empyreum opens on a 3D constellation of the books of the Douay–Rheims Bible. D
 
 On phones the reader fills the screen. On tablets and desktops it opens on the right, leaving the sky interactive. **Close reader** returns to the constellation. **Library** offers **Douay–Rheims**, **Brenton Septuagint**, **WEB British**, offline downloads and local files.
 
+Choose **Golden Thread** beneath the sky to explore a route between two verses. Filter by book, verse or edition, select the endpoints and press **Trace thread**. Open **Source** at each step to see which way a reference points. You can disable reverse steps. **Copy thread link** preserves the route and filters for this release. Only verses with published connections appear here. Use **Find** for the rest of Scripture.
+
 Use **Find** beneath the sky to search all three English editions or choose one. Phrases match consecutive words within a verse. You can require exact punctuation. Missing editions are identified in the results.
 
 Select the gold passage heading to reach the controls. Choose a book, chapter and verse or use **Find** for a reference, range or phrase within the current edition or across the three online editions. Try **John 3:16–18** or choose **Browse named passages** and open the **Benedicite**. **Save** bookmarks a chapter, verse or range in your browser. **Copy link** opens a published passage directly.

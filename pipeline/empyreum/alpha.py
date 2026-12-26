@@ -10,6 +10,7 @@ from pydantic import TypeAdapter
 from .bundle import ROOT, Bundle, Profile, build
 from .connections import project_links
 from .portable import inline
+from .publication import addresses, thread_data
 from .registry import load_registry
 
 PINS = ROOT / "sources/alpha"
@@ -103,7 +104,7 @@ def publish(store, dist):
             chapters = []
             for c in book.chapters:
                 words = [v.text for v in c.verses]
-                texts.append(words)
+                texts.append([v.text if v.kind == "text" else "" for v in c.verses])
                 labels = [
                     [
                         v.id.removeprefix("segment:"),
@@ -171,6 +172,9 @@ def publish(store, dist):
         ]
     data = encode(catalogue).decode().replace("<", r"\u003c")
     script = f'<script type="application/json" id="scripture">{data}</script>'
+    graph = thread_data(PINS, set(addresses(readings).values()), catalogue)
+    payload = encode(graph).decode().replace("<", r"\u003c")
+    script += f'<script type="application/json" id="threads">{payload}</script>'
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 

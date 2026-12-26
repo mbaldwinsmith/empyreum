@@ -1,3 +1,4 @@
+import { thread } from './thread'
 import './style.css'
 import { lectio } from './lectio'
 import { search } from './search'
@@ -292,7 +293,25 @@ function showPanel(id: string, title: string) {
   dialog.scrollTop = 0
 }
 
+const threads = document.getElementById('threads')?.textContent
+let endThread: (()=>void) | undefined
+function traceThread(hash='') {
+  if (!threads) return
+  showPanel('thread','Golden Thread')
+  endThread=thread(panel,scripture,JSON.parse(threads),hash,address,p=>{
+    closePanel(false)
+    openEdition(p.edition,'',false,p)
+  })
+}
+button('thread').hidden=!threads
+button('thread').onclick=()=>traceThread()
+
 function closePanel(restore = true) {
+  if (endThread) {
+    endThread()
+    endThread=undefined
+    if (restore && location.hash.startsWith('#t1/')) address('',true)
+  }
   cancelSkySearch()
   dialog.close()
   if (restore) opener?.focus({ preventScroll: true })
@@ -539,6 +558,11 @@ function restore() {
   if (quiet.open) quiet.close()
   idle()
   if (dialog.open) closePanel(false)
+  if (threads && location.hash.startsWith('#t1/')) {
+    el('workspace').hidden=true
+    libraryVisible(false)
+    return traceThread(location.hash)
+  }
   const index = scripture.match(location.hash)
   if (index >= 0 && (online() || !reader || !resolve(reader.editions, location.hash))) {
     welcome()

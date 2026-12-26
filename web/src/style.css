@@ -383,3 +383,16 @@ body main:has(#atlas:not([hidden])) {
   top:.2rem; left:3.5rem; width:auto; height:auto; clip-path:none;
   padding:.6rem; background:var(--ink); color:var(--gold); font:1rem system-ui;
 }
+
+#thread { color:var(--gold); white-space:nowrap; padding-inline:.4rem; }
+.thread { display:grid; gap:.45rem; grid-template-columns:minmax(0,1fr); }
+.thread label { display:flex; align-items:center; gap:.6rem; min-height:44px; }
+.thread select { min-width:0; text-overflow:ellipsis; }
+.thread input[type=checkbox] { width:1.25rem; height:1.25rem; min-height:0; accent-color:var(--gold); }
+.thread > button { background:var(--gold); color:#101e35; }
+.thread + div { overflow-wrap:anywhere; }
+.thread + div button { max-width:100%; white-space:normal; }
+@container (max-width:30rem) {
+  .caption { flex-wrap:wrap; gap:.15rem; }
+  #skyEdition { flex-basis:100%; margin-top:.4rem; }
+}

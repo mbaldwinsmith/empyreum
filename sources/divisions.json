@@ -1,0 +1,24 @@
+{
+  "engDRA": {
+    "EST": [["EST"], "Includes the additions through chapter 16. Order differs from Greek Esther."],
+    "DAN": [["DAN"], "Includes the song in 3, Susanna in 13 and Bel in 14."],
+    "BAR": [["BAR"], "Letter of Jeremiah in chapter 6."],
+    "LJE": [["BAR"], "Part of Baruch, chapter 6."],
+    "PSA": [["PSA"], "Ends at 150. Psalm 151 unavailable for the OLEB profile."]
+  },
+  "eng-Brenton": {
+    "EZR": [["EZR"], "First ten chapters of combined Ezra and Nehemiah."],
+    "NEH": [["EZR"], "Chapters 11–23 in the combined book."],
+    "EST": [["ESG"], "Greek Esther in ten chapters. Do not align by chapter count."],
+    "DAN": [["DAG", "SUS", "BEL"], "Greek Daniel including the song, with Susanna and Bel filed separately."],
+    "BAR": [["BAR", "LJE"], "Letter of Jeremiah is a separate book."],
+    "PSA": [["PSA"], "Includes the supernumerary Psalm 151 beyond the Catholic sequence."]
+  },
+  "eng-webbe": {
+    "EST": [["ESG"], "Greek Esther selected for review. The shorter Esther remains separately searchable."],
+    "DAN": [["DAG"], "Greek Daniel with the additions. The shorter Daniel remains separately searchable."],
+    "BAR": [["BAR"], "Letter of Jeremiah in chapter 6."],
+    "LJE": [["BAR"], "Part of Baruch, chapter 6."],
+    "PSA": [["PSA", "PS2"], "Psalm 151 appears separately."]
+  }
+}

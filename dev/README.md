@@ -80,3 +80,37 @@ Douay–Rheims lacks 3 and 4 Maccabees. Brenton contains all seven books. Neithe
 Run `uv run --locked --offline python -m empyreum.review_reader --store ../.local/discovery --input ../.local/discovery/study.json` with both databases in that store. It produces a local HTML comparison and registers citation-only witnesses. See [synthetic inputs and failures](../pipeline/tests/test_review_reader.py) and the [typed input](../pipeline/empyreum/review_reader.py). The JSON document contains version 1, a checked date and entries.
 
 A place requires a non-excluded STEP place identity, an attested occurrence and distinct hypotheses with separate citations. The supplied Scripture address must be checked by the researcher. The tool does not infer an alignment, rank the sites or import coordinates and images. A commentary requires a credited writer, translator credit or explicit uncertainty, edition, locator and qualification. An anthology also requires the compiler. No commentary text or approval fields are accepted. Keep the private JSON and generated files outside Git.
+
+## Draft canon profiles and search audit
+
+Run from the repository root against the complete three-edition import.
+
+```sh
+(cd pipeline && uv run --locked --offline python -m empyreum.profiles --store ../.local/full) > .local/coverage.json
+```
+
+The [ordered profiles](../sources/profiles.json) transcribe the book lists of the [USCCB](https://www.usccb.org/offices/new-american-bible/books-bible) and the [Orthodox Liturgical English Bible](https://oleb.bible/read/). They describe these particular tables of contents. They are drafts for F03. A book listed in the body of one edition can have different standing in another Church. Neither table labels a biblical book as an appendix. Preserve the OLEB placement of 4 Maccabees and flag its reception for local review. Compare the [OCA account](https://www.oca.org/questions/scripture/canon-of-scripture).
+
+The [division rules](../sources/divisions.json) associate native books with proposed entries. A row can point to part of one book or several books. No verse alignment follows from an association. Always key a native book by snapshot and code. The profile key and position identify its separate display entry. Keep the source inventory even for books outside a profile.
+
+| Edition | Native books | Searchable text | Note addresses | Catholic entries with leads | OLEB entries with leads |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Douay–Rheims | 73 | 35,811 | 0 | 73/73 | 74/78 |
+| Brenton | 52 | 28,615 | 1 | 46/73 | 51/78 |
+| WEB British | 81 | 38,029 | 29 | 73/73 | 78/78 |
+
+- Douay lacks separate witnesses for the Prayer of Manasseh, Greek 1 Esdras, 3 and 4 Maccabees and [Psalm 151](https://oleb.bible/read/psa/151). Its Psalter therefore counts as a partial lead. Read Baruch 6 for the Letter.
+- Brenton covers the Old Testament only. Its Ezra 11 opens Nehemiah, and Susanna and Bel are separate. Compare OLEB [Susanna](https://oleb.bible/read/dag/0) and [Bel](https://oleb.bible/read/dag/13) under Daniel. Keep chapter order native.
+- WEB British has two Esthers and two Daniels. Inspect the Greek forms for the additions, leaving the shorter forms searchable. Keep the 16-chapter 2ES apart from OLEB [2 Esdras](https://oleb.bible/read/ezr/1), which opens Ezra. Distinguish the separate PS2 from Psalm numbering differences.
+
+The audit checks the two import inventories, segment identities, bodies and index counts before emitting coverage. The report lists each note-only address. A search mismatch stops the run. Review Esther ordering, numbering, inclusions and local appendix designations with readers of both traditions before enabling public profiles.
+
+## Golden Thread and editorial releases
+
+The online graph uses the pinned published reference list and parallel groups. A directed publisher reference can be followed backwards when enabled. A parallel can be followed either way. The worker filters before expanding and ranks by step count, then penalises broad ranges and reverse citations, then breaks ties by release-scoped edge ID. Six layers and 50,000 operations bound a query. The fragment includes the release digest, both endpoint ordinals, filters and every edge ordinal. Restoration reruns the query and requires exact agreement. A modified or outdated route never falls back to an approximate result.
+
+Run `python3 dev/check-thread.py --chromium /path/to/chromium` against the fully staged preview on port 4392. The browser checks cover opening a source, returning from the reader, reload, unavailable links, filters, identical verses and phone width. The offline single-edition downloads have no graph payload.
+
+For editorial connections, the human decision in the private ledger and the separate rights and release decision are both necessary. In a trusted local checkout, use `empyreum.publication.prepare(db, authorised(store)[0], revision, credit=..., citation=..., terms=...)` on each current approved revision. It resolves addresses to issued text IDs and omits private evidence and decision metadata. Check the wording, public credit, citation URL and reuse terms with the editor. Never commit a review database or a provisional record.
+
+Only after clearance, include the exact returned object in `sources/alpha/claims.json` and its revision key mapped to `publication.fingerprint(record)` in the separate `editorial.json` cleared map. Regenerate from the ledger and compare before every editorial release. Pages uses the committed release list alone, so **a private withdrawal cannot update the site automatically**. On withdrawal or revision remove the record and its clearance, add the old revision key to withdrawn, rebuild and verify deployment. An unknown endpoint, stale digest, withdrawn revision or incomplete set fails the upload. No editorial claims are enabled in the initial release.
