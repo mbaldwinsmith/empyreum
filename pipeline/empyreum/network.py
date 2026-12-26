@@ -37,7 +37,7 @@ def project(db, readings, tv, folder, encode, digest):
 
     shards = [[] for _ in books]
     totals = Counter()
-    withheld = 0
+    spans = {}
     for line, origin, first, last, votes, state in db.execute(
         "SELECT line,origin,first,last,votes,status FROM candidate ORDER BY line"
     ):
@@ -48,8 +48,8 @@ def project(db, readings, tv, folder, encode, digest):
             raise ValueError("Unexpected source syntax")
         if b != end:
             if masks[line]:
-                raise ValueError("Cross-book range cannot yield a reading")
-            withheld += 1
+                raise ValueError("Unexpected first-pass cross-book match")
+            spans[line] = [votes, a, c, v, b, d, w, end, e, u]
             continue
         totals[a, b] += 1
         row = [line, votes, 0, a, c, v, b, d, w, e, u]
@@ -57,7 +57,7 @@ def project(db, readings, tv, folder, encode, digest):
         shards[a].append(row)
         if a != b:
             shards[b].append(row)
-    if sum(totals.values()) + withheld != source["expected"]["rows"]:
+    if sum(totals.values()) + len(spans) != source["expected"]["rows"]:
         raise ValueError("Incomplete source coverage")
     pins = ROOT / "sources/alpha"
     nav = json.loads((pins / "navigation.json").read_bytes())
@@ -65,8 +65,51 @@ def project(db, readings, tv, folder, encode, digest):
     moves, report = navigation.reconcile(
         db, editions, books, readings, nav, series, tv, rows, limits
     )
-    for counts in report.values():
-        counts["cross-book"] = withheld
+    # Each adjacent-book target has two index entries, one original citation.
+    # Derive the boundary from the complete source grid, never native book order.
+    shared = {}
+    standard = nav["standard"]
+    bit = 1 << editions.index(standard)
+    web = next(e for e in readings.editions if e.source.id == "edition:" + standard)
+    native = navigation.inventory(web)
+    moves_by_slot = {
+        (b, ch, i): (h, v + i - lo)
+        for b, ch, lo, hi, h, v in moves[editions.index(standard)]
+        for i in range(lo, hi + 1)
+    }
+    for line, (votes, a, c, v, b, d, w, end, e, u) in spans.items():
+        if b + 1 != end or e != 1 or (books[b][1], d + 1) in limits:
+            raise ValueError("Review unrecognised book boundary")
+        last = limits[books[b][1], d]
+        halves = [
+            [line, votes, bit, a, c, v, b, d, w, d, last],
+            [line, votes, bit, a, c, v, end, 1, 1, e, u],
+        ]
+        for row in halves:
+            _, _, _, _, _, _, target, ch, lo, _, hi = row
+            if lo > hi:
+                raise ValueError("Empty cross-book span")
+            for book, h, first, final in ((a, c, v, v), (target, ch, lo, hi)):
+                for i in range(first, final + 1):
+                    slot = moves_by_slot.get((book, h, i), (h, i))
+                    if (
+                        slot != (h, i)
+                        and [books[book][1], h, i, *slot] not in nav["mergedEnds"]
+                    ):
+                        raise ValueError("Review moved cross-book member")
+                    if slot[1] not in native.get((books[book][1], slot[0]), {}):
+                        raise ValueError("Missing cross-book member")
+            totals[a, target] += 1
+            shards[a].append(row)
+            if a != target:
+                shards[target].append(row)
+        shared[str(line)] = halves
+        rows.append(halves[0])
+    for key, counts in report.items():
+        if key == standard:
+            counts["candidate"] += len(spans)
+        else:
+            counts["cross-book"] = len(spans)
     db.executemany(
         "insert into navigation values(?,?,?)",
         ((r[0], masks[r[0]], r[2]) for r in rows),
@@ -77,13 +120,14 @@ def project(db, readings, tv, folder, encode, digest):
     folder.mkdir()
     hashes = []
     for shard in shards:
-        data = encode(shard)
+        data = encode(sorted(shard))
         sha = digest(data)
         (folder / (sha + ".json")).write_bytes(data)
         hashes.append(sha)
     tv = config["tvTms"]
     return {
-        "version": 2,
+        "version": 3,
+        "spans": shared,
         "cautions": nav["cautions"],
         "moves": moves,
         "recovered": recovered,
@@ -93,7 +137,7 @@ def project(db, readings, tv, folder, encode, digest):
         "snapshots": [config["editions"][k]["snapshot"] for k in editions],
         "report": report,
         "matched": sum(bool(r[2]) for r in rows),
-        "crossBook": withheld,
+        "crossBook": len(spans),
         "pairs": [(a, b, n) for (a, b), n in sorted(totals.items())],
         "hashes": hashes,
     }

@@ -37,8 +37,16 @@
         <p id="skyState" role="status">Opening the constellation…</p>
       </div>
       <div id="dock">
-        <div class="caption"><span id="skyEdition"></span><button hidden id="thread">Golden Thread</button><button hidden id="skyFind">Find</button><button id="key">Sky key</button></div>
+        <div class="caption"><select hidden id="layer" aria-label="Constellation layer">
+          <option value="scripture">Scripture</option>
+          <option value="figures">Figures</option>
+          <option value="phrases">Shared wording</option>
+          <option value="fathers">Patristics</option>
+          <option value="tradition">Tradition</option>
+          <option value="worship">Liturgy</option>
+        </select><span id="skyEdition"></span><button hidden id="thread">Golden Thread</button><button hidden id="skyFind">Find</button><button id="key">Sky key</button></div>
         <div class="picker">
+          <input hidden id="starFilter" type="search" aria-label="Filter stars" placeholder="Filter">
           <select id="level" aria-label="Constellation scale"></select>
           <select id="stars" aria-label="Choose a star"></select>
           <button id="readStar">Read <span aria-hidden="true">→</span></button>

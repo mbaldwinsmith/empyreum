@@ -5,10 +5,9 @@ import {
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { software } from './software'
-import { pickLines, type position, type sky, type Edge } from './cosmos'
-
-type Graph = ReturnType<typeof sky>
-type Dot = {id:string, name:string, p:Vector3, x:number, y:number, visible:boolean}
+import { pickLines, type position, type Edge } from './cosmos'
+import type { SkyData as Graph } from './layers'
+type Dot = {id:string, name:string, colour:string, p:Vector3, x:number, y:number, visible:boolean}
 
 // One draw call per population. The halo and diffraction spikes are clipped to the sprite.
 function batch(data:number[], dust=false) {
@@ -19,14 +18,18 @@ function batch(data:number[], dust=false) {
     uniforms:{pixel:{value:1}},
     vertexShader:`
       uniform float pixel;
+      ${dust?'':'attribute vec3 hue;'}
+      ${dust?'':'varying vec3 starColour;'}
       varying float seed;
       void main(){
+        ${dust?'':'starColour=hue.x<0.?vec3(.34,.61,1.):hue;'}
         seed=fract(dot(position,vec3(74.17,110.2,59.3)));
         vec4 view=modelViewMatrix*vec4(position,1.);
         gl_Position=projectionMatrix*view;
         gl_PointSize=pixel*clamp(3.4/-view.z,0.55,1.45)*${dust?'(0.6+seed*2.6)':'42.'};
       }`,
     fragmentShader:`
+      ${dust?'':'varying vec3 starColour;'}
       varying float seed;
       void main(){
         vec2 p=abs(gl_PointCoord*2.-1.);
@@ -37,7 +40,7 @@ function batch(data:number[], dust=false) {
           gl_FragColor=vec4(tint,(1.-r)*(.10+pow(seed,10.)*.44));
         `:`
           float crossLight=exp(-min(p.x,p.y)*55.)*pow(1.-r,3.);
-          vec3 halo=vec3(.34,.61,1.)*.82*exp(-r*3.9);
+          vec3 halo=starColour*.82*exp(-r*3.9);
           vec3 core=vec3(.97,.96,.93)*(1.-smoothstep(.085,.16,r)+1.6*crossLight);
           gl_FragColor=vec4(halo+core,1.);
         `}
@@ -112,8 +115,12 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
     const priority=(d:Dot)=>d.id===hover?3:d.id===selected?2:neighbours.has(d.id)?1:0
     const ordered=dots.filter(d=>d.visible).sort((a,b)=>priority(b)-priority(a))
     for (const d of ordered) {
-      const r=Math.min(95,8+d.name.length*4.3)
-      const x=Math.max(r+2,Math.min(width-r-2,d.x)), y=d.y>height-52?d.y-30:d.y+25
+      const y=d.y>height-52?d.y-30:d.y+25
+      // Reserve space for the camera on long subject labels, including narrow phones.
+      const room=d.colour && controlsBox.width && viewport.y+y>controlsBox.top-30 &&
+        viewport.y+y<controlsBox.bottom+30 ? controlsBox.left-viewport.x-5 : width
+      const r=d.colour?Math.max(1,Math.min(125,(room-6)/2,10+d.name.length*5)):Math.min(95,8+d.name.length*4.3)
+      const x=Math.max(r+2,Math.min(room-r-2,d.x))
       const behindControls=viewport.x+x+r>controlsBox.left && viewport.y+y>controlsBox.top-14 &&
         viewport.y+y<controlsBox.bottom+14
       if ((!priority(d) && (behindControls || Math.abs(d.x-x)>10 || y<10 || y>height-37 ||
@@ -124,6 +131,8 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
       label.hidden=false
       const n=neighbours.get(d.id)
       label.textContent=(n?n+' · ':'')+d.name
+      label.style.color=d.colour
+      label.style.maxWidth=d.colour?2*r+'px':''
       label.className=priority(d)>1?'highlight':n?'neighbour':''
       label.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'
       label.style.setProperty('--dx',d.x-x+'px')
@@ -287,10 +296,12 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
       dots=Array.from(graph.stars.values(),star=>{
         const p=new Vector3(...locate(star.id))
         positions.set(star.id,p)
-        return {id:star.id,name:star.label,p,x:0,y:0,visible:false}
+        return {id:star.id,name:star.label,colour:star.colour??'',p,x:0,y:0,visible:false}
       })
       stars.geometry.dispose()
       stars.geometry=new BufferGeometry().setFromPoints(dots.map(d=>d.p))
+      const colours=dots.flatMap(d=>d.colour?[1,3,5].map(i=>parseInt(d.colour.slice(i,i+2),16)/255):[-1,0,0])
+      stars.geometry.setAttribute('hue',new Float32BufferAttribute(colours,3))
       for (const dot of dots) projectedDots.set(dot.id,dot)
       const saved=cameras.get(inventory)
       if (!saved) reset()

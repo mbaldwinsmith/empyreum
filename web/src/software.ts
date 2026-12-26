@@ -57,6 +57,15 @@ export function software(canvas:HTMLCanvasElement) {
         (camera.far+camera.near-point.z*(camera.far-camera.near))
       const size=pixel*(canvas.clientWidth<500?31:40)*Math.max(.65,Math.min(1.4,3.45/depth))
       ctx.drawImage(sprite,point.x-size/2,point.y-size/2,size,size)
+      const hue=stars.getAttribute('hue')
+      if (hue && hue.getX(i)>=0) {
+        ctx.fillStyle='rgb('+[hue.getX(i),hue.getY(i),hue.getZ(i)].map(n=>Math.round(n*255)).join(' ')+')'
+        ctx.globalCompositeOperation='source-over'
+        ctx.beginPath()
+        ctx.arc(point.x,point.y,size*.09,0,2*Math.PI)
+        ctx.fill()
+        ctx.globalCompositeOperation='lighter'
+      }
     }
   }
 }

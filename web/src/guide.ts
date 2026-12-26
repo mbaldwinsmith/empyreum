@@ -6,8 +6,14 @@ import { correction } from './correction'
 export type Cell=[string,string,string,string[]]
 export type Alignment={name:string,cells:Cell[],unnumbered?:string}
 type Member={title:string,code:string,sources:string[],aliases:string[],included:boolean,disputed:boolean,appendix:boolean,note:string}
-type Card={id:string,revision:string,title:string,body:string,refs:[string,string][],links:[string,string][]}
+export type Card={id:string,revision:string,title:string,body:string,refs:[string,string][],links:[string,string][]}
+type Facet=[subject:'fathers'|'theme'|'scripture'|'worship',author:string,work:string,tradition:string,role:string]
 export type Guide={
+  layers:{
+    version:1, cards:Record<string,Facet>,
+    searches:[string,'revelation'|'persons'|'theme'|'worship',string,string[][]][],
+    hits:Record<string,[edition:number,segment:string,label:string,clause:number][]>
+  },
   version:1, revision:string, rows:Alignment[],
   profiles:{key:string,title:string,url:string}[],
   catalogues:Record<string,Record<string,Member[]>>,
@@ -39,9 +45,45 @@ export function select(label:string) {
   return el
 }
 
+export function witness(g:Guide,c:Card,open:(hash:string)=>void) {
+  const section=tag('section')
+  const [,who,work,tradition,role]=g.layers.cards[c.id]!
+  section.append(tag('h3',c.title),tag('small',[who,work,tradition,role].join(' · ')),tag('p',c.body))
+  for (const [label,ref] of c.refs) section.append(action(label,()=>open('#'+ref)))
+  for (const [label,url] of c.links) section.append(external(label,url))
+  section.append(correction({id:c.id,revision:c.revision,claim:c.title+' · '+c.body}))
+  return section
+}
+
+export function included(row:Facet,values:string[]) {
+  return values.every((value,i)=>!value || row[i+1]===value)
+}
+
 export function trails(g:Guide, open:(hash:string)=>void, reader?:Reader) {
   const root=tag('div')
   root.className='trails'
+  const cardsById=new Map<string,HTMLElement>()
+  const filters=['Author or source','Work','Tradition'].map((label,i)=>{
+    const picker=select(label)
+    const values=new Set(Object.values(g.layers.cards).map(row=>row[i+1]!))
+    picker.append(new Option(label+' · all',''),...Array.from(values).sort().map(v=>new Option(v,v)))
+    picker.onchange=apply
+    return picker
+  })
+  const message=tag('p')
+  message.setAttribute('role','status')
+  function apply() {
+    const values=filters.map(f=>f.value)
+    let total=0
+    for (const [id,section] of cardsById) {
+      const match=included(g.layers.cards[id]!,values)
+      section.hidden=!match
+      section.previousElementSibling!.toggleAttribute('hidden',match)
+      if (match) total++
+    }
+    message.textContent=total+' of '+cardsById.size+' steps shown'+
+      (total===cardsById.size?'':'. Hidden steps are marked in their original order.')
+  }
   for (const t of g.trails) {
     const cards=t.cards.filter(c=>!reader || c.refs.some(([,ref])=>{
       const at=resolve(reader.editions,'#'+ref)
@@ -53,17 +95,20 @@ export function trails(g:Guide, open:(hash:string)=>void, reader?:Reader) {
     const trail=tag('details')
     trail.append(tag('summary',t.title))
     for (const c of cards) {
-      const section=tag('section')
-      section.append(tag('h3',c.title),tag('p',c.body))
-      for (const [label,ref] of c.refs) section.append(action(label,()=>open('#'+ref)))
-      for (const [label,url] of c.links) section.append(external(label,url))
-      section.append(correction({id:c.id,revision:c.revision,claim:c.title+' · '+c.body}))
-      trail.append(section)
+      const section=witness(g,c,open)
+      const missing=tag('p','Step '+(t.cards.indexOf(c)+1)+' hidden by filters · '+c.title)
+      missing.hidden=true
+      trail.append(missing,section)
+      cardsById.set(c.id,section)
     }
     root.append(trail)
   }
   if (root.childElementCount) {
-    root.prepend(tag('h3','Scripture and Tradition'))
+    const bar=tag('div')
+    bar.className='trailFilters'
+    bar.append(...filters,action('Clear filters',()=>{for(const f of filters) f.value='';apply()}))
+    root.prepend(tag('h3','Scripture and Tradition'),bar,message)
+    apply()
     const credits=tag('details')
     credits.append(tag('summary','Editions and translators'),...g.credits.map(c=>tag('p',c)))
     root.append(credits)

@@ -464,3 +464,29 @@ body main:has(#atlas:not([hidden])) {
   #related { max-height:44px; }
   #networkTools { margin-top:.1rem; }
 }
+
+#layer { width:auto; max-width:10.5rem; border:0; color:var(--gold); font-size:.88rem; padding:.4rem .2rem; }
+#starFilter { width:35%; min-width:0; padding-inline:.45rem; }
+#stars { min-width:0; }
+.trailFilters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.4rem; align-items:end; }
+.trailFilters select { text-overflow:ellipsis; min-width:0; }
+@container (max-width:37rem) {
+  .caption { flex-wrap:wrap; gap:.15rem; }
+  #skyEdition { flex:1; text-align:right; font-size:.76rem; }
+  #thread { margin-left:auto; }
+}
+@container (max-width:31rem) {
+  #layer { max-width:8rem; }
+  #skyEdition { flex-basis:48%; }
+}
+@media (max-height:32rem) {
+  #skyEdition { position:absolute; width:1px; clip-path:inset(50%); }
+}
+#starFilter { flex:0 0 27%; text-overflow:ellipsis; font-size:.88rem; }
+#labels span { max-width:min(85%,16rem); text-overflow:ellipsis; }
+#labels span:not(.highlight) { overflow:hidden; }
+#labels .highlight { white-space:normal; text-align:center; line-height:1.1; }
+@container (max-width:25rem) {
+  #starFilter { font-size:.78rem; padding-inline:.2rem; }
+  #stars { padding-inline:.2rem; }
+}

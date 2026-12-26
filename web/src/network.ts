@@ -8,7 +8,7 @@ import type { Reader, Place } from './reader'
 export type Row = [line:number,votes:number,mask:number,book:number,ch:number,v:number,
   target:number,startCh:number,start:number,endCh:number,end:number]
 export type Network = {
-  version:2, moves:[number,number,number,number,number,number][][],
+  version:3, spans:Record<string,[Row,Row]>, moves:[number,number,number,number,number,number][][],
   cautions:[string,number,number,number,string][],
   publisher:{snapshot:string,extra:Pointer[],pairs:[string,string,number][]},
   books:[string,string][], snapshots:string[], hashes:string[], pairs:[number,number,number][],
@@ -76,7 +76,7 @@ function groups(source:number,direction:Direction) {
       map.set(star.id,group)
     }
     // A range can contain its own origin. Keep a single citation in that group.
-    if (row && group.rows.at(-1)===row) return
+    if (row && group.rows.at(-1)?.[0]===row[0]) return
     if (out) group.out+=n
     else group.into+=n
     if (row) group.rows.push(row)
@@ -141,8 +141,10 @@ export function neighbours(net:Network,source:number,rows:Row[],r:Reader,level:n
 }
 
 export function citation(net:Network,row:Row) {
-  const [,,,a,c,v,b,d,w,e,u]=row
+  const [first,last]=net.spans[row[0]]??[row,row]
+  const [,,,a,c,v,b,d,w]=first
+  const [,,,,,,target,,,e,u]=last
   const start=net.books[a]![0]+'.'+c+'.'+v
   const end=net.books[b]![0]+'.'+d+'.'+w
-  return start+' → '+end+(d===e && w===u?'':'–'+net.books[b]![0]+'.'+e+'.'+u)
+  return start+' → '+end+(b===target && d===e && w===u?'':'–'+net.books[target]![0]+'.'+e+'.'+u)
 }

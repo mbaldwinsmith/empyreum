@@ -203,7 +203,7 @@ The landing page contains credits and file hashes. Selecting an edition fetches 
 
 ## Source cross-references
 
-The [OpenBible network](sources/alpha/network.json) uses the archived ZIP and a pinned STEP numbering file fetched during packaging. Omit the alpha command’s `--fetch` when the private store already has `TVTMS.txt`. The build regenerates its private concordance, checks the three text revisions and refuses a changed network digest. The [format](contracts/README.md#source-network-v2) records direction, range and line identity. The staged test independently checks both copies against the ZIP, reconciles every pair count and visits every navigable member in the released address indexes.
+The [OpenBible network](sources/alpha/network.json) uses the archived ZIP and a pinned STEP numbering file fetched during packaging. Omit the alpha command’s `--fetch` when the private store already has `TVTMS.txt`. The build regenerates its private concordance, checks the three text revisions and refuses a changed network digest. The [format](contracts/README.md#source-network-v3) records direction, range and line identity. The staged test independently checks both copies against the ZIP, reconciles every pair count and visits every navigable member in the released address indexes.
 
 On the opening sky select Genesis, switch from **All books** to chapters and inspect Job 26. Then choose the verse scale and **Outgoing**. Page to John 1:2, open the Genesis 1:1 reference and read John 1:1–3. Select John 1:2 with **Incoming** to trace the same source line back. A book connection can include uncertain locations. **Matching addresses** isolates rows that can open in this edition. **Publisher only** keeps publisher evidence available separately. WEB British notes from the wider canon are also grouped at book and chapter scale. See the [second-pass audit](dev/README.md#second-pass-checks) before updating this projection.
 
@@ -237,3 +237,5 @@ From the repository root run the private numbering trial after importing the thr
 ```
 
 See the [trial scope and exceptions](dev/README.md#reading-guide-and-numbering-trial). The build never reads the private report or downloads STEP. To revise the guide, update the ordered source profiles and divisions alongside the accepted projection. The full test suite checks equality with the source records. Keep the sparse Pages build self-contained in `sources/alpha`. Reconcile against the issued readings and record clearance for every changed item before updating the guide release digest.
+
+Check the [cross-book and figure journeys](dev/README.md#constellation-checks) with `python3 dev/check-layers.py` at the same packaged preview URL. The new [layer format](contracts/README.md#constellation-layers-v1) is compiled only after the original guide passes its release gate.

@@ -1,3 +1,4 @@
+import { reverseTopics } from './layers'
 import { publisherPanel } from './publisher'
 import { compare } from './compare'
 import { browse, dual, trails, type Guide } from './guide'
@@ -412,6 +413,19 @@ function evidence(panel:HTMLElement) {
       claim:group.map(row=>row[0]+' '+row[2]).join(' ↔ ')}))
   }
   if (online() && guide) {
+    const matches=reverseTopics(guide,reader)
+    if (matches.length) {
+      const section=document.createElement('div')
+      section.className='sourceRow'
+      section.textContent='Text matches in the constellation · '
+      for (const [id,,label] of matches) section.append(option(label,()=>{
+        if (quiet.open) quiet.close()
+        if (dialog.open) closePanel(false)
+        skyHome()
+        syncSky?.showTopic?.(id)
+      }))
+      panel.append(section)
+    }
     panel.append(trails(guide,openGuide,reader))
   }
 }
@@ -864,6 +878,10 @@ async function start() {
         if (online()) openEdition(p.edition,'',false,p)
         else enter(p,false)
       },online(),false,notes)
+    },guide,openGuide,(title,trigger)=>{
+      showPanel('stars',title)
+      opener=trigger
+      return panel
     })
     button('home').title='Close reader and return to the constellation'
     button('home').textContent='× Close reader'

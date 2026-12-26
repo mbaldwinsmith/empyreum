@@ -1,8 +1,8 @@
 {
-  "version": 2,
-  "matched": 344781,
+  "version": 3,
+  "matched": 344799,
   "crossBook": 18,
-  "recovered": 199049,
+  "recovered": 199067,
   "report": {
     "eng-Brenton": {
       "absent-book": 169096,
@@ -11,8 +11,7 @@
       "review": 79077
     },
     "eng-webbe": {
-      "candidate": 344725,
-      "cross-book": 18,
+      "candidate": 344743,
       "review": 56
     },
     "engDRA": {
@@ -21,7 +20,7 @@
       "review": 50276
     }
   },
-  "sha256": "394008b5d7b1e8840687abd7cf05912af320525d0e64828f64da7b0f0c37d189",
+  "sha256": "ad3057d52bfc218f431c6bc066e40828d532856e4a511bb988c0ce0f03c29940",
   "scope": "OpenBible source navigation with edition-specific destinations. Includes separately attributed WEB British printed addresses.",
   "supplements": 23,
   "publisherGroups": 153

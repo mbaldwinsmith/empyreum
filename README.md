@@ -8,6 +8,12 @@
 
 Empyreum opens on a 3D constellation of the books of the Douay–Rheims Bible. Drag to rotate, scroll or pinch to zoom, then select a bright star or its label to read. You can also choose from the list and press **Read**. With the sky focused, use the arrow keys to rotate, **+** and **−** to zoom, **Enter** to centre the selection and **Home** to reset. The list works without graphics.
 
+Change **Scripture** to **Figures** in the constellation. Try **The Virgin Mary**, choose a numbered reading and inspect the exact words before opening the verse. In the reader, **References** takes you back to matching subjects. The gold stars mark divine names and the blue diamonds mark people. Searches are deliberately selective. A name alone can refer to several people.
+
+**Shared wording** includes 3 and 4 Maccabees. Try **Moisture in the furnace** and compare 3 Maccabees 6:6 with Greek Daniel 3:50. **Liturgy** finds biblical wording about prayer, the breaking of bread and the Lord’s supper. These text matches leave questions of influence and use by a particular Church open.
+
+**Patristics** opens the Fathers and their transmission. **Tradition** shows the complete set of guide cards from the two reviewed trails. Choose **Details** for the role of the witness, source links and any attribution caveats. In **Golden Thread** filter by author or source, work and tradition. Each hidden step keeps its place in the sequence.
+
 On phones the reader fills the screen. On tablets and desktops it opens on the right, leaving the sky interactive. **Close reader** returns to the constellation. **Library** offers **Douay–Rheims**, **Brenton Septuagint**, **WEB British**, offline downloads and local files.
 
 Try [the opening prayer of the Miserere](https://mbaldwinsmith.github.io/empyreum/#v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/v/segment:584ea07ad17d42c2848bc368b87a7623) and choose **Compare**. Douay–Rheims and Brenton number the heading, so their Psalm 50 verse 3 corresponds to WEB British Psalm 51 verse 1. Search **Miserere** to see all three. Where a verse crosses a boundary, Compare keeps the whole group together. Use **Choose a chapter manually** for any other pair of chapters. On phones the two readings stack in pairs.
@@ -22,7 +28,7 @@ Use **Find** beneath the sky to search all three English editions or choose one.
 
 Select the gold passage heading to reach the controls. Choose a book, chapter and verse or use **Find** for a reference, range or phrase within the current edition or across the three online editions. Try **John 3:16–18** or choose **Browse named passages** and open the **Benedicite**. **Save** bookmarks a chapter, verse or range in your browser. **Copy link** opens a published passage directly.
 
-Choose a line or its numbered entry to see the original citation alongside the address in your edition. In Douay–Rheims, Genesis 1:1 leads to Psalm 103:24 under the original OpenBible reference Psalm 104:24. Where an edition lacks a reliable match, the book view offers another edition by name. These are reading suggestions. Verse boundaries and wording can differ.
+All [344,799 OpenBible suggestions](sources/alpha/README.md#cross-book-ranges-and-constellation-layers) have a reading in at least one online edition. Choose a line or its numbered entry to see the original citation alongside the address in your edition. In Douay–Rheims, Genesis 1:1 leads to Psalm 103:24 under the original OpenBible reference Psalm 104:24. Where an edition lacks a reliable match, the book view offers another edition by name. These are reading suggestions. Verse boundaries and wording can differ.
 
 Choose **2 Maccabees** in the book sky and follow **Deuteronomy**. The two references at 2 Maccabees 7:6 open in WEB British, the edition that prints them. **Book links** returns to the wider view when there is no local note. See the [coverage audit](sources/alpha/README.md#edition-routing-and-deuterocanonical-notes).
 

@@ -196,7 +196,7 @@ def test_source_network():
     site = (DIST / "index.html").read_text(encoding="utf8")
     net = attached(site, "network")
     pins = json.loads((PINS / "network.json").read_bytes())
-    assert net["version"] == 2 and digest(encode(net)) == pins["sha256"]
+    assert net["version"] == 3 and digest(encode(net)) == pins["sha256"]
     assert net["report"] == pins["report"]
     books = net["books"]
     native = {}
@@ -234,18 +234,21 @@ def test_source_network():
                 table[index, h, v] = k, start + v - lo
     copies, pairs, eligible = {}, Counter(), Counter()
     matched = 0
+    observed = {}
     for book, sha in enumerate(net["hashes"]):
         data = (root / (sha + ".json")).read_bytes()
         assert digest(data) == sha
         prior = 1
         for row in json.loads(data):
             line, votes, bits, a, c, v, b, d, w, e, u = row
-            assert line > prior and book in (a, b) and 0 <= bits < 8
+            assert line >= prior and book in (a, b) and 0 < bits < 8
             prior = line
-            if line in copies:
-                assert copies.pop(line) == row
-            elif a != b:
-                copies[line] = row
+            if a != b:
+                key = line, b
+                if key in copies:
+                    assert copies.pop(key) == row
+                else:
+                    copies[key] = row
             if book != a:
                 continue
             pairs[a, b] += 1
@@ -253,11 +256,24 @@ def test_source_network():
             target = f"{books[b][0]}.{d}.{w}"
             if (d, w) != (e, u):
                 target += f"-{books[b][0]}.{e}.{u}"
+            halves = net["spans"].get(str(line))
+            if halves:
+                first, second = halves
+                assert first[:6] == second[:6] and first[6] + 1 == second[6]
+                assert (
+                    first[7] == first[9]
+                    and first[10] == limits[books[first[6]][0], first[7]]
+                )
+                assert (books[first[6]][0], first[7] + 1) not in limits
+                assert second[7:10] == [1, 1, 1]
+                target = f"{books[first[6]][0]}.{first[7]}.{first[8]}-{books[second[6]][0]}.{second[9]}.{second[10]}"
+                observed.setdefault(str(line), []).append(row)
             assert original[line - 1] == f"{start}\t{target}\t{votes}"
-            matched += bool(bits)
+            count = not halves or row == halves[0]
+            matched += count
             for bit, snapshot in enumerate(net["snapshots"]):
                 if bits & (1 << bit):
-                    eligible[snapshot] += 1
+                    eligible[snapshot] += count
                     lookup = native[snapshot]
                     table = moves[snapshot]
                     ch, verse = table.get((a, c, v), (c, v))
@@ -273,14 +289,18 @@ def test_source_network():
                             labels = lookup[books[b][1], h]
                             assert labels[j - 1][1:] == [str(j), 0]
                             if prev:
-                                assert (h, j) == prev
+                                if halves and books[b][0] == "3John" and i == 15:
+                                    assert (h, j) == (1, 14) and prev == (2, 1)
+                                else:
+                                    assert (h, j) == prev
                             prev = (h, j + 1) if j < len(labels) else (h + 1, 1)
     assert not copies and net["pairs"] == [
         [a, b, n] for (a, b), n in sorted(pairs.items())
     ]
-    assert sum(pairs.values()) + net["crossBook"] == len(original) - 1 == 344799
-    assert matched == net["matched"] == pins["matched"] == 344781
-    assert matched - 145732 == net["recovered"] == pins["recovered"] == 199049
+    assert observed == net["spans"] and len(observed) == net["crossBook"] == 18
+    assert sum(pairs.values()) - net["crossBook"] == len(original) - 1 == 344799
+    assert matched == net["matched"] == pins["matched"] == 344799
+    assert matched - 145732 == net["recovered"] == pins["recovered"] == 199067
     config = json.loads((ROOT / "sources/numbering.json").read_bytes())
     for key, record in config["editions"].items():
         assert eligible[record["snapshot"]] == pins["report"][key]["candidate"]
@@ -339,3 +359,45 @@ def test_moved_readings_and_publisher_coverage():
         assert (115, 1) not in moves
         assert (115, 2) not in moves
         assert moves[68, 31] == (67, 32)
+
+
+def test_figure_and_wording_layers():
+    import re
+
+    site = (DIST / "index.html").read_text(encoding="utf8")
+    layers = attached(site, "guide")["layers"]
+    assert (
+        digest(encode(layers))
+        == json.loads((PINS / "guide-release.json").read_bytes())["layers"]
+    )
+    texts = {}
+    for i, item in enumerate(attached(site, "scripture")):
+        page = (
+            DIST / "scripture" / item["source"]["snapshot"].split(":")[1] / "read.html"
+        )
+        [e] = Bundle.model_validate(
+            attached(page.read_text(), "local-readings")
+        ).editions
+        for b in e.books:
+            for c in b.chapters:
+                for v in c.verses:
+                    if v.kind == "text":
+                        texts[i, v.id] = (f"{b.name} {c.label}:{v.label}", v.text)
+    seen = {}
+    for key, _, _, clauses in layers["searches"]:
+        seen[key] = set()
+        for i, sid, label, clause in layers["hits"][key]:
+            name, text = texts[i, sid]
+            assert name == label
+            for term in clauses[clause]:
+                assert re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text)
+            assert (i, label) not in seen[key]
+            seen[key].add((i, label))
+    for i in (0, 2):
+        for k in ("father", "son", "spirit"):
+            assert (i, "Matthew 28:19") in seen[k]
+        assert (i, "Acts 1:14") in seen["mary"]
+        assert (i, "John 20:1") in seen["magdalene"] - seen["mary"]
+        assert (i, "Matthew 27:56") not in seen["james-z"]
+    assert {(2, "3 Maccabees 6:6"), (2, "Daniel (Greek) 3:50")} <= seen["furnace"]
+    assert {(2, "4 Maccabees 18:17"), (2, "Ezekiel 37:3")} <= seen["bones"]

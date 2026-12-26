@@ -71,22 +71,23 @@ export async function networkPanel(panel:HTMLElement,net:Network,groups:Group[],
       status.textContent=(offset+1)+'–'+Math.min(offset+8,entries.length)+' of '+entries.length
       list.replaceChildren()
       for (const row of entries.slice(offset,offset+8)) {
-        const [line,votes,bits,a,c,,b,d,w,e,u]=row
+        const [line,votes,bits,a,c]=row
         const card=element('div','')
         card.className='sourceRow'
         card.append(element('strong',citation(net,row)),element('small','Source line '+line+' · Votes '+votes))
+        const parts=net.spans[line]??[row]
         for (const [code,ch,start,end,note] of net.cautions) {
           const v=row[5]
           if ((net.books[a]![1]===code && c===ch && v>=start && v<=end) ||
-            (net.books[b]![1]===code && ch>=d && ch<=e && (ch>d||w<=end) && (ch<e||u>=start))) {
+            parts.some(([,,,,,,book,h,lo,k,hi])=>net.books[book]![1]===code && ch>=h && ch<=k && (ch>h||lo<=end) && (ch<k||hi>=start))) {
             card.append(element('small',note))
           }
         }
         function readings(index:number) {
           const r=new Reader(scripture.editions,{edition:index,book:0,chapter:0,verse:null})
-          const dest=projection(net,r.edition.source.snapshot)(row)
-          const [,,,a,c,v,b,d,w,e,u]=dest
-          if (index!==focus.edition || dest.some((n,i)=>n!==row[i])) {
+          const native=parts.map(projection(net,r.edition.source.snapshot))
+          const [,,,a,c,v]=native[0]!
+          if (index!==focus.edition || native.some((dest,j)=>dest.some((n,i)=>n!==parts[j]![i]))) {
             card.append(element('small','Reading in '+r.edition.title+' · native numbering'))
           }
           function read(place:Place) {
@@ -96,7 +97,7 @@ export async function networkPanel(panel:HTMLElement,net:Network,groups:Group[],
           }
           read(nativePlace(net,r,a,c,v))
           card.append(' → ')
-          for (let j=d;j<=e;j++) {
+          for (const [,,,,,,b,d,w,e,u] of native) for (let j=d;j<=e;j++) {
             const p=nativePlace(net,r,b,j,j===d?w:1)
             const end=j===e?u-1:r.edition.books[p.book]!.chapters[p.chapter]!.verses.length-1
             if (end>p.verse!) p.end=end

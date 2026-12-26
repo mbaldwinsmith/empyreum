@@ -35,8 +35,8 @@ The owner requested reconciliation and visualisation of the 344,799 source cross
 
 Cross references from [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC BY), archived 21 December 2026. We retain source line, direction, endpoints and votes. We split ranges for lookup and group by neighbour, without importing Bible wording or ranking by votes. [STEPBible data](https://STEPBible.github.io/STEPBible-Data) created by www.STEPBible.org based on work at Tyndale House Cambridge ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The initial pass used chapters on either side of the 22,874 expanded TVTMS rules as cautions. The [second pass](#edition-routing-and-deuterocanonical-notes) operates on individual addresses and complete ranges. See [source pins](../discovery.json) and [numbering pins](../numbering.json).
 
-- 344,781 rows form 3,971 directed book groups. These include 80,123 rows within a book. The other 264,658 rows span 2,036 distinct pairs of books when counting each pair once in either direction. Each edition displays only books it contains. The source covers 66 books, leaving the Deuterocanon outside this layer.
-- 18 target ranges span books. All remain in the audit and are withheld from the map. For example, line 30,650 spans the end of Leviticus and the beginning of Numbers.
+- Before the cross-book pass, 344,781 rows formed 3,971 directed book groups. These include 80,123 rows within a book. The other 264,658 rows span 2,036 distinct pairs of books when counting each pair once in either direction. Each edition displays only books it contains. The source covers 66 books, leaving the Deuterocanon outside this layer.
+- 18 target ranges span books. The [third pass](#cross-book-ranges-and-constellation-layers) now includes them. For example, line 30,650 spans the end of Leviticus and the beginning of Numbers.
 - The first pass found 145,732 distinct navigable rows. The 199,049 remaining book-only rows went through the second pass below. The following table preserves the initial baseline for comparison.
 
 | Edition | Readable rows | Numbering review | Absent book | Irregular chapter | Missing label | Note only | Cross-book target |
@@ -47,9 +47,9 @@ Cross references from [OpenBible.info](https://www.openbible.info/labs/cross-ref
 
 ### Edition routing and Deuterocanonical notes
 
-The owner requested the remaining 199,049 source references and wider Deuterocanonical coverage. The [v2 digest](network.json) covers source navigation only. No interpretive claim or human review decision is implied.
+The owner requested the remaining 199,049 source references and wider Deuterocanonical coverage. The [v2 digest](https://github.com/mbaldwinsmith/empyreum/blob/e65208e716ea2795d3c39bc6c42d880a4d041630/sources/alpha/network.json) covers source navigation only. No interpretive claim or human review decision is implied.
 
-**344,781 of 344,799 source rows** now have a readable location in at least one edition. The 199,049 additional rows include 52,769 touching the Psalms. The 18 cross-book targets remain outside the projection. Eligibility counts overlap, as each row can have several routes.
+In v2, **344,781 of 344,799 source rows** had a readable location in at least one edition. The 199,049 additional rows include 52,769 touching the Psalms. The 18 cross-book targets were outside that projection. Eligibility counts overlap, as each row can have several routes.
 
 | Edition | Navigable | Numbering or range review | Missing book | Cross-book target |
 | --- | ---: | ---: | ---: | ---: |
@@ -74,3 +74,21 @@ Of the 56 rows unavailable in WEB British, 41 contain blank slots in Acts or Luk
 | Greek Esther | 1 |
 
 These ten books in the wider inventory yield 153 reference parts, 166 directed verse pairs and 165 distinct pairs. Two notes refer from 1 Maccabees 1:54 to 1:59. Book groupings use 39 directed pairs including internal links. The selection of these books follows publisher coverage. Catholic and Orthodox inventories differ. There are still no anchored publisher references for 3 or 4 Maccabees in this layer. All extra references open in [WEB British via eBible.org](https://ebible.org/eng-webbe/), including those discovered from another edition’s book sky.
+
+### Cross-book ranges and constellation layers
+
+The [v3 release](network.json) covers **344,799 distinct OpenBible source lines**. Each of the remaining 18 ranges crosses exactly one adjacent boundary in the source inventory. The two parts share one source line, vote count, original address and correction target. There are 344,817 contributions to 3,971 directed book groups. Never sum those contributions to count source citations.
+
+WEB British supplies the new routes, including the combined final greetings in 3 John 14. The resulting edition totals overlap. WEB British has 344,743 readable lines, Douay–Rheims 294,505 and Brenton 96,608. All 56 WEB British gaps still have an alternative in Douay–Rheims. The added routes confer no new cross-edition alignments.
+
+The [layer register](layers.json) specifies literal, case-sensitive searches across all three pinned editions. The [guide release](guide-release.json) pins the output. Totals below count a verse once per search and edition.
+
+| Layer | Searches | Matched readings |
+| --- | ---: | ---: |
+| Figures | 16 | 355 |
+| Shared wording | 17 | 107 |
+| Liturgy | 3 | 9 |
+
+These are separate from publisher references. Independent readings checked the baptismal formula, the two Marys, the sons of Zebedee and shared wording in 3 and 4 Maccabees. In WEB British compare 3 Maccabees 6:6 with Greek Daniel 3:50, and 4 Maccabees 18:17 with Ezekiel 37:3. Context matters. In 4 Maccabees 18 the mother recalls the father’s instruction. A phrase match cannot establish the speaker, dependence, historical identity or a specific rite. No new interpretive claims or TIPNR entries were published. G07 remains open.
+
+Patristics and Tradition point only to the twelve existing guide revisions, with five in the patristic selection including the Catena’s attributed excerpt. Author or source identifies the work consulted. In particular the OCA supplies the English creed text and Aquinas compiles the Catena. Read the individual card for the attribution.

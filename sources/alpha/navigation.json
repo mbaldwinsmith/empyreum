@@ -12,6 +12,7 @@
     ["PHP",1,16,17,"WEB British reverses the order of these two verses."],
     ["ROM",16,25,27,"WEB British places the doxology at Romans 14:24–26."]
   ],
+  "mergedEnds": [["3JN",1,15,1,14]],
   "profiles": {
     "eng-webbe": {
       "counts": {"ROM.14": [23,26], "ROM.16": [27,25], "3JN.1": [15,14]},

@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .layers import compile_layers
 from .profiles import compare, inventory
 
 
@@ -158,7 +159,14 @@ def compile_guide(folder, bundle, paths):
                 if (key, book, ch, label) in seen:
                     raise ValueError("Conflicting comparison rows")
                 seen.add((key, book, ch, label))
+    layers = compile_layers(bundle, folder, guide.model_dump())
+    encoded = json.dumps(
+        layers, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    ).encode()
+    if hashlib.sha256(encoded).hexdigest() != pins["layers"]:
+        raise ValueError("Changed constellation searches or guide metadata")
     return dict(
+        layers=layers,
         version=1,
         revision=pins["guide"],
         starts=guide.starts,

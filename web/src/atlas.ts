@@ -1,3 +1,5 @@
+import { layers } from './layers'
+import type { Guide } from './guide'
 import { attachPublisher, publisherEdges } from './publisher'
 import { books, position, sky, styles, subjects } from './cosmos'
 import { bookGroups, mask, neighbours, shard, type Connection, type Direction, type Group, type Network } from './network'
@@ -19,7 +21,7 @@ const next=el('nextLinks') as HTMLButtonElement
 
 export function key(panel:HTMLElement) {
   const intro = document.createElement('p')
-  intro.textContent = 'Each bright star opens a reading. The faint dust is decorative. A ring marks the selection. Choose a line or its numbered reference for evidence. WEB British notes also connect Deuterocanonical books. Choose a WEB note to open it in that edition.'
+  intro.textContent = 'Choose Scripture, Figures, Shared wording, Patristics, Tradition or Liturgy. Select a subject to see its readings. Choose a line to inspect the match or a passage star to read. Figures and worship searches find exact terms in a verse. Check the context for namesakes and local liturgical use. The faint dust is decorative. A ring marks the selection. WEB British notes also connect Deuterocanonical books. Choose a WEB note to open it in that edition.'
   panel.append(intro)
   if (net) {
     const note=document.createElement('p')
@@ -43,7 +45,8 @@ export function key(panel:HTMLElement) {
   }
 }
 
-export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, inspect:(r:Reader|undefined,edges:Connection[],opener:HTMLElement,p:Place,network?:Network)=>void) {
+export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, inspect:(r:Reader|undefined,edges:Connection[],opener:HTMLElement,p:Place,network?:Network)=>void,
+  guide:Guide|null,openHash:(hash:string)=>void,show:(title:string,trigger:HTMLElement)=>HTMLElement) {
   if (net) attachPublisher(net,scripture)
   const first=scripture.listings[0]
   let reader:Reader | undefined = first ? undefined : sample
@@ -54,7 +57,13 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
 
   let focus=reader
   let task:AbortController|undefined
+  const explore=guide && first?layers(guide,scripture,openHash,show,(data,id)=>{
+    task?.abort()
+    graphics?.update(data,position)
+    graphics?.select(id,false)
+  },()=>refresh()):undefined
   function evidence(edges:Connection[],opener:HTMLElement) {
+    if (explore?.active()) return explore.details(opener,edges)
     const place=graph.stars.get(graph.selected)!.place
     inspect(reader && new Reader(reader.editions,place),edges,opener,place,net)
   }
@@ -169,12 +178,14 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     })
   }
   function read(id:string) {
+    if (explore?.active()) return explore.choose(id)
     const place=graph.stars.get(id)!.place
     const current=reader?.place
     open(current?.end!==undefined && current.book===place.book &&
       current.chapter===place.chapter && current.verse===place.verse ? current : place)
   }
   list.onchange=()=>{
+    if (explore?.active()) return explore.choose(list.value,true)
     const star=graph.stars.get(list.value)!
     if (reader) focus=new Reader(reader.editions,star.place)
     else graph=books(first!.source.id,first!.contents,0,star.place.book)
@@ -200,7 +211,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       el('linkCount').textContent='Addresses unavailable. Try again.'
     })
   }
-  el('readStar').onclick=()=>read(list.value)
+  el('readStar').onclick=()=>explore?.active()?explore.details(el('readStar')):read(list.value)
   refresh()
   function unavailable() {
     graphics=undefined
@@ -212,15 +223,25 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   // No scene, graphics dependency or network request is required by a standalone copy.
   void import('./constellation').then(({renderSky})=>{
     graphics=renderSky(canvas,read,edges=>evidence(edges,canvas),unavailable)
-    graphics.update(graph,position)
-    graphics.select(graph.selected,false)
+    if (explore?.active()) explore.redraw()
+    else {
+      graphics.update(graph,position)
+      graphics.select(graph.selected,false)
+    }
     el('camera').hidden=false
     state.textContent='Drag to rotate · Scroll or pinch to zoom · Select a star to read'
   }).catch(unavailable)
-  return (next:Reader,verses=false)=>{
+  function sync(next:Reader,verses=false) {
     focus=reader=next
+    const external=next.editions!==scripture.editions
+    el('layer').hidden=external || !explore
+    if (explore?.active()) {
+      if (!external && !verses) return
+      explore.leave()
+    }
     if (verses || next.place.verse!==null) refresh(2)
     else if (next.place.chapter>0 && level.selectedIndex===0) refresh(1)
     else refresh()
   }
+  return Object.assign(sync,{showTopic:explore?.show})
 }
