@@ -48,6 +48,19 @@
         <div hidden id="layouts" role="group" aria-label="Sky layout">
           <button id="freeSky" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z M4 3V7M2 5H6M19 17V21M17 19H21"/></svg>Cosmos</button>
           <button id="rings" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 12h.1"/></svg>Empyrean</button>
+          <button id="allVerses" hidden aria-pressed="false">All verses</button>
+        </div>
+        <div id="verseView">
+          <div id="verseStage">
+            <canvas id="verseCanvas" tabindex="0" aria-label="Whole Scripture. Drag to rotate, pinch or use plus and minus to zoom around the selected verse. Left and right choose a verse. Enter reads it. Home resets the view."></canvas>
+            <span id="fieldMark" hidden aria-hidden="true"></span>
+            <div id="fieldCamera">
+              <button id="fieldIn" aria-label="Zoom in on verse">+</button>
+              <button id="fieldOut" aria-label="Zoom out from verse">−</button>
+              <button id="fieldReset" aria-label="View all verses">⟲</button>
+            </div>
+          </div>
+          <p id="fieldMessage" role="status"></p>
         </div>
       <div id="firmament">
         <canvas id="space" tabindex="0" aria-label="3D Scripture constellation. Rotate with arrow keys, zoom with plus and minus, centre with Enter and reset with Home. All stars are available in the list below."></canvas>
@@ -69,6 +82,28 @@
         <p id="skyState" role="status">Opening the constellation…</p>
       </div>
       </div>
+      <aside id="fieldDock" aria-label="Whole Scripture">
+        <h2 class="eyebrow">Whole Scripture</h2>
+        <select id="fieldEdition" aria-label="Sky edition"></select>
+        <button id="fieldError" hidden>Retry</button>
+        <div id="versePanel" hidden>
+          <p id="fieldCount"></p>
+          <div class="fieldInputs">
+            <label>Book<select id="fieldBook"></select></label>
+            <label>Chapter<select id="fieldChapter"></select></label>
+            <label>Verse<select id="fieldVerse"></select></label>
+          </div>
+          <h2 id="fieldTitle" aria-live="polite"></h2>
+          <div class="fieldActions">
+            <button id="fieldFocus">Centre &amp; zoom</button>
+            <button id="fieldRead">Read →</button>
+          </div>
+          <p>Each cluster is a book. Zoom in to see chapters and their verses. Each star marks one text entry, including any verses printed together. Publisher notes are excluded.</p>
+        </div>
+        <button id="runFieldTest" hidden>Test performance</button>
+        <div id="testStatus" role="status"></div>
+        <div id="fieldReport"></div>
+      </aside>
       <aside id="dock" aria-label="Explore the selection">
         <h2 class="eyebrow">Explore the sky</h2>
         <div class="caption">

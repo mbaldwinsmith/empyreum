@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · I02 / E05 / E06 · integration · web/src, web/index.html, web/tests and README · All verses and local benchmark. Synthetic projection, pixel writes and picking at 824 × 776 took 2.06 ms median at 35k and 5.53 ms at 100k in Node, excluding browser presentation. Verify live reading and return under E06. Physical Pixel 8 timing remains open.
+
 Codex · E05 / E06 · integration · web/src, web/tests · Mobile star selection precedes activation. Local event and atlas checks covered drag, pinch, preselection, switching, direct Read and desktop clicks. Check the released phone layout under E07.
 
 - 27 December 2026 · Codex · D09 / E08 / I09 · integration · web/index.html and web/src · Direct navigation, grouped connections and separate reading surface. All existing control IDs retained. Verify menu → Connections → evidence → Cosmos and passage → edition selector → sky. Physical mobile and assistive technology testing remain open under D09 and E08.

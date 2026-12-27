@@ -16,6 +16,7 @@ import './style.css'
 import { lectio } from './lectio'
 import { search } from './search'
 import { networkPanel } from './network-panel'
+import { wholeSky } from './whole-sky'
 import { atlas, key } from './atlas'
 import { openWords } from './words'
 import { fragment, groups, parseRoute, reference, resolve } from './places'
@@ -39,10 +40,13 @@ const libraryVisible = (show:boolean) => {
   el('welcome').hidden = !show
   button('library').setAttribute('aria-expanded',String(show))
 }
-function skyHome(verses=false) {
+let whole:ReturnType<typeof wholeSky>|undefined
+function skyHome(verses=false,returnToField=false) {
   address('')
   el('workspace').hidden=true
   libraryVisible(false)
+  if (returnToField && whole?.active() && !el('layouts').hidden) return whole.back()
+  whole?.exit()
   if (reader && verses) syncSky?.(reader,true)
   select('stars').focus({preventScroll:true})
 }
@@ -92,7 +96,7 @@ document.addEventListener('keydown',event=>{
   if (event.key==='Escape' && !quiet.open && syncSky && !dialog.open && !pending &&
       (!el('workspace').hidden || !el('welcome').hidden) &&
       !(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)) {
-    skyHome()
+    skyHome(false,true)
   }
 })
 let hits: Hit[] = []
@@ -173,6 +177,7 @@ function source() {
 
 function mark() {
   syncSky?.(reader)
+  if (el('layouts').hidden) whole?.exit()
   tools()
   el('amend').replaceChildren()
   el('numbering').hidden=true
@@ -828,7 +833,7 @@ button('ignore').onclick = () => {
 button('sample').onclick = () => open(JSON.stringify(sample), true)
 button('resume').onclick = () => enter(null, false)
 button('home').onclick = () => {
-  if (syncSky) return skyHome()
+  if (syncSky) return skyHome(false,true)
   reader.clearFilter()
   address('')
   welcome()
@@ -1147,11 +1152,15 @@ async function start() {
       opener=trigger
       return panel
     },sources.sky?{...sources.sky,writings:historyPanel.sky}:undefined)
+    if (guide && scripture.listings.length)
+      whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p))
     button('home').title='Close reader and return to the constellation'
     button('home').textContent='← Sky'
     button('closeLibrary').hidden=false
     restore()
-    if (new URLSearchParams(location.search).has('year')) {
+    if (whole && !location.hash && new URLSearchParams(location.search).get('view')==='all')
+      button('allVerses').click()
+    else if (new URLSearchParams(location.search).has('year')) {
       button('year').hidden=false
       if (!location.hash) {welcome(true);year('year')}
     } else if (!location.hash && new URLSearchParams(location.search).has('history')) {

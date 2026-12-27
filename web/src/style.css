@@ -418,7 +418,7 @@ body:has(#atlas:not([hidden])) { background:#050a19; }
     grid-area:1/1/-1/-1; min-width:0; min-height:0; display:grid;
     grid-template:var(--bar) minmax(0,1fr) / var(--rail) minmax(0,1fr) var(--inspector);
   }
-  #atlas:has(~ :is(#welcome,#workspace):not([hidden])) :is(#skyView,#dock) { visibility:hidden; }
+  #atlas:has(~ :is(#welcome,#workspace):not([hidden])) :is(#skyView,#dock,#fieldDock) { visibility:hidden; }
   #atlas:not([hidden]) ~ :is(#workspace,#welcome) {
     grid-area:2/2; z-index:1; min-width:0; min-height:0; container-type:inline-size;
     overflow:auto; overscroll-behavior:contain; background:var(--ink); scroll-padding-top:7rem;
@@ -446,7 +446,7 @@ body:has(#atlas:not([hidden])) { background:#050a19; }
 kbd { border:1px solid var(--line); padding:.1rem .43rem; border-radius:.3rem; font: .86rem system-ui; }
 #library { border-color:#e0bf864d; }
 #menu { display:none; }
-#rail,#dock,#drawer { background:var(--surface); scrollbar-color:#354766 transparent; scrollbar-width:thin; }
+#rail,#dock,#fieldDock,#drawer { background:var(--surface); scrollbar-color:#354766 transparent; scrollbar-width:thin; }
 #rail { min-width:0; overflow:auto; border-right:1px solid var(--line); }
 #destinations { display:flex; flex-direction:column; align-items:stretch; flex-wrap:nowrap; justify-content:flex-start;
   padding:1.75rem .85rem 1rem; min-height:100%; gap:.3rem; }
@@ -485,7 +485,7 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
 #skyState:not(.fallback) { bottom:-3.3rem; padding:.35rem .8rem; min-height:2.85rem; }
 
 /* Selection and references use a single scrolling surface. */
-#dock { min-width:0; overflow:auto; overscroll-behavior:contain; border-left:1px solid var(--line); padding:1.75rem 1.15rem 1rem; }
+#dock,#fieldDock { min-width:0; overflow:auto; overscroll-behavior:contain; border-left:1px solid var(--line); padding:1.75rem 1.15rem 1rem; }
 .caption,.picker,#networkTools { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; }
 .caption { margin-top:.95rem; }
 #dock :is(input,select) { flex:1 1 42%; background-color:#142139; text-overflow:ellipsis; padding-inline:.6rem; font-size:.9rem; min-width:0; }
@@ -548,7 +548,7 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
 @media (max-width:44rem) and (min-height:31rem), (max-width:35rem) {
   #atlas { grid-template:var(--bar) minmax(0,1fr) min(39dvh,23rem) / minmax(0,1fr); }
   #skyView { grid-column:1; }
-  #dock { border:0; border-top:1px solid var(--line); padding:.85rem 1rem max(1rem,env(safe-area-inset-bottom)); }
+  #dock,#fieldDock { border:0; border-top:1px solid var(--line); padding:.85rem 1rem max(1rem,env(safe-area-inset-bottom)); }
   #dock>.eyebrow { display:none; }
   .caption { margin:0; }
   #dock #layer,#dock #level,#dock #ringProfile,#dock #starFilter { flex-basis:40%; }
@@ -568,13 +568,60 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
   #firmament { margin-bottom:0; }
   #skyState:not(.fallback) { display:none; }
   #camera { right:.2rem; bottom:0; }
-  #dock { padding:.8rem; }
+  #dock,#fieldDock { padding:.8rem; }
   #atlas:not([hidden]) ~ #workspace { display:block; overflow:auto; }
   #workspace .mast { position:static; }
 }
 @media (max-width:22rem) {
   .skyHead h1 { font-size:1.32rem; }
   .skyHead h1 svg { display:none; }
-  #dock { padding-inline:.65rem; }
+  #dock,#fieldDock { padding-inline:.65rem; }
   #layouts button { padding-inline:.55rem; }
+}
+
+/* Whole Scripture shares the sky slot and keeps its own camera on return. */
+#atlas:not(.whole) :is(#verseView,#fieldDock),#atlas.whole :is(#firmament,#dock) { display:none; }
+#skyView { container-type:inline-size; }
+#verseView { display:flex; flex:1; flex-direction:column; min-height:0; }
+#verseStage { flex:1; position:relative; min-height:0; overflow:hidden; isolation:isolate; }
+#verseCanvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; outline-offset:-4px; }
+#verseCanvas:active { cursor:grabbing; }
+#fieldCamera { position:absolute; bottom:.5rem; right:.65rem; display:grid; border-radius:.75rem; background:#0d182edb; border:1px solid var(--line); }
+#fieldCamera button { min-width:44px; min-height:44px; padding:0; border:0; font:1.2rem system-ui; color:#e1ebff; }
+#fieldMark { position:absolute; pointer-events:none; transform:translate(calc(-50% + var(--shift)),14px); color:var(--gold);
+  padding:.15rem .45rem; border-radius:.35rem; font:1.05rem Georgia,serif; background:#060e22e6; white-space:nowrap; }
+#fieldMark.above { transform:translate(calc(-50% + var(--shift)),calc(-100% - 14px)); }
+#fieldMark::before { content:''; position:absolute; left:calc(50% - var(--shift)); top:-14px; transform:translate(-50%,-50%);
+  border:1.5px solid var(--gold); border-radius:50%; width:18px; height:18px; box-shadow:0 0 12px #facb7daa,inset 0 0 8px #facb7d88; }
+#fieldMark.above::before { top:calc(100% + 14px); }
+#fieldMessage { text-align:center; padding:.65rem; margin:0; min-height:2.8rem; color:var(--muted); font-size:.82rem; }
+#fieldDock { color:var(--muted); font-size:.87rem; font-variant-numeric:tabular-nums; }
+#fieldDock select { text-overflow:ellipsis; padding-inline:.45rem; font-size:.92rem; }
+#fieldEdition { margin-top:1rem; }
+.fieldInputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+.fieldInputs label:first-child { grid-column:1/-1; }
+.fieldInputs label { display:grid; gap:.2rem; }
+#fieldTitle { margin:1rem 0 .6rem; color:#fff; }
+.fieldActions { display:flex; gap:.55rem; }
+.fieldActions button { flex:auto; padding-inline:.35rem; }
+#fieldRead { background:var(--gold); color:var(--ink); }
+#runFieldTest { margin-block:.65rem; width:100%; }
+#fieldReport div { padding:.4rem 0; border-bottom:1px solid var(--line); color:#def; }
+#fieldDock:has([inert]) #versePanel { display:none; }
+@container (max-width:30rem) {
+  #layouts button { padding-inline:.7rem; font-size:.85rem; }
+  #layouts .icon { display:none; }
+  #fieldMessage { font-size:.75rem; }
+}
+@container (max-width:21rem) {
+  #layouts button { padding-inline:.38rem; font-size:.78rem; }
+}
+@media (max-width:44rem) and (min-height:31rem), (max-width:35rem) {
+  #fieldDock .eyebrow { display:none; }
+  #fieldEdition { margin:0; }
+  #fieldCount { margin:.4rem 0; }
+  .fieldInputs { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr); }
+  .fieldInputs label:first-child { grid-column:auto; }
+  #fieldTitle { margin:.5rem 0; font-size:1.3rem; }
+  #fieldCamera { display:flex; right:.25rem; bottom:.15rem; }
 }
