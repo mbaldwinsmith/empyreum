@@ -1,5 +1,5 @@
-import {parseGreek} from './morphology'
 /// <reference types="vite/client" />
+import {parseGreek} from './morphology'
 import Lookup from './lookup.worker?worker&inline'
 import { distribution, load, unpack, type Manifest, type Token, type TextBook } from './wordIndex'
 
