@@ -7,6 +7,8 @@ import json
 import re
 import sqlite3
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from contextlib import closing
@@ -128,8 +130,16 @@ def acquire(store, key, pin, fetch):
         if archived.is_file():
             path = archived
         elif fetch:
-            with urllib.request.urlopen(pin["url"], timeout=90) as response:
-                data = response.read()
+            for attempt in range(3):
+                try:
+                    with urllib.request.urlopen(pin["url"], timeout=90) as response:
+                        data = response.read()
+                    break
+                except urllib.error.HTTPError as exc:
+                    if exc.code not in (502, 503, 504) or attempt == 2:
+                        raise
+                    exc.close()
+                    time.sleep(5 * (attempt + 1))
             if hashlib.sha256(data).hexdigest() != pin["sha256"]:
                 raise ValueError("Changed source")
             path.write_bytes(data)

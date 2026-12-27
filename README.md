@@ -44,6 +44,12 @@ In **Golden Thread**, expand **The Word in the beginning** or **From manna to th
 
 Choose **Golden Thread** beneath the sky to explore a route between two verses. Filter by book, verse or edition, select the endpoints and press **Trace thread**. Open **Source** at each step to see which way a reference points. You can disable reverse steps. **Copy thread link** preserves the route and filters for this release. Only verses with published connections appear here. Use **Find** for the rest of Scripture.
 
+**Find** groups results by collection. Try **John 1:1** to see suggested readings, services and writing openings. Select **Include citations and documents** to load the larger index. A verse query checks printed reading ranges and exact writing openings. A matching address does not establish agreement across editions. For a word such as **λόγος**, choose an edition link and narrow the results by book. Spelling counts differ from lemma counts.
+
+In **Reviewed connections**, choose **Related stars** to follow a neighbour with the numbered controls or **Previous star** to retrace your steps. The category labels describe the destination. A path between stars is a browsing aid. Open **Details** for the actual claim and evidence.
+
+**Bookmarks → Saved connections and backup** keeps links to approved revisions. Study exports include unencrypted notes, bookmarks and connection identifiers. Keep them private. Restore merges records and keeps existing notes. Use the offline library for permitted Scripture downloads. The saved connections themselves require the online catalogue.
+
 Use **Find** beneath the sky to search all three English editions or choose one. Phrases match consecutive words within a verse. You can require exact punctuation. Missing editions are identified in the results.
 
 Select the gold passage heading to reach the controls. Choose a book, chapter and verse or use **Find** for a reference, range or phrase within the current edition or across the three online editions. Try **John 3:16–18** or choose **Browse named passages** and open the **Benedicite**. **Save** bookmarks a chapter, verse or range in your browser. **Copy link** opens a published passage directly.

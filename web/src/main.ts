@@ -1,5 +1,5 @@
 import {backup} from './backup'
-import {fold,group,witnesses} from './discover'
+import {discoveryQuery,group,witnesses} from './discover'
 import { released,early } from './early'
 import { writingId } from './writing-sky'
 import { reviewPanel } from './supplement'
@@ -892,11 +892,10 @@ button('skyFind').onclick=()=>{
     const term=input.value.trim().toLowerCase()
     const include=(n:number)=>!choose.selectedIndex || choose.selectedIndex===n
     const text=input.value.trim()
-    const folded=fold(term)
-    const matches=(fields:string[])=>!!folded && fields.some(v=>fold(v).includes(folded))
+    const matches=discoveryQuery(term)
     if(include(2)){
       const found=entries.filter(t=>matches([t.label,t.connection?.category??'',t.connection?.group??'',
-        t.connection?.claim??'',t.connection?.citation??'',...(t.connection?t.refs.map(r=>r.label):[])]))
+        t.connection?.claim??'',t.connection?.citation??''],t.connection?t.refs.map(r=>r.label):[]))
       group(related,'Cosmos').page(found,t=>option((t.connection?.group??t.layer)+' · '+t.label,()=>{
         closePanel(false);syncSky?.showTopic?.(t.id)
       }))
@@ -917,7 +916,7 @@ button('skyFind').onclick=()=>{
         if(signal.aborted)return
         let n=0
         data.calendar.forEach((c,i)=>c.services.forEach((s,j)=>{
-          if(matches([s.feast,s.name,s.date,c.rite,c.jurisdiction])){
+          if(matches([s.feast,s.name,s.date,c.rite,c.jurisdiction],s.passages.flatMap(p=>p.links.map(l=>l.label)))){
             n++
             dates.add(option(c.rite+' · '+s.feast+' · '+s.name,()=>{
               showPanel('skyFind','Liturgical Year')
@@ -932,7 +931,7 @@ button('skyFind').onclick=()=>{
       const writings=group(related,'Writings · titles and opening verses')
       void historyPanel.sky.directory(signal).then(data=>{
         if(signal.aborted)return
-        const found=data.units.filter(u=>matches([u.title,u.credit,data.periods[u.period]!.name,u.ref?.label.replace(/^\S+/,code=>data.books[code]??code)??'',u.ref?.label??'']))
+        const found=data.units.filter(u=>matches([u.title,u.credit,data.periods[u.period]!.name],[u.ref?.label.replace(/^\S+/,code=>data.books[code]??code)??'',u.ref?.label??'']))
         writings.page(found,u=>option(data.periods[u.period]!.name+' · '+u.title,()=>{
           showPanel('skyFind','History')
           historyPanel.show(panel,undefined,writingId(u))

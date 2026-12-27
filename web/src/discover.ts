@@ -41,3 +41,21 @@ export function witnesses(root:HTMLElement,data:Reception,query:string,open:(h:s
     results.page(hits,h=>citationCard(data,h.group,h.entry,open))
   }
 }
+
+// Addresses are compared within each labelled collection, never used as cross-edition IDs.
+export function discoveryQuery(text:string){
+  const normal=(s:string)=>fold(s).replace(/\s+/g,' ')
+  const term=normal(text)
+  const pattern=/^(.+?) (\d+):(\d+)(?:[–-](\d+))?$/u
+  const address=pattern.exec(term)
+  return (fields:string[],labels:string[]=[])=>{
+    if(!term)return false
+    if(!address)return [...fields,...labels].some(v=>normal(v).includes(term))
+    return labels.some(label=>{
+      const span=pattern.exec(normal(label))
+      if(!span || address[1]!==span[1] || address[2]!==span[2])return false
+      const first=Number(address[3]),last=Number(address[4]??first)
+      return first<=last && Number(span[3])<=last && Number(span[4]??span[3])>=first
+    })
+  }
+}

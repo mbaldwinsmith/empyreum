@@ -45,3 +45,14 @@ it('identifies coincident citations without activating invisible or distant targ
   expect(pickLines(lines,nodes,110,0,6)).toEqual([])
   expect(pickLines([],nodes,25,0,6)).toEqual([])
 })
+
+import {discoveryQuery} from '../src/discover'
+it('keeps verse boundaries, numbered books and inclusive reading ranges distinct',()=>{
+  const q=discoveryQuery(' JOHN   1:1 ')
+  expect(q([],['John 1:14','1 John 1:1','John 11:1'])).toBe(false)
+  expect(q([],['John 1:1–17'])).toBe(true)
+  expect(q(['John 1:1 in commentary'],['John 1:2'])).toBe(false)
+  expect(discoveryQuery('John 1:8')([],['John 1:1–14'])).toBe(true)
+  expect(discoveryQuery('John 1:8-10')([],['John 1:9'])).toBe(true)
+  expect(discoveryQuery('John 1:8-3')([],['John 1:1–17'])).toBe(false)
+})

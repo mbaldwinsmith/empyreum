@@ -328,7 +328,7 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
-Codex · G08, H10, I09, L06, J01, J09, K01 · web/src, dev and private review · verify discovery, related stars, word queries and study backup against the published catalogue.
+Codex · G08, H10, I09, L06, J01, J09, K01 · web/src, dev and private review · [Reader checks](https://github.com/mbaldwinsmith/empyreum/actions/runs/52086113642) · 57 reader and 11 production tests. Live related-star return and Greek lookup passed. Retest exact opening search after the address fix. Remaining checks include a modest phone, screen reader, complete offline trail and release rollback.
 
 Keep live claims and blockers here. Move completed details to the relevant PR or test record, leaving the latest useful resume point. Never include personal information or private evidence.
 
