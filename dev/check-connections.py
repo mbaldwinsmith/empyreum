@@ -57,6 +57,20 @@ class Projection(unittest.TestCase):
         with self.assertRaises(ValueError):
             release(self.pins, self.readings)
 
+    def test_figure_requires_exact_identity_and_evidence(self):
+        (self.pins / 'layers.json').write_text(json.dumps(dict(
+            searches=[['person', 'persons', 'Example', []], ['theme', 'theme', 'Example', []]])))
+        self.row.update(figure='person', source='https://example.org', citation='Section 1')
+        self.write()
+        self.assertEqual(release(self.pins, self.readings)['items'][0]['figure'], 'person')
+        for field, value in [('figure', 'theme'), ('figure', 'Example'), ('citation', ''), ('readings', [])]:
+            original = self.row[field]
+            self.row[field] = value
+            self.write()
+            with self.assertRaises(ValueError):
+                release(self.pins, self.readings)
+            self.row[field] = original
+
     def test_changed_source(self):
         self.data['snapshot'] = 'r2'
         self.write()

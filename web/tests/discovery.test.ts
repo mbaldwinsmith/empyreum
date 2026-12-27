@@ -1,3 +1,7 @@
+import {topics} from '../src/layers'
+import type {Guide} from '../src/guide'
+import type {Scripture} from '../src/scripture'
+import type {Connection} from '../src/connections'
 import {expect,it} from 'vitest'
 import {fold} from '../src/discover'
 import {validate} from '../src/backup'
@@ -55,4 +59,18 @@ it('keeps verse boundaries, numbered books and inclusive reading ranges distinct
   expect(discoveryQuery('John 1:8')([],['John 1:1–14'])).toBe(true)
   expect(discoveryQuery('John 1:8-10')([],['John 1:9'])).toBe(true)
   expect(discoveryQuery('John 1:8-3')([],['John 1:1–17'])).toBe(false)
+})
+
+it('keeps interpretations separate from literal matches and namesakes',()=>{
+  const guide={trails:[],layers:{searches:[
+    ['first','persons','Alex',[['Alex']]],['second','persons','Alex',[['Alex']]]
+  ],hits:{first:[[0,'v','Example 1:2',0]],second:[]}}} as unknown as Guide
+  const scripture={listings:[{title:'Demo',source:{id:'e',snapshot:'s',credit:'demo'}}]} as unknown as Scripture
+  const link={id:'connection/a',figure:'first',category:'Typology',title:'Image',group:'Examples',
+    passages:[['Example 2:3','#route',['id']]],citation:'Example'} as Connection
+  const rows=topics(guide,scripture,[link])
+  expect(rows[0]!.refs.map(r=>r.hash)).toEqual(['connection/a','#v1/e/s/v/v'])
+  expect(rows[0]!.refs[0]!.interpretation).toBe(link)
+  expect(rows[1]!.refs).toEqual([])
+  expect(topics(guide,scripture,[])[0]!.refs).toHaveLength(1)
 })

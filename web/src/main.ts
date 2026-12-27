@@ -554,6 +554,15 @@ function evidence(panel:HTMLElement) {
         skyHome()
         syncSky?.showTopic?.(item.id)
       }))
+      const figures=new Set(linked.map(c=>c.figure).filter(Boolean))
+      for (const [id,,name] of guide.layers.searches) {
+        if (figures.has(id)) section.append(option('Figure · '+name,()=>{
+          if (quiet.open) quiet.close()
+          if (dialog.open) closePanel(false)
+          skyHome()
+          syncSky?.showTopic(id)
+        }))
+      }
       panel.prepend(section)
     }
     const matches=reverseTopics(guide,reader)

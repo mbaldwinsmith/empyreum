@@ -10,12 +10,14 @@ import type { Scripture } from './scripture'
 import type { Reader } from './reader'
 
 type Topic={connection?:Connection,id:string,label:string,kind:keyof typeof subjects,layer:string,card?:Card,refs:Reading[]}
-type Reading={hash:string,label:string,detail:string,credit:string}
+type Reading={interpretation?:Connection,hash:string,label:string,detail:string,credit:string}
 export type SkyData={locate?:ReturnType<typeof sourceFan>,stars:Map<string,{id:string,label:string,colour?:string}>,edges:Edge[]}
 type Line=Edge & {caption:string,reading:Reading|SourceReading}
 export type SourceAccess={load:(signal:AbortSignal)=>Promise<Reception>,map:MapSource,writings?:WritingAccess|undefined}
 
-export function topics(g:Guide,s:Scripture) {
+// A reviewed interpretation is an evidence node. It must never be
+// counted as a literal occurrence of a name or bypass its source panel.
+export function topics(g:Guide,s:Scripture,records=catalogue()) {
   const items:Topic[]=[]
   for (const [id,kind,label,clauses] of g.layers.searches) {
     const layer=kind==='theme'?'phrases':kind==='worship'?'worship':'figures'
@@ -25,14 +27,17 @@ export function topics(g:Guide,s:Scripture) {
       return {hash,label:verse+' · '+item.title.split(' · ')[0],
         detail:clauses[i]!.map(term=>'“'+term+'”').join(' and '),credit:item.source.credit}
     })
-    items.push({id,kind,label,layer,refs})
+    const interpretations:Reading[]=layer==='figures'?records.filter(c=>c.figure===id).map(c=>({
+      interpretation:c,hash:c.id,label:c.passages[0]![0],detail:c.category+' · '+c.title,credit:c.citation
+    })):[]
+    items.push({id,kind,label,layer,refs:[...interpretations,...refs]})
   }
   for (const t of g.trails) for (const card of t.cards) {
     const [kind,author,work,,role]=g.layers.cards[card.id]!
     const refs=card.refs.map(([label,ref])=>({hash:'#'+ref,label,detail:role,credit:author+' · '+work}))
     items.push({id:card.id,kind,card,refs,layer:kind==='fathers'?'fathers':'tradition',label:card.title})
   }
-  for (const c of catalogue()) {
+  for (const c of records) {
     const refs=c.passages.map(([label,hash])=>({hash,label,detail:c.category,credit:c.group}))
     items.push({id:c.id,kind:c.kind,layer:'connections',label:c.title,connection:c,refs})
   }
@@ -128,8 +133,28 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       root.append(witness(g,item.card,open))
       return
     }
+    const rows=picks??item.refs
+    const linked=rows.flatMap(r=>'interpretation' in r && r.interpretation?[r.interpretation]:[])
+    if (linked.length===1 && rows.length===1)
+      return connectionDetail(root,linked[0]!,open,sources?.writings)
+    if (linked.length) {
+      root.append(tag('h3','Readings in Tradition'),tag('p','These passages are associated with this figure by interpreters. Open a reading to see who makes the connection.'))
+      for (const c of linked) {
+        const row=tag('div')
+        row.className='sourceRow'
+        row.append(tag('small',c.category+' · '+c.passages[0]![0]),action(c.title,()=>{
+          const body=tag('div')
+          root.replaceChildren(action('← '+item.label,()=>details(trigger,lines,item)),body)
+          connectionDetail(body,c,open,sources?.writings)
+        }))
+        root.append(row)
+      }
+      if (linked.length===rows.length) return
+      root.append(tag('h3','Text matches'))
+    }
     root.append(tag('p',caution))
-    for (const ref of picks??item.refs) {
+    for (const ref of rows) {
+      if ('interpretation' in ref && ref.interpretation) continue
       if ('kind' in ref) continue
       const row=tag('div')
       row.className='sourceRow'
@@ -175,7 +200,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     prev.onclick=()=>render(item?.id,offset-8)
     next.onclick=()=>render(item?.id,offset+8)
     const description=network?'Related stars · browse by topic':item?.layer==='connections'?'Suggested readings':item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
-      item?.layer==='documents'?'Documents':item && 'card' in item && item.card?'Guide':'Text matches'
+      item?.layer==='documents'?'Documents':item && 'card' in item && item.card?'Guide':item?.refs.some(r=>'interpretation' in r && r.interpretation)?'Tradition and text':'Text matches'
     const source=item && 'total' in item
     el('skyEdition').textContent=source?
       (item.layer==='documents'?matches.length+(matches.length===1?' collection':' collections'):
@@ -191,11 +216,12 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       const visible=refs.slice(offset,offset+8)
       if (source && matches.length===1) data.locate=sourceFan(item.id,visible.map(ref=>ref.hash))
       for (const ref of visible) {
-        const label=ref.label
+        const interpreted='interpretation' in ref && ref.interpretation
+        const label=interpreted?ref.label+' · '+interpreted.category:ref.label
         const style='kind' in ref?subjects[ref.kind]:undefined
         if(!network)data.stars.set(ref.hash,style?{id:ref.hash,label:style[2]+' '+label,colour:style[1]}:{id:ref.hash,label})
         const caption=network?ref.detail+' · '+label:style?ref.detail+' · '+label:label
-        const edge:Line={from:item.id,to:ref.hash,kind:network?'interpretation':'citation',caption,reading:ref}
+        const edge:Line={from:item.id,to:ref.hash,kind:network || interpreted?'interpretation':'citation',caption,reading:ref}
         shown.push(edge)
         const link=action((data.edges.length+1)+' · '+(network?caption:label),()=>network?visit(ref.hash):details(link,[edge]))
         link.title=ref.detail

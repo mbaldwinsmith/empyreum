@@ -365,6 +365,12 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   const params=new URLSearchParams(location.search)
   const view=params.get('view')
   if (explore && view==='empyrean') layout(true)
+  else if (!location.hash && explore && guide && view==='figures') {
+    const id=params.get('id')
+    if (id && guide.layers.searches.some(([key,kind])=>key===id && (kind==='persons' || kind==='revelation')))
+      explore.show(id)
+    else refresh()
+  }
   else if (!location.hash && explore && view==='connections') {
     if (!explore.startConnections(params.get('id')??'',(params.get('q')??'').slice(0,300))) refresh()
   }

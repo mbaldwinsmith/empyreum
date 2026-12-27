@@ -9,7 +9,7 @@ export type Connection={
   category:string,kind:keyof typeof subjects,citation:string,source:string,
   sources?:[string,string][],lemma?:string,credit?:string,section?:number,
   observance?:{date:string,rite:string,name:string,feast:string},
-  writing?:string,see:string[],words:[string,string][][],passages:[string,string,string[]][]
+  figure?:string,writing?:string,see:string[],words:[string,string][][],passages:[string,string,string[]][]
 }
 type Collection={version:number,edition:string,snapshot:string,items:Connection[]}
 

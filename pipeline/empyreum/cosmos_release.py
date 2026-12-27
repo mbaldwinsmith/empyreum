@@ -18,7 +18,14 @@ def release(pins, readings):
     ids = {row['id'] for row in rows}
     if len(ids) != len(rows) or not ids:
         raise ValueError('Ambiguous connection')
+    figures = set()
+    if any('figure' in row for row in rows):
+        searches = json.loads((pins / 'layers.json').read_bytes())['searches']
+        figures = {key for key, kind, *_ in searches if kind in ('persons', 'revelation')}
     for row in rows:
+        if 'figure' in row and (row['figure'] not in figures or not row['readings']
+                                or not row['citation'] or not row['source']):
+            raise ValueError('Unresolved figure or missing evidence')
         if (row['revision'] in decision['withdrawn'] or not set(row['see']) <= ids
                 or (row['source'] and not row['source'].startswith('https://'))):
             raise ValueError('Unavailable witness')
