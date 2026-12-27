@@ -3,6 +3,7 @@ import { readHistory, historyView, type Archive } from './history'
 import { reference } from './places'
 import type { Reader } from './reader'
 import { checked, type Scripture } from './scripture'
+import book from './incarnation.json'
 import pin from './history-pin.json'
 import type { MapSource } from './reception'
 import { writingId, seriesId } from './writing-sky'
@@ -21,6 +22,12 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
     const data=await checked<Archive>('./history/index-'+pin.directory+'.json',pin.directory,signal)
     if (data.version!==1 || !scripture.listings.some(e=>e.source.id===data.edition && e.source.snapshot===data.snapshot))
       throw Error('Edition unavailable')
+    if(document.querySelector('meta[name="incarnation-release"]')?.getAttribute('content')===book.sha256){
+      const period=data.periods.length
+      data.periods.push({name:book.author,kind:'reception',dates:[]})
+      data.units.push({title:book.title,period,credit:book.credit,volume:204,section:'vii.ii',number:1,
+        url:book.source,paragraphs:[],digest:book.sha256,body:book.sha256,ref:null,compared:false,conflict:null})
+    }
     if (released()) {
       try {
         const extra=await early()
@@ -63,17 +70,24 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
       }:undefined
       if (!published) root.prepend(action('Remove local history',()=>{archive=undefined;show(root,r);root.querySelector('input')?.focus()}))
       const data=archive
+      const extra=data.units.find(u=>u.digest===book.sha256)
+      const loadBook=async()=>{
+        if(extra && !extra.paragraphs.length)
+          extra.paragraphs=await checked<string[]>('./incarnation-'+book.sha256+'.json',book.sha256,signal)
+      }
       historyView(host,data,open,selection,published?async unit=>{
+        if(unit && unit===extra)return loadBook()
         if (unit) {
           if (!unit.body) throw Error('Missing text')
           unit.paragraphs=await checked<string[]>('./history/'+unit.body+'.json',unit.body,signal)
         } else {
+          await loadBook()
           const full=await checked<Archive>('./history/collection-'+pin.sha256+'.json',pin.sha256,signal)
           // The pinned directory is derived from these units in the same order.
           full.units.forEach((u,i)=>{data.units[i]!.paragraphs=u.paragraphs})
         }
-      }:undefined,id?data.units.find(u=>writingId(u)===id):undefined,
-        published?u=>map('writings','',seriesId(data,u),writingId(u)):undefined)
+      }:undefined,id?data.units.find(u=>writingId(u)===id.split('#')[0]):undefined,
+        published?u=>map('writings','',seriesId(data,u),writingId(u)):undefined,Number(id?.split('#')[1]))
       return
     }
     const field=tag('input')

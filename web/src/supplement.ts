@@ -4,7 +4,7 @@ import pin from './supplement-pin.json'
 import {early,released} from './early'
 
 type Passage={role:string,links:{label:string,hash:string}[]}
-type Service={date:string,feast:string,name:string,type:string,url:string,passages:Passage[]}
+type Service={id?:string,date:string,feast:string,name:string,type:string,url:string,passages:Passage[]}
 type Use={rite:string,jurisdiction:string,basis:string,cycle:string,services:Service[]}
 type Text={title:string,credit:string,volume:number,section:string,scores?:number[],lines:string[],links:{path:string,url:string,digest:string}[]}
 export type Packet={version:number,edition:string,snapshot:string,editionName:string,calendar:Use[],texts:Text[]}
@@ -121,6 +121,11 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
         detail.replaceChildren(tag('small',s.type+' · '+format(s.date)),tag('h3',s.feast+' · '+s.name),
           external('Source calendar and readings',s.url),
           tag('p','Compare in '+data.editionName+'. Each button opens one continuous range. The wording may differ from the liturgical edition.'))
+        if(s.id){
+          const link=tag('a','View this observance in Cosmos')
+          link.href='?view=connections&id='+encodeURIComponent(s.id)
+          detail.append(link)
+        }
         for (const p of s.passages) {
           detail.append(tag('strong',p.role),row(...p.links.map(l=>open?action(l.label,()=>open(l.hash)):
             external(l.label,'https://mbaldwinsmith.github.io/empyreum/'+l.hash))))
@@ -205,8 +210,10 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
 
 export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
   let state=initial()
+  let direct=new URLSearchParams(location.search).get('service')
   let packet:Packet|undefined
   function show(root:HTMLElement,target?:{calendar:number,selected:number}) {
+    if(target)direct=null
     if (target) state={...initial(),...target}
     const host=tag('div')
     root.replaceChildren(host)
@@ -219,6 +226,12 @@ export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
       host.textContent='Opening the verified selection…'
       void early().then(data=>{
         if (!host.isConnected) return
+        if(direct){
+          const calendar=data.calendar.findIndex(c=>c.services.some(s=>s.id===direct))
+          if(calendar>=0)state={...initial(),calendar,selected:data.calendar[calendar]!.services.findIndex(s=>s.id===direct)}
+          else host.before(tag('p','This service is unavailable. Showing the calendar instead.'))
+          direct=null
+        }
         supplement(host,data,state,hash=>{back.hidden=false;open(hash)})
       }).catch(()=>{
         if (host.isConnected) host.replaceChildren(tag('p','Selection unavailable.'),action('Retry',()=>show(root)))

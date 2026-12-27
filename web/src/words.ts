@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import {catalogue} from './connections'
 import {parseGreek} from './morphology'
 import Lookup from './lookup.worker?worker&inline'
 import { distribution, load, unpack, type Manifest, type Token, type TextBook } from './wordIndex'
@@ -33,6 +34,17 @@ export async function openWords(pin:string) {
 }
 
 function initialise({editions,links}:Manifest) {
+  const entries=catalogue().filter(c=>c.lemma)
+  function gloss(parent:HTMLElement,lemma:string){
+    if(pack().source.id!=='morphgnt-sblgnt')return
+    const c=entries.find(c=>c.lemma?.normalize('NFC')===lemma.normalize('NFC'))
+    if(!c)return
+    const card=node('article','')
+    const link=node('a',c.citation+' · study passage')
+    link.href='?view=connections&id='+encodeURIComponent(c.id)
+    card.append(node('strong',lemma),node('p',c.claim),node('small',c.credit??''),node('p','Possible senses vary with context.'),link)
+    parent.append(card)
+  }
   const source=select('witness'), book=select('nativeBook'), chapter=select('nativeChapter')
   const input=el<HTMLInputElement>('term'), mode=select('spelling')
   const results=el('matches'), body=el('nativeText'), info=el('wordInfo')
@@ -118,6 +130,7 @@ function initialise({editions,links}:Manifest) {
         if(expanded)info.append(node('small',expanded+' · MorphGNT analysis, labels expanded · CC BY-SA 3.0'))
       }
       if (normal) info.append(node('div','Normal form · '+normal))
+      if(lemma)gloss(info,lemma)
       if (lemma) info.append(action('Lemma · '+lemma,()=>search(lemma,'lemma')))
     }
     info.append(action('Find '+form,()=>search(form,'exact')))
@@ -224,6 +237,7 @@ function initialise({editions,links}:Manifest) {
         if (data.error) return message(missing)
         const hits:number[]=data.hits
         message(modes[kind]+' · '+hits.length.toLocaleString('en-GB')+' matches')
+        if(kind==='lemma')gloss(results,value.trim())
         const counts=distribution(hits)
         if (counts.size) {
           const chart=node('details','')
@@ -291,6 +305,6 @@ function initialise({editions,links}:Manifest) {
     setup(target)
     chapters(0)
     void read(undefined,false)
-    search(q,pack().modes.includes('relaxed')?'relaxed':'exact')
+    search(q,params.get('mode')==='lemma' && pack().modes.includes('lemma')?'lemma':pack().modes.includes('relaxed')?'relaxed':'exact')
   } else restore()
 }

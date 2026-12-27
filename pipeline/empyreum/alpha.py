@@ -195,6 +195,12 @@ def publish(store, dist, fetch=False):
     script += f'<script type="application/json" id="network">{data}</script>'
     script += reception.release(PINS, dist, catalogue)
     script += history_release.release(PINS, dist, catalogue)
+    book = (PINS / "incarnation.json").read_bytes()
+    stamp = json.loads((ROOT / "web/src/incarnation.json").read_bytes())["sha256"]
+    if digest(book) != stamp:
+        raise ValueError("Changed NPNF II.4 reading text")
+    (dist / f"incarnation-{stamp}.json").write_bytes(book)
+    script += f'<meta name="incarnation-release" content="{stamp}">'
     early = (PINS / "early.json").read_bytes()
     pin = json.loads((ROOT / "web/src/early-pin.json").read_bytes())["sha256"]
     if digest(early) != pin:

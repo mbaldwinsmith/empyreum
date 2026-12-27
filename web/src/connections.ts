@@ -7,6 +7,8 @@ import type {WritingAccess} from './writing-sky'
 export type Connection={
   id:string,revision:string,title:string,group:string,claim:string,context?:string,
   category:string,kind:keyof typeof subjects,citation:string,source:string,
+  sources?:[string,string][],lemma?:string,credit?:string,section?:number,
+  observance?:{date:string,rite:string,name:string,feast:string},
   writing?:string,see:string[],words:[string,string][][],passages:[string,string,string[]][]
 }
 type Collection={version:number,edition:string,snapshot:string,items:Connection[]}
@@ -47,12 +49,24 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
     if (c.context) content.append(tag('p',c.context))
     content.append(tag('h3','Evidence'),tag('p',c.citation))
     if (c.source) row().append(external('Open source',c.source))
+    for(const [label,url] of c.sources??[])row().append(external(label,url))
+    if(c.lemma){
+      content.append(tag('small',c.credit))
+      const a=tag('a','Explore this lemma in the Greek New Testament')
+      a.href='?words&edition=morphgnt-sblgnt&mode=lemma&q='+encodeURIComponent(c.lemma)
+      row().append(a)
+    }
+    if(c.observance){
+      const a=tag('a','Open in Liturgical Year')
+      a.href='?year&service='+encodeURIComponent(c.id)
+      row().append(a)
+    }
     const digest=c.writing
     if (writing && digest) {
       row().append(action('Read in Empyreum',()=>{
         const body=tag('div')
         content.replaceChildren(action('Back to '+c.title,()=>present(c,selected)),body)
-        writing.read(body,'writing/'+digest)
+        writing.read(body,'writing/'+digest+(c.section?'#'+c.section:''))
       }))
     }
     if (c.words.length) {

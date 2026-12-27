@@ -1,4 +1,5 @@
 import { action, external, select, tag } from './guide'
+import book from './incarnation.json'
 import pin from './history-pin.json'
 
 type Dating={start:number,end:number,approx:boolean,credit:string,url:string}
@@ -41,7 +42,7 @@ function group(...items:HTMLElement[]) {
   row.append(...items)
   return row
 }
-export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>void,selection?:Selection,load?:(unit?:Unit)=>Promise<void>,initial?:Unit,locate?:(unit:Unit)=>void) {
+export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>void,selection?:Selection,load?:(unit?:Unit)=>Promise<void>,initial?:Unit,locate?:(unit:Unit)=>void,section=0) {
   const {periods,units,exceptions}=data
   const address=(label:string)=>label.replace(/^\S+/,code=>data.books[code]??code)
   const period=(u:Unit)=>periods[u.period]!
@@ -145,7 +146,13 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     }
     const v=String(u.volume)
     const detail=tag('details')
-    detail.append(tag('summary','Edition & evidence'),tag('p',u.anf?'ANF '+v+' · '+u.credit:'NPNF '+v[0]+'.'+Number(v.slice(1))+' · '+u.credit),
+    const numbered=u.digest===book.sha256
+    if(numbered){
+      detail.append(tag('summary','Edition & evidence'),tag('p','NPNF II.4 · '+book.credit),
+        external('Source transcription',u.url),tag('p','SHA-256 · '+u.digest),
+        tag('p','All 57 sections. The editorial headings and footnotes are omitted. The transcription numbers the last paragraph of §5 as 5, where CCEL has 8. The unusual reading “impossible” in §54.3 is retained as printed in both online witnesses.'))
+      content.append(tag('p','Archibald Robertson · 1892 · §§1–57'),tag('small','This historical work includes polemical language about Jews and other religious communities.'))
+    } else detail.append(tag('summary','Edition & evidence'),tag('p',u.anf?'ANF '+v+' · '+u.credit:'NPNF '+v[0]+'.'+Number(v.slice(1))+' · '+u.credit),
       external('Source transcription',u.url),tag('p','SHA-256 · '+u.digest),
       external('Compare section '+u.section,'https://ccel.org/ccel/s/schaff/'+(u.anf?'anf0':'npnf')+v+'.xml#'+u.section),
       tag('p','Historical translation. Editorial summaries may be present. Footnotes omitted.'))
@@ -154,17 +161,32 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     body.className='hist-text'
     const jump=select('Jump to a paragraph or chapter')
     jump.add(new Option('Jump to a paragraph or chapter',''))
+    const sections=new Map<number,HTMLElement>()
     const matches:HTMLElement[]=[]
     u.paragraphs.forEach((line,i)=>{
+      if(numbered && /^§\d+$/.test(line)){
+        const n=Number(line.slice(1))
+        const heading=tag('h3',line)
+        sections.set(n,heading)
+        jump.add(new Option(line,String(body.childElementCount)))
+        body.append(heading,external('Compare '+line+' at CCEL',book.sections[n-1]!))
+        return
+      }
       const chapter=/^chapter\s+/i.test(line)
       const block=tag(chapter && line.length<240?'h3':'p')
-      jump.add(new Option((i+1)+' · '+line.slice(0,58),String(i)))
+      if(!numbered)jump.add(new Option((i+1)+' · '+line.slice(0,58),String(i)))
       const k=query?line.toLowerCase().indexOf(query):-1
       if (k>=0) {
         block.append(line.slice(0,k),tag('mark',line.slice(k,k+query.length)),line.slice(k+query.length))
         matches.push(block)
       } else block.textContent=line
       body.append(block)
+      if(numbered && sections.size===54 && line.startsWith('3. For He was made man')){
+        const variant=tag('aside')
+        variant.append(tag('strong','Textual note · §54.3'),tag('p','The source and CCEL have “impossible”. Another transcription of Robertson reads “impassible”, a word relating to freedom from suffering. The reading text retains the source wording.'),
+          external('Compare the alternative reading','https://katholikon.org/athanasius/on-the-incarnation-of-the-word/54'))
+        body.append(variant)
+      }
     })
     function move(to:Element) {
       const el=to as HTMLElement
@@ -177,6 +199,12 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     if (matches.length) content.append(action('First matching paragraph · '+matches.length+' found',()=>move(matches[0]!)))
     content.append(body,action('Back to results',back))
     top(heading)
+    const target=sections.get(section)
+    if(target && section>1){
+      jump.value=String(Array.from(body.children).indexOf(target))
+      move(target)
+    }
+    section=0
   }
   function list(returnTo?:Unit) {
     const title=tag('h2','Writings')

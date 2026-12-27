@@ -30,6 +30,7 @@ def test_publication():
         "words",
         "network",
         "history",
+        "incarnation-" + digest((PINS / "incarnation.json").read_bytes()) + ".json",
         "early-" + digest((PINS / "early.json").read_bytes()) + ".json",
         "reception-"
         + json.loads((PINS / "reception-release.json").read_bytes())["accepted"]
@@ -564,8 +565,8 @@ def test_reviewed_cosmos():
     page = (DIST / 'index.html').read_text(encoding='utf8')
     records = attached(page, 'cosmos-connections')
     items = records['items']
-    assert len(items) == len({r['revision'] for r in items}) == 37
-    assert sum(len(r['passages']) for r in items) == 93
+    assert len(items) == len({r['revision'] for r in items}) == 80
+    assert sum(len(r['passages']) for r in items) == 141
     path = DIST / 'scripture' / records['snapshot'].split(':')[1]
     index = json.loads((path / 'index.json').read_bytes())
     ids = {'segment:' + v[0] for b in index for c in b[3] for v in c[1] if not v[2]}
@@ -573,6 +574,7 @@ def test_reviewed_cosmos():
     hp = json.loads((ROOT / 'web/src/history-pin.json').read_bytes())
     history = json.loads((DIST / 'history' / ('index-'+hp['directory']+'.json')).read_bytes())
     works = {u['digest'] for u in history['units']}
+    works.add(digest((PINS / 'incarnation.json').read_bytes()))
     works.update(t['links'][0]['digest'] for t in json.loads((PINS / 'early.json').read_bytes())['texts'])
     words = DIST / 'words'
     packs = json.loads((words / 'index.json').read_bytes())['editions']
@@ -602,3 +604,28 @@ def test_reviewed_cosmos():
                 previous = pos
                 tokens.add(token)
     assert len(tokens) == 12
+
+def test_incarnation_and_following_the_word():
+    page = (DIST / "index.html").read_text()
+    book = json.loads((ROOT / "web/src/incarnation.json").read_bytes())
+    stamp = book["sha256"]
+    assert f'name="incarnation-release" content="{stamp}"' in page
+    raw = (DIST / f"incarnation-{stamp}.json").read_bytes()
+    assert digest(raw) == stamp
+    sections = json.loads(raw)
+    assert [p for p in sections if p.startswith("§")] == [f"§{i}" for i in range(1, 58)]
+    assert len(set(book["sections"])) == 57
+    assert all(p.startswith("https://ccel.org/") for p in book["sections"])
+    assert sections[sections.index("§5")+1].startswith("For God has not only")
+    assert sections[sections.index("§54")+3].startswith("3. For He was made man")
+    assert sections[-1].endswith("Amen.")
+    assert all("<sup" not in p and "<h2" not in p for p in sections)
+    items = attached(page, "cosmos-connections")["items"]
+    assert {r["section"] for r in items if r.get("writing") == stamp} == {1, 54}
+    assert len({r["lemma"] for r in items if "lemma" in r}) == 6
+    calendar = [r for r in items if "observance" in r]
+    assert len(calendar) == 13
+    assert all(r["passages"] and r["observance"]["date"].startswith("2027-") for r in calendar)
+    assert sorted(r["claim"] for r in calendar if len(r["passages"]) > 1) == [
+        "John 20:1–18 or Mark 16:1–8", "John 7:37–52, 8:12"
+    ]
