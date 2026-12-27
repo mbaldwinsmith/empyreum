@@ -234,8 +234,12 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
           const suffix=(g?' · '+(g.out+g.into).toLocaleString('en-GB'):'')+(edge.notes?' · Note':'')+(pub?' · WEB '+pub.refs.size:'')
           edge.caption=label+' '+other.label+suffix
           link.title=edge.caption
-          link.textContent=number+arrow+' '+other.label+suffix
-          link.setAttribute('aria-label',link.textContent+' · '+label)
+          const marker=document.createElement('span')
+          marker.textContent=number+arrow+' '
+          const totalLabel=document.createElement('small')
+          totalLabel.textContent=suffix.replace(/^ · /,'')
+          link.append(marker,other.label,totalLabel)
+          link.setAttribute('aria-label',number+arrow+' '+other.label+suffix+' · '+label)
           link.onclick=()=>evidence([edge],link)
           related.append(link)
         }

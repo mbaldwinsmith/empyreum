@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+- 27 December 2026 · Codex · D09 / E08 / I09 · integration · web/index.html and web/src · Direct navigation, grouped connections and separate reading surface. All existing control IDs retained. Verify menu → Connections → evidence → Cosmos and passage → edition selector → sky. Physical mobile and assistive technology testing remain open under D09 and E08.
+
 Codex · H17, G08, I09, J01 · sources/alpha, web/src and pipeline · integrate 43 approved revisions and verify Robertson §§1–57, calendar selections and links in the staged and live reader.
 
 Codex · G08, H10, I09, L06, J01, J09, K01 · web/src, dev and private review · [Reader checks](https://github.com/mbaldwinsmith/empyreum/actions/runs/52086113642) · 57 reader and 11 production tests. Live related-star return and Greek lookup passed. Retest exact opening search after the address fix. Remaining checks include a modest phone, screen reader, complete offline trail and release rollback.

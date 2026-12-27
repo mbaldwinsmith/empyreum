@@ -5,7 +5,7 @@ import { writingId } from './writing-sky'
 import { reviewPanel } from './supplement'
 import { historyReader } from './history-panel'
 import { sourcePanel } from './source-panel'
-import { connectionsFor } from './connections'
+import { catalogue, connectionDetail, connectionsFor } from './connections'
 import { reverseTopics, topics } from './layers'
 import { publisherPanel } from './publisher'
 import { compare } from './compare'
@@ -46,6 +46,29 @@ function skyHome(verses=false) {
   if (reader && verses) syncSky?.(reader,true)
   select('stars').focus({preventScroll:true})
 }
+// One navigation tree keeps the desktop rail and modal menu in sync.
+const drawer=el<HTMLDialogElement>('drawer')
+const destinations=el('destinations')
+const compact=matchMedia('(max-width: 66rem)')
+function placeMenu() {
+  drawer.close()
+  const host=compact.matches?drawer:el('rail')
+  host.append(destinations)
+}
+placeMenu()
+compact.addEventListener('change',placeMenu)
+button('menu').onclick=()=>drawer.showModal()
+button('closeMenu').onclick=()=>drawer.close()
+destinations.addEventListener('click',e=>{
+  if (drawer.open && e.target instanceof Element && e.target.closest('button,a')) drawer.close()
+},true)
+button('skyHome').onclick=()=>skyHome()
+button('readBible').onclick=()=>{
+  if (reader) enter(null,false)
+  else if (scripture.listings.length && scripture.match(shelf.last)>=0) button('continue').click()
+  else if (el('welcome').hidden) button('library').click()
+  else button('closeLibrary').focus()
+}
 button('closeLibrary').onclick=()=>skyHome()
 button('library').onclick=()=>{
   if (el('welcome').hidden) {
@@ -59,6 +82,13 @@ button('key').onclick=()=>{
   key(panel)
 }
 document.addEventListener('keydown',event=>{
+  if (drawer.open) return
+  if (event.key==='/' && !event.ctrlKey && !event.altKey && !event.metaKey && !event.repeat &&
+      syncSky && !pending && !dialog.open && !quiet.open && !button('skyFind').hidden &&
+      !(event.target instanceof Element && event.target.closest('input,select,textarea,[contenteditable]'))) {
+    event.preventDefault()
+    button('skyFind').click()
+  }
   if (event.key==='Escape' && !quiet.open && syncSky && !dialog.open && !pending &&
       (!el('workspace').hidden || !el('welcome').hidden) &&
       !(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)) {
@@ -129,6 +159,7 @@ function focus(target: HTMLElement, block: ScrollLogicalPosition = 'start') {
 }
 
 function controls() {
+  el<HTMLDetailsElement>('controls').open=true
   select('edition').focus({ preventScroll: true })
   el('readerBody').scrollTop = 0
   el('workspace').scrollTop = 0
@@ -354,7 +385,7 @@ const historyPanel=historyReader(scripture,openGuide,(...args)=>{
   syncSky?.showSource(...args)
 })
 if (document.querySelector('meta[name="early-release"]')) button('year').hidden=false
-if (historyPanel.published) button('openHistory').textContent='History & writings'
+if (historyPanel.published) button('openHistory').querySelector('span')!.textContent='History & writings'
 function showHistory(r?:Reader) {
   showPanel(r?'refs':'openHistory','History')
   historyPanel.show(panel,r)
@@ -371,8 +402,44 @@ function sourceIndex(trigger:HTMLElement,r?:Reader) {
   opener=trigger
   sources.show(panel,r)
 }
-if (sources.published) button('sourceIndex').textContent='Fathers and Tradition'
+if (sources.published) button('sourceIndex').querySelector('span')!.textContent='Fathers & Tradition'
 button('sourceIndex').onclick=()=>sourceIndex(button('sourceIndex'))
+// Browse the released catalogue independently of graph rendering.
+const records=catalogue()
+button('connections').hidden=!records.length
+button('connections').onclick=()=>{
+  showPanel('connections','Reviewed connections')
+  const groups=document.createElement('select')
+  groups.setAttribute('aria-label','Collection')
+  groups.add(new Option('All collections · '+records.length,''))
+  for (const name of new Set(records.map(c=>c.group)))
+    groups.add(new Option(name+' · '+records.filter(c=>c.group===name).length,name))
+  const list=document.createElement('div')
+  list.className='skyResults'
+  function browseRecords() {
+    list.replaceChildren()
+    for (const c of records) {
+      if (groups.value && c.group!==groups.value) continue
+      const row=option(c.title,()=>{
+        const back=option('← Connections',()=>{
+          panel.replaceChildren(groups,list)
+          row.focus()
+        })
+        panel.replaceChildren(back)
+        if (guide && !el('layouts').hidden)
+          panel.append(option('Show in Cosmos',()=>{closePanel(false);skyHome();syncSky?.showTopic(c.id)}))
+        connectionDetail(panel,c,openGuide,historyPanel.sky)
+      })
+      const group=document.createElement('strong')
+      group.textContent=c.group+' · '+c.category
+      row.prepend(group)
+      list.append(row)
+    }
+  }
+  groups.onchange=browseRecords
+  panel.append(groups,list)
+  browseRecords()
+}
 const threads = document.getElementById('threads')?.textContent
 let endThread: (()=>void) | undefined
 function traceThread(hash='') {
@@ -407,7 +474,7 @@ function closePanel(restore = true) {
   }
   cancelSkySearch()
   dialog.close()
-  if (restore) opener?.focus({ preventScroll: true })
+  if (restore) (compact.matches && opener && destinations.contains(opener)?button('menu'):opener)?.focus({ preventScroll: true })
 }
 
 button('dismiss').onclick = () => closePanel()
@@ -709,6 +776,7 @@ function openEdition(index: number, hash = '', fromHistory = false, target?: Pla
 
 function library() {
   if (!scripture.listings.length) return
+  el('offlineNav').hidden=false
   button('skyFind').hidden=false
   el('online').hidden = false
   el('reader').textContent = 'Choose a Bible'
@@ -829,13 +897,13 @@ function cancelSkySearch() {
 }
 
 button('skyFind').onclick=()=>{
-  showPanel('skyFind','Find a passage')
+  showPanel('skyFind','Search Empyreum')
   const form=document.createElement('form')
   const input=document.createElement('input')
   input.type='search'
   input.maxLength=150
   input.required=true
-  input.placeholder='Reference, title or phrase'
+  input.placeholder='Reference, name, title or phrase'
   input.setAttribute('aria-label',input.placeholder)
   const submit=document.createElement('button')
   submit.textContent='Find'
@@ -897,7 +965,7 @@ button('skyFind').onclick=()=>{
       const found=entries.filter(t=>matches([t.label,t.connection?.category??'',t.connection?.group??'',
         t.connection?.claim??'',t.connection?.citation??''],t.connection?t.refs.map(r=>r.label):[]))
       group(related,'Cosmos').page(found,t=>option((t.connection?.group??t.layer)+' · '+t.label,()=>{
-        closePanel(false);syncSky?.showTopic?.(t.id)
+        closePanel(false);skyHome();syncSky?.showTopic?.(t.id)
       }))
       if(choose.selectedIndex) state.textContent=found.length+' matching stars'
     }
@@ -1080,7 +1148,7 @@ async function start() {
       return panel
     },sources.sky?{...sources.sky,writings:historyPanel.sky}:undefined)
     button('home').title='Close reader and return to the constellation'
-    button('home').textContent='× Close reader'
+    button('home').textContent='← Sky'
     button('closeLibrary').hidden=false
     restore()
     if (new URLSearchParams(location.search).has('year')) {

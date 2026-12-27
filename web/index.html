@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b1224">
     <meta name="robots" content="noindex">
-    <title>Empyreum · Scripture</title>
+    <title>Empyreum · Scripture &amp; Tradition</title>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -21,15 +21,34 @@
           <path d="M11 11L37 37M11 37L37 11"/>
           <path fill="currentColor" d="M24 0Q25 22 43 24Q25 26 24 48Q23 26 5 24Q23 22 24 0Z"/>
         </svg>Empyreum</h1>
-        <div hidden id="layouts" role="group" aria-label="Sky layout">
-          <button id="freeSky" aria-pressed="true">Cosmos</button>
-          <button id="rings" aria-pressed="false">Empyrean</button>
-        </div>
-        <div class="skyNav">
-          <a class="wordLink" hidden href="?words">Word study</a>
-          <button id="library" aria-controls="welcome" aria-expanded="false">Library</button>
-        </div>
+        <button id="menu" aria-label="Menu" aria-controls="drawer" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5H21M3 12H21M3 19H21"/></svg><span>Menu</span></button>
+        <button id="skyFind" hidden aria-label="Search all collections" aria-keyshortcuts="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15L21 21"/></svg><span>Search Scripture, writings and more…</span><kbd>/</kbd></button>
+        <button id="library" aria-label="Bible library" aria-controls="welcome" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span>Bible library</span></button>
       </div>
+      <div id="rail">
+        <nav id="destinations" aria-label="Main">
+          <h2>Explore</h2>
+          <button id="skyHome"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z M4 3V7M2 5H6M19 17V21M17 19H21"/></svg>Constellation</button>
+          <button id="readBible"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Bible reader</button>
+          <button id="connections" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0M22 9a3 3 0 1 1-6 0a3 3 0 1 1 6 0M13 19a3 3 0 1 1-6 0a3 3 0 1 1 6 0M8 6L16 9M6 9L9 16M12 17L18 12"/></svg>Connections</button>
+          <button id="thread" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 20C3 8 21 16 21 7C21 0 9 3 11 12S20 22 21 17M2 6H7M4.5 3.5V8.5"/></svg>Golden Thread</button>
+          <h2>Study</h2>
+          <a class="wordLink" hidden href="?words"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5H14M8 2V5M12 5Q10 13 3 16M5 9Q7 13 11 14M12 21L17 9L22 21M14 17H20"/></svg>Word study</a>
+          <button id="sourceIndex"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 8L12 3L22 8ZM5 11V18M10 11V18M14 11V18M19 11V18M2 21H22"/></svg><span>Open local Tradition index</span></button>
+          <button id="openHistory"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5V10H8M3 10a9 9 0 1 1 1 7M12 7V12L16 14"/></svg><span>History · local collection</span></button>
+          <button id="year" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M12 12V18M10 14H14"/></svg>Liturgical Year</button>
+          <div class="railEnd">
+            <a id="offlineNav" hidden href="./offline/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2V15M7 10L12 15L17 10M3 15V21H21V15"/></svg>Offline library</a>
+            <button id="key"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2L12 13V14M12 17h.01"/></svg>Sky key</button>
+          </div>
+        </nav>
+      </div>
+      <dialog id="drawer" aria-label="Navigation"><button id="closeMenu" autofocus>Close ×</button></dialog>
+      <div id="skyView">
+        <div hidden id="layouts" role="group" aria-label="Sky layout">
+          <button id="freeSky" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z M4 3V7M2 5H6M19 17V21M17 19H21"/></svg>Cosmos</button>
+          <button id="rings" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 12h.1"/></svg>Empyrean</button>
+        </div>
       <div id="firmament">
         <canvas id="space" tabindex="0" aria-label="3D Scripture constellation. Rotate with arrow keys, zoom with plus and minus, centre with Enter and reset with Home. All stars are available in the list below."></canvas>
         <div id="labels" aria-hidden="true"></div>
@@ -49,7 +68,9 @@
         </div>
         <p id="skyState" role="status">Opening the constellation…</p>
       </div>
-      <div id="dock">
+      </div>
+      <aside id="dock" aria-label="Explore the selection">
+        <h2 class="eyebrow">Explore the sky</h2>
         <div class="caption">
           <select id="ringProfile" hidden aria-label="Empyrean book order"></select>
           <button id="orderInfo" hidden aria-label="About this book order" title="About this book order">ⓘ</button>
@@ -60,15 +81,19 @@
           <option value="fathers">Patristics</option>
           <option value="tradition">Tradition</option>
           <option value="worship">Liturgy</option>
-        </select><span id="skyEdition"></span><button hidden id="thread">Golden Thread</button><button hidden id="skyFind">Find</button><button id="key">Sky key</button></div>
-        <div class="picker">
+        </select>
+
           <input hidden id="starFilter" type="search" aria-label="Filter stars" placeholder="Filter">
           <select id="level" aria-label="Constellation scale"></select>
+        </div>
+        <div class="picker">
+          <span id="skyEdition"></span>
           <select id="stars" aria-label="Choose a star"></select>
           <button id="unfold" hidden>Chapters</button>
           <button id="readStar">Read <span aria-hidden="true">→</span></button>
         </div>
         <div id="networkTools" hidden>
+          <h2 class="eyebrow">Related</h2>
           <select id="direction" aria-label="Cross-reference direction and layer">
             <option value="both">All links</option><option value="out">Outgoing</option>
             <option value="in">Incoming</option><option value="off">Publisher only</option>
@@ -80,7 +105,7 @@
           <button id="nextLinks" aria-label="Next connections">›</button>
         </div>
         <div id="related" hidden></div>
-      </div>
+      </aside>
     </div>
     <div id="welcome">
       <button hidden id="closeLibrary">Close library ×</button>
@@ -105,13 +130,10 @@
       <section aria-labelledby="reader">
         <h2 id="reader">Scripture reader</h2>
         <p id="status" role="status"></p>
+        <button hidden id="resume">Resume reading</button>
         <div id="online" hidden>
           <button id="continue" hidden>Continue reading</button>
           <div id="editions"></div>
-          <button id="year" hidden>Liturgical Year</button>
-          <button id="openHistory">History · local collection</button>
-          <button id="sourceIndex">Open local Tradition index</button>
-          <a class="wordLink" hidden href="?words">Explore Hebrew, Greek &amp; Latin →</a>
           <a class="offlineLink" href="./offline/">Offline library · save and manage editions</a>
           <details id="downloads">
             <summary>Download for offline reading</summary>
@@ -126,7 +148,6 @@
         </div>
         <p id="privacy">Local files stay on your device. Bookmarks and your last place are saved in this browser when available.</p>
         <button hidden id="ignore">Start without this link</button>
-        <button hidden id="resume">Resume reading</button>
         <noscript>Enable JavaScript to open a reading.</noscript>
       </section>
     </div>
@@ -159,7 +180,7 @@
           <button id="position" title="Find passages and change chapter"></button>
         </header>
         <div class="tools" role="group" aria-label="Reading tools">
-          <button id="lectio" title="Lectio Divina">Lectio</button>
+          <button id="lectio" title="Quiet reading · Lectio Divina">Lectio</button>
           <button id="save" aria-pressed="false">Save</button>
           <button id="saved">Bookmarks</button>
           <button id="copy">Copy link</button>
@@ -170,7 +191,8 @@
         <p id="feedback" role="status"></p>
       </div>
       <div id="readerBody">
-        <div id="controls">
+        <details id="controls">
+          <summary>Edition, passage &amp; search</summary>
           <div class="row">
             <label class="edition">Edition<select id="edition"></select></label>
             <button id="source" aria-expanded="false" aria-controls="credit">Source</button>
@@ -196,7 +218,7 @@
             <summary>Browse named passages</summary>
             <div id="names"></div>
           </details>
-        </div>
+        </details>
         <div id="results" hidden>
           <div class="row"><h2 id="count" tabindex="-1"></h2><button id="clear">Close search</button></div>
           <div id="hits"></div>
