@@ -625,3 +625,9 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
   #fieldTitle { margin:.5rem 0; font-size:1.3rem; }
   #fieldCamera { display:flex; right:.25rem; bottom:.15rem; }
 }
+.fieldName {
+  position:absolute; transform:translateX(-50%); pointer-events:none;
+  font: .93rem Georgia,serif; color:#cbdff9; text-shadow:0 1px 4px #000,0 0 6px #000;
+  background:#071127a8; border-radius:.35rem; padding:.12rem .3rem;
+  max-width:8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}

@@ -25,10 +25,10 @@ function painter(canvas:HTMLCanvasElement) {
       const x=Math.round(xy[j]!*ratio),y=Math.round(xy[j+1]!*ratio)
       if (x<spread || y<spread || x>=width-spread || y>=height-spread) continue
       const i=y*stride+4*x
-      const gold=j%14===0
+      const gold=j%14===0 || (j%900<300 && j%4===0)
       const light=large?255:65+((j*73)%172)
-      pixels[i]=gold?255:158
-      pixels[i+1]=gold?212:207
+      pixels[i]=gold?255:129
+      pixels[i+1]=gold?212:188
       pixels[i+2]=gold?140:255
       pixels[i+3]=pixels[i+3]!+light
       if (ratio>1 || large || light>190) {
@@ -53,19 +53,50 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
   const message=el('fieldMessage'),mark=el('fieldMark'),test=el('runFieldTest'),report=el('fieldReport')
   const toggle=el('allVerses'),start=el('freeSky'),rings=el('rings')
   const paint=painter(canvas),taps=starTaps()
+  const names=Array.from({length:9},()=>{
+    const name=document.createElement('span')
+    name.className='fieldName'
+    name.setAttribute('aria-hidden','true')
+    name.hidden=true
+    el('verseStage').append(name)
+    return name
+  })
+  let centres:number[]=[]
   const mobile=matchMedia('(max-width:44rem), (pointer:coarse)')
   let index=-1,data:ReturnType<typeof addresses>,xyz:Float32Array,xy:Float32Array
   let chosen=0,view=overview(),width=0,height=0,ratio=1
-  let request:AbortController|undefined,testing=false,animation=0
+  let request:AbortController|undefined,testing=false,animation=0,timer=0
   const active=()=>host.classList.contains('whole')
   const place=()=>data.places[chosen]!
   const label=()=>reference(scripture.editions,place())
 
+  // Name a few widely spaced books without covering the selected address.
+  function labels(x:number,y:number) {
+    const limit=Math.min(names.length,Math.floor(width*height/46000))
+    const used=[[x,y+14]]
+    if (view.zoom<=4) for (let i=0;i<centres.length && used.length<=limit;i++) {
+      const j=centres.length-1-i
+      const id=centres[j]!
+      if (id<0 || j===place().book) continue
+      const cx=xy[2*id]!,cy=xy[2*id+1]!+Math.min(width,height)*.047*view.zoom
+      if (cx<60 || cx>width-60 || cy<15 || cy>height-36) continue
+      if (used.some(([a,b])=>Math.hypot((a!-cx)*.7,b!-cy)<Math.min(width,height)*.21)) continue
+      const name=names[used.length-1]!
+      name.textContent=scripture.editions[index]!.books[j]!.name
+      name.style.left=cx+'px'
+      name.style.top=cy+'px'
+      name.hidden=false
+      used.push([cx,cy])
+    }
+    for(let i=used.length-1;i<names.length;i++) names[i]!.hidden=true
+  }
+
   function draw() {
-    if (!xyz || !active() || !width || !height || testing || !paint) return
+    if (!xyz || index<0 || !active() || !width || !height || testing || !paint) return
     project(xyz,xy,view,width,height)
     paint(xy,ratio,view.zoom)
     const x=xy[2*chosen]!,y=xy[2*chosen+1]!
+    labels(x,y)
     mark.hidden=x<0 || y<0 || x>width || y>height
     mark.style.left=x+'px'
     mark.style.top=y+'px'
@@ -111,7 +142,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
     view.anchor=view.zoom===1?-1:chosen
     draw()
   }
-  function navigate(i:number) { taps.reset();choose(i,true);status() }
+  function navigate(i:number) { taps.reset();choose(i,view.zoom>1);status() }
   book.onchange=()=>navigate(data.groups[+book.value]!.find(c=>c.length)![0]!)
   chapter.onchange=()=>navigate(data.groups[+book.value]![+chapter.value]![0]!)
   verse.onchange=()=>navigate(+verse.value)
@@ -177,6 +208,8 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
     if (!testing) return
     testing=false
     cancelAnimationFrame(animation)
+    clearTimeout(timer)
+    el('fieldCamera').inert=false
     el('versePanel').removeAttribute('inert')
     test.textContent='Test performance'
     el('testStatus').textContent=reason
@@ -191,11 +224,13 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
     down=undefined
     touches.clear()
     el('versePanel').inert=true
+    el('fieldCamera').inert=true
     test.textContent='Stop test'
     mark.hidden=true
+    for(const name of names) name.hidden=true
     report.replaceChildren()
     const info=document.createElement('p')
-    info.textContent='Canvas 2D · '+canvas.width+' × '+canvas.height+' pixels · average FPS / 95th percentile frame time'
+    info.textContent='Canvas 2D · '+canvas.width+' × '+canvas.height+' pixels · draw + pick time, median / 95th percentile. FPS includes browser scheduling.'
     report.append(info)
     const queue=[1000,5000,10000,35000,100000,0]
     function run() {
@@ -205,30 +240,52 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
       const screen=new Float32Array(points.length/3*2)
       const title=n?fmt(n):'Bible · '+fmt(points.length/3)
       message.textContent=el('testStatus').textContent='Testing '+title+' stars…'
-      const camera=overview(),times:number[]=[]
+      const camera=overview(),times:number[]=[],work:number[]=[]
       let last=0,frames=0
-      function tick(now:number) {
-        if (!testing) return
-        if (document.hidden || !active() || !el('workspace').hidden || !el('welcome').hidden)
-          return stopTest('Interrupted. Run again.')
-        if (frames>10) times.push(now-last)
-        if (times.length===60) {
-          times.sort((a,b)=>a-b)
-          const row=document.createElement('div')
-          row.textContent=title+' · '+(60000/times.reduce((a,b)=>a+b,0)).toFixed(1)+' fps / '+times[56]!.toFixed(1)+' ms'
-          report.append(row)
-          return run()
-        }
-        last=now
-        frames++
+      function renderFrame() {
+        const startTime=performance.now()
         camera.yaw+=.012
         camera.pitch+=.004
         project(points,screen,camera,width,height)
         paint!(screen,ratio,1)
         nearest(screen,width/2,height/2,18)
+        if (++frames>10) work.push(performance.now()-startTime)
+      }
+      function finish() {
+        clearTimeout(timer)
+        work.sort((a,b)=>a-b)
+        const row=document.createElement('div')
+        const rate=times.length===60?(60000/times.reduce((a,b)=>a+b,0)).toFixed(1)+' fps':'frame rate unavailable'
+        row.textContent=title+' · '+rate+' · '+((work[29]!+work[30]!)/2).toFixed(2)+' / '+work[56]!.toFixed(2)+' ms'
+        report.append(row)
+        run()
+      }
+      function interrupted() {
+        if (!testing) return true
+        if (!document.hidden && active() && el('workspace').hidden && el('welcome').hidden) return false
+        stopTest('Interrupted. Run again.')
+        return true
+      }
+      function tick(now:number) {
+        if (interrupted()) return
+        if (frames>10) times.push(now-last)
+        if (times.length===60) return finish()
+        last=now
+        renderFrame()
         animation=requestAnimationFrame(tick)
       }
+      // Headless and power-saving browsers can pause presentation. Finish
+      // measuring CPU work in short batches without inventing a refresh rate.
+      function drain() {
+        if (interrupted()) return
+        cancelAnimationFrame(animation)
+        const until=performance.now()+12
+        while(frames<70 && performance.now()<until) renderFrame()
+        if (frames===70) return finish()
+        timer=window.setTimeout(drain,0)
+      }
       animation=requestAnimationFrame(tick)
+      timer=window.setTimeout(drain,3000)
     }
     run()
   }
@@ -268,6 +325,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
         const books=scripture.editions[i]!.books
         data=addresses(books,i)
         if (!data.places.length) throw Error('No text')
+        centres=data.groups.map(group=>group.find(c=>c.length)?.[0]??-1)
         xyz=positions(data.groups,data.places.length)
         xy=new Float32Array(data.places.length*2)
         book.replaceChildren(...books.map((b,j)=>new Option(b.name,String(j))))
