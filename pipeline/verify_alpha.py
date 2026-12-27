@@ -530,7 +530,22 @@ def test_private_supplement_excluded():
     assert not list(DIST.rglob("supplement.json"))
     for path in [DIST / "index.html", *(DIST / "assets").glob("*.js")]:
         raw = path.read_bytes()
-        assert b"www.oca.org/readings/daily/2026/" not in raw
+        # Allow only the three published Nativity Eve evidence links.
+        # Count every occurrence, including duplicates outside the catalogue.
+        prefix = "www.oca.org/readings/daily/2026/"
+        expected = set()
+        if path == DIST / "index.html":
+            records = attached(raw.decode("utf8"), "cosmos-connections")["items"]
+            expected = {
+                ("connection/025685ffcd5c685e", "7"),
+                ("connection/df0c61912a6a6a08", "1"),
+                ("connection/df0c61912a6a6a08", "3"),
+            }
+            assert {(r["id"], url) for r in records if r.get("figure") == "mary"
+                    for _, url in r["sources"] if prefix in url} == {
+                (key, f"https://{prefix}12/24/{part}") for key, part in expected
+            }
+        assert raw.count(prefix.encode()) == len(expected)
         assert b"122526-Day.cfm" not in raw
         assert b"Ignatius of Antioch/Epistle to the Magnesians.html" not in raw
 
