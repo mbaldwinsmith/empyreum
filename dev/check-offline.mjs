@@ -32,3 +32,50 @@ for (const kind of ['changed','short','interrupted','cancelled','quota','http'])
     assert.equal(await store.active.text(),'previous')
   })
 }
+
+import { readFileSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
+
+// Exercise the deployed event handlers without a live connection or browser.
+const scope='https://example.org/empyreum/offline/'
+const page=scope+'read-sample.html'
+function worker(entry) {
+  const template=readFileSync(new URL('../pipeline/empyreum/offline/worker.js',import.meta.url),'utf8')
+  const listeners={}
+  const source=template.replace('/*editions*/',JSON.stringify([{key:'sample',snapshot:'s1'}]))
+    .replace('/*shell*/',JSON.stringify('saved library'))
+  runInNewContext(source,{
+    URL,Response,
+    self:{registration:{scope},addEventListener:(name,cb)=>{listeners[name]=cb}},
+    caches:{open:async name=>{
+      assert.equal(name,'empyreum:offline:v1:'+scope)
+      return {match:async key=>key===page?entry:undefined}
+    }},
+    fetch:async()=>{throw Error('disconnected')}
+  })
+  return (url,mode='navigate',method='GET')=>{
+    let answer
+    listeners.fetch({request:{url,mode,method},respondWith:response=>{answer=response}})
+    return answer
+  }
+}
+test('cold offline launch and reopening a saved deep link',async()=>{
+  const store=cache()
+  await save(pack,store,page,new AbortController().signal,async()=>new Response(raw))
+  const visit=worker(store.active)
+  assert.equal(await (await visit(scope)).text(),'saved library')
+  assert.equal(await (await visit(scope+'index.html')).text(),'saved library')
+  assert.equal(await (await visit(page+'#v1/edition:sample')).text(),raw)
+})
+test('deleted and superseded readers are unavailable',async()=>{
+  assert.equal((await worker(undefined)(page)).status,404)
+  const stale=new Response('old',{headers:{'X-Empyreum-Snapshot':'s0'}})
+  assert.equal((await worker(stale)(page)).status,404)
+})
+test('ignore other navigation, private inputs and non-navigation requests',()=>{
+  const visit=worker(undefined)
+  for (const url of [scope+'notes.json',scope+'read-unlisted.html',scope+'../',scope+'review.html'])
+    assert.equal(visit(url),undefined)
+  assert.equal(visit(page,'cors'),undefined)
+  assert.equal(visit(page,'navigate','POST'),undefined)
+})
