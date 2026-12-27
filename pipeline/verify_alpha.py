@@ -24,6 +24,7 @@ def test_publication():
     items = attached(site, "scripture")
     assert {p.name for p in DIST.iterdir()} == {
         "assets",
+        "offline",
         "index.html",
         "scripture",
         "words",
@@ -531,3 +532,29 @@ def test_private_supplement_excluded():
         assert b"www.oca.org/readings/daily/2026/" not in raw
         assert b"122526-Day.cfm" not in raw
         assert b"Ignatius of Antioch/Epistle to the Magnesians.html" not in raw
+
+
+def test_offline_library():
+    home = DIST / "offline"
+    assert {f.name for f in home.iterdir()} == {
+        "index.html", "worker.js", "app.webmanifest", "star-192.png", "star-512.png"
+    }
+    manifest = json.loads((home / "app.webmanifest").read_bytes())
+    assert manifest["start_url"] == manifest["scope"] == "./"
+    for icon in manifest["icons"]:
+        assert (home / icon["src"]).read_bytes().startswith(b"\x89PNG")
+    html = (home / "index.html").read_text(encoding="utf-8")
+    items = json.loads(html.rsplit("start(", 1)[1].split(")\n</script>", 1)[0])
+    worker = (home / "worker.js").read_text(encoding="utf-8")
+    assert json.loads(worker.split("const shell=", 1)[1].split("\nconst base=", 1)[0]) == html
+    pins = json.loads((PINS / "release.json").read_bytes())
+    assert [p["key"] for p in items] == list(pins)
+    for item in items:
+        pin = pins[item["key"]]
+        page = (DIST / "scripture" / item["snapshot"] / "read.html").read_bytes()
+        assert item["credit"] == pin["notice"]
+        assert item["sha"] == digest(page)
+        assert item["size"] == len(page)
+        assert item["books"] == pin["batch"]["books"]
+        assert item["chapters"] == pin["batch"]["chapters"]
+        assert "snapshot:" + item["snapshot"] == pin["batch"]["snapshot"]

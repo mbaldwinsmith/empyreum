@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from . import history_release, network, reception
+from . import history_release, network, reception, shelf
 from .bundle import ROOT, Bundle, Profile, build
 from .connections import project_links, publisher_network
 from .guide import compile_guide
@@ -149,6 +149,7 @@ def publish(store, dist, fetch=False):
             len(page),
             "offline bytes",
         )
+    shelf.build(dist, catalogue, json.loads((PINS / "release.json").read_bytes()))
     paths = project_links(store, readings, ROOT / "sources/proposals.json")
     approved = json.loads((PINS / "connections.json").read_bytes())
     if digest(encode(paths)) != approved["sha256"]:

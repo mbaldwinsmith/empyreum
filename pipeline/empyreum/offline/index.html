@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d182b">
+<title>Offline library · Empyreum</title>
+<link rel="manifest" href="./app.webmanifest">
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#0d182b;color:#e3edf6;font:1rem/1.55 system-ui}
+main {max-width:48rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1,h2 {color:#ffdb8f;font:normal 2.4rem/1.16 Georgia,serif;margin:.5em 0}
+h2 {font-size:1.55rem}
+article {border-top:1px solid #405572;padding:1rem 0}
+a {color:#b7e5f6;text-underline-offset:.2em}
+details {color:#c4d6e8;overflow-wrap:anywhere;margin:.75rem 0}
+button,.read {display:inline-block;font:inherit;background:#172f49;color:#e0f2ff;border:1px solid #7493ae;border-radius:2rem;margin:.3rem .5rem .3rem 0;padding:.68rem 1.1rem;min-height:46px}
+.read {color:#142033;background:#ffdb8f;text-decoration:none}
+button,summary {cursor:pointer}
+summary {padding-block:.6rem}
+button:disabled {opacity:.6;cursor:default}
+:focus-visible {outline:3px solid #ffdb8f;outline-offset:4px}
+[role=status] {color:#a2e4db}
+</style>
+<main>
+<a href="../">✦ Empyreum online</a>
+<h1>Offline library</h1>
+<p>Save an edition here, then bookmark this page or add it to your home screen. Reopen it in the same browser. Each copy includes the complete text of that edition, search and credits.</p>
+<p>Parallel editions, the online sky, language tools and commentary need a connection. Your browser may reclaim storage. Keep a separate HTML file for long trips.</p>
+<p id="status" role="status">Checking browser storage…</p>
+<section aria-label="Scripture editions"></section>
+<noscript>Enable JavaScript to manage saved editions.</noscript>
+</main>
+<script type="module">
+/*library*/
+start(/*editions*/)
+</script>
+</html>
