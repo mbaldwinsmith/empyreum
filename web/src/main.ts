@@ -1,3 +1,5 @@
+import {backup} from './backup'
+import {fold,group,witnesses} from './discover'
 import { released,early } from './early'
 import { writingId } from './writing-sky'
 import { reviewPanel } from './supplement'
@@ -582,7 +584,7 @@ function bookmarks() {
     size.textContent = shelf.large ? 'Standard text' : 'Larger text'
   })
   settings.append(size, option('Clear local data', async () => {
-    if (!confirm('Clear all Empyreum notes, recent readings, bookmarks, text size and last place in this browser?')) return
+    if (!confirm('Clear all Empyreum notes, recent readings, bookmarks, saved connections, text size and last place in this browser?')) return
     await shelf.clear()
     document.body.classList.remove('large')
     tools()
@@ -590,6 +592,11 @@ function bookmarks() {
     button('dismiss').focus()
   }))
   panel.append(settings)
+  backup(panel,shelf,()=>{
+    tools()
+    closePanel(false)
+    button('saved').click()
+  })
 }
 button('saved').onclick = () => {
   const show = (missing = false) => {
@@ -845,7 +852,24 @@ button('skyFind').onclick=()=>{
   area.append(new Option('All English editions'),...scripture.listings.map(e=>new Option(e.title)))
   const related=document.createElement('div')
   related.className='skyResults'
-  panel.append(form,area,match,related,state,rows)
+  const choose=document.createElement('select')
+  choose.setAttribute('aria-label','Collections')
+  for(const label of ['All collections','Scripture','Cosmos','Calendar','Writings','Citations and documents','Original languages'])
+    choose.add(new Option(label))
+  const enabled=[true,true,!!guide,released(),!!historyPanel.sky,!!sources.sky,!!document.querySelector('meta[name="word-release"]')]
+  for(const [i,item] of Array.from(choose.options).entries()) item.disabled=item.hidden=!enabled[i]
+  related.setAttribute('aria-live','polite')
+  related.setAttribute('aria-relevant','additions')
+  const entries=guide?topics(guide,scripture):[]
+  const hints=document.createElement('datalist')
+  hints.id='discovery-hints'
+  input.setAttribute('list',hints.id)
+  for(const t of entries) hints.append(new Option(t.label,t.label))
+  panel.append(form,hints,choose,area,match,related,state,rows)
+  choose.onchange=()=>{
+    clear()
+    area.hidden=match.hidden=choose.selectedIndex>1
+  }
   if (document.querySelector('meta[name="word-release"]')) {
     const native=document.createElement('a')
     native.href='?words'
@@ -866,35 +890,79 @@ button('skyFind').onclick=()=>{
     skyJob=new AbortController()
     const {signal}=skyJob
     const term=input.value.trim().toLowerCase()
-    if (!area.selectedIndex) {
-      if (guide) for (const t of topics(guide,scripture).filter(t=>t.label.toLowerCase().includes(term)).slice(0,8))
-        related.append(option('Cosmos · '+t.label,()=>{closePanel(false);syncSky?.showTopic?.(t.id)}))
-      if (released()) void early().then(data=>{
-        if (signal.aborted) return
+    const include=(n:number)=>!choose.selectedIndex || choose.selectedIndex===n
+    const text=input.value.trim()
+    const folded=fold(term)
+    const matches=(fields:string[])=>!!folded && fields.some(v=>fold(v).includes(folded))
+    if(include(2)){
+      const found=entries.filter(t=>matches([t.label,t.connection?.category??'',t.connection?.group??'',
+        t.connection?.claim??'',t.connection?.citation??'',...(t.connection?t.refs.map(r=>r.label):[])]))
+      group(related,'Cosmos').page(found,t=>option((t.connection?.group??t.layer)+' · '+t.label,()=>{
+        closePanel(false);syncSky?.showTopic?.(t.id)
+      }))
+      if(choose.selectedIndex) state.textContent=found.length+' matching stars'
+    }
+    if(include(6) && document.querySelector('meta[name="word-release"]')){
+      const languages=group(related,'Look up this spelling')
+      for(const [id,name] of Object.entries({'oshb':'Hebrew','lxx-swete':'Greek · Septuagint','morphgnt-sblgnt':'Greek · New Testament','vulgclementine':'Latin'})){
+        const link=document.createElement('a')
+        link.href='?words&edition='+id+'&q='+encodeURIComponent(text)
+        link.textContent=name
+        languages.add(link,document.createTextNode(' · '))
+      }
+    }
+    if(include(3) && released()){
+      const dates=group(related,'Services')
+      void early().then(data=>{
+        if(signal.aborted)return
+        let n=0
         data.calendar.forEach((c,i)=>c.services.forEach((s,j)=>{
-          if ([s.feast,s.name,s.date,c.rite,c.jurisdiction].join(' ').toLowerCase().includes(term))
-            related.append(option(c.rite+' · '+s.feast+' · '+s.name,()=>{
+          if(matches([s.feast,s.name,s.date,c.rite,c.jurisdiction])){
+            n++
+            dates.add(option(c.rite+' · '+s.feast+' · '+s.name,()=>{
               showPanel('skyFind','Liturgical Year')
               review(panel,{calendar:i,selected:j})
             }))
+          }
         }))
-      }).catch(()=>{if (!signal.aborted) related.append('Calendar unavailable.')})
-      if (historyPanel.sky) void historyPanel.sky.directory(signal).then(data=>{
-        if (signal.aborted) return
-        const found=data.units.filter(u=>[u.title,u.credit,data.periods[u.period]!.name,u.ref?.label].join(' ').toLowerCase().includes(term))
-        for (const u of found.slice(0,6)) related.append(option(data.periods[u.period]!.name+' · '+u.title,()=>{
+        if(choose.selectedIndex)state.textContent=n+' matching services'
+      }).catch(()=>{if(!signal.aborted)dates.add('Calendar unavailable.')})
+    }
+    if(include(4) && historyPanel.sky){
+      const writings=group(related,'Writings · titles and opening verses')
+      void historyPanel.sky.directory(signal).then(data=>{
+        if(signal.aborted)return
+        const found=data.units.filter(u=>matches([u.title,u.credit,data.periods[u.period]!.name,u.ref?.label.replace(/^\S+/,code=>data.books[code]??code)??'',u.ref?.label??'']))
+        writings.page(found,u=>option(data.periods[u.period]!.name+' · '+u.title,()=>{
           showPanel('skyFind','History')
           historyPanel.show(panel,undefined,writingId(u))
         }))
-        if (found.length>6) related.append(option('Explore all writings in History',()=>showHistory()))
-      }).catch(()=>{if (!signal.aborted) related.append('Writings unavailable.')})
+        if(choose.selectedIndex)state.textContent=found.length+' matching writings'
+      }).catch(()=>{if(!signal.aborted)writings.add('Writings unavailable.')})
     }
+    const access=sources.sky
+    if(include(5) && access && sources.published){
+      const holder=document.createElement('div')
+      related.append(holder)
+      const load=()=>{
+        holder.replaceChildren('Searching the index…')
+        void access.load(signal).then(data=>{
+          if(signal.aborted)return
+          holder.replaceChildren()
+          witnesses(holder,data,text,openGuide)
+          if(!holder.querySelector('article'))holder.append('No matching documents or index entries.')
+        }).catch(()=>{if(!signal.aborted)holder.replaceChildren('Index unavailable.')})
+      }
+      if(choose.selectedIndex)load()
+      else holder.append(option('Include citations and documents',load))
+    }
+    if(!include(1))return
     state.textContent='Searching Scripture…'
     const scope=area.selectedIndex?[area.selectedIndex-1]:ids
     try {
       const {hits,missing}=await search(scripture,scope,input.value,match.selectedIndex===1,signal)
       if (signal.aborted) return
-      state.textContent=summary(hits,missing)
+      state.textContent='Scripture · '+summary(hits,missing)
       let index=0
       function next() {
         for (const hit of hits.slice(index,index+25)) {

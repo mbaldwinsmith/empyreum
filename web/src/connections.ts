@@ -38,10 +38,12 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
     content.append(bar)
     return bar
   }
+  const trail:Connection[]=[]
   function present(c:Connection,selected?:string) {
     const title=tag('h2',c.title)
     title.tabIndex=-1
     content.replaceChildren(tag('small',c.group+' · '+c.category),title,tag('p',c.claim))
+    if(trail.length)row().append(action('Back to '+trail.at(-1)!.title,()=>present(trail.pop()!)))
     if (c.context) content.append(tag('p',c.context))
     content.append(tag('h3','Evidence'),tag('p',c.citation))
     if (c.source) row().append(external('Open source',c.source))
@@ -76,7 +78,7 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
       const links=row()
       for (const id of c.see) {
         const next=records.find(r=>r.id===id)
-        if (next) links.append(action(next.title,()=>present(next)))
+        if (next) links.append(action(next.title,()=>{trail.push(c);present(next)}))
       }
     }
     const share=tag('a','Link to this connection')

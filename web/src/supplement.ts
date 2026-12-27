@@ -62,9 +62,26 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
     date.onchange=filter
     const wheel=tag('div')
     wheel.className='year-wheel'
-    const year=use.services[0]!.date.slice(0,4)
-    wheel.append(tag('strong',year))
+    let shownYear=''
+    const jump=select('Compare published services across calendars')
+    jump.add(new Option('Compare dates across calendars',''))
+    const schedule=data.calendar.flatMap((c,i)=>c.services.map((s,j)=>({s,c,i,j}))).sort((a,b)=>a.s.date.localeCompare(b.s.date))
+    for(const {s,c} of schedule)jump.add(new Option(format(s.date)+' · '+c.rite+' · '+s.feast+' · '+s.name))
+    jump.onchange=()=>{
+      const item=schedule[jump.selectedIndex-1]
+      if(!item)return
+      state.calendar=item.i
+      state.selected=item.j
+      state.date=''
+      draw()
+      content.querySelector<HTMLSelectElement>('select[aria-label="Feast and service"]')?.focus()
+    }
+    function drawWheel(year:string) {
+    if(shownYear===year)return
+    shownYear=year
+    wheel.replaceChildren(tag('strong',year))
     for (const [i,s] of use.services.entries()) {
+      if(!s.date.startsWith(year+'-'))continue
       const angle=(Date.parse(s.date)-Date.parse(year+'-01-01'))/(Date.parse((Number(year)+1)+'-01-01')-Date.parse(year+'-01-01'))*2*Math.PI
       const b=action(String(i+1),()=>{
         date.value=s.date
@@ -80,8 +97,9 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
       b.setAttribute('aria-label',(i+1)+' · '+b.title)
       wheel.append(b)
     }
+    }
     content.append(tag('p','Selected services and passages only. Dates follow each published calendar.'),
-      pick,tag('p',use.basis+' · '+use.cycle),
+      jump,pick,tag('p',use.basis+' · '+use.cycle),
       wheel,tag('small','January at the top · clockwise through December. Numbers follow the service list.'),
       row(date,action('Today',()=>{date.value=today();filter()}),action('Show all dates',()=>{date.value='';filter()})),results)
     function render() {
@@ -90,7 +108,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
       const summary=tag('p',entries.length?entries.length+' selected services':'No entry for this date in the selection. Check the source calendar.')
       summary.setAttribute('role','status')
       results.append(summary)
-      if (!entries.length) return
+      if (!entries.length) {drawWheel(state.date.slice(0,4));return}
       const list=select('Feast and service')
       entries.forEach((s,i)=>list.add(new Option((use.services.indexOf(s)+1)+' · '+format(s.date)+' · '+s.feast+' · '+s.name,String(i))))
       list.selectedIndex=state.selected
@@ -99,6 +117,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
       list.onchange=()=>{state.selected=list.selectedIndex;display()}
       function display() {
         const s=entries[state.selected]!
+        drawWheel(s.date.slice(0,4))
         detail.replaceChildren(tag('small',s.type+' · '+format(s.date)),tag('h3',s.feast+' · '+s.name),
           external('Source calendar and readings',s.url),
           tag('p','Compare in '+data.editionName+'. Each button opens one continuous range. The wording may differ from the liturgical edition.'))

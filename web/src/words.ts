@@ -1,3 +1,4 @@
+import {parseGreek} from './morphology'
 /// <reference types="vite/client" />
 import Lookup from './lookup.worker?worker&inline'
 import { distribution, load, unpack, type Manifest, type Token, type TextBook } from './wordIndex'
@@ -112,6 +113,10 @@ function initialise({editions,links}:Manifest) {
     if (!analyses.length) info.append(node('p','No analysis supplied for this token.'))
     for (const [lemma,grammar,normal] of analyses) {
       if (grammar) info.append(node('div','Morphology · '+grammar))
+      if(grammar && pack().source.id==='morphgnt-sblgnt'){
+        const expanded=parseGreek(grammar)
+        if(expanded)info.append(node('small',expanded+' · MorphGNT analysis, labels expanded · CC BY-SA 3.0'))
+      }
       if (normal) info.append(node('div','Normal form · '+normal))
       if (lemma) info.append(action('Lemma · '+lemma,()=>search(lemma,'lemma')))
     }
@@ -235,20 +240,34 @@ function initialise({editions,links}:Manifest) {
           }
           results.append(chart)
         }
+        const restrict=node('select','')
+        restrict.setAttribute('aria-label','Limit matches to a book')
+        restrict.add(new Option('All matching books',''))
+        for(const [b,n] of counts) restrict.add(new Option(p.books[b]!.name+' · '+n,String(b)))
+        const list=node('div','')
+        if(counts.size>1)results.append(restrict)
+        results.append(list)
+        let filtered=hits
         let i=0
+        restrict.onchange=()=>{
+          filtered=restrict.value?hits.filter(h=>unpack(h)[0]===Number(restrict.value)):hits
+          i=0
+          list.replaceChildren()
+          more()
+        }
         function more() {
-          const stop=Math.min(i+24,hits.length)
+          const stop=Math.min(i+24,filtered.length)
           for (;i<stop;i++) {
-            const [b,v,n]=unpack(hits[i]!)
+            const [b,v,n]=unpack(filtered[i]!)
             const item=p.books[b]!, label=item.labels[v]!
-            results.append(action(item.name+' '+label+' · '+(n+1),()=>{
+            list.append(action(item.name+' '+label+' · '+(n+1),()=>{
               chapters(b,label.split(':')[0]!)
               void read([v,n])
             }))
           }
-          if (i<hits.length) {
+          if (i<filtered.length) {
             const next=action('More matches',()=>{next.remove();more()})
-            results.append(next)
+            list.append(next)
           }
         }
         more()
@@ -265,5 +284,13 @@ function initialise({editions,links}:Manifest) {
   el('lookup').onsubmit=e=>{e.preventDefault();search(input.value,mode.value)}
   window.addEventListener('hashchange',restore)
   el('wordControls').hidden=false
-  restore()
+  const params=new URLSearchParams(location.search)
+  const q=params.get('q')?.trim().slice(0,150)
+  const target=editions.findIndex(e=>e.source.id===params.get('edition'))
+  if(!location.hash && q && target>=0){
+    setup(target)
+    chapters(0)
+    void read(undefined,false)
+    search(q,pack().modes.includes('relaxed')?'relaxed':'exact')
+  } else restore()
 }

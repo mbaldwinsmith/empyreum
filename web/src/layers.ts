@@ -73,6 +73,32 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   if (sources) layer.append(new Option('Citations','citations'),new Option('Reading room','documents'))
   if (sources?.writings) layer.append(new Option('Full writings','writings'))
   if (all.some(t=>t.connection)) layer.append(new Option('Reviewed connections','connections'))
+  const mode=tag('select')
+  mode.hidden=true
+  mode.setAttribute('aria-label','Connection display')
+  mode.add(new Option('Suggested readings',''))
+  mode.add(new Option('Related stars','related'))
+  for(const value of new Set(all.flatMap(t=>t.connection?[t.connection.category]:[])))
+    mode.add(new Option('Only · '+value,value))
+  filter.after(mode)
+  const trail:string[]=[]
+  const back=action('Previous star',()=>{
+    const id=trail.pop()
+    if(id){filter.value='';search(id)}
+    list.focus()
+  })
+  back.hidden=true
+  mode.after(back)
+  mode.onchange=()=>{trail.length=0;search(selected?.id)}
+  function visit(id:string){
+    if(selected && selected.id!==id){
+      trail.push(selected.id)
+      if(trail.length>50)trail.shift()
+    }
+    filter.value=''
+    search(id)
+    list.focus()
+  }
   let page=0
   const active=()=>layer.value!=='scripture'
   const caution='Exact terms in the same verse. Check namesakes, speakers and context. Shared words alone cannot establish identity, quotation or liturgical use.'
@@ -115,6 +141,8 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   function search(key='',neighbour='') {
     const view=layer.value
     matches=view==='writings'?(archive?writingTopics(archive,filter.value):[]):view==='citations' || view==='documents' ? model?.topics(view,filter.value)??[] : matching(all,view,filter.value)
+    if(view==='connections' && mode.value && mode.value!=='related')
+      matches=matches.filter(t=>'connection' in t && t.connection?.category===mode.value)
     list.replaceChildren(...matches.map(t=>new Option(t.label,t.id)))
     render(key,0,neighbour)
   }
@@ -128,7 +156,16 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     list.disabled=button.disabled=!selected
     list.value=selected?.id??''
     const item=selected
-    const refs=item?.refs??[]
+    const c=item && 'connection' in item?item.connection:undefined
+    const network=c && mode.value==='related'
+    back.hidden=!network || !trail.length
+    const refs:(Reading|SourceReading)[]=network?c.see.flatMap(id=>{
+      const t=all.find(t=>t.id===id)
+      if(!t?.connection)return []
+      const [,colour,shape]=subjects[t.kind]
+      data.stars.set(id,{id,label:shape+' '+t.label,colour})
+      return [{hash:id,label:t.label,detail:t.connection.category,credit:t.connection.group}]
+    }):item?.refs??[]
     const count=refs.length
     if (neighbour) offset=Math.floor(Math.max(0,refs.findIndex(r=>r.hash===neighbour))/8)*8
     page=offset
@@ -137,7 +174,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     next.disabled=offset+8>=count
     prev.onclick=()=>render(item?.id,offset-8)
     next.onclick=()=>render(item?.id,offset+8)
-    const description=item?.layer==='connections'?'Suggested readings':item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
+    const description=network?'Related stars · browse by topic':item?.layer==='connections'?'Suggested readings':item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
       item?.layer==='documents'?'Documents':item && 'card' in item && item.card?'Guide':'Text matches'
     const source=item && 'total' in item
     el('skyEdition').textContent=source?
@@ -156,11 +193,11 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       for (const ref of visible) {
         const label=ref.label
         const style='kind' in ref?subjects[ref.kind]:undefined
-        data.stars.set(ref.hash,style?{id:ref.hash,label:style[2]+' '+label,colour:style[1]}:{id:ref.hash,label})
-        const caption=style?ref.detail+' · '+label:label
-        const edge:Line={from:item.id,to:ref.hash,kind:'citation',caption,reading:ref}
+        if(!network)data.stars.set(ref.hash,style?{id:ref.hash,label:style[2]+' '+label,colour:style[1]}:{id:ref.hash,label})
+        const caption=network?ref.detail+' · '+label:style?ref.detail+' · '+label:label
+        const edge:Line={from:item.id,to:ref.hash,kind:network?'interpretation':'citation',caption,reading:ref}
         shown.push(edge)
-        const link=action((data.edges.length+1)+' · '+label,()=>details(link,[edge]))
+        const link=action((data.edges.length+1)+' · '+(network?caption:label),()=>network?visit(ref.hash):details(link,[edge]))
         link.title=ref.detail
         data.edges.push(edge)
         related.append(link)
@@ -181,6 +218,10 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     loading?.abort()
     loading=undefined
     retry=false
+    mode.hidden=layer.value!=='connections'
+    mode.value=''
+    back.hidden=true
+    trail.length=0
     filter.value=query
     const writings=layer.value==='writings'
     const source=writings || layer.value==='citations' || layer.value==='documents'
@@ -241,7 +282,8 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     },
     choose:(id:string,fromList=false)=>{
       const edge=shown.find(e=>e.to===id)
-      if (edge && selected?.layer==='connections') details(el('space'),[edge])
+      if (selected?.layer==='connections' && mode.value==='related' && id!==selected.id) visit(id)
+      else if (edge && selected?.layer==='connections') details(el('space'),[edge])
       else if (id.startsWith('#')) open(id)
       else if (edge) details(el('space'),[edge])
       else if (!fromList && id===selected?.id) details(el('space'))

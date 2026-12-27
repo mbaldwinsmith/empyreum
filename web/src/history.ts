@@ -49,10 +49,11 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
   let limit=same?selection:undefined
   let fullText=!load
   let query='',collection='',offset=0,era:number|undefined
+  let century='',chronology=false
   const pageSize=12
   const content=tag('div')
   root.className='hist'
-  const reset=()=>{fullText=!load;query='';collection='';offset=0;era=undefined;limit=undefined}
+  const reset=()=>{century='';chronology=false;fullText=!load;query='';collection='';offset=0;era=undefined;limit=undefined}
   root.replaceChildren(group(action('Timeline',()=>{reset();timeline()}),
     action('Writings',()=>{reset();list()}),action('Sources & exceptions',review)),content)
   const series=Array.from(new Set(units.map(u=>period(u).name)))
@@ -191,7 +192,21 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     const form=tag('form')
     const submit=tag('button','Search')
     submit.textContent=load?'Find titles & verses':'Search'
-    form.append(choose,group(search,submit))
+    const periodFilter=select('Century of series or work')
+    periodFilter.add(new Option('All dates',''))
+    for(let c=Math.ceil(start/100);c<=Math.ceil(finish/100);c++){
+      if(units.some(u=>period(u).dates.some(d=>d.start<=100*c && d.end>100*(c-1))))
+        periodFilter.add(new Option('AD '+((c-1)*100+1)+'–'+c*100,String(c)))
+    }
+    periodFilter.add(new Option('Date unknown','unknown'))
+    periodFilter.value=century
+    periodFilter.onchange=()=>{century=periodFilter.value;offset=0;render()}
+    const sort=select('Writing order')
+    sort.add(new Option('Collection order'))
+    sort.add(new Option('Earliest proposed date first'))
+    sort.selectedIndex=chronology?1:0
+    sort.onchange=()=>{chronology=!!sort.selectedIndex;offset=0;render()}
+    form.append(choose,periodFilter,sort,tag('small','Dates describe a work or series. Overlapping ranges can appear in two centuries.'),group(search,submit))
     if (load) {
       const full=action('Search full text',()=>run(true))
       full.type='button'
@@ -222,12 +237,17 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
         const p=period(u)
         if (limit && (!u.ref || !limit.ids.has(u.ref.sid))) return false
         if (era!==undefined && (era===-1?p.dates.length>0:u.period!==era)) return false
+        if(century && (century==='unknown'?p.dates.length>0:!p.dates.some(d=>d.start<=100*Number(century) && d.end>100*(Number(century)-1))))return false
         if (collection && p.name!==collection) return false
         if (!query) return true
         const label=u.ref?address(u.ref.label):''
         if (/^.+ \d+:\d+$/.test(query)) return [label,u.ref?.label].some(t=>t?.toLowerCase()===query)
         return (p.name+' '+u.title+' '+u.credit).toLowerCase().includes(query) || (fullText && u.paragraphs.some(t=>t.toLowerCase().includes(query)))
       })
+      if(chronology){
+        const first=(u:Unit)=>Math.min(99999,...period(u).dates.map(d=>d.start))
+        matched.sort((a,b)=>first(a)-first(b))
+      }
       status.textContent=matched.length?(offset+1)+'–'+Math.min(offset+pageSize,matched.length)+' of '+matched.length+' texts':'No matching texts in this selection.'
       results.replaceChildren()
       if (load && query && !fullText && !matched.length) status.textContent+=' Try Search full text to look inside the writings.'

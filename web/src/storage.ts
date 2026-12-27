@@ -8,6 +8,7 @@ export class Shelf {
   private db: IDBDatabase | undefined
   marks = new Set<string>()
   notes = new Map<string,string>()
+  paths=new Set<string>()
   recent:string[]=[]
   last = ''
   large = false
@@ -32,6 +33,7 @@ export class Shelf {
       const last = tx.objectStore('settings').get('last')
       const recent=tx.objectStore('settings').get('recent')
       const notes=tx.objectStore('settings').get('notes')
+      const paths=tx.objectStore('settings').get('paths')
       const large = tx.objectStore('settings').get('large')
       await finished(tx)
       for (const key of marks.result) if (typeof key === 'string' && parseRoute(key)) this.marks.add(key)
@@ -39,6 +41,8 @@ export class Shelf {
       if (Array.isArray(recent.result)) this.recent=recent.result.filter(k=>typeof k==='string' && parseRoute(k)).slice(0,30)
       if (notes.result instanceof Map) for (const [key,value] of notes.result)
         if (typeof key==='string' && parseRoute(key) && typeof value==='string') this.notes.set(key,value)
+      if(Array.isArray(paths.result))for(const v of paths.result)
+        if(typeof v==='string' && /^[a-f0-9]{64}$/.test(v))this.paths.add(v)
       this.large = large.result === true
     } catch { this.disconnect() }
   }
@@ -91,7 +95,37 @@ export class Shelf {
     return this.write(['settings'], tx => tx.objectStore('settings').put(large, 'large'))
   }
 
+  savePaths(){
+    return this.write(['settings'],tx=>tx.objectStore('settings').put([...this.paths],'paths'))
+  }
+  async mergeStudy(data:{marks:string[],notes:[string,string][],paths:string[]}){
+    const tx=this.db?.transaction(['settings','marks'],'readwrite')
+    const settings=tx?.objectStore('settings')
+    const complete=tx?finished(tx):undefined
+    const notes=settings?.get('notes'), paths=settings?.get('paths')
+    const marks=tx?.objectStore('marks').getAllKeys()
+    const apply=()=>{
+      const next=new Map<string,string>(notes?.result instanceof Map?notes.result:this.notes)
+      const saved=new Set<string>(Array.isArray(paths?.result)?paths.result:this.paths)
+      const keys=new Set<string>(marks?marks.result.filter((k):k is string=>typeof k==='string'):this.marks)
+      for(const [k,v] of data.notes)if(!next.has(k))next.set(k,v)
+      for(const k of data.paths)saved.add(k)
+      for(const k of data.marks)keys.add(k)
+      const merged={format:'empyreum-study-1',marks:[...keys],notes:[...next],paths:[...saved]}
+      if(keys.size+next.size+saved.size>20000 || new Blob([JSON.stringify(merged)]).size>8000000)throw Error()
+      settings?.put(next,'notes')
+      settings?.put([...saved],'paths')
+      for(const k of data.marks)tx?.objectStore('marks').put(true,k)
+      return ()=>{this.notes=next;this.paths=saved;this.marks=keys}
+    }
+    if(!marks){apply()();return}
+    let update:(()=>void)|undefined
+    marks.onsuccess=()=>{try{update=apply()}catch{tx!.abort()}}
+    await complete
+    update!()
+  }
   clear() {
+    this.paths.clear()
     this.marks.clear()
     this.notes.clear()
     this.recent=[]
