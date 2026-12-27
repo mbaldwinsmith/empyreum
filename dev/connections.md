@@ -6,7 +6,7 @@ G08, H10 and I09 · 27 December 2026 · web/src/connections.ts, layers.ts, atlas
 
 Each star names one editorial claim. Its separate suggested readings are an invitation to compare passages. A link alone makes no claim of quotation, transmission or consensus. Related connections are navigation aids. A reciprocal link does not reverse a family relationship. The study passages use WEB British printed addresses and cannot be joined across editions by verse number.
 
-The online projection has 35 records and 85 ranges. The source list uses a version, edition, snapshot and items. Each item has a stable handle, full editorial revision, group, subject kind, category, title, claim, source locator, optional context, related handles and reading tuples (label, book code, chapter, start and end). The builder resolves endpoints to the exact edition. The reader receives a route plus the entire sequence of segment IDs so that an interior verse can find the connection. Optional writing digests point to the approved archive. Each optional word span contains labelled routes to one named source revision.
+The online projection has 37 records and 93 ranges. The source list uses a version, edition, snapshot and items. Each item has a stable handle, full editorial revision, group, subject kind, category, title, claim, source locator, optional context, related handles and reading tuples (label, book code, chapter, start and end). The builder resolves endpoints to the exact edition. The reader receives a route plus the entire sequence of segment IDs so that an interior verse can find the connection. Optional writing digests point to the approved archive. Each optional word span contains labelled routes to one named source revision.
 
 ## Sources and permitted scope
 

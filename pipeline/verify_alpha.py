@@ -564,8 +564,8 @@ def test_reviewed_cosmos():
     page = (DIST / 'index.html').read_text(encoding='utf8')
     records = attached(page, 'cosmos-connections')
     items = records['items']
-    assert len(items) == len({r['revision'] for r in items}) == 35
-    assert sum(len(r['passages']) for r in items) == 85
+    assert len(items) == len({r['revision'] for r in items}) == 37
+    assert sum(len(r['passages']) for r in items) == 93
     path = DIST / 'scripture' / records['snapshot'].split(':')[1]
     index = json.loads((path / 'index.json').read_bytes())
     ids = {'segment:' + v[0] for b in index for c in b[3] for v in c[1] if not v[2]}

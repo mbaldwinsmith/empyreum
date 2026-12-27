@@ -463,6 +463,72 @@
       "context": "Keep creation, the commandment, entry into the land and eschatological rest distinct. This is no ruling about observance."
     },
     {
+      "id": "connection/1151ce27ee546d28",
+      "revision": "1151ce27ee546d287dc2d21e0eca6baca15f362c2548651048e8ce5f04883c78",
+      "group": "Golden Threads",
+      "title": "09  Divine Hospitality",
+      "claim": "In his exposition of Psalm 38, Augustine reads Matthew 25:42–45 as Christ speaking in the person of his body, the Church.",
+      "kind": "theme",
+      "category": "Quotation in reception",
+      "readings": [
+        [
+          "Genesis 18:1–8",
+          "GEN",
+          "18",
+          "1",
+          "8"
+        ],
+        [
+          "Hebrews 13:2",
+          "HEB",
+          "13",
+          "2",
+          "2"
+        ],
+        [
+          "Luke 14:12–24",
+          "LUK",
+          "14",
+          "12",
+          "24"
+        ],
+        [
+          "Matthew 25:35–40",
+          "MAT",
+          "25",
+          "35",
+          "40"
+        ],
+        [
+          "Matthew 25:42–45",
+          "MAT",
+          "25",
+          "42",
+          "45"
+        ],
+        [
+          "1 Corinthians 11:20–22",
+          "1CO",
+          "11",
+          "20",
+          "22"
+        ],
+        [
+          "Revelation 19:9",
+          "REV",
+          "19",
+          "9",
+          "9"
+        ]
+      ],
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/ON%20THE%20PSALMS/Psalm%2038.html",
+      "citation": "Augustine of Hippo · Expositions on the Psalms · abridged selection · Psalm 38 · reader paragraph 6 · Exposition on Psalm 38 §5 (LXX Psalm 37), on “my sin”",
+      "see": [],
+      "words": [],
+      "writing": "ae8385a2926529a90b322edfb9c1a6cb870d7825c700bbb4b29c693879322d26",
+      "context": "The identity of the least is debated. Welcoming strangers, sharing a meal and Eucharistic communion are related here by pastoral reflection."
+    },
+    {
       "id": "connection/cb2f0c212c4711f5",
       "revision": "cb2f0c212c4711f5d4d1aaaa67ad84bd8c8e2db7cd0d3129e137c1e978fa92b4",
       "group": "Eucharist in depth",
@@ -1091,6 +1157,31 @@
       "words": []
     },
     {
+      "id": "connection/fdd53d03ca7ac120",
+      "revision": "fdd53d03ca7ac120ab81b7b49ba58a63a9ca5908ae7a40d88bc296e18ed2797a",
+      "group": "People and places",
+      "title": "Emmaus",
+      "claim": "Luke names Emmaus as the travellers’ destination. After they invite Jesus to stay, they recognise him at table in the breaking of the bread.",
+      "kind": "creation",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "Luke 24:13–35",
+          "LUK",
+          "24",
+          "13",
+          "35"
+        ]
+      ],
+      "source": "https://ebible.org/eng-webbe/LUK24.htm",
+      "citation": "Luke 24:13–35",
+      "see": [
+        "connection/df7db0303763e66f"
+      ],
+      "words": [],
+      "context": "The location is disputed."
+    },
+    {
       "id": "connection/df7db0303763e66f",
       "revision": "df7db0303763e66fd4ec2999f42855caf4e036f2cb111a1aedd5a97e9af2a8da",
       "group": "People and places",
@@ -1109,7 +1200,9 @@
       ],
       "source": "",
       "citation": "Luke 24:18 (NABRE)",
-      "see": [],
+      "see": [
+        "connection/fdd53d03ca7ac120"
+      ],
       "words": []
     },
     {
