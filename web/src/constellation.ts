@@ -82,7 +82,7 @@ function tracks(bands:Orbit[]) {
   return new BufferGeometry().setAttribute('position',new Float32BufferAttribute(coords,3))
 }
 
-export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, inspect:(edges:Edge[])=>void, unavailable:()=>void) {
+export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:string)=>void, inspect:(edges:Edge[])=>void, unavailable:()=>void) {
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
   const renderer=context ? new WebGLRenderer({canvas,context,alpha:true,antialias:true}) : null
   const raster=renderer ? null : software(canvas)
@@ -297,7 +297,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string)=>void, insp
   canvas.onpointerup=e=>{
     if (press && press.pointerId===e.pointerId && Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)<=6) {
       const id=nearest(e)
-      if (id) {highlight('');open(id)}
+      if (id) {highlight('');open(id,e.pointerType)}
       else {
         const chosen=linesAt(e)
         if (chosen.length) inspect(chosen)

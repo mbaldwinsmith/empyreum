@@ -280,6 +280,12 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       switchLayer(id)
       list.focus({preventScroll:true})
     },
+    preview:(id:string)=>{
+      // Passage satellites are absent from the topic picker. Keep their parent
+      // and its evidence list intact while highlighting the passage on the sky.
+      if (shown.some(edge=>edge.to===id)) return
+      if (id!==selected?.id) render(id)
+    },
     choose:(id:string,fromList=false)=>{
       const edge=shown.find(e=>e.to===id)
       if (selected?.layer==='connections' && mode.value==='related' && id!==selected.id) visit(id)

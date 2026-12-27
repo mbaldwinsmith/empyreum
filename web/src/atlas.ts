@@ -3,7 +3,7 @@ import { layers, type SourceAccess } from './layers'
 import { external, tag, type Guide } from './guide'
 import { bookOrder, rings, scope, type Orbit } from './empyrean'
 import { attachPublisher, publisherEdges } from './publisher'
-import { books, position, sky, styles, subjects } from './cosmos'
+import { books, position, sky, starTaps, styles, subjects } from './cosmos'
 import { bookGroups, mask, neighbours, shard, type Connection, type Direction, type Group, type Network } from './network'
 import { credits } from './network-panel'
 import { Reader, type Place } from './reader'
@@ -67,6 +67,8 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   const profile=el('ringProfile') as HTMLSelectElement
   const christ=el('christ')
   const unfold=el('unfold') as HTMLButtonElement
+  const taps=starTaps()
+  const mobile=matchMedia('(max-width: 44rem), (pointer: coarse)')
   const cosmosHint='Drag to rotate · Scroll or pinch to zoom · Select a star to read'
   let concentric=false
   let orbits:Orbit[]|undefined
@@ -76,6 +78,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   let task:AbortController|undefined
   const explore=guide && first?layers(guide,scripture,openHash,show,(data,id)=>{
     task?.abort()
+    taps.reset()
     if (graphics) hint()
     graphics?.update(data,data.locate??position)
     graphics?.select(id,false)
@@ -144,13 +147,19 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       state.textContent=view==='citations'?'SermonIndex · Search by name, work or verse':'Choose a document to see its source'
       return
     }
+    if (mobile.matches && !explore?.active() && (!concentric || level.selectedIndex===2)) {
+      state.textContent='Tap a star to select · Tap it again to read'
+      return
+    }
     state.textContent=!concentric?cosmosHint:[
       'Choose a book to unfold its chapters',
       'Choose a chapter to unfold its verses',
       'Choose a verse to read'
     ][level.selectedIndex]!
   }
+  mobile.addEventListener('change',()=>{taps.reset();hint()})
   function refresh(s=level.selectedIndex,centre=false) {
+    taps.reset()
     task?.abort()
     const active=new AbortController()
     task=active
@@ -318,12 +327,12 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       current.chapter===place.chapter && current.verse===place.verse ? current : place)
   }
   list.onchange=()=>explore?.active()?explore.choose(list.value,true):choose(list.value)
-  function choose(id:string) {
+  function choose(id:string,centre=true) {
     if (id===graph.selected) return
     const star=graph.stars.get(id)!
     if (reader) focus=new Reader(reader.editions,star.place)
     else graph=books(first!.source.id,first!.contents,0,star.place.book)
-    refresh(level.selectedIndex,true)
+    refresh(level.selectedIndex,centre)
   }
   direction.onchange=el('retryLinks').onclick=()=>refresh()
   level.onchange=()=>drill(level.selectedIndex)
@@ -370,9 +379,23 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     state.textContent='3D is unavailable. Choose a reading from the list below or open the library.'
     state.className='fallback'
   }
+  function pickStar(id:string,pointerType:string) {
+    taps.pick(id,mobile.matches || pointerType==='touch',()=>{
+      if (explore?.active()) {
+        explore.preview(id)
+        graphics?.select(id,false)
+      } else choose(id,false)
+      state.textContent=concentric && level.selectedIndex<2
+        ? 'Tap the same star again to unfold it'
+        : 'Tap the same star again to open it'
+    },()=>{
+      hint()
+      read(id,true)
+    })
+  }
   // No scene, graphics dependency or network request is required by a standalone copy.
   void import('./constellation').then(({renderSky})=>{
-    graphics=renderSky(canvas,id=>read(id,true),edges=>evidence(edges,canvas),unavailable)
+    graphics=renderSky(canvas,pickStar,edges=>evidence(edges,canvas),unavailable)
     if (explore?.active()) explore.redraw()
     else {
       graphics.update({stars:visibleStars,edges:graph.edges},position,inventory,orbits)
@@ -382,6 +405,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     hint()
   }).catch(unavailable)
   function sync(next:Reader,verses=false) {
+    taps.reset()
     focus=reader=next
     const external=next.editions!==scripture.editions
     if (external && concentric) layout(false)

@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · E05 / E06 · integration · web/src, web/tests · Mobile star selection precedes activation. Local event and atlas checks covered drag, pinch, preselection, switching, direct Read and desktop clicks. Check the released phone layout under E07.
+
 - 27 December 2026 · Codex · D09 / E08 / I09 · integration · web/index.html and web/src · Direct navigation, grouped connections and separate reading surface. All existing control IDs retained. Verify menu → Connections → evidence → Cosmos and passage → edition selector → sky. Physical mobile and assistive technology testing remain open under D09 and E08.
 
 Codex · H17, G08, I09, J01 · sources/alpha, web/src and pipeline · integrate 43 approved revisions and verify Robertson §§1–57, calendar selections and links in the staged and live reader.

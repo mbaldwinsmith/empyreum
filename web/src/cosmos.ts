@@ -19,6 +19,22 @@ export const styles = { citation:'solid', liturgy:'double', interpretation:'dash
 export type Star = { id:string, label:string, place:Place }
 export type Edge = { from:string, to:string, kind:keyof typeof styles }
 
+// A preselected star (including one restored from the reader) is not a first tap.
+// No timer: a reader can study the links before deciding to open the same star.
+export function starTaps() {
+  let pending:string|undefined
+  return {
+    reset() { pending=undefined },
+    pick(id:string, twoStep:boolean, select:()=>void, activate:()=>void) {
+      const open=!twoStep || pending===id
+      pending=undefined
+      if (open) return activate()
+      select()
+      pending=id
+    }
+  }
+}
+
 // Sample a volume by opaque identity. Adding a book or an edge cannot move another star.
 export function position(id:string) {
   function seed(s:string) {
