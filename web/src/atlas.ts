@@ -374,7 +374,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   else if (!location.hash && explore && view==='connections') {
     if (!explore.startConnections(params.get('id')??'',(params.get('q')??'').slice(0,300))) refresh()
   }
-  else if (!location.hash && explore && sources && (view==='citations' || view==='documents' || (view==='writings' && sources.writings)))
+  else if (!location.hash && explore && sources && ((sources.load && (view==='citations' || view==='documents')) || (view==='writings' && sources.writings)))
     showSource(view,(params.get('q')??'').slice(0,300),'')
   else refresh()
   function unavailable() {

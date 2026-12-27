@@ -13,7 +13,7 @@ type Topic={connection?:Connection,id:string,label:string,kind:keyof typeof subj
 type Reading={interpretation?:Connection,hash:string,label:string,detail:string,credit:string}
 export type SkyData={locate?:ReturnType<typeof sourceFan>,stars:Map<string,{id:string,label:string,colour?:string}>,edges:Edge[]}
 type Line=Edge & {caption:string,reading:Reading|SourceReading}
-export type SourceAccess={load:(signal:AbortSignal)=>Promise<Reception>,map:MapSource,writings?:WritingAccess|undefined}
+export type SourceAccess={load?:(signal:AbortSignal)=>Promise<Reception>,map?:MapSource,writings?:WritingAccess|undefined}
 
 // A reviewed interpretation is an evidence node. It must never be
 // counted as a literal occurrence of a name or bypass its source panel.
@@ -75,7 +75,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   let matches:(Topic|SourceTopic)[]=[]
   let shown:Line[]=[]
   let retry=false
-  if (sources) layer.append(new Option('Citations','citations'),new Option('Reading room','documents'))
+  if (sources?.load && sources.map) layer.append(new Option('Citations','citations'),new Option('Reading room','documents'))
   if (sources?.writings) layer.append(new Option('Full writings','writings'))
   if (all.some(t=>t.connection)) layer.append(new Option('Reviewed connections','connections'))
   const mode=tag('select')
@@ -118,12 +118,23 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       const access=sources.writings
       const rows=picks??shown.map(e=>e.reading)
       const first=rows[0]
-      if (first && rows.length===1) return access.read(root,first.hash)
+      const group=shown.map(e=>e.reading)
+      function read(hash:string) {
+        access.read(root,hash,()=>{
+          root.replaceChildren(tag('p','Opening addresses reflect printed headings.'))
+          for(const row of group){
+            const choice=action(row.label,()=>read(row.hash))
+            root.append(choice)
+            if(row.hash===hash) choice.focus()
+          }
+        })
+      }
+      if (first && rows.length===1) return read(first.hash)
       root.append(tag('p','Choose a writing from this page. Verse labels give the first printed address only.'))
-      for (const row of rows) root.append(action(row.label,()=>access.read(root,row.hash)))
+      for (const row of rows) root.append(action(row.label,()=>read(row.hash)))
       return
     }
-    if (model && sources && (item.layer==='citations' || item.layer==='documents')) {
+    if (model && sources?.map && (item.layer==='citations' || item.layer==='documents')) {
       const rows=picks??shown.map(e=>e.reading)
       model.evidence(root,rows.filter((r):r is SourceReading=>'kind' in r),open,sources.map)
       return
@@ -266,7 +277,12 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       const controller=loading=new AbortController()
       filter.disabled=true
       search()
-      const request=writings?sources.writings!.directory(controller.signal):sources.load(controller.signal)
+      if(!writings && !sources.load){
+        loading=undefined
+        filter.disabled=false
+        return
+      }
+      const request=writings?sources.writings!.directory(controller.signal):sources.load!(controller.signal)
       void request.then(data=>{
         if (controller.signal.aborted) return
         if ('units' in data) archive=data

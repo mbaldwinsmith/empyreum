@@ -1,3 +1,4 @@
+import { writingLink, isOpening } from './journeys'
 import { action, external, select, tag } from './guide'
 import book from './incarnation.json'
 import pin from './history-pin.json'
@@ -42,7 +43,7 @@ function group(...items:HTMLElement[]) {
   row.append(...items)
   return row
 }
-export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>void,selection?:Selection,load?:(unit?:Unit)=>Promise<void>,initial?:Unit,locate?:(unit:Unit)=>void,section=0) {
+export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>void,selection?:Selection,load?:(unit?:Unit)=>Promise<void>,initial?:Unit,locate?:(unit:Unit)=>void,section=0,line=0,returnGroup?:()=>void,journey?:(path:string)=>string) {
   const {periods,units,exceptions}=data
   const address=(label:string)=>label.replace(/^\S+/,code=>data.books[code]??code)
   const period=(u:Unit)=>periods[u.period]!
@@ -111,10 +112,12 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     top(title)
   }
   function read(u:Unit,reviewing=false) {
+    if(u!==initial)line=section=0
     if (!u.paragraphs.length && load) {
       const state=tag('p','Opening '+u.title+'…')
       state.setAttribute('role','status')
       content.replaceChildren(state,action('Back to results',()=>reviewing?review():list(u)))
+      if(returnGroup)content.append(action('Back to writing group',returnGroup))
       top(state)
       void load(u).then(()=>{
         if (state.isConnected) read(u,reviewing)
@@ -131,6 +134,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     const adjacent=units.filter(v=>period(v).name===p.name)
     const index=adjacent.indexOf(u)
     const nav=group(action('Back to results',back))
+    if(returnGroup) nav.prepend(action('Back to writing group',returnGroup))
     for (const i of [index-1,index+1]) {
       const v=adjacent[i]
       if (v) nav.append(action((i<index?'Previous':'Next')+' · '+v.title,()=>read(v)))
@@ -138,7 +142,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     if (locate) nav.append(action('Show in sky',()=>locate(u)))
     content.replaceChildren(nav,tag('p',p.name),heading,when(p))
     if (u.conflict) content.append(tag('p','Verse link withheld · '+u.conflict))
-    if (u.ref) {
+    if (u.ref && !u.conflict) {
       const hash=['#v1',data.edition,data.snapshot,'v',u.ref.sid].join('/')
       const text='WEB British · '+address(u.ref.label)
       content.append(tag('p','Opening address “'+u.ref.printed+'” · '+(u.compared?'comparison index agrees':'printed heading only')),
@@ -162,11 +166,22 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     const jump=select('Jump to a paragraph or chapter')
     jump.add(new Option('Jump to a paragraph or chapter',''))
     const sections=new Map<number,HTMLElement>()
+    const blocks:HTMLElement[]=[]
+    const link=tag('a','Link to this writing')
+    const href=(point=0)=>{
+      const path=writingLink(u,point)
+      return journey && selection && isOpening(data,u,selection)?journey(path):'./'+path
+    }
+    if(locate){
+      link.href=href()
+      nav.append(link)
+    }
     const matches:HTMLElement[]=[]
     u.paragraphs.forEach((line,i)=>{
       if(numbered && /^§\d+$/.test(line)){
         const n=Number(line.slice(1))
         const heading=tag('h3',line)
+        blocks.push(heading)
         sections.set(n,heading)
         jump.add(new Option(line,String(body.childElementCount)))
         body.append(heading,external('Compare '+line+' at CCEL',book.sections[n-1]!))
@@ -180,6 +195,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
         block.append(line.slice(0,k),tag('mark',line.slice(k,k+query.length)),line.slice(k+query.length))
         matches.push(block)
       } else block.textContent=line
+      blocks.push(block)
       body.append(block)
       if(numbered && sections.size===54 && line.startsWith('3. For He was made man')){
         const variant=tag('aside')
@@ -190,6 +206,11 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     })
     function move(to:Element) {
       const el=to as HTMLElement
+      const index=blocks.indexOf(el)
+      if(locate && index>=0){
+        link.href=href(index+1)
+        link.textContent='Link to this passage · '+(index+1)
+      }
       el.tabIndex=-1
       el.focus({preventScroll:true})
       el.scrollIntoView({block:'start'})
@@ -200,13 +221,25 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     content.append(body,action('Back to results',back))
     top(heading)
     const target=sections.get(section)
-    if(target && section>1){
+    if(line){
+      const block=blocks[line-1]
+      if(block){
+        jump.value=String(Array.from(body.children).indexOf(block))
+        move(block)
+      } else {
+        const warning=tag('p','This paragraph is unavailable. Showing the start of the writing.')
+        warning.setAttribute('role','status')
+        heading.after(warning)
+      }
+      line=0
+    } else if(target && section>1){
       jump.value=String(Array.from(body.children).indexOf(target))
       move(target)
     }
     section=0
   }
   function list(returnTo?:Unit) {
+    line=section=0
     const title=tag('h2','Writings')
     const search=tag('input')
     search.type='search'
@@ -263,7 +296,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
       }
       const matched=units.filter(u=>{
         const p=period(u)
-        if (limit && (!u.ref || !limit.ids.has(u.ref.sid))) return false
+        if (limit && (u.conflict || !u.ref || !limit.ids.has(u.ref.sid))) return false
         if (era!==undefined && (era===-1?p.dates.length>0:u.period!==era)) return false
         if(century && (century==='unknown'?p.dates.length>0:!p.dates.some(d=>d.start<=100*Number(century) && d.end>100*(Number(century)-1))))return false
         if (collection && p.name!==collection) return false
@@ -276,6 +309,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
         const first=(u:Unit)=>Math.min(99999,...period(u).dates.map(d=>d.start))
         matched.sort((a,b)=>first(a)-first(b))
       }
+      if(returnTo && matched.includes(returnTo))offset=Math.floor(matched.indexOf(returnTo)/pageSize)*pageSize
       status.textContent=matched.length?(offset+1)+'–'+Math.min(offset+pageSize,matched.length)+' of '+matched.length+' texts':'No matching texts in this selection.'
       results.replaceChildren()
       if (load && query && !fullText && !matched.length) status.textContent+=' Try Search full text to look inside the writings.'
@@ -301,7 +335,10 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     if (!returnTo || !results.contains(document.activeElement)) top(title)
     returnTo=undefined
   }
-  if (initial) read(initial)
+  if (initial) {
+    if(!limit)collection=period(initial).name
+    read(initial)
+  }
   else if (selection) list()
   else timeline()
 }

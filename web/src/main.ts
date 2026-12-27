@@ -1,3 +1,4 @@
+import { writingTarget, journeyLink, serviceMatches } from './journeys'
 import {backup} from './backup'
 import {discoveryQuery,group,witnesses} from './discover'
 import { released,early } from './early'
@@ -380,7 +381,7 @@ function openGuide(hash:string) {
 const review=reviewPanel(openGuide,button('returnYear'))
 function year(trigger:string) {
   showPanel(trigger,'Liturgical Year & Apostolic Fathers')
-  review(panel)
+  review(panel,trigger==='returnYear'?review.origin()?.target:undefined)
 }
 button('year').onclick=()=>year('year')
 button('returnYear').onclick=()=>year('returnYear')
@@ -391,9 +392,21 @@ const historyPanel=historyReader(scripture,openGuide,(...args)=>{
 })
 if (document.querySelector('meta[name="early-release"]')) button('year').hidden=false
 if (historyPanel.published) button('openHistory').querySelector('span')!.textContent='History & writings'
-function showHistory(r?:Reader) {
+function showHistory(r?:Reader,writing?:string|null) {
   showPanel(r?'refs':'openHistory','History')
-  historyPanel.show(panel,r)
+  const host=document.createElement('div')
+  panel.append(host)
+  const origin=review.origin()
+  if(r && origin && fragment(r)===origin.hash && historyPanel.published){
+    const link=document.createElement('a')
+    const href=(path?:string)=>journeyLink(origin.key,origin.hash,button('rings').getAttribute('aria-pressed')==='true',path)
+    link.href=href()
+    link.textContent='Link to this service reading in History'
+    panel.prepend(link)
+    const target=writing?writingTarget(writing):undefined
+    if(writing && !target)link.after(' The linked writing is unavailable in this release.')
+    historyPanel.show(host,r,target?.id,target?.line,undefined,href)
+  } else historyPanel.show(host,r)
 }
 button('openHistory').onclick=()=>showHistory()
 const sources=sourcePanel(scripture,openGuide,(view,query,id,neighbour)=>{
@@ -479,6 +492,7 @@ function closePanel(restore = true) {
   }
   cancelSkySearch()
   dialog.close()
+  if(restore && location.hash.startsWith('#w1/'))address('',true)
   if (restore) (compact.matches && opener && destinations.contains(opener)?button('menu'):opener)?.focus({ preventScroll: true })
 }
 
@@ -498,6 +512,32 @@ button('cosmos').onclick = () => skyHome(true)
 button('refs').onclick = () => {
   showPanel('refs', 'References')
   evidence(panel)
+  if(online() && released()){
+    const host=document.createElement('div')
+    const check=option('Find this passage in the Liturgical Year',async()=>{
+      check.disabled=true
+      check.textContent='Checking published readings…'
+      try{
+        const data=await early()
+        if(!host.isConnected)return
+        const same=reader.edition.source.id===data.edition && reader.edition.source.snapshot===data.snapshot
+        const matches=same?serviceMatches(data,reader.place,hash=>resolve(reader.editions,hash)):[]
+        host.textContent=!same?'Calendar lookup requires the published WEB British edition.':
+          matches.length?'Published readings overlapping this selection':'No overlapping reading in the published selection.'
+        for(const target of matches)host.append(option(target.label,()=>{
+          showPanel('refs','Liturgical Year')
+          review(panel,{calendar:target.calendar,selected:target.selected})
+        }))
+        host.tabIndex=-1
+        host.focus()
+      }catch{
+        check.disabled=false
+        check.textContent='Calendar unavailable · Retry'
+      }
+    })
+    host.append(check)
+    panel.prepend(host)
+  }
   if (online() && historyPanel.available()) panel.prepend(option('History · read the Fathers',()=>{
     closePanel(false)
     showHistory(reader)
@@ -696,6 +736,11 @@ button('saved').onclick = () => {
 button('copy').onclick = async () => {
   const url = new URL('https://mbaldwinsmith.github.io/empyreum/')
   url.hash = fragment(reader)
+  const origin=review.origin()
+  if(online() && origin && url.hash===origin.hash){
+    url.searchParams.set('fromService',origin.key)
+    if(button('rings').getAttribute('aria-pressed')==='true')url.searchParams.set('view','empyrean')
+  }
   const hint = online() || offlineCopy() ? 'Opens the passage on Empyreum.'
     : reader.edition.source.snapshot === sample.source.snapshot ? 'Opens the sample.'
     : 'Private readings may require the same file.'
@@ -785,6 +830,18 @@ function openEdition(index: number, hash = '', fromHistory = false, target?: Pla
     }
     reader = active ?? new Reader(scripture.editions, place)
     enter(place, fromHistory)
+    if(fromHistory && hash && hash===initialReading && serviceRequest!==null){
+      const key=serviceRequest
+      serviceRequest=null
+      void early().then(data=>{
+        if(location.hash!==hash || !online() || fragment(reader)!==hash) return
+        if(!review.remember(data,key,hash))return feedback('The service does not list this reading. Showing Scripture only.')
+        if(initialParams.has('reception') && !dialog.open && !quiet.open){
+          if(historyPanel.published) showHistory(reader,initialParams.get('writing'))
+          else feedback('History is unavailable. You can still return to the service.')
+        }
+      }).catch(()=>{if(location.hash===hash)feedback('Calendar unavailable. Showing Scripture only.')})
+    }
   })
 }
 
@@ -809,10 +866,24 @@ function library() {
   })
 }
 
+const initialParams=new URLSearchParams(location.search)
+const initialReading=location.hash
+let serviceRequest=released()?initialParams.get('fromService'):null
+
 function restore() {
   if (quiet.open) quiet.close()
   idle()
   if (dialog.open) closePanel(false)
+  if(location.hash.startsWith('#w1/')){
+    const target=writingTarget(location.hash)
+    el('workspace').hidden=true
+    libraryVisible(true)
+    status.textContent=''
+    showPanel('openHistory','History')
+    if(target && historyPanel.published)historyPanel.show(panel,undefined,target.id,target.line)
+    else panel.textContent='This writing link is unavailable in this release.'
+    return
+  }
   if (threads && location.hash.startsWith('#t1/')) {
     el('workspace').hidden=true
     libraryVisible(false)
@@ -1160,7 +1231,7 @@ async function start() {
       showPanel('stars',title)
       opener=trigger
       return panel
-    },sources.sky?{...sources.sky,writings:historyPanel.sky}:undefined)
+    },sources.sky || historyPanel.sky?{...sources.sky,writings:historyPanel.sky}:undefined)
     if (guide && scripture.listings.length)
       whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p))
     button('home').title='Close reader and return to the constellation'

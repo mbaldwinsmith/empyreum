@@ -1,0 +1,82 @@
+"""Run with Python Playwright and Chromium against a staged Pages build.
+
+python web/tests/reading_journeys.py http://localhost:4173/empyreum/
+Set CHROMIUM to use an installed executable. No writes to the release.
+"""
+
+import json
+import os
+import sys
+from pathlib import Path
+from urllib.parse import urljoin
+
+from playwright.sync_api import sync_playwright
+
+
+def check(page, base):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    pin = Path(__file__).resolve().parents[1] / "src" / "early-pin.json"
+    key = json.loads(pin.read_text())["sha256"] + ".0.1"
+
+    def text(label):
+        return page.get_by_text(label, exact=True).first
+
+    page.goto(urljoin(base, "?view=writings"))
+    page.locator("#related button").first.wait_for()
+    page.locator("#starFilter").fill("John 1:1")
+    rows = page.locator("#related button")
+    assert rows.count() == 4
+    selected = rows.nth(2)
+    label = selected.inner_text().split(" · ", 1)[1]
+    selected.click()
+    page.locator(".hist-text").wait_for()
+    text("Back to writing group").click()
+    assert page.evaluate("document.activeElement.textContent") == label
+    page.locator("#dismiss").click()
+    assert page.locator("#starFilter").input_value() == "John 1:1"
+
+    page.goto(urljoin(base, "?year&service=" + key + "&view=empyrean"))
+    text("John 1:1–5").click()
+    page.locator("#refs").click()
+    text("History · read the Fathers").click()
+    page.locator(".hist article button").first.click()
+    page.locator(".hist-text").wait_for()
+    page.get_by_label("Jump to a paragraph or chapter").select_option(index=2)
+    paragraph = page.evaluate("document.activeElement.textContent")
+    target = text("Link to this passage · 2").evaluate("el => el.href")
+    assert "writing=" in target and "view=empyrean" in target
+    page.goto(target)
+    page.locator(".hist-text").wait_for()
+    assert page.evaluate("document.activeElement.textContent") == paragraph
+    assert page.locator("#rings").get_attribute("aria-pressed") == "true"
+    page.locator("#dismiss").click()
+    page.locator("#returnYear").click()
+    text("John 1:1–5").wait_for()
+    page.get_by_label("Civil date").fill("2099-01-02")
+    page.get_by_text("No entry for this date", exact=False).wait_for()
+    assert page.locator(".hist article").count() == 0
+    page.locator("#dismiss").click()
+    page.locator("#refs").click()
+    text("Find this passage in the Liturgical Year").click()
+    page.locator("#panelBody button", has_text="John 1:1–5").first.click()
+    text("John 1:1–5").wait_for()
+    assert not errors, errors
+
+
+if __name__ == "__main__":
+    with sync_playwright() as pw:
+        for graphics in (False, True):
+            browser = pw.chromium.launch(
+                executable_path=os.getenv("CHROMIUM"),
+                args=["--enable-unsafe-swiftshader"] if graphics else ["--disable-webgl"],
+            )
+            for width in (320, 1200):
+                page = browser.new_page(viewport={"width": width, "height": 800})
+                page.set_default_timeout(10000)
+                check(page, sys.argv[1])
+                print(width, "WebGL2", page.evaluate(
+                    "!!document.createElement('canvas').getContext('webgl2')"
+                ), "passed", flush=True)
+                page.close()
+            browser.close()

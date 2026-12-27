@@ -3,7 +3,7 @@ import type { SourceTopic } from './source-sky'
 
 export type WritingAccess={
   directory:(signal:AbortSignal)=>Promise<Archive>
-  read:(root:HTMLElement,id:string)=>void
+  read:(root:HTMLElement,id:string,back?:()=>void)=>void
 }
 
 // Local handles inside one pinned projection, never durable catalogue IDs.
@@ -18,6 +18,7 @@ export function writingTopics(data:Archive,text:string) {
     const name=data.periods[u.period]!.name
     const address=u.ref?.label.replace(/^\S+/,code=>data.books[code]??code)??''
     if (verse) {
+      if (u.conflict) continue
       if (![address,u.ref?.label].some(v=>v?.toLowerCase()===query)) continue
     } else if (![name+' '+u.title+' '+u.credit,address,u.ref?.label].some(v=>v?.toLowerCase().includes(query))) continue
     const id=verse?'opening/'+u.ref!.sid:seriesId(data,u)

@@ -1,3 +1,4 @@
+import { findWriting, isOpening } from './journeys'
 import { action, tag } from './guide'
 import { readHistory, historyView, type Archive } from './history'
 import { reference } from './places'
@@ -41,7 +42,7 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
     }
     return archive=data
   }
-  function show(root:HTMLElement,r?:Reader,id?:string) {
+  function show(root:HTMLElement,r?:Reader,id?:string,line=0,returnGroup?:()=>void,journey?:(path:string)=>string) {
     cancel()
     const active=new AbortController()
     task=active
@@ -54,11 +55,11 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
       host.append(state)
       void directory(signal).then(()=>{
         if (signal.aborted || !host.isConnected) return
-        show(root,r,id)
+        show(root,r,id,line,returnGroup,journey)
       }).catch(()=>{
         if (signal.aborted || !host.isConnected) return
         state.textContent='History could not be verified. You can still read Scripture.'
-        host.append(action('Retry History',()=>show(root,r)))
+        host.append(action('Retry History',()=>show(root,r,id,line,returnGroup,journey)))
       })
       return
     }
@@ -70,6 +71,12 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
       }:undefined
       if (!published) root.prepend(action('Remove local history',()=>{archive=undefined;show(root,r);root.querySelector('input')?.focus()}))
       const data=archive
+      const initial=id?findWriting(data,id.split('#')[0]!):undefined
+      if(id && (!initial || (selection && !isOpening(data,initial,selection)))){
+        host.append(tag('p','This writing is unavailable for this selection.'),action('Browse History',()=>show(root,r)))
+        if(returnGroup) host.append(action('Back to writing group',returnGroup))
+        return
+      }
       const extra=data.units.find(u=>u.digest===book.sha256)
       const loadBook=async()=>{
         if(extra && !extra.paragraphs.length)
@@ -86,8 +93,8 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
           // The pinned directory is derived from these units in the same order.
           full.units.forEach((u,i)=>{data.units[i]!.paragraphs=u.paragraphs})
         }
-      }:undefined,id?data.units.find(u=>writingId(u)===id.split('#')[0]):undefined,
-        published?u=>map('writings','',seriesId(data,u),writingId(u)):undefined,Number(id?.split('#')[1]))
+      }:undefined,initial,
+        published?u=>map('writings','',seriesId(data,u),writingId(u)):undefined,Number(id?.split('#')[1]),line,returnGroup,journey)
       return
     }
     const field=tag('input')
@@ -120,6 +127,6 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
       }
     }
   }
-  const sky=published?{directory,read:(root:HTMLElement,id:string)=>show(root,undefined,id)}:undefined
+  const sky=published?{directory,read:(root:HTMLElement,id:string,back?:()=>void)=>show(root,undefined,id,0,back)}:undefined
   return {show,cancel,published,sky,available:()=>published || !!archive}
 }

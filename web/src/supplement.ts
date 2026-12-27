@@ -1,3 +1,4 @@
+import { serviceKey, serviceTarget } from './journeys'
 import { action, external, select, tag } from './guide'
 import { today } from './calendar'
 import pin from './supplement-pin.json'
@@ -25,7 +26,7 @@ function row(...items:HTMLElement[]) {
   return r
 }
 const format=(date:string)=>new Date(date+'T12:00Z').toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'})
-export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:string)=>void) {
+export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:string,key?:string)=>void,published=false) {
   root.className='hist'
   const content=tag('div')
   root.replaceChildren(row(action('Liturgical Year',()=>change('year')),action('Apostolic Fathers',()=>change('texts')),
@@ -121,13 +122,19 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
         detail.replaceChildren(tag('small',s.type+' · '+format(s.date)),tag('h3',s.feast+' · '+s.name),
           external('Source calendar and readings',s.url),
           tag('p','Compare in '+data.editionName+'. Each button opens one continuous range. The wording may differ from the liturgical edition.'))
+        const key=published?serviceKey(data,state.calendar,use.services.indexOf(s)):undefined
+        if(key){
+          const link=tag('a','Link to this service')
+          link.href='?year&service='+encodeURIComponent(key)
+          detail.append(row(link))
+        }
         if(s.id){
           const link=tag('a','View this observance in Cosmos')
           link.href='?view=connections&id='+encodeURIComponent(s.id)
           detail.append(link)
         }
         for (const p of s.passages) {
-          detail.append(tag('strong',p.role),row(...p.links.map(l=>open?action(l.label,()=>open(l.hash)):
+          detail.append(tag('strong',p.role),row(...p.links.map(l=>open?action(l.label,()=>open(l.hash,key)):
             external(l.label,'https://mbaldwinsmith.github.io/empyreum/'+l.hash))))
         }
       }
@@ -210,6 +217,14 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
 
 export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
   let state=initial()
+  let origin:{key:string,hash:string,target:{calendar:number,selected:number}}|undefined
+  function remember(data:Packet,key:string,hash:string){
+    const target=serviceTarget(data,key,hash)
+    if(!target)return false
+    origin={key,hash,target}
+    back.hidden=false
+    return true
+  }
   let direct=new URLSearchParams(location.search).get('service')
   let packet:Packet|undefined
   function show(root:HTMLElement,target?:{calendar:number,selected:number}) {
@@ -227,12 +242,19 @@ export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
       void early().then(data=>{
         if (!host.isConnected) return
         if(direct){
-          const calendar=data.calendar.findIndex(c=>c.services.some(s=>s.id===direct))
-          if(calendar>=0)state={...initial(),calendar,selected:data.calendar[calendar]!.services.findIndex(s=>s.id===direct)}
-          else host.before(tag('p','This service is unavailable. Showing the calendar instead.'))
+          const target=serviceTarget(data,direct)
+          if(!target){
+            host.replaceChildren(tag('p','This service is unavailable in the published selection.'),
+              action('Browse calendar',()=>{direct=null;show(root)}))
+            return
+          }
+          state={...initial(),...target}
           direct=null
         }
-        supplement(host,data,state,hash=>{back.hidden=false;open(hash)})
+        supplement(host,data,state,(hash,key)=>{
+          if(key)remember(data,key,hash)
+          open(hash)
+        },true)
       }).catch(()=>{
         if (host.isConnected) host.replaceChildren(tag('p','Selection unavailable.'),action('Retry',()=>show(root)))
       })
@@ -266,5 +288,5 @@ export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
       }
     }
   }
-  return show
+  return Object.assign(show,{remember,origin:()=>origin})
 }
