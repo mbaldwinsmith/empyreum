@@ -1,0 +1,233 @@
+{
+  "commit": "918777ebb8ab0973235d00d163488bc853e161d0",
+  "volumes": {
+    "1": "8012ea0e35b497d2fbd783f9d4fd7b3a27d98c6dc66fd427b50d7312e6dd45af",
+    "2": "99cb6b19b1cf7df49546ea73e3b313807ac6d7d84702c1209675a7c34456318a",
+    "7": "2a06bbed738de15a688512d4f51c9f28b6543e33284cfa2c28d55632952e8d83"
+  },
+  "texts": [
+    {
+      "title": "First Clement",
+      "credit": "Traditionally associated with Clement of Rome",
+      "section": "ii.ii",
+      "volume": 1,
+      "paths": [
+        "Clement of Rome/First Epistle to the Corinthians.html"
+      ],
+      "skip": 6,
+      "paired": false
+    },
+    {
+      "title": "Epistle to Diognetus",
+      "credit": "Anonymous · addressed to Diognetus",
+      "section": "iii.ii",
+      "volume": 1,
+      "paths": [
+        "Epistle to Diognetus/The Epistle to Diognetus.html"
+      ],
+      "skip": 2,
+      "paired": false
+    },
+    {
+      "title": "Letter to the Philippians",
+      "credit": "Polycarp of Smyrna",
+      "section": "iv.ii",
+      "volume": 1,
+      "paths": [
+        "Polycarp of Smyrna/Epistle to the Philippians.html"
+      ],
+      "skip": 2,
+      "paired": false
+    },
+    {
+      "title": "Martyrdom of Polycarp",
+      "credit": "Church of Smyrna · account about Polycarp",
+      "section": "iv.iv",
+      "volume": 1,
+      "paths": [
+        "Polycarp of Smyrna/Martyrdom of Polycarp.html"
+      ],
+      "skip": 0,
+      "paired": false
+    },
+    {
+      "title": "Epistle to the Ephesians",
+      "credit": "Ignatius of Antioch · shorter text in ANF",
+      "section": "v.ii",
+      "volume": 1,
+      "paths": [
+        "Ignatius of Antioch/Epistle to the Ephesians.html"
+      ],
+      "skip": 0,
+      "paired": true
+    },
+    {
+      "title": "Epistle to the Magnesians",
+      "credit": "Ignatius of Antioch · shorter text in ANF",
+      "section": "v.iii",
+      "volume": 1,
+      "paths": [
+        "Ignatius of Antioch/Epistle to the Magnesians.html"
+      ],
+      "skip": 0,
+      "paired": true
+    },
+    {
+      "title": "Epistle to the Trallians",
+      "credit": "Ignatius of Antioch · shorter text in ANF",
+      "section": "v.iv",
+      "volume": 1,
+      "paths": [
+        "Ignatius of Antioch/Epistle to the Trallians.html"
+      ],
+      "skip": 0,
+      "paired": true
+    },
+    {
+      "title": "Epistle to the Romans",
+      "credit": "Ignatius of Antioch · shorter text in ANF",
+      "section": "v.v",
+      "volume": 1,
+      "paths": [
+        "Ignatius of Antioch/Epistle to the Romans.html"
+      ],
+      "skip": 0,
+      "paired": true
+    },
+    {
+      "title": "Epistle to the Philadelphians",
+      "credit": "Ignatius of Antioch · shorter text in ANF",
+      "section": "v.vi",
+      "volume": 1,
+      "paths": [
+        "Ignatius of Antioch/Epistle to the Philadelphians.html"
+      ],
+      "skip": 0,
+      "paired": true
+    },
+    {
+      "title": "Epistle to the Smyrnaeans",
+      "credit": "Ignatius of Antioch · shorter text in ANF",
+      "section": "v.vii",
+      "volume": 1,
+      "paths": [
+        "Ignatius of Antioch/Epistle to the Smyrnaeans.html"
+      ],
+      "skip": 0,
+      "paired": true
+    },
+    {
+      "title": "Epistle to Polycarp",
+      "credit": "Ignatius of Antioch · shorter text in ANF",
+      "section": "v.viii",
+      "volume": 1,
+      "paths": [
+        "Ignatius of Antioch/Epistle to Polycarp.html"
+      ],
+      "skip": 0,
+      "paired": true
+    },
+    {
+      "title": "Martyrdom of Ignatius",
+      "credit": "Account about Ignatius · authorship uncertain",
+      "section": "v.xxv",
+      "volume": 1,
+      "paths": [
+        "Ignatius of Antioch/The Martyrdom of Ignatius.html"
+      ],
+      "skip": 0,
+      "paired": false
+    },
+    {
+      "title": "Epistle of Barnabas",
+      "credit": "Anonymous · traditional title",
+      "section": "vi.ii",
+      "volume": 1,
+      "paths": [
+        "Epistle of Barnabas/The Epistle of Barnabas.html"
+      ],
+      "skip": 0,
+      "paired": false
+    },
+    {
+      "title": "Fragments attributed to Papias",
+      "credit": "Indirect witnesses · fragments only",
+      "section": "vii.ii",
+      "volume": 1,
+      "paths": [
+        "Papias of Hierapolis/Fragments of Papias - ANF.html"
+      ],
+      "skip": 0,
+      "paired": false
+    },
+    {
+      "title": "Didache",
+      "credit": "Anonymous · Teaching of the Twelve Apostles",
+      "section": "viii.iii",
+      "volume": 7,
+      "paths": [
+        "Didache/Didache.html"
+      ],
+      "skip": 2,
+      "paired": false
+    },
+    {
+      "title": "The Shepherd · Visions",
+      "credit": "Hermas · book 1 of three",
+      "section": "ii.ii",
+      "volume": 2,
+      "paths": [
+        "Shepherd of Hermas/Translation-ANF/First Book - Visions/Vision 1.html",
+        "Shepherd of Hermas/Translation-ANF/First Book - Visions/Vision 2.html",
+        "Shepherd of Hermas/Translation-ANF/First Book - Visions/Vision 3.html",
+        "Shepherd of Hermas/Translation-ANF/First Book - Visions/Vision 4.html",
+        "Shepherd of Hermas/Translation-ANF/First Book - Visions/Vision 5.html"
+      ],
+      "skip": 0,
+      "paired": false
+    },
+    {
+      "title": "The Shepherd · Commandments",
+      "credit": "Hermas · book 2 of three",
+      "section": "ii.iii",
+      "volume": 2,
+      "paths": [
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 1.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 2.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 3.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 4.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 5.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 6.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 7.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 8.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 9.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 10.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 11.html",
+        "Shepherd of Hermas/Translation-ANF/Second Book - Commandments/Commandment 12.html"
+      ],
+      "skip": 0,
+      "paired": false
+    },
+    {
+      "title": "The Shepherd · Similitudes",
+      "credit": "Hermas · book 3 of three",
+      "section": "ii.iv",
+      "volume": 2,
+      "paths": [
+        "Shepherd of Hermas/Translation-ANF/Third Book - Similitudes/Similitude 1.html",
+        "Shepherd of Hermas/Translation-ANF/Third Book - Similitudes/Similitude 2.html",
+        "Shepherd of Hermas/Translation-ANF/Third Book - Similitudes/Similitude 3.html",
+        "Shepherd of Hermas/Translation-ANF/Third Book - Similitudes/Similitude 4.html",
+        "Shepherd of Hermas/Translation-ANF/Third Book - Similitudes/Similitude 5.html",
+        "Shepherd of Hermas/Translation-ANF/Third Book - Similitudes/Similitude 6.html",
+        "Shepherd of Hermas/Translation-ANF/Third Book - Similitudes/Similitude 7.html",
+        "Shepherd of Hermas/Translation-ANF/Third Book - Similitudes/Similitude 8.html",
+        "Shepherd of Hermas/Translation-ANF/Third Book - Similitudes/Similitude 9.html",
+        "Shepherd of Hermas/Translation-ANF/Third Book - Similitudes/Similitude 10.html"
+      ],
+      "skip": 0,
+      "paired": false
+    }
+  ],
+  "inventory": "c19476d5cd44af7f8dd43b7f35c051e17db5cf54e6e07e7c37873eaa91602dca"
+}

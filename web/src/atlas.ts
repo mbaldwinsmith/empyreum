@@ -28,6 +28,7 @@ export function key(panel:HTMLElement) {
   if (document.querySelector('#layer option[value="citations"]')) {
     panel.append(tag('p','In Citations, filter by attribution, work or passage. A verse shows the labels indexed there. × counts entries on the same line. In Reading room, lines group documents by collection. Choose a line for its source. Neither view implies agreement or endorsement.'))
   }
+  if (document.querySelector('#layer option[value="writings"]')) panel.append(tag('p','Full writings groups texts by collection. Choose a purple neighbour to read. Search for an opening verse to gather writings at that address.'))
   if (!el('layouts').hidden) {
     panel.append(tag('p','Empyrean follows your chosen book order clockwise from the top, from inner to outer rings. Select a book star for chapters, then a chapter for verses. Use Read to open the selection. The gold Christ symbol opens readings about the Son. Ring distance expresses reading order only.'))
   }
@@ -131,6 +132,10 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   function hint() {
     if (!graphics) return
     const view=(el('layer') as HTMLSelectElement).value
+    if (view==='writings') {
+      state.textContent='Search by author, title or opening verse · Choose a line to read'
+      return
+    }
     if (view==='citations' || view==='documents') {
       state.textContent=view==='citations'?'SermonIndex · Search by name, work or verse':'Choose a document to see its source'
       return
@@ -343,7 +348,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   const params=new URLSearchParams(location.search)
   const view=params.get('view')
   if (explore && view==='empyrean') layout(true)
-  else if (!location.hash && explore && sources && (view==='citations' || view==='documents'))
+  else if (!location.hash && explore && sources && (view==='citations' || view==='documents' || (view==='writings' && sources.writings)))
     showSource(view,(params.get('q')??'').slice(0,300),'')
   else refresh()
   function unavailable() {

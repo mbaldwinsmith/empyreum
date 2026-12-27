@@ -510,3 +510,14 @@ def test_history_projection():
     assert len([u for u in data["units"] if u["conflict"]]) == 8
     assert files == set(root.iterdir())
     assert data == json.loads(bulk.read_bytes())
+
+
+def test_private_supplement_excluded():
+    """The selector is public. Neither review dataset can be in the reader."""
+    assert not list(DIST.rglob("*Review.html"))
+    assert not list(DIST.rglob("supplement.json"))
+    for path in [DIST / "index.html", *(DIST / "assets").glob("*.js")]:
+        raw = path.read_bytes()
+        assert b"www.oca.org/readings/daily/2026/" not in raw
+        assert b"122526-Day.cfm" not in raw
+        assert b"Ignatius of Antioch/Epistle to the Magnesians.html" not in raw

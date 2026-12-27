@@ -4,15 +4,25 @@ import { reference } from './places'
 import type { Reader } from './reader'
 import { checked, type Scripture } from './scripture'
 import pin from './history-pin.json'
+import type { MapSource } from './reception'
+import { writingId, seriesId } from './writing-sky'
 import './history.css'
 
-export function historyReader(scripture:Scripture,open:(hash:string)=>void) {
+export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:MapSource) {
   const release=document.querySelector<HTMLMetaElement>('meta[name="history-release"]')?.content
   const published=release===pin.directory && new URLSearchParams(location.search).get('history')!=='local'
   let task:AbortController|undefined
   const cancel=()=>{ task?.abort(); task=undefined }
   let archive:Awaited<ReturnType<typeof readHistory>>|undefined
-  function show(root:HTMLElement,r?:Reader) {
+  async function directory(signal:AbortSignal) {
+    if (!published) throw Error('Unpublished collection')
+    if (archive) return archive
+    const data=await checked<Archive>('./history/index-'+pin.directory+'.json',pin.directory,signal)
+    if (data.version!==1 || !scripture.listings.some(e=>e.source.id===data.edition && e.source.snapshot===data.snapshot))
+      throw Error('Edition unavailable')
+    return archive=data
+  }
+  function show(root:HTMLElement,r?:Reader,id?:string) {
     cancel()
     const active=new AbortController()
     task=active
@@ -23,12 +33,9 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void) {
       const state=tag('p','Opening History and the Fathers…')
       state.setAttribute('role','status')
       host.append(state)
-      void checked<Archive>('./history/index-'+pin.directory+'.json',pin.directory,signal).then(data=>{
+      void directory(signal).then(()=>{
         if (signal.aborted || !host.isConnected) return
-        if (data.version!==1 || !scripture.listings.some(e=>e.source.id===data.edition && e.source.snapshot===data.snapshot))
-          throw Error('Edition unavailable')
-        archive=data
-        show(root,r)
+        show(root,r,id)
       }).catch(()=>{
         if (signal.aborted || !host.isConnected) return
         state.textContent='History could not be verified. You can still read Scripture.'
@@ -53,7 +60,8 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void) {
           // The pinned directory is derived from these units in the same order.
           data.units.forEach((u,i)=>{u.paragraphs=full.units[i]!.paragraphs})
         }
-      }:undefined)
+      }:undefined,id?data.units.find(u=>writingId(u)===id):undefined,
+        published?u=>map('writings','',seriesId(data,u),writingId(u)):undefined)
       return
     }
     const field=tag('input')
@@ -86,5 +94,6 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void) {
       }
     }
   }
-  return {show,cancel,published,available:()=>published || !!archive}
+  const sky=published?{directory,read:(root:HTMLElement,id:string)=>show(root,undefined,id)}:undefined
+  return {show,cancel,published,sky,available:()=>published || !!archive}
 }

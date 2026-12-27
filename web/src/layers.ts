@@ -1,3 +1,5 @@
+import { writingTopics, type WritingAccess } from './writing-sky'
+import type { Archive } from './history'
 import { sourceFan, sourceModel, type SourceTopic, type SourceReading } from './source-sky'
 import type { MapSource, Reception } from './reception'
 import { subjects, type Edge } from './cosmos'
@@ -10,7 +12,7 @@ type Topic={id:string,label:string,kind:keyof typeof subjects,layer:string,card?
 type Reading={hash:string,label:string,detail:string,credit:string}
 export type SkyData={locate?:ReturnType<typeof sourceFan>,stars:Map<string,{id:string,label:string,colour?:string}>,edges:Edge[]}
 type Line=Edge & {caption:string,reading:Reading|SourceReading}
-export type SourceAccess={load:(signal:AbortSignal)=>Promise<Reception>,map:MapSource}
+export type SourceAccess={load:(signal:AbortSignal)=>Promise<Reception>,map:MapSource,writings?:WritingAccess|undefined}
 
 export function topics(g:Guide,s:Scripture) {
   const items:Topic[]=[]
@@ -57,12 +59,14 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   const next=el('nextLinks') as HTMLButtonElement
   const related=el('related')
   let selected:Topic|SourceTopic|undefined
+  let archive:Archive|undefined
   let model:ReturnType<typeof sourceModel>|undefined
   let loading:AbortController|undefined
   let matches:(Topic|SourceTopic)[]=[]
   let shown:Line[]=[]
   let retry=false
   if (sources) layer.append(new Option('Citations','citations'),new Option('Reading room','documents'))
+  if (sources?.writings) layer.append(new Option('Full writings','writings'))
   let page=0
   const active=()=>layer.value!=='scripture'
   const caution='Exact terms in the same verse. Check namesakes, speakers and context. Shared words alone cannot establish identity, quotation or liturgical use.'
@@ -71,6 +75,15 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     if (!item) return
     const root=panel(item.label,trigger)
     const picks=lines?.map(e=>(e as Line).reading)
+    if (item.layer==='writings' && sources?.writings) {
+      const access=sources.writings
+      const rows=picks??shown.map(e=>e.reading)
+      const first=rows[0]
+      if (first && rows.length===1) return access.read(root,first.hash)
+      root.append(tag('p','Choose a writing from this page. Verse labels give the first printed address only.'))
+      for (const row of rows) root.append(action(row.label,()=>access.read(root,row.hash)))
+      return
+    }
     if (model && sources && (item.layer==='citations' || item.layer==='documents')) {
       const rows=picks??shown.map(e=>e.reading)
       model.evidence(root,rows.filter((r):r is SourceReading=>'kind' in r),open,sources.map)
@@ -93,7 +106,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   }
   function search(key='',neighbour='') {
     const view=layer.value
-    matches=view==='citations' || view==='documents' ? model?.topics(view,filter.value)??[] : matching(all,view,filter.value)
+    matches=view==='writings'?(archive?writingTopics(archive,filter.value):[]):view==='citations' || view==='documents' ? model?.topics(view,filter.value)??[] : matching(all,view,filter.value)
     list.replaceChildren(...matches.map(t=>new Option(t.label,t.id)))
     render(key,0,neighbour)
   }
@@ -116,7 +129,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     next.disabled=offset+8>=count
     prev.onclick=()=>render(item?.id,offset-8)
     next.onclick=()=>render(item?.id,offset+8)
-    const description=item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
+    const description=item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
       item?.layer==='documents'?'Documents':item && 'card' in item && item.card?'Guide':'Text matches'
     const source=item && 'total' in item
     el('skyEdition').textContent=source?
@@ -161,9 +174,10 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     loading=undefined
     retry=false
     filter.value=query
-    const source=layer.value==='citations' || layer.value==='documents'
+    const writings=layer.value==='writings'
+    const source=writings || layer.value==='citations' || layer.value==='documents'
     filter.placeholder=source?'Search':'Filter'
-    filter.setAttribute('aria-label',layer.value==='citations'?'Filter by attribution, work, verse or row':
+    filter.setAttribute('aria-label',writings?'Filter by author, title or opening verse':layer.value==='citations'?'Filter by attribution, work, verse or row':
       source?'Filter by collection, title or edition':'Filter stars')
     filter.disabled=false
     el('level').hidden=el('direction').hidden=active()
@@ -173,13 +187,15 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     if (!active()) return restore()
     el('networkTools').hidden=false
     el('bookLinks').hidden=el('retryLinks').hidden=true
-    if (source && sources && !model) {
+    if (source && sources && (writings?!archive:!model)) {
       const controller=loading=new AbortController()
       filter.disabled=true
       search()
-      void sources.load(controller.signal).then(data=>{
+      const request=writings?sources.writings!.directory(controller.signal):sources.load(controller.signal)
+      void request.then(data=>{
         if (controller.signal.aborted) return
-        model=sourceModel(data)
+        if ('units' in data) archive=data
+        else model=sourceModel(data)
         loading=undefined
         filter.disabled=false
         search(id,neighbour)

@@ -1,5 +1,6 @@
 """Wrap a verified local history projection as a single offline HTML file."""
 
+import argparse
 import hashlib
 import json
 import subprocess
@@ -8,14 +9,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / ".local/history"
 WEB = ROOT / "web"
-payload = (HOME / "review.json").read_bytes()
-pin = json.loads((WEB / "src/history-pin.json").read_text())
+parser = argparse.ArgumentParser()
+parser.add_argument("--supplement", action="store_true")
+extra = parser.parse_args().supplement
+kind = "supplement" if extra else "history"
+payload = (HOME / ("supplement.json" if extra else "review.json")).read_bytes()
+pin = json.loads((WEB / f"src/{kind}-pin.json").read_text())
 if hashlib.sha256(payload).hexdigest() != pin["sha256"] or b"<" in payload:
     raise ValueError("Unrecognised history projection")
 script = subprocess.check_output(
     [
         "node_modules/.bin/esbuild",
-        "src/history-preview.ts",
+        f"src/{kind}-preview.ts",
         "--bundle",
         "--minify",
         "--platform=browser",
@@ -44,10 +49,18 @@ button:hover { background:#234161 }
     + css
     + """</style></head>
 <body><header>EMPYREUM</header><main>Opening History…</main>
-<script type="application/json" id="history-data">"""
+<script type="application/json" id="history-data">""".replace(
+        'id="history-data"', 'id="supplement"' if extra else 'id="history-data"'
+    )
     + payload.decode()
     + "</script><script>"
     + script
     + "</script></body></html>"
 )
-(HOME / "Empyreum-History.html").write_bytes(page.encode())
+if extra:
+    page = page.replace(
+        "History · Empyreum", "Early writings and the Liturgical Year · Empyreum", 1
+    ).replace("Opening History…", "Opening review…", 1)
+(HOME / ("Empyreum-Review.html" if extra else "Empyreum-History.html")).write_bytes(
+    page.encode()
+)

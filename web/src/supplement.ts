@@ -1,0 +1,194 @@
+import { action, external, select, tag } from './guide'
+import pin from './supplement-pin.json'
+
+type Passage={role:string,links:{label:string,hash:string}[]}
+type Service={date:string,feast:string,name:string,type:string,url:string,passages:Passage[]}
+type Use={rite:string,jurisdiction:string,basis:string,cycle:string,services:Service[]}
+type Text={title:string,credit:string,volume:number,section:string,scores:number[],lines:string[],links:{path:string,url:string}[]}
+type Packet={version:number,edition:string,snapshot:string,editionName:string,calendar:Use[],texts:Text[]}
+export type State={calendar:number,date:string,selected:number,mode:'year'|'texts'|'sources',book:number,query:string}
+export const initial=():State=>({calendar:0,date:'',selected:0,mode:'year',book:-1,query:''})
+export const services=(uses:Use[],i:number,date:string)=>uses[i]!.services.filter(s=>!date || s.date===date)
+
+export async function verifyReview(raw:string):Promise<Packet> {
+  const sum=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))
+  if (Array.from(new Uint8Array(sum),x=>x.toString(16).padStart(2,'0')).join('')!==pin.sha256)
+    throw Error('Changed review')
+  return JSON.parse(raw)
+}
+function row(...items:HTMLElement[]) {
+  const r=tag('div')
+  r.className='hist-row'
+  r.append(...items)
+  return r
+}
+const format=(date:string)=>new Date(date+'T12:00Z').toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'})
+export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:string)=>void) {
+  root.className='hist'
+  const content=tag('div')
+  root.replaceChildren(row(action('Liturgical Year',()=>change('year')),action('Apostolic Fathers',()=>change('texts')),
+    action('Review notes',()=>change('sources'))),content)
+  function change(mode:State['mode']) {
+    state.mode=mode
+    if (mode==='texts') state.book=-1
+    draw()
+  }
+  function draw() {
+    const title=tag('h2',state.mode==='year'?'Liturgical Year':state.mode==='sources'?'Review notes':'Apostolic Fathers')
+    content.replaceChildren(title)
+    if (state.mode==='year') calendar()
+    else if (state.mode==='texts') texts()
+    else notes()
+    title.tabIndex=-1
+    title.focus({preventScroll:true})
+    const dialog=root.closest('dialog')
+    if (dialog) dialog.scrollTop=0
+    else window.scrollTo(0,0)
+  }
+  function calendar() {
+    const use=data.calendar[state.calendar]!
+    const pick=select('Calendar')
+    data.calendar.forEach((c,i)=>pick.add(new Option(c.rite+' · '+c.jurisdiction,String(i))))
+    pick.selectedIndex=state.calendar
+    pick.onchange=()=>{state.calendar=pick.selectedIndex;state.selected=0;state.date='';draw()}
+    const date=tag('input')
+    date.type='date'
+    date.setAttribute('aria-label','Civil date')
+    date.value=state.date
+    const results=tag('div')
+    const filter=()=>{state.selected=0;state.date=date.value;render()}
+    date.onchange=filter
+    content.append(tag('p','Private review · Selected services and passages only. Dates follow each published calendar.'),
+      pick,tag('p',use.basis+' · '+use.cycle),
+      row(date,action('Show all dates',()=>{date.value='';filter()})),results)
+    function render() {
+      const entries=services(data.calendar,state.calendar,state.date)
+      results.replaceChildren()
+      const summary=tag('p',entries.length?entries.length+' selected services':'No entry for this date in the selection. Check the source calendar.')
+      summary.setAttribute('role','status')
+      results.append(summary)
+      if (!entries.length) return
+      const list=select('Feast and service')
+      entries.forEach((s,i)=>list.add(new Option(format(s.date)+' · '+s.feast+' · '+s.name,String(i))))
+      list.selectedIndex=state.selected
+      const detail=tag('article')
+      results.append(list,detail)
+      list.onchange=()=>{state.selected=list.selectedIndex;display()}
+      function display() {
+        const s=entries[state.selected]!
+        detail.replaceChildren(tag('small',s.type+' · '+format(s.date)),tag('h3',s.feast+' · '+s.name),
+          external('Source calendar and readings',s.url),
+          tag('p','Compare in '+data.editionName+'. Each button opens one continuous range. The wording may differ from the liturgical edition.'))
+        for (const p of s.passages) {
+          detail.append(tag('strong',p.role),row(...p.links.map(l=>open?action(l.label,()=>open(l.hash)):
+            external(l.label,'https://mbaldwinsmith.github.io/empyreum/'+l.hash))))
+        }
+      }
+      display()
+    }
+    render()
+  }
+  function texts() {
+    const t=data.texts[state.book]
+    if (t) {
+      const back=()=>change('texts')
+      content.append(action('All texts',back),tag('p',t.credit),tag('h3',t.title))
+      const details=tag('details')
+      details.append(tag('summary','Source and comparison'),tag('p','Ante-Nicene Fathers · volume '+t.volume+' · section '+t.section),
+        external('Comparison volume','https://ccel.org/ccel/s/schaff/anf0'+t.volume+'.xml#'+t.section),
+        tag('p','Matching seven-word sequences in the transcription and the comparison section respectively · '+t.scores.map(n=>(100*n).toFixed(1)+'%').join(' / ')))
+      for (const link of t.links) details.append(row(external(link.path,link.url)))
+      const jump=select('Jump to a paragraph')
+      jump.add(new Option('Jump to a paragraph',''))
+      const body=tag('div')
+      body.className='hist-text'
+      t.lines.forEach((line,i)=>{
+        const p=tag(/^Chapter /i.test(line) && line.length<200?'h3':'p')
+        const k=state.query?line.toLowerCase().indexOf(state.query):-1
+        if (k>=0) p.append(line.slice(0,k),tag('mark',line.slice(k,k+state.query.length)),line.slice(k+state.query.length))
+        else p.textContent=line
+        jump.add(new Option((i+1)+' · '+line.slice(0,60),String(i)))
+        body.append(p)
+      })
+      function move(p:HTMLElement) {p.tabIndex=-1;p.focus({preventScroll:true});p.scrollIntoView({block:'start'})}
+      jump.onchange=()=>{if (jump.value) move(body.children[Number(jump.value)] as HTMLElement)}
+      content.append(details,jump)
+      const mark=body.querySelector('mark')
+      if (mark) content.append(action('First matching paragraph',()=>move(mark.parentElement!)))
+      content.append(body,action('All texts',back))
+      return
+    }
+    const query=tag('input')
+    query.type='search'
+    query.placeholder='Find an author, work or phrase'
+    query.setAttribute('aria-label',query.placeholder)
+    query.value=state.query
+    const results=tag('div')
+    content.append(tag('p','Private review · Historical English translations. Read the source notes before judging an attribution.'),row(query),results)
+    function render() {
+      state.query=query.value.toLowerCase().trim()
+      const status=tag('p')
+      status.setAttribute('role','status')
+      results.replaceChildren(status)
+      data.texts.forEach((item,i)=>{
+        if (![item.title,item.credit,...item.lines].some(line=>line.toLowerCase().includes(state.query))) return
+        const card=tag('article')
+        card.append(tag('p',item.credit),action(item.title,()=>{state.book=i;draw()}))
+        results.append(card)
+      })
+      status.textContent=(results.childElementCount-1)+' of '+data.texts.length+' entries'
+    }
+    query.oninput=render
+    render()
+  }
+  function notes() {
+    content.append(tag('h3','Apostolic Fathers · H19'),tag('p','The selection includes seven letters of Ignatius in the shorter form printed in Ante-Nicene Fathers. Longer and Syriac forms are outside this selection. The martyrdoms are accounts about their subjects. Papias survives here in fragments. The Shepherd is one work in three books. Historical editions can have gaps, disputed endings and editorial headings.'),
+      tag('p','Historical Christian Faith describes its Writings Database texts as public domain. These English witnesses were screened against Ante-Nicene Fathers, edited by Alexander Roberts and James Donaldson, American edition revised by A. Cleveland Coxe. Volumes I, II and VII are represented. CCEL XML serves for comparison. Notes, introductory material and modern date claims are omitted. Matching vocabulary does not establish authorship or completeness.'),
+      external('Source repository','https://github.com/HistoricalChristianFaith/Writings-Database'),
+      tag('h3','Liturgical Year · I08'),tag('p','Review the published dates, services and references for each local use. Compare the two dates for Easter and the alternatives for Christmas. The short Roman Gospel skips verses 6–8. The preview links to WEB British for study and includes no copied lectionary prose or calendar calculations.'),
+      tag('p','The two review decisions are independent. Neither selection is published by loading this file.'))
+  }
+  draw()
+}
+
+export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
+  let state=initial()
+  let packet:Packet|undefined
+  function show(root:HTMLElement) {
+    const host=tag('div')
+    root.replaceChildren(host)
+    if (packet) {
+      root.prepend(action('Remove review file',()=>{packet=undefined;state=initial();back.hidden=true;show(root)}))
+      supplement(host,packet,state,hash=>{back.hidden=false;open(hash)})
+      return
+    }
+    const input=tag('input')
+    input.type='file'
+    input.accept='.html'
+    input.setAttribute('aria-label','Choose the review file')
+    const status=tag('p')
+    status.setAttribute('role','status')
+    host.append(tag('p','Open Empyreum-Review.html to explore the proposed calendar and writings in this tab. The file stays on this device.'),input,status)
+    input.onchange=async()=>{
+      const file=input.files?.[0]
+      if (!file) return
+      input.disabled=true
+      try {
+        if (file.size>2*1024*1024) throw Error()
+        const text=await file.text()
+        const marker='<script type="application/json" id="supplement">'
+        const a=text.indexOf(marker),b=text.indexOf('</script>',a+marker.length)
+        if (a<0 || b<0) throw Error()
+        const checked=await verifyReview(text.slice(a+marker.length,b))
+        if (!host.isConnected || !host.closest('dialog[open]')) return
+        packet=checked
+        show(root)
+      } catch {
+        status.textContent='Could not verify this file. Choose the original review copy.'
+        input.disabled=false
+        input.value=''
+      }
+    }
+  }
+  return show
+}

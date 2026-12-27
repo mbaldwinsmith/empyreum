@@ -3,7 +3,7 @@ import pin from './history-pin.json'
 
 type Dating={start:number,end:number,approx:boolean,credit:string,url:string}
 type Period={name:string,kind:'event'|'reception'|'edition'|'manuscript',dates:Dating[]}
-type Unit={body?:string,number:number,title:string,period:number,volume:number,credit:string,section:string,
+export type Unit={body?:string,number:number,title:string,period:number,volume:number,credit:string,section:string,
   digest:string,url:string,conflict:string|null,compared:boolean,paragraphs:string[],ref:null|{label:string,printed:string,sid:string}}
 export type Archive={version:number,edition:string,snapshot:string,periods:Period[],units:Unit[],books:Record<string,string>,
   exceptions:{reason:string,path:string,url:string}[]}
@@ -41,7 +41,7 @@ function group(...items:HTMLElement[]) {
   row.append(...items)
   return row
 }
-export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>void,selection?:Selection,load?:(unit?:Unit)=>Promise<void>) {
+export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>void,selection?:Selection,load?:(unit?:Unit)=>Promise<void>,initial?:Unit,locate?:(unit:Unit)=>void) {
   const {periods,units,exceptions}=data
   const address=(label:string)=>label.replace(/^\S+/,code=>data.books[code]??code)
   const period=(u:Unit)=>periods[u.period]!
@@ -133,6 +133,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
       const v=adjacent[i]
       if (v) nav.append(action((i<index?'Previous':'Next')+' · '+v.title,()=>read(v)))
     }
+    if (locate) nav.append(action('Show in sky',()=>locate(u)))
     content.replaceChildren(nav,tag('p',p.name),heading,when(p))
     if (u.conflict) content.append(tag('p','Verse link withheld · '+u.conflict))
     if (u.ref) {
@@ -251,6 +252,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     if (!returnTo || !results.contains(document.activeElement)) top(title)
     returnTo=undefined
   }
-  if (selection) list()
+  if (initial) read(initial)
+  else if (selection) list()
   else timeline()
 }

@@ -238,3 +238,31 @@ Serve the packaged reader on port 4392 with `npm run preview --prefix web -- --p
 
 
 The public reader opens with `?history`. For the local attachment test use `?history=local`. The approved archive in `sources/alpha` is the only input to public packaging for this collection. Compare its uncompressed bytes with the local projection before proposing a new revision. Each new revision needs a new decision. Run the History journey on the staged build with the original review file present. Check that the first page makes no History requests, a verse search needs only the directory and opening a single text avoids a collection download. Corrupt each response in turn and verify recovery.
+
+### Full writings in Cosmos
+
+The Writings layer uses the approved H16 directory. A search by author or title groups results by collection, including dated and undated parts of the same series. An exact opening address reverses the selection to a single Scripture star with writing neighbours. Only the current eight neighbours are drawn. The number in the list is local to the page. Selecting an edge or a neighbour opens the same text reader as History. A collection edge means membership. An address edge means the heading starts there. Neither implies doctrinal agreement. This layer never joins similar titles to the separate citation index.
+
+Run the web tests to check all 1,027 units and reverse every released address. With the packaged build served on port 4392, run `python3 dev/check-writings.py --chromium /path/to/chromium`. This journey needs the local supplement below. It covers touch, pointer, keyboard, missing WebGL, failure and retry, selection on a later page, reader return and both review tabs.
+
+### Early writings and calendar review
+
+The [selection register](../sources/apostolic.json) pins 42 transcription files and three comparison volumes. The review file is the portable copy. Keep it outside the repository and build artefacts. The review route `?year` reads only the verified JSON inside the supplied HTML. It does not execute the wrapper. Removing the file or reloading clears the review.
+
+To resume on another device, restore the private inputs with the command below. It rejects changed data and preserves differing local work. With the Scripture alpha packaged, the historical archive downloaded as in the [History procedure](#history-and-full-text-review), and dependencies installed, reproduce the comparison and wrapper from the root.
+
+```sh
+python3 dev/restore-review.py /path/to/Empyreum-Review.html
+for v in 01 02 07
+do
+  curl --fail --location "https://ccel.org/ccel/s/schaff/anf$v.xml" -o ".local/history/anf$v.xml"
+done
+(cd pipeline && uv run --locked python -m empyreum.observances)
+python3 dev/history-review.py --supplement
+```
+
+**H18 and H19.** The 18 entries include seven Ignatian letters in the shorter form printed in ANF, two martyrdom accounts, Papias fragments and three component books of the Shepherd. The other entries are First Clement, Diognetus, Polycarp to the Philippians, Barnabas and the Didache. The archive identifies its works as public domain. The private selection uses historical English translations from Ante-Nicene Fathers I, II and VII. CCEL contributes a comparison only. Retain edition credits and linked transcriptions in any proposed release. Source agreement does not prove completeness or secure the rights to later material.
+
+The Ignatian files interleave parallel versions. Check each retained paragraph against the corresponding first column, including the opening. Ephesians XX has two successive captions. The Magnesians greeting uses an alternate spelling of the river name, normalised for this check alone. Exclude the longer and separate Syriac versions. Compare against the body of the Didache without appended editorial elucidations. Preserve the original archive, including every excluded reading. The screen requires 90% two-way overlap for each item. No date, authentic authorship or Scripture connection is inferred.
+
+**I05–I08.** The preview covers selected services on the published 2026 dates for the USCCB and Orthodox Church in America. It gives references and WEB British study links only. Compare the long and shorter Gospel choices, the two Nativity services on the same day and the two Easter dates. A date outside the selection has no entry. Opening a reading within Empyreum exposes the return button for the same date and service. The standalone file opens Scripture in a separate tab. No liturgical texts, full calendar, annual extrapolation or permissions for other uses are implied. Record the H19 and I08 decisions independently against the [review digest](../web/src/supplement-pin.json).

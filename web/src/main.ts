@@ -1,3 +1,4 @@
+import { reviewPanel } from './supplement'
 import { historyReader } from './history-panel'
 import { sourcePanel } from './source-panel'
 import { reverseTopics } from './layers'
@@ -335,7 +336,18 @@ function openGuide(hash:string) {
   if (dialog.open) closePanel(false)
   openEdition(index,hash)
 }
-const historyPanel=historyReader(scripture,openGuide)
+const review=reviewPanel(openGuide,button('returnYear'))
+function year(trigger:string) {
+  showPanel(trigger,'Private review')
+  review(panel)
+}
+button('year').onclick=()=>year('year')
+button('returnYear').onclick=()=>year('returnYear')
+const historyPanel=historyReader(scripture,openGuide,(...args)=>{
+  if (dialog.open) closePanel(false)
+  skyHome()
+  syncSky?.showSource(...args)
+})
 if (historyPanel.published) button('openHistory').textContent='History & writings'
 function showHistory(r?:Reader) {
   showPanel(r?'refs':'openHistory','History')
@@ -922,12 +934,15 @@ async function start() {
       showPanel('stars',title)
       opener=trigger
       return panel
-    },sources.sky)
+    },sources.sky?{...sources.sky,writings:historyPanel.sky}:undefined)
     button('home').title='Close reader and return to the constellation'
     button('home').textContent='× Close reader'
     button('closeLibrary').hidden=false
     restore()
-    if (!location.hash && new URLSearchParams(location.search).has('history')) {
+    if (new URLSearchParams(location.search).has('year')) {
+      button('year').hidden=false
+      if (!location.hash) {welcome(true);year('year')}
+    } else if (!location.hash && new URLSearchParams(location.search).has('history')) {
       welcome(true)
       showHistory()
     } else if (guide && !location.hash && new URLSearchParams(location.search).has('sources')) {

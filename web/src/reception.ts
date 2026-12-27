@@ -73,7 +73,7 @@ function box(text:string) {
   return p
 }
 export type SourceView='citations'|'documents'
-export type MapSource=(view:SourceView,query:string,id:string,neighbour?:string)=>void
+export type MapSource=(view:SourceView|'writings',query:string,id:string,neighbour?:string)=>void
 export const authorId=(index:number)=>'attribution/'+index
 export const collectionId=(family:string)=>'collection/'+family
 

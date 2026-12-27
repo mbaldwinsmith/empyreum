@@ -11,7 +11,7 @@ export type SourceReading={
   hash:string,label:string,detail:string,kind:Kind,
   group?:Group,rows?:Entry[],section?:Section
 }
-export type SourceTopic={total:number,id:string,label:string,kind:Kind,layer:SourceView,refs:SourceReading[]}
+export type SourceTopic={total:number,id:string,label:string,kind:Kind,layer:SourceView|'writings',refs:SourceReading[]}
 const addressId=(g:Group)=>'address/'+g[1]+'/'+g[2]+'/'+g[3]
 const address=(g:Group)=>label(g)+(g[4]?'':' · Index only')
 const addressKind=(g:Group)=>g[4]?'scripture':'address'

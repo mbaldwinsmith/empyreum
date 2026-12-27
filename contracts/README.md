@@ -103,3 +103,11 @@ Each text refers to a reception period, a pinned source path and input digest, a
 
 
 The published directory replaces each paragraph list with an empty array and adds `body`, the SHA-256 of the encoded paragraph array. Verify the directory against the release marker and compiled pin, then verify each requested body before rendering. Only a full-text search needs the complete collection. Its digest matches the accepted projection. Individual texts, directory and collection are content-addressed JSON beneath `history/`. The original local review reader also accepts the complete pinned projection.
+
+## Liturgical Year and early writings review v1
+
+The private projection pins the WEB British edition, snapshot and display name. It contains two separately reviewable lists, `calendar` and `texts`. Its digest authorises only a local preview. Neither list is part of a website data release.
+
+- Each calendar use has a rite, jurisdiction, date basis, cycle or explicit bounds, and services. Each service has a feast, local ISO civil date, fixed or movable classification, name, source URL and selected readings. Keep services sharing a date as separate records. Never move to the next date on a miss.
+- A reading holds its role, book code, chapter and ordered inclusive verse pairs. For example, a synthetic test reading `["Lesson","ABC",3,[[1,2],[5,5]]]` opens two separate destinations. Check every verse before resolving each range. A missing or annotated verse blocks that range. Do not expand a partial verse silently or bridge a gap. Store alternate forms as distinct choices.
+- Each early writing has a title, attribution label, ANF volume and section, input paths and digests, two comparison scores and ordered paragraphs. Source paths and titles are review locators only. Preserve the distinction between accounts, attributed works, alternate versions and fragments. Public distribution requires a separate decision for each list.
