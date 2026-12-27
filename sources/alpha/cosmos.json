@@ -2654,6 +2654,286 @@
         "connection/21508283c26b0e0d"
       ],
       "words": []
+    },
+    {
+      "id": "connection/35887d74f7cea290",
+      "revision": "35887d74f7cea2907d31cd5669b6f42d1d2cd805d22363c2045310119616a81e",
+      "group": "The Virgin Mary",
+      "title": "Mary, the living Ark",
+      "figure": "mary",
+      "kind": "persons",
+      "category": "Typology",
+      "claim": "When the heavenly temple opens, John sees the Ark of the Covenant. Benedict XVI reads this vision alongside the Visitation. Mary carries the living Word into Elizabeth’s house, as the Ark once brought blessing to the house of Obed-Edom.",
+      "context": "Listen for David’s question in Elizabeth’s greeting, then compare the three months in each house. John of Damascus pictures Mary entering the heavenly temple as the living Ark. His Dormition homily and Orthodox worship witness to the image. Revelation 11:19 itself leaves Mary unnamed.",
+      "readings": [
+        [
+          "Revelation 11:19",
+          "REV",
+          "11",
+          "19",
+          "19"
+        ],
+        [
+          "2 Samuel 6:9–11",
+          "2SA",
+          "6",
+          "9",
+          "11"
+        ],
+        [
+          "Luke 1:39–45",
+          "LUK",
+          "1",
+          "39",
+          "45"
+        ],
+        [
+          "Luke 1:56",
+          "LUK",
+          "1",
+          "56",
+          "56"
+        ]
+      ],
+      "citation": "Benedict XVI · Assumption homily, 15 August 2011, on the Ark and the Visitation",
+      "source": "https://www.vatican.va/content/benedict-xvi/en/homilies/2011/documents/hf_ben-xvi_hom_20110815_assunzione.html",
+      "sources": [
+        [
+          "John of Damascus · Second Sermon on the Dormition §2, trans. Mary H. Allies, Second Sermon opening paragraphs",
+          "https://www.gutenberg.org/files/49917/49917-h/49917-h.htm"
+        ],
+        [
+          "Greek Orthodox Archdiocese of America · Dormition Matins, 15 August 2026, first canon, Ode III, last troparion",
+          "https://digitalchantstand.goarch.org/goa/dcs/h/s/2026/08/15/ma3/en/index.html"
+        ],
+        [
+          "Metropolitan Tikhon · Orthodox Church in America, remarks on the Protection of the Mother of God",
+          "https://www.oca.org/reflections/metropolitan-tikhon/banquet-remarks-feast-protection-mother-god-enthronement-bishop-daniel"
+        ]
+      ],
+      "see": [
+        "connection/ce0a9a80385f85e7"
+      ],
+      "words": []
+    },
+    {
+      "id": "connection/f729e6fbf451e57f",
+      "revision": "f729e6fbf451e57f2953ed90befa9da11a8f3254a9f84df486e0dc02cfb44dd3",
+      "group": "The Virgin Mary",
+      "title": "The woman clothed with the sun",
+      "figure": "mary",
+      "kind": "persons",
+      "category": "Typology",
+      "claim": "Oecumenius recognises the mother of the Saviour in the woman clothed with the sun. In his reading, the Son whom Mary carries in her womb already shelters his mother.",
+      "context": "Who are the rest of her children in verse 17? Methodius reads the woman as the Church. Andrew of Caesarea records the Marian reading and follows Methodius. Benedict XVI sees both Mary and the Church in the sign, with the twelve stars recalling Israel.",
+      "readings": [
+        [
+          "Revelation 12:1–6",
+          "REV",
+          "12",
+          "1",
+          "6"
+        ],
+        [
+          "Revelation 12:17",
+          "REV",
+          "12",
+          "17",
+          "17"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ]
+      ],
+      "citation": "Oecumenius · Commentary on Revelation VI, on 12:1–2, trans. John Litteral",
+      "source": "https://historicalchristian.faith/by_father.php?file=Oecumenius%2FCommentary%2520on%2520Revelation%2FTranslation-Litteral.html",
+      "sources": [
+        [
+          "Methodius · Banquet, discourse VIII, Thecla, chapters 4–5",
+          "https://www.newadvent.org/fathers/062308.htm"
+        ],
+        [
+          "Andrew of Caesarea · Commentary on the Apocalypse, discourse XI, chapter 33, Russian translation",
+          "https://azbyka.ru/otechnik/Andrej_Kesarijskij/tolkovanie-na-apokalipsis-sv-ioanna-bogoslova/11"
+        ],
+        [
+          "Benedict XVI · Piazza di Spagna address, 8 December 2011",
+          "https://www.vatican.va/content/benedict-xvi/en/speeches/2011/december/documents/hf_ben-xvi_spe_20111208_immacolata.html"
+        ],
+        [
+          "USCCB · Revelation 12, note on the woman and the people of God",
+          "https://bible.usccb.org/bible/revelation/12"
+        ]
+      ],
+      "see": [],
+      "words": []
+    },
+    {
+      "id": "connection/025685ffcd5c685e",
+      "revision": "025685ffcd5c685efcd381f10ac13f1cb32b0a1a743f00d38068c7133f76b845",
+      "group": "The Virgin Mary",
+      "title": "The virgin and Emmanuel",
+      "figure": "mary",
+      "kind": "persons",
+      "category": "Typology",
+      "claim": "Matthew places Isaiah’s sign of Emmanuel in the story of Mary’s conception of Jesus by the Holy Spirit. Irenaeus reads the sign alongside the angel’s words to Joseph and to Mary.",
+      "context": "Isaiah first addresses the house of David in the crisis facing King Ahaz. The Hebrew ʿalmâ means a young woman. The Greek translation uses parthenos, the word Matthew takes up for a virgin. Orthodox Christians hear Isaiah’s sign at the Sixth Hour on the eve of the Nativity.",
+      "readings": [
+        [
+          "Isaiah 7:14",
+          "ISA",
+          "7",
+          "14",
+          "14"
+        ],
+        [
+          "Matthew 1:18–25",
+          "MAT",
+          "1",
+          "18",
+          "25"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ]
+      ],
+      "citation": "Irenaeus · Against Heresies III.21.4–5",
+      "source": "https://www.newadvent.org/fathers/0103321.htm",
+      "sources": [
+        [
+          "Vatican II · Lumen gentium §55, notes 284–285",
+          "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html"
+        ],
+        [
+          "Orthodox Church in America · Nativity Eve, Sixth Hour, Isaiah 7",
+          "https://www.oca.org/readings/daily/2026/12/24/7"
+        ],
+        [
+          "USCCB · Isaiah 7, note on verse 14",
+          "https://bible.usccb.org/bible/isaiah/7"
+        ]
+      ],
+      "see": [],
+      "words": []
+    },
+    {
+      "id": "connection/b58cb02f8f3aca88",
+      "revision": "b58cb02f8f3aca880f57e3d468785ef63b7344bcab0342abbe9199e1ed0602ed",
+      "group": "The Virgin Mary",
+      "title": "The Protoevangelium and the new Eve",
+      "figure": "mary",
+      "kind": "persons",
+      "category": "Typology",
+      "claim": "Christians have heard a first announcement of the Gospel in God’s words to the serpent. Irenaeus sees Christ, born of the Virgin, as the woman’s offspring who overcomes the serpent. Mary’s assent at the Annunciation answers Eve’s disobedience.",
+      "context": "Genesis speaks of enmity between the serpent and the woman and between their offspring. The new Eve reading looks back from the Incarnation. In this reading Christ wins the victory, and Mary freely receives the word of God.",
+      "readings": [
+        [
+          "Genesis 3:15",
+          "GEN",
+          "3",
+          "15",
+          "15"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ]
+      ],
+      "citation": "Irenaeus · Against Heresies V.21.1–2",
+      "source": "https://www.newadvent.org/fathers/0103521.htm",
+      "sources": [
+        [
+          "Orthodox Church in America · Annunciation of the Theotokos, opening paragraphs",
+          "https://www.oca.org/saints/lives/2004/03/25/100884-the-annunciation-of-our-most-holy-lady-the-theotokos-and-ever-vi"
+        ],
+        [
+          "Vatican II · Lumen gentium §55, notes 284–285",
+          "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html"
+        ]
+      ],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/48d02d764f6e3bb4"
+      ],
+      "words": []
+    },
+    {
+      "id": "connection/df0c61912a6a6a08",
+      "revision": "df0c61912a6a6a08aa4dc58e0ae390e46fa1b76ab34e2e142d14b0ac43ba6311",
+      "group": "The Virgin Mary",
+      "title": "Bethlehem and the mother of the shepherd",
+      "figure": "mary",
+      "kind": "persons",
+      "category": "Typology",
+      "claim": "Between the promise of a ruler from Bethlehem and the picture of him shepherding his people, Micah speaks of a woman giving birth. Cyril of Jerusalem reads that birth in the light of Mary’s faith and Elizabeth’s blessing.",
+      "context": "Matthew quotes the prophecy about Bethlehem. The identification of the unnamed mother with Mary comes through Christian interpretation. Orthodox Nativity Eve readings pair Micah with Matthew’s account of Jesus’ conception and birth. Some editions number the Bethlehem verse 5:1.",
+      "readings": [
+        [
+          "Micah 5:2–4",
+          "MIC",
+          "5",
+          "2",
+          "4"
+        ],
+        [
+          "Matthew 2:4–6",
+          "MAT",
+          "2",
+          "4",
+          "6"
+        ],
+        [
+          "Luke 2:1–7",
+          "LUK",
+          "2",
+          "1",
+          "7"
+        ],
+        [
+          "Luke 1:42–45",
+          "LUK",
+          "1",
+          "42",
+          "45"
+        ]
+      ],
+      "citation": "Cyril of Jerusalem · Catechetical Lecture XII §§20 and 26, on Bethlehem and the woman giving birth",
+      "source": "https://www.newadvent.org/fathers/310112.htm",
+      "sources": [
+        [
+          "Cyril of Alexandria · Commentary on the Twelve Minor Prophets, Micah 5:2–3, English version via Historical Christian Faith",
+          "https://historicalchristian.faith/by_father.php?file=Cyril%2520of%2520Alexandria/Commentary%2520on%2520the%2520Twelve%2520Minor%2520Prophets/micah.html"
+        ],
+        [
+          "Benedict XVI · Angelus, 20 December 2009, opening paragraphs",
+          "https://www.vatican.va/content/benedict-xvi/en/angelus/2009/documents/hf_ben-xvi_ang_20091220.html"
+        ],
+        [
+          "Vatican II · Lumen gentium §55, notes 284–285",
+          "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19641121_lumen-gentium_en.html"
+        ],
+        [
+          "Orthodox Church in America · Nativity Eve, First Hour, Micah 5:2–4",
+          "https://www.oca.org/readings/daily/2026/12/24/1"
+        ],
+        [
+          "Orthodox Church in America · Nativity Eve, First Hour, Matthew 1:18–25",
+          "https://www.oca.org/readings/daily/2026/12/24/3"
+        ]
+      ],
+      "see": [],
+      "words": []
     }
   ]
 }

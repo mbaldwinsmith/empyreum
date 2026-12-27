@@ -565,8 +565,14 @@ def test_reviewed_cosmos():
     page = (DIST / 'index.html').read_text(encoding='utf8')
     records = attached(page, 'cosmos-connections')
     items = records['items']
-    assert len(items) == len({r['revision'] for r in items}) == 80
-    assert sum(len(r['passages']) for r in items) == 141
+    assert len(items) == len({r['revision'] for r in items}) == 85
+    assert sum(len(r['passages']) for r in items) == 157
+    marian = [r for r in items if r.get('figure') == 'mary']
+    assert len(marian) == 5
+    assert {r['passages'][0][0] for r in marian} == {
+        'Revelation 11:19', 'Revelation 12:1–6', 'Isaiah 7:14', 'Genesis 3:15', 'Micah 5:2–4'
+    }
+    assert all(r['citation'] and r['source'] and r['sources'] for r in marian)
     path = DIST / 'scripture' / records['snapshot'].split(':')[1]
     index = json.loads((path / 'index.json').read_bytes())
     ids = {'segment:' + v[0] for b in index for c in b[3] for v in c[1] if not v[2]}

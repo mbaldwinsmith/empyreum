@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · G07 / G08 / G09 · integration · sources/alpha, pipeline/verify_alpha.py, dev/connections.md and README · Publish five approved Marian readings and check figure and Cosmos navigation.
+
 Codex · G08 / G09 · integration · web/src, web/tests, dev and pipeline · Add optional reviewed figure links and a direct figure route. Seven projection tests passed. The catalogue and approval pins are unchanged. G07 human review stays separate.
 
 Codex · I02 / E06 · web/src/whole-sky.ts and style.css · [Build](https://github.com/mbaldwinsmith/empyreum/actions/runs/52094669250) passed 64 reader and 12 production checks. Live Douay–Rheims showed 35,811 stars. Cloud frame intervals exceeded a second at 1k so separate render cost from scheduling. Both regular and paused animation paths tested with fixtures. Physical phone timing remains open.
