@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import Lookup from './lookup.worker?worker&inline'
-import { load, unpack, type Manifest, type Token, type TextBook } from './wordIndex'
+import { distribution, load, unpack, type Manifest, type Token, type TextBook } from './wordIndex'
 
 const el = <T extends HTMLElement=HTMLElement>(id:string) => document.getElementById(id) as T
 const select = (id:string) => el<HTMLSelectElement>(id)
@@ -35,6 +35,26 @@ function initialise({editions,links}:Manifest) {
   const source=select('witness'), book=select('nativeBook'), chapter=select('nativeChapter')
   const input=el<HTMLInputElement>('term'), mode=select('spelling')
   const results=el('matches'), body=el('nativeText'), info=el('wordInfo')
+  const compare=node('section','')
+  compare.className='word-compare'
+  body.before(compare)
+  function capture() {
+    const excerpt=node('article','')
+    const anchor=node('a',pack().title+' · '+volume().name+' '+chapter.value)
+    anchor.href=route()
+    excerpt.append(anchor,action('Remove',()=>excerpt.remove()))
+    for (const line of body.querySelectorAll('p')) {
+      const copy=node('p',line.textContent??'')
+      copy.dir=line.dir
+      copy.lang=line.lang
+      excerpt.append(copy)
+    }
+    if (compare.childElementCount===2) compare.firstChild?.remove()
+    compare.append(excerpt)
+  }
+  const hold=action('Keep chapter for comparison',capture)
+  hold.disabled=true
+  el('nativeTitle').after(hold,node('p','Keep up to two chapters, then select another language. Columns show your choices. Only cited word links indicate an alignment.'))
   const pack=()=>editions[source.selectedIndex]!
   const volume=()=>pack().books[book.selectedIndex]!
   const cache=new Map<string, TextBook>()
@@ -86,10 +106,13 @@ function initialise({editions,links}:Manifest) {
     heading.lang=pack().source.language
     info.scrollTop=0
     info.replaceChildren(heading,' · '+volume().name+' '+label+' · word '+(pos+1))
+    if (analyses.length>1) info.append(node('p','Multiple analyses supplied. Choose a lemma to explore its occurrences.'))
     if (upstream) info.append(' · '+upstream)
     if (variant) info.append(' · '+variant)
+    if (!analyses.length) info.append(node('p','No analysis supplied for this token.'))
     for (const [lemma,grammar,normal] of analyses) {
-      if (grammar || normal) info.append(node('div',[grammar,normal].filter(Boolean).join(' · ')))
+      if (grammar) info.append(node('div','Morphology · '+grammar))
+      if (normal) info.append(node('div','Normal form · '+normal))
       if (lemma) info.append(action('Lemma · '+lemma,()=>search(lemma,'lemma')))
     }
     info.append(action('Find '+form,()=>search(form,'exact')))
@@ -117,6 +140,7 @@ function initialise({editions,links}:Manifest) {
   }
   async function read(target?:string|readonly [number,number], push=true) {
     const active=++request, p=pack(), b=volume(), index=book.selectedIndex, ch=chapter.value
+    hold.disabled=true
     body.replaceChildren()
     info.hidden=true
     el('nativeTitle').textContent=b.name+' '+ch
@@ -156,6 +180,7 @@ function initialise({editions,links}:Manifest) {
       if (target && !chosen) throw Error()
       if (!chosen && push) navigate(route())
       body.replaceChildren(content)
+      hold.disabled=false
       el('bookState').textContent=''
       if (chosen) {
         chosen.focus({preventScroll:true})
@@ -194,6 +219,22 @@ function initialise({editions,links}:Manifest) {
         if (data.error) return message(missing)
         const hits:number[]=data.hits
         message(modes[kind]+' · '+hits.length.toLocaleString('en-GB')+' matches')
+        const counts=distribution(hits)
+        if (counts.size) {
+          const chart=node('details','')
+          chart.append(node('summary','Occurrences in '+counts.size+' books · raw counts'))
+          const max=Math.max(...counts.values())
+          for (const [b,n] of counts) {
+            const line=node('div','')
+            const bar=node('meter','')
+            bar.max=max
+            bar.value=n
+            bar.setAttribute('aria-label',p.books[b]!.name)
+            line.append(bar,' '+p.books[b]!.name+' · '+n)
+            chart.append(line)
+          }
+          results.append(chart)
+        }
         let i=0
         function more() {
           const stop=Math.min(i+24,hits.length)

@@ -363,3 +363,11 @@ Develop the concentric and historical views, feast calendars, deeper grammatical
 ### Ongoing — Care for the collection
 
 Review corrections, audit rights and broken links, rerun alignment tests and publish coverage changes. Revisit underrepresented books and traditions with specialist readers. Keep the Daniel 3 journey as a test for every release. Track attribution corrections and where readers lose their way.
+
+### Study tools added on 27 December
+
+In Word study, keep two independently selected chapters for comparison. Use a supplied lemma or search by spelling and open the occurrence counts by book. The counts are raw frequencies. Correspondence between words requires separate evidence.
+
+Search across all English editions from the sky to include matching topic labels, service details and writing titles. In Bookmarks, save a note on the current passage or return to one of the last 30 locations. Notes and recent reading stay in this browser. Saving an empty note removes it. Clear local data removes both.
+
+In Liturgical Year, Today follows the device date. The numbered circle and service list cover the same selected dates. Open Apostolic Fathers to download a credited plain-text copy.

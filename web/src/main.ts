@@ -1,7 +1,9 @@
+import { released,early } from './early'
+import { writingId } from './writing-sky'
 import { reviewPanel } from './supplement'
 import { historyReader } from './history-panel'
 import { sourcePanel } from './source-panel'
-import { reverseTopics } from './layers'
+import { reverseTopics, topics } from './layers'
 import { publisherPanel } from './publisher'
 import { compare } from './compare'
 import { browse, dual, trails, type Guide } from './guide'
@@ -506,6 +508,39 @@ function bookmarks() {
     ? 'Bookmarks, text size and your last place stay in this browser.'
     : 'Browser storage is unavailable. Changes last for this session only.'
   panel.append(message)
+  const current=fragment(reader)
+  const note=document.createElement('textarea')
+  note.rows=4
+  note.value=shelf.notes.get(current)??''
+  note.placeholder='Private note on this passage'
+  note.setAttribute('aria-label',note.placeholder)
+  const state=document.createElement('p')
+  state.setAttribute('role','status')
+  panel.append(note,option('Save note',async()=>{
+    await shelf.annotate(current,note.value)
+    bookmarks()
+    const msg=panel.querySelector('[role=status]')!
+    msg.textContent=shelf.persistent?(note.value.trim()?'Note saved on this device.':'Note removed.'):'Session only. Browser storage unavailable.'
+  }),state)
+  for (const [name,keys] of [['Notes',[...shelf.notes.keys()]],['Recently read',shelf.recent]] as const) {
+    const section=document.createElement('details')
+    const label=document.createElement('summary')
+    label.textContent=name+' · '+keys.length
+    section.append(label)
+    for (const key of keys) {
+      const p=resolve(reader.editions,key)
+      const title=p?reference(reader.editions,p)+' · '+reader.editions[p.edition]!.title:'Edition unavailable'
+      const entry=option(title,()=>{if(p) follow(p)})
+      entry.disabled=!p
+      section.append(entry)
+      if (name==='Notes') {
+        const text=document.createElement('p')
+        text.textContent=shelf.notes.get(key)??''
+        section.append(text)
+      }
+    }
+    panel.append(section)
+  }
   let visible = 0
   for (const key of shelf.marks) {
     const place = resolve(reader.editions, key)
@@ -533,7 +568,7 @@ function bookmarks() {
     size.textContent = shelf.large ? 'Standard text' : 'Larger text'
   })
   settings.append(size, option('Clear local data', async () => {
-    if (!confirm('Clear all Empyreum bookmarks, text size and last place in this browser?')) return
+    if (!confirm('Clear all Empyreum notes, recent readings, bookmarks, text size and last place in this browser?')) return
     await shelf.clear()
     document.body.classList.remove('large')
     tools()
@@ -549,7 +584,7 @@ button('saved').onclick = () => {
     if (missing) panel.append('Some editions could not be loaded. Try again when online.')
   }
   if (!online()) return show()
-  const marked = new Set([...shelf.marks].map(key => scripture.match(key)).filter(i => i >= 0))
+  const marked = new Set([...shelf.marks,...shelf.recent,...shelf.notes.keys()].map(key => scripture.match(key)).filter(i => i >= 0))
   void loading('Opening bookmarks…', async signal => {
     const results = await Promise.allSettled([...marked].map(i => scripture.index(i, signal)))
     return results.some(r => r.status === 'rejected')
@@ -794,7 +829,9 @@ button('skyFind').onclick=()=>{
   const area=document.createElement('select')
   area.setAttribute('aria-label','Search editions')
   area.append(new Option('All English editions'),...scripture.listings.map(e=>new Option(e.title)))
-  panel.append(form,area,match,state,rows)
+  const related=document.createElement('div')
+  related.className='skyResults'
+  panel.append(form,area,match,related,state,rows)
   if (document.querySelector('meta[name="word-release"]')) {
     const native=document.createElement('a')
     native.href='?words'
@@ -805,6 +842,7 @@ button('skyFind').onclick=()=>{
     cancelSkySearch()
     state.textContent=''
     rows.replaceChildren()
+    related.replaceChildren()
   }
   input.oninput=area.onchange=match.onchange=clear
   form.onsubmit=async e=>{
@@ -813,6 +851,30 @@ button('skyFind').onclick=()=>{
     if (!input.value.trim()) return
     skyJob=new AbortController()
     const {signal}=skyJob
+    const term=input.value.trim().toLowerCase()
+    if (!area.selectedIndex) {
+      if (guide) for (const t of topics(guide,scripture).filter(t=>t.label.toLowerCase().includes(term)).slice(0,8))
+        related.append(option('Cosmos · '+t.label,()=>{closePanel(false);syncSky?.showTopic?.(t.id)}))
+      if (released()) void early().then(data=>{
+        if (signal.aborted) return
+        data.calendar.forEach((c,i)=>c.services.forEach((s,j)=>{
+          if ([s.feast,s.name,s.date,c.rite,c.jurisdiction].join(' ').toLowerCase().includes(term))
+            related.append(option(c.rite+' · '+s.feast+' · '+s.name,()=>{
+              showPanel('skyFind','Liturgical Year')
+              review(panel,{calendar:i,selected:j})
+            }))
+        }))
+      }).catch(()=>{if (!signal.aborted) related.append('Calendar unavailable.')})
+      if (historyPanel.sky) void historyPanel.sky.directory(signal).then(data=>{
+        if (signal.aborted) return
+        const found=data.units.filter(u=>[u.title,u.credit,data.periods[u.period]!.name,u.ref?.label].join(' ').toLowerCase().includes(term))
+        for (const u of found.slice(0,6)) related.append(option(data.periods[u.period]!.name+' · '+u.title,()=>{
+          showPanel('skyFind','History')
+          historyPanel.show(panel,undefined,writingId(u))
+        }))
+        if (found.length>6) related.append(option('Explore all writings in History',()=>showHistory()))
+      }).catch(()=>{if (!signal.aborted) related.append('Writings unavailable.')})
+    }
     state.textContent='Searching Scripture…'
     const scope=area.selectedIndex?[area.selectedIndex-1]:ids
     try {

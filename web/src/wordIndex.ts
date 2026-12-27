@@ -20,6 +20,15 @@ export function term(mode:string, input:string) {
   return { lookup, bucket }
 }
 
+export function distribution(hits:number[]) {
+  const counts=new Map<number,number>()
+  for (const hit of hits) {
+    const [book]=unpack(hit)
+    counts.set(book,(counts.get(book)??0)+1)
+  }
+  return counts
+}
+
 export function unpack(location:number) {
   return [Math.floor(location / 10000000), Math.floor(location / 1000) % 10000, location % 1000] as const
 }

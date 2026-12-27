@@ -7,6 +7,8 @@ type Store = 'marks' | 'settings'
 export class Shelf {
   private db: IDBDatabase | undefined
   marks = new Set<string>()
+  notes = new Map<string,string>()
+  recent:string[]=[]
   last = ''
   large = false
   get persistent() { return !!this.db }
@@ -28,10 +30,15 @@ export class Shelf {
       const tx = this.db.transaction(['marks', 'settings'])
       const marks = tx.objectStore('marks').getAllKeys()
       const last = tx.objectStore('settings').get('last')
+      const recent=tx.objectStore('settings').get('recent')
+      const notes=tx.objectStore('settings').get('notes')
       const large = tx.objectStore('settings').get('large')
       await finished(tx)
       for (const key of marks.result) if (typeof key === 'string' && parseRoute(key)) this.marks.add(key)
       if (typeof last.result === 'string' && parseRoute(last.result)) this.last = last.result
+      if (Array.isArray(recent.result)) this.recent=recent.result.filter(k=>typeof k==='string' && parseRoute(k)).slice(0,30)
+      if (notes.result instanceof Map) for (const [key,value] of notes.result)
+        if (typeof key==='string' && parseRoute(key) && typeof value==='string') this.notes.set(key,value)
       this.large = large.result === true
     } catch { this.disconnect() }
   }
@@ -65,7 +72,18 @@ export class Shelf {
   remember(key: string) {
     if (key === this.last) return Promise.resolve()
     this.last = key
-    return this.write(['settings'], tx => tx.objectStore('settings').put(key, 'last'))
+    this.recent=[key,...this.recent.filter(k=>k!==key)].slice(0,30)
+    return this.write(['settings'], tx => {
+      tx.objectStore('settings').put(key,'last')
+      tx.objectStore('settings').put(this.recent,'recent')
+    })
+  }
+
+  annotate(key:string,value:string) {
+    if (!parseRoute(key)) throw Error('Unknown note location')
+    if (value.trim()) this.notes.set(key,value)
+    else this.notes.delete(key)
+    return this.write(['settings'],tx=>tx.objectStore('settings').put(this.notes,'notes'))
   }
 
   resize(large: boolean) {
@@ -75,6 +93,8 @@ export class Shelf {
 
   clear() {
     this.marks.clear()
+    this.notes.clear()
+    this.recent=[]
     this.large = false
     this.last = ''
     return this.write(['marks', 'settings'], tx => {

@@ -18,3 +18,12 @@
 .hist mark { background:#ffda83; color:#162235 }
 .hist .event .hist-track div { border-radius:0; transform:rotate(45deg) }
 .hist .alternative div { background:#101e35; border:2px solid #91e6d0 }
+.year-wheel { position:relative; display:grid; place-items:center; margin:1rem auto; width:min(100%,19rem); aspect-ratio:1; border-radius:50%; border:1px solid #addefe; background:radial-gradient(circle,#101b31 40%,transparent 41%),repeating-conic-gradient(#465975 0 1deg,transparent 1deg 30deg) }
+.year-wheel button { position:absolute; transform:translate(-50%,-50%); border-radius:50%; min-width:44px; background:#203656; color:#ffda83 }
+.word-compare { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1rem }
+.word-compare article { max-height:55vh; overflow:auto; padding:.7rem; border:1px solid #526887; font:1.2rem/1.6 Georgia,serif }
+.word-compare a { color:#addefe }
+#panelBody textarea { box-sizing:border-box; width:100%; font:inherit; padding:.6rem; background:#111d34; color:#fff; border:1px solid #91a4bc }
+#panelBody details p { overflow-wrap:anywhere; white-space:pre-wrap }
+@media (pointer:coarse) { #panelBody button, #study button { min-height:44px } }
+@media (prefers-reduced-motion:no-preference) { .skyResults button { transition:background-color .15s ease } }

@@ -1,4 +1,5 @@
 import { action, external, select, tag } from './guide'
+import { today } from './calendar'
 import pin from './supplement-pin.json'
 import {early,released} from './early'
 
@@ -59,9 +60,30 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
     const results=tag('div')
     const filter=()=>{state.selected=0;state.date=date.value;render()}
     date.onchange=filter
+    const wheel=tag('div')
+    wheel.className='year-wheel'
+    const year=use.services[0]!.date.slice(0,4)
+    wheel.append(tag('strong',year))
+    for (const [i,s] of use.services.entries()) {
+      const angle=(Date.parse(s.date)-Date.parse(year+'-01-01'))/(Date.parse((Number(year)+1)+'-01-01')-Date.parse(year+'-01-01'))*2*Math.PI
+      const b=action(String(i+1),()=>{
+        date.value=s.date
+        state.date=s.date
+        state.selected=services(data.calendar,state.calendar,s.date).indexOf(s)
+        render()
+        results.querySelector('select')?.focus()
+      })
+      const radius=39-use.services.slice(0,i).filter(v=>v.date===s.date).length*20
+      b.style.left=50+radius*Math.sin(angle)+'%'
+      b.style.top=50-radius*Math.cos(angle)+'%'
+      b.title=format(s.date)+' · '+s.feast+' · '+s.name
+      b.setAttribute('aria-label',(i+1)+' · '+b.title)
+      wheel.append(b)
+    }
     content.append(tag('p','Selected services and passages only. Dates follow each published calendar.'),
       pick,tag('p',use.basis+' · '+use.cycle),
-      row(date,action('Show all dates',()=>{date.value='';filter()})),results)
+      wheel,tag('small','January at the top · clockwise through December. Numbers follow the service list.'),
+      row(date,action('Today',()=>{date.value=today();filter()}),action('Show all dates',()=>{date.value='';filter()})),results)
     function render() {
       const entries=services(data.calendar,state.calendar,state.date)
       results.replaceChildren()
@@ -70,7 +92,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
       results.append(summary)
       if (!entries.length) return
       const list=select('Feast and service')
-      entries.forEach((s,i)=>list.add(new Option(format(s.date)+' · '+s.feast+' · '+s.name,String(i))))
+      entries.forEach((s,i)=>list.add(new Option((use.services.indexOf(s)+1)+' · '+format(s.date)+' · '+s.feast+' · '+s.name,String(i))))
       list.selectedIndex=state.selected
       const detail=tag('article')
       results.append(list,detail)
@@ -139,6 +161,16 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
       })
       status.textContent=(results.childElementCount-1)+' of '+data.texts.length+' entries'
     }
+    if (released() && !data.texts.some(t=>t.scores)) content.append(action('Download these texts for offline reading',()=>{
+      const text=['Apostolic Fathers · Historical Christian Faith Writings Database · public domain',
+        'Ante-Nicene Fathers, ed. Roberts and Donaldson, revised by A. Cleveland Coxe. Historical translations. Notes omitted. Shorter Ignatian letters only. Attributions may be disputed.',
+        ...data.texts.flatMap(t=>[t.title,t.credit,'ANF '+t.volume+' · '+t.section,...t.links.map(l=>l.url),...t.lines])]
+      const a=tag('a')
+      a.href=URL.createObjectURL(new Blob([text.join('\n\n')],{type:'text/plain;charset=utf-8'}))
+      a.download='Empyreum-Apostolic-Fathers.txt'
+      a.click()
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+    }))
     query.oninput=render
     render()
   }
@@ -155,7 +187,8 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
 export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
   let state=initial()
   let packet:Packet|undefined
-  function show(root:HTMLElement) {
+  function show(root:HTMLElement,target?:{calendar:number,selected:number}) {
+    if (target) state={...initial(),...target}
     const host=tag('div')
     root.replaceChildren(host)
     if (packet) {
