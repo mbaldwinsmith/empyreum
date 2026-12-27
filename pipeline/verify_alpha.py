@@ -558,3 +558,47 @@ def test_offline_library():
         assert item["books"] == pin["batch"]["books"]
         assert item["chapters"] == pin["batch"]["chapters"]
         assert "snapshot:" + item["snapshot"] == pin["batch"]["snapshot"]
+
+
+def test_reviewed_cosmos():
+    page = (DIST / 'index.html').read_text(encoding='utf8')
+    records = attached(page, 'cosmos-connections')
+    items = records['items']
+    assert len(items) == len({r['revision'] for r in items}) == 35
+    assert sum(len(r['passages']) for r in items) == 85
+    path = DIST / 'scripture' / records['snapshot'].split(':')[1]
+    index = json.loads((path / 'index.json').read_bytes())
+    ids = {'segment:' + v[0] for b in index for c in b[3] for v in c[1] if not v[2]}
+    assert 'id="cosmos-connections"' not in (path / 'read.html').read_text()
+    hp = json.loads((ROOT / 'web/src/history-pin.json').read_bytes())
+    history = json.loads((DIST / 'history' / ('index-'+hp['directory']+'.json')).read_bytes())
+    works = {u['digest'] for u in history['units']}
+    works.update(t['links'][0]['digest'] for t in json.loads((PINS / 'early.json').read_bytes())['texts'])
+    words = DIST / 'words'
+    packs = json.loads((words / 'index.json').read_bytes())['editions']
+    tokens = set()
+    for item in items:
+        assert not {'note', 'decision', 'excerpt', 'reviewer', 'limit'} & item.keys()
+        if 'writing' in item:
+            assert item['writing'] in works
+        for label, route, members in item['passages']:
+            assert members and set(members) <= ids
+            head = ['#v1', records['edition'], records['snapshot']]
+            tail = ['v', members[0]] if len(members) == 1 else ['r', members[0], members[-1]]
+            assert route == '/'.join(head+tail)
+        for edition, span in zip(item.get('editions', []), item['words'], strict=True):
+            previous = None
+            for label, link in span:
+                _, stamp, name, chapter, token = link.split('/')
+                pack, = [e for e in packs if e['stamp'] == stamp and e['source']['id'] == edition]
+                i, = [i for i,b in enumerate(pack['books']) if b['name'] == name]
+                body = json.loads((words / edition / f'b{i}.json').read_bytes())
+                line = body[pack['books'][i]['labels'].index(chapter+':1')]
+                seq = [w for w in line if isinstance(w,list)]
+                pos, = [j for j,w in enumerate(seq) if w[0] == token]
+                form, _, number = label.partition(' · ')
+                assert seq[pos][1] == form and (not number or pos+1 == int(number))
+                assert previous is None or pos == previous+1
+                previous = pos
+                tokens.add(token)
+    assert len(tokens) == 12

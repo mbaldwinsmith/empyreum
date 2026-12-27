@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from . import history_release, network, reception, shelf
+from . import cosmos_release, history_release, network, reception, shelf
 from .bundle import ROOT, Bundle, Profile, build
 from .connections import project_links, publisher_network
 from .guide import compile_guide
@@ -175,6 +175,8 @@ def publish(store, dist, fetch=False):
         ]
     data = encode(catalogue).decode().replace("<", r"\u003c")
     script = f'<script type="application/json" id="scripture">{data}</script>'
+    connections = encode(cosmos_release.release(PINS, readings)).decode().replace("<", r"\u003c")
+    script += f'<script type="application/json" id="cosmos-connections">{connections}</script>'
     graph = thread_data(PINS, set(addresses(readings).values()), catalogue)
     payload = encode(graph).decode().replace("<", r"\u003c")
     script += f'<script type="application/json" id="threads">{payload}</script>'

@@ -1,0 +1,44 @@
+"""Bind curated reading suggestions only to their reviewed edition."""
+import hashlib
+import json
+import re
+
+
+def release(pins, readings):
+    raw = (pins / 'cosmos.json').read_bytes()
+    decision = json.loads((pins / 'cosmos-release.json').read_bytes())
+    if hashlib.sha256(raw).hexdigest() != decision['accepted']:
+        raise ValueError('Unreviewed Cosmos revision')
+    data = json.loads(raw)
+    if data['version'] != 1:
+        raise ValueError('Unsupported Cosmos schema')
+    edition, = [e for e in readings.editions if e.source.id == data['edition']
+                and e.source.snapshot == data['snapshot']]
+    rows = data['items']
+    ids = {row['id'] for row in rows}
+    if len(ids) != len(rows) or not ids:
+        raise ValueError('Ambiguous connection')
+    for row in rows:
+        if (row['revision'] in decision['withdrawn'] or not set(row['see']) <= ids
+                or (row['source'] and not row['source'].startswith('https://'))):
+            raise ValueError('Unavailable witness')
+        row['passages'] = []
+        for label, code, chapter, start, end in row.pop('readings'):
+            book, = [b for b in edition.books if b.code == code]
+            ch, = [c for c in book.chapters if c.label == chapter]
+            first, = [i for i, v in enumerate(ch.verses) if v.label == start]
+            last, = [i for i, v in enumerate(ch.verses) if v.label == end]
+            verses = ch.verses[first:last+1]
+            if not verses or any(v.kind != 'text' for v in verses):
+                raise ValueError('Unresolved range '+label)
+            parts = ['#v1', edition.source.id, edition.source.snapshot]
+            if first == last:
+                parts.extend(['v', verses[0].id])
+            else:
+                parts.extend(['r', verses[0].id, verses[-1].id])
+            row['passages'].append([label, '/'.join(parts), [v.id for v in verses]])
+        for span in row['words']:
+            for label, href in span:
+                if not re.fullmatch(r'#w1/[a-f0-9]{64}/[^/]+/\d+/[a-f0-9]{24}', href):
+                    raise ValueError('Invalid word route')
+    return data

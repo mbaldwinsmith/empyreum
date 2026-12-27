@@ -1,0 +1,1300 @@
+{
+  "version": 1,
+  "edition": "edition:eng-webbe",
+  "snapshot": "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4",
+  "items": [
+    {
+      "id": "connection/38d9c9a6fbf1775f",
+      "revision": "38d9c9a6fbf1775f0fe91984ae909dfea3940d11368656b43e6172a8b1fdce72",
+      "group": "Golden Threads",
+      "title": "01  The Eucharist",
+      "claim": "Augustine invites his hearers to recognise Christ in the breaking of bread at Emmaus. Start with Luke’s account, then compare Paul’s account of the meal.",
+      "kind": "theme",
+      "category": "Interpretation",
+      "readings": [
+        [
+          "Genesis 14:18–20",
+          "GEN",
+          "14",
+          "18",
+          "20"
+        ],
+        [
+          "Exodus 12:1–14",
+          "EXO",
+          "12",
+          "1",
+          "14"
+        ],
+        [
+          "Exodus 16:4–15",
+          "EXO",
+          "16",
+          "4",
+          "15"
+        ],
+        [
+          "John 6:31–35",
+          "JHN",
+          "6",
+          "31",
+          "35"
+        ],
+        [
+          "Luke 22:14–20",
+          "LUK",
+          "22",
+          "14",
+          "20"
+        ],
+        [
+          "1 Corinthians 11:23–26",
+          "1CO",
+          "11",
+          "23",
+          "26"
+        ],
+        [
+          "Luke 24:28–35",
+          "LUK",
+          "24",
+          "28",
+          "35"
+        ]
+      ],
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/Sermons%20on%20Selected%20Lessons%20of%20the%20New%20Testament/Sermon%2039.html",
+      "citation": "Augustine of Hippo · Sermons on Selected Lessons of the New Testament · Sermon 39 · reader paragraph 8 · NPNF I.6, Sermon XXXIX [Benedictine LXXXIX = 89], §§4 and 7, on Matthew 21:19 and Luke 24:28",
+      "see": [
+        "connection/cb2f0c212c4711f5",
+        "connection/9d8ee50a93d8960a",
+        "connection/091116fe981511c7",
+        "connection/77fe1f14c9865401",
+        "connection/36cb8da811f7e300",
+        "connection/cf246ccae44bf4b9",
+        "connection/525842dbb4034354"
+      ],
+      "words": [],
+      "writing": "51678bbcbc7954fb448173c3ee7a9faffbe071e4b36c3825aef8198f8cc290fc",
+      "context": "Luke does not call this episode a Eucharistic liturgy. The sacramental reading belongs to its reception."
+    },
+    {
+      "id": "connection/5a9098d7a7d1dbcc",
+      "revision": "5a9098d7a7d1dbcc1ac6c643f0efea88262e1c81b8205af835d285c9e73de819",
+      "group": "Golden Threads",
+      "title": "02  The New Eve",
+      "claim": "Cyril compares the origins of Eve and the birth of Christ from Mary in an argument for the virgin birth.",
+      "kind": "theme",
+      "category": "Typology",
+      "readings": [
+        [
+          "Genesis 2:21–23",
+          "GEN",
+          "2",
+          "21",
+          "23"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ],
+        [
+          "John 2:1–11",
+          "JHN",
+          "2",
+          "1",
+          "11"
+        ],
+        [
+          "John 19:25–27",
+          "JHN",
+          "19",
+          "25",
+          "27"
+        ],
+        [
+          "Revelation 12:1–6",
+          "REV",
+          "12",
+          "1",
+          "6"
+        ]
+      ],
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Cyril%20of%20Jerusalem/CATECHETICAL%20LECTURES/Lecture%2012.html",
+      "citation": "Cyril of Jerusalem · Catechetical Lectures · Lecture 12 · reader paragraph 33 · Catechetical Lecture XII §§15, 29, 32 (Luke 1:34–35)",
+      "see": [],
+      "words": [],
+      "writing": "589c2a964b0762a8a65d5a6f69ede45774462df978fac1c4c98803abb092cbd0",
+      "context": "The comparison does not establish Marian readings of Cana, the cross or Revelation 12. The woman in Revelation has other readings, including corporate Israel and the Church."
+    },
+    {
+      "id": "connection/e6105da6a4e79ba0",
+      "revision": "e6105da6a4e79ba0d11c56ff3643790e6338c9aa477e40b4a738c32ac8055172",
+      "group": "Golden Threads",
+      "title": "03  The Word",
+      "claim": "Augustine uses John’s prologue to describe what he recognised when reading the Platonists.",
+      "kind": "theme",
+      "category": "Quotation in reception",
+      "readings": [
+        [
+          "Genesis 1:1–3",
+          "GEN",
+          "1",
+          "1",
+          "3"
+        ],
+        [
+          "Proverbs 8:22–31",
+          "PRO",
+          "8",
+          "22",
+          "31"
+        ],
+        [
+          "John 1:1–14",
+          "JHN",
+          "1",
+          "1",
+          "14"
+        ],
+        [
+          "Revelation 21:1–5",
+          "REV",
+          "21",
+          "1",
+          "5"
+        ]
+      ],
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/Confessions/Book%207.html",
+      "citation": "Augustine of Hippo · Confessions · Book 7 · reader paragraph 14 · Confessions VII.9.13–14",
+      "see": [],
+      "words": [],
+      "writing": "faf7811f53b1b9128762b56890c32b0f0d6ebd14c2cd3e6c5352acfd67d2669f",
+      "context": "He distinguishes their insights from the Incarnation. Neither literary dependence nor the equation of personified Wisdom with Christ follows from similar language."
+    },
+    {
+      "id": "connection/43ce551ea6316576",
+      "revision": "43ce551ea63165769cbe3f694ff73888b05aab630530220192b537d9742613ee",
+      "group": "Golden Threads",
+      "title": "04  Living Water",
+      "claim": "Augustine brings Jesus’ gift of living water into his exposition of the tree beside the streams in Psalm 1.",
+      "kind": "theme",
+      "category": "Allusion",
+      "readings": [
+        [
+          "Genesis 2:10",
+          "GEN",
+          "2",
+          "10",
+          "10"
+        ],
+        [
+          "Exodus 17:1–7",
+          "EXO",
+          "17",
+          "1",
+          "7"
+        ],
+        [
+          "Joshua 3:14–17",
+          "JOS",
+          "3",
+          "14",
+          "17"
+        ],
+        [
+          "Matthew 3:13–17",
+          "MAT",
+          "3",
+          "13",
+          "17"
+        ],
+        [
+          "John 4:10–14",
+          "JHN",
+          "4",
+          "10",
+          "14"
+        ],
+        [
+          "John 7:37–39",
+          "JHN",
+          "7",
+          "37",
+          "39"
+        ],
+        [
+          "Acts 2:1–4",
+          "ACT",
+          "2",
+          "1",
+          "4"
+        ],
+        [
+          "Revelation 22:1–2",
+          "REV",
+          "22",
+          "1",
+          "2"
+        ]
+      ],
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/ON%20THE%20PSALMS/Psalm%201.html",
+      "citation": "Augustine of Hippo · Expositions on the Psalms · abridged selection · Psalm 1 · reader paragraph 3 · Exposition on Psalm 1 §3, on verse 3",
+      "see": [],
+      "words": [],
+      "writing": "f293e8ebf28ae34d9111b35b2738ffbee1196b882241a531a04069e8ac4c3cdf",
+      "context": "He offers alternative readings. John 7 identifies the Spirit explicitly, whereas identifying the river of Eden with baptism is a later proposal."
+    },
+    {
+      "id": "connection/82809a1e993da5dd",
+      "revision": "82809a1e993da5dde0085086d5c92493bc221d76e7f752f57d89c119a2abf63b",
+      "group": "Golden Threads",
+      "title": "05  The Temple",
+      "claim": "Augustine appeals to John’s identification of the temple with Jesus’ body while reading a psalm in the voice of Christ.",
+      "kind": "theme",
+      "category": "Interpretation",
+      "readings": [
+        [
+          "Exodus 40:34–38",
+          "EXO",
+          "40",
+          "34",
+          "38"
+        ],
+        [
+          "1 Kings 8:10–13",
+          "1KI",
+          "8",
+          "10",
+          "13"
+        ],
+        [
+          "John 2:19–22",
+          "JHN",
+          "2",
+          "19",
+          "22"
+        ],
+        [
+          "1 Corinthians 3:16–17",
+          "1CO",
+          "3",
+          "16",
+          "17"
+        ],
+        [
+          "Revelation 21:22",
+          "REV",
+          "21",
+          "22",
+          "22"
+        ]
+      ],
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/ON%20THE%20PSALMS/Psalm%2041.html",
+      "citation": "Augustine of Hippo · Expositions on the Psalms · abridged selection · Psalm 41 · reader paragraph 14 · Exposition on Psalm 41 §11 (LXX Psalm 40), on “raise me up”",
+      "see": [],
+      "words": [],
+      "writing": "8274417f17cff501ff33a4ac0ab3a51e86f56a1516dd48f25ffefee3aa883902",
+      "context": "John 2 and Paul’s corporate temple image have distinct subjects. Revelation 21 explicitly describes the absence of a temple building."
+    },
+    {
+      "id": "connection/ecb827225f40697c",
+      "revision": "ecb827225f40697c3d064576f013f63df41ee99be432726410819a8dd502eeca",
+      "group": "Golden Threads",
+      "title": "06  The Divine Bridegroom",
+      "claim": "Augustine reads the wedding song of Psalm 45 in relation to Christ and the Church.",
+      "kind": "theme",
+      "category": "Typology",
+      "readings": [
+        [
+          "Genesis 2:24",
+          "GEN",
+          "2",
+          "24",
+          "24"
+        ],
+        [
+          "Song of Songs 2:8–14",
+          "SNG",
+          "2",
+          "8",
+          "14"
+        ],
+        [
+          "Hosea 2:19–23",
+          "HOS",
+          "2",
+          "19",
+          "23"
+        ],
+        [
+          "John 3:29",
+          "JHN",
+          "3",
+          "29",
+          "29"
+        ],
+        [
+          "Ephesians 5:25–32",
+          "EPH",
+          "5",
+          "25",
+          "32"
+        ],
+        [
+          "Revelation 19:6–9",
+          "REV",
+          "19",
+          "6",
+          "9"
+        ]
+      ],
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/ON%20THE%20PSALMS/Psalm%2045.html",
+      "citation": "Augustine of Hippo · Expositions on the Psalms · abridged selection · Psalm 45 · reader paragraph 3 · Exposition on Psalm 45 §3 (LXX Psalm 44), on the title",
+      "see": [],
+      "words": [],
+      "writing": "28432d7e9b5be586f029e37121529f0bba020ea70ef5275bc647fe2638030169",
+      "context": "Keep the royal wedding setting and the Song’s human speakers visible. The Christian application is a second reading."
+    },
+    {
+      "id": "connection/0b16083f844d2f67",
+      "revision": "0b16083f844d2f673f9dfd18ff2f2b9f2c488652938030c28c3f310f08b42b95",
+      "group": "Golden Threads",
+      "title": "07  Theosis",
+      "claim": "Augustine distinguishes those made gods from the one who is God by nature. Compare the language of participation in 2 Peter.",
+      "kind": "theme",
+      "category": "Interpretation",
+      "readings": [
+        [
+          "Genesis 1:26–27",
+          "GEN",
+          "1",
+          "26",
+          "27"
+        ],
+        [
+          "John 1:14",
+          "JHN",
+          "1",
+          "14",
+          "14"
+        ],
+        [
+          "2 Peter 1:4",
+          "2PE",
+          "1",
+          "4",
+          "4"
+        ],
+        [
+          "Matthew 17:1–8",
+          "MAT",
+          "17",
+          "1",
+          "8"
+        ],
+        [
+          "1 John 3:2",
+          "1JN",
+          "3",
+          "2",
+          "2"
+        ]
+      ],
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/ON%20THE%20PSALMS/Psalm%2050.html",
+      "citation": "Augustine of Hippo · Expositions on the Psalms · abridged selection · Psalm 50 · reader paragraph 1 · Exposition on Psalm 50 §§1–2 (LXX Psalm 49), especially §2",
+      "see": [],
+      "words": [],
+      "writing": "86d321e504b6d1755f74fdf1cc51cb6f0c4c7e3bd5f48aca46b8de3708812820",
+      "context": "This is a thematic comparison. It does not make Augustine a witness to every later account of deification or prove direct use of 2 Peter here."
+    },
+    {
+      "id": "connection/6614a1f099a6a243",
+      "revision": "6614a1f099a6a243a4d9e505c3d4087f0df40284c336974ce72f1b2f7942ce37",
+      "group": "Golden Threads",
+      "title": "08  Sacred Rest",
+      "claim": "At the end of The City of God Augustine reads creation’s seventh day as an image of enduring rest.",
+      "kind": "theme",
+      "category": "Typology",
+      "readings": [
+        [
+          "Genesis 2:1–3",
+          "GEN",
+          "2",
+          "1",
+          "3"
+        ],
+        [
+          "Exodus 20:8–11",
+          "EXO",
+          "20",
+          "8",
+          "11"
+        ],
+        [
+          "Joshua 21:43–45",
+          "JOS",
+          "21",
+          "43",
+          "45"
+        ],
+        [
+          "Matthew 11:28–30",
+          "MAT",
+          "11",
+          "28",
+          "30"
+        ],
+        [
+          "Hebrews 4:1–11",
+          "HEB",
+          "4",
+          "1",
+          "11"
+        ]
+      ],
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/The%20City%20of%20God/Book%2022.html",
+      "citation": "Augustine of Hippo · The City of God · Book 22 · reader paragraph 81 · City of God XXII.30, closing paragraphs on the perpetual Sabbath",
+      "see": [],
+      "words": [],
+      "writing": "2e475490520504516075b037f8443a644d57b9b03b82305099ec13d64856bb1a",
+      "context": "Keep creation, the commandment, entry into the land and eschatological rest distinct. This is no ruling about observance."
+    },
+    {
+      "id": "connection/cb2f0c212c4711f5",
+      "revision": "cb2f0c212c4711f5d4d1aaaa67ad84bd8c8e2db7cd0d3129e137c1e978fa92b4",
+      "group": "Eucharist in depth",
+      "title": "Bread and wine",
+      "claim": "Cyprian reads Melchizedek’s offering as a figure of the Lord’s sacrifice.",
+      "kind": "fathers",
+      "category": "Typology",
+      "readings": [
+        [
+          "Genesis 14:18–20",
+          "GEN",
+          "14",
+          "18",
+          "20"
+        ],
+        [
+          "Hebrews 7:1–3",
+          "HEB",
+          "7",
+          "1",
+          "3"
+        ]
+      ],
+      "source": "https://www.newadvent.org/fathers/050662.htm",
+      "citation": "Cyprian of Carthage, To Caecilius, on the Sacrament of the Cup of the Lord, Epistle 62 §4 (Oxford numbering 63 §4)",
+      "see": [
+        "connection/38d9c9a6fbf1775f"
+      ],
+      "words": [],
+      "context": "Genesis supplies the gifts. Cyprian supplies the sacramental reading. Use the numbering of this edition, Epistle 62 §4."
+    },
+    {
+      "id": "connection/9d8ee50a93d8960a",
+      "revision": "9d8ee50a93d8960a28de95fc4981ab1f87e36342e949778539fcb99a745f8078",
+      "group": "Eucharist in depth",
+      "title": "Passover",
+      "claim": "Paul names Christ as Passover in his exhortation to remove old leaven.",
+      "kind": "scripture",
+      "category": "Explicit metaphor",
+      "readings": [
+        [
+          "Exodus 12:1–14",
+          "EXO",
+          "12",
+          "1",
+          "14"
+        ],
+        [
+          "1 Corinthians 5:7–8",
+          "1CO",
+          "5",
+          "7",
+          "8"
+        ]
+      ],
+      "source": "https://bible.usccb.org/bible/1corinthians/5",
+      "citation": "1 Corinthians 5:7–8, alongside Exodus 12:1–14",
+      "see": [
+        "connection/38d9c9a6fbf1775f"
+      ],
+      "words": [],
+      "context": "The immediate concern is communal discipline. Do not collapse the Jewish celebration into a Christian rite."
+    },
+    {
+      "id": "connection/091116fe981511c7",
+      "revision": "091116fe981511c781186295d177ae681c7c3ce8d73f915cd67053e15b5beb77",
+      "group": "Eucharist in depth",
+      "title": "Manna",
+      "claim": "The crowd invokes bread from heaven. Jesus redirects attention to the Father who gives bread.",
+      "kind": "scripture",
+      "category": "Quotation",
+      "readings": [
+        [
+          "Exodus 16:15",
+          "EXO",
+          "16",
+          "15",
+          "15"
+        ],
+        [
+          "Psalms 78:24–25",
+          "PSA",
+          "78",
+          "24",
+          "25"
+        ],
+        [
+          "John 6:31–35",
+          "JHN",
+          "6",
+          "31",
+          "35"
+        ]
+      ],
+      "source": "https://bible.usccb.org/bible/john/6",
+      "citation": "John 6:31–35 and USCCB notes on 6:31 and 6:35–59, alongside Exodus 16:15 and Psalm 78:24–25",
+      "see": [
+        "connection/38d9c9a6fbf1775f"
+      ],
+      "words": [],
+      "context": "John 6:31 alludes to a scriptural tradition. Preserve the distinction between the crowd and Jesus."
+    },
+    {
+      "id": "connection/77fe1f14c9865401",
+      "revision": "77fe1f14c98654011ec5d824ea3374f2de105c10d16123aa4fac7a4087a31c57",
+      "group": "Eucharist in depth",
+      "title": "The Supper",
+      "claim": "Paul reports words over bread and cup in addressing a divided community. Cyril’s Lecture 22 §1 explicitly invokes Paul.",
+      "kind": "fathers",
+      "category": "Reception",
+      "readings": [
+        [
+          "Luke 22:19–20",
+          "LUK",
+          "22",
+          "19",
+          "20"
+        ],
+        [
+          "1 Corinthians 11:17–26",
+          "1CO",
+          "11",
+          "17",
+          "26"
+        ]
+      ],
+      "source": "https://www.newadvent.org/fathers/310122.htm",
+      "citation": "Catechetical Lecture 22, On the Mysteries IV, On the Body and Blood of Christ, §§1–3, 6",
+      "see": [
+        "connection/38d9c9a6fbf1775f"
+      ],
+      "words": [],
+      "context": "Traditional attribution to Cyril of Jerusalem. Authorship is disputed."
+    },
+    {
+      "id": "connection/36cb8da811f7e300",
+      "revision": "36cb8da811f7e300ab135b6b4b12cb345f1185b73bb6f3d0e017e48b35d9740c",
+      "group": "Eucharist in depth",
+      "title": "Early Christian practice",
+      "claim": "Justin, First Apology 65–67, describes thanksgiving, distribution and the Sunday gathering.",
+      "kind": "fathers",
+      "category": "Historical witness",
+      "readings": [
+        [
+          "1 Corinthians 11:23–26",
+          "1CO",
+          "11",
+          "23",
+          "26"
+        ]
+      ],
+      "source": "https://www.newadvent.org/fathers/0126.htm",
+      "citation": "Justin Martyr, First Apology 65–67",
+      "see": [
+        "connection/38d9c9a6fbf1775f"
+      ],
+      "words": []
+    },
+    {
+      "id": "connection/cf246ccae44bf4b9",
+      "revision": "cf246ccae44bf4b9e223b69f5135b2b1939edcb2e869d56bc4757dbd3fc7e12d",
+      "group": "Eucharist in depth",
+      "title": "The Didache",
+      "claim": "Chapters 9–10 give thanksgiving prayers, with the cup before the broken bread in chapter 9.",
+      "kind": "fathers",
+      "category": "Historical witness",
+      "readings": [
+        [
+          "1 Corinthians 10:16–17",
+          "1CO",
+          "10",
+          "16",
+          "17"
+        ]
+      ],
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Didache/Didache.html",
+      "citation": "Anonymous Didache 9.1–5 and 10.1–7, pinned GitHub edition",
+      "see": [
+        "connection/38d9c9a6fbf1775f"
+      ],
+      "words": [],
+      "writing": "02a680127c5810b012f3bba0508f7fc5e0f9819497237636c074ab76b6764017",
+      "context": "Keep this order visible alongside Justin. Interpreters dispute the meal’s precise setting."
+    },
+    {
+      "id": "connection/525842dbb4034354",
+      "revision": "525842dbb40343545c645cb325e90aa72d7b0f2d489fa9a45970d5015cf738a5",
+      "group": "Eucharist in depth",
+      "title": "Corpus Christi",
+      "claim": "The USCCB lists John 6:51–58 for the solemnity on 7 June 2026.",
+      "kind": "worship",
+      "category": "Liturgical use",
+      "readings": [
+        [
+          "John 6:51–58",
+          "JHN",
+          "6",
+          "51",
+          "58"
+        ]
+      ],
+      "source": "https://bible.usccb.org/bible/readings/060726.cfm",
+      "citation": "USCCB, June 7, 2026, Solemnity of the Most Holy Body and Blood of Christ, Lectionary 167, Gospel",
+      "see": [
+        "connection/38d9c9a6fbf1775f"
+      ],
+      "words": [],
+      "context": "This is a US date and one Gospel assignment. No extrapolation or lectionary text."
+    },
+    {
+      "id": "connection/75b7d1596fc3f371",
+      "revision": "75b7d1596fc3f371f1afc0bb55b4b2b7876f61b39a5056b4c8d42ba12d9f64f3",
+      "group": "Church year",
+      "title": "US Roman · Easter 2027",
+      "claim": "28 March 2027 · Easter Sunday · Sunday cycle B. The US calendar places Corpus Christi on 30 May.",
+      "kind": "worship",
+      "category": "References only",
+      "readings": [],
+      "source": "https://www.usccb.org/resources/2027cal.pdf#page=7",
+      "citation": "Principal Celebrations of the Liturgical Year 2027, printed p. 5, PDF page 7",
+      "see": [],
+      "words": []
+    },
+    {
+      "id": "connection/baa7a4154eae3b32",
+      "revision": "baa7a4154eae3b32449800fbd245dc739345ce02d7670b0fb7272ead85673c8c",
+      "group": "Church year",
+      "title": "OCA · Holy Pascha 2027",
+      "claim": "2 May 2027 · Acts 1:1–8 and John 1:1–17.",
+      "kind": "worship",
+      "category": "References only",
+      "readings": [
+        [
+          "Acts 1:1–8",
+          "ACT",
+          "1",
+          "1",
+          "8"
+        ],
+        [
+          "John 1:1–17",
+          "JHN",
+          "1",
+          "1",
+          "17"
+        ]
+      ],
+      "source": "https://www.oca.org/readings/daily/2027/05/02",
+      "citation": "Orthodox Church in America, Scripture Readings, Sunday, May 2, 2027",
+      "see": [],
+      "words": []
+    },
+    {
+      "id": "connection/4f052b0f82819797",
+      "revision": "4f052b0f82819797a939d524df680dfc99356947a12b121822f871047d574c92",
+      "group": "Church year",
+      "title": "Common Worship · Easter Day",
+      "claim": "Church of England · Principal Feast · Year A. One permitted sequence uses Acts, Psalm 118, Colossians and John.",
+      "kind": "worship",
+      "category": "References only",
+      "readings": [
+        [
+          "Acts 10:34–43",
+          "ACT",
+          "10",
+          "34",
+          "43"
+        ],
+        [
+          "Psalms 118:1–2",
+          "PSA",
+          "118",
+          "1",
+          "2"
+        ],
+        [
+          "Psalms 118:14–24",
+          "PSA",
+          "118",
+          "14",
+          "24"
+        ],
+        [
+          "Colossians 3:1–4",
+          "COL",
+          "3",
+          "1",
+          "4"
+        ],
+        [
+          "John 20:1–18",
+          "JHN",
+          "20",
+          "1",
+          "18"
+        ]
+      ],
+      "source": "https://www.churchofengland.org/liturgy/common-worship/lectionary-and-calendar/lectionary-easter",
+      "citation": "Church of England, Common Worship, Lectionary for Easter, Easter Day, Principal Service, Year A",
+      "see": [],
+      "words": [],
+      "context": "Acts must occur in one of the first two reading positions."
+    },
+    {
+      "id": "connection/7c3eddc4ea875a60",
+      "revision": "7c3eddc4ea875a603070e76b72d49a76539e0e23da4bba99cb8025241ed9d1ad",
+      "group": "Church year",
+      "title": "Book of Common Prayer · Easter Day",
+      "claim": "Church of England · Epistle and Gospel. The Gospel stops at verse 10.",
+      "kind": "worship",
+      "category": "References only",
+      "readings": [
+        [
+          "Colossians 3:1–7",
+          "COL",
+          "3",
+          "1",
+          "7"
+        ],
+        [
+          "John 20:1–10",
+          "JHN",
+          "20",
+          "1",
+          "10"
+        ]
+      ],
+      "source": "https://www.churchofengland.org/liturgy/book-of-common-prayer/collects-epistles-and-gospels/easter-day",
+      "citation": "Church of England, Book of Common Prayer, Easter Day, The Epistle and The Gospel",
+      "see": [],
+      "words": []
+    },
+    {
+      "id": "connection/23ba0c372a448805",
+      "revision": "23ba0c372a448805825d1ab3e69470ce86fb7bc4617383aa3ab4ddd32a62e102",
+      "group": "People and places",
+      "title": "Abram · Abraham",
+      "claim": "Genesis explicitly renames Abram as Abraham.",
+      "kind": "persons",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "Genesis 17:1–5",
+          "GEN",
+          "17",
+          "1",
+          "5"
+        ]
+      ],
+      "source": "",
+      "citation": "Genesis 17:1–5, especially v. 5",
+      "see": [
+        "connection/df06b1a7099d5359",
+        "connection/0a5578a4182247ce",
+        "connection/608aaf1661b621ea"
+      ],
+      "words": []
+    },
+    {
+      "id": "connection/537e2003e4e9d51a",
+      "revision": "537e2003e4e9d51a14490e050d00a696e9c0d2c61614a22b13f48ed462a175e7",
+      "group": "People and places",
+      "title": "Sarai · Sarah",
+      "claim": "God gives Sarai the name Sarah in the promise concerning Isaac.",
+      "kind": "persons",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "Genesis 17:15–19",
+          "GEN",
+          "17",
+          "15",
+          "19"
+        ]
+      ],
+      "source": "",
+      "citation": "Genesis 17:15–19",
+      "see": [
+        "connection/23ba0c372a448805",
+        "connection/0a5578a4182247ce"
+      ],
+      "words": []
+    },
+    {
+      "id": "connection/0a5578a4182247ce",
+      "revision": "0a5578a4182247ce6f228c4d5ee572e971caf3d60db9b9bee01b1272fd4026a3",
+      "group": "People and places",
+      "title": "Isaac",
+      "claim": "Genesis names Abraham and Sarah as Isaac’s parents.",
+      "kind": "persons",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "Genesis 21:1–5",
+          "GEN",
+          "21",
+          "1",
+          "5"
+        ]
+      ],
+      "source": "",
+      "citation": "Genesis 21:1–5, especially vv. 2–3",
+      "see": [
+        "connection/23ba0c372a448805",
+        "connection/537e2003e4e9d51a",
+        "connection/298a3f1127597349"
+      ],
+      "words": [],
+      "context": "A parent link says nothing about the status of Abraham’s other children."
+    },
+    {
+      "id": "connection/298a3f1127597349",
+      "revision": "298a3f11275973498bfb27950ab0140b37779aaae4d9c8d7cf358add79f6ae6a",
+      "group": "People and places",
+      "title": "Jacob · Israel",
+      "claim": "Jacob is renamed Israel. Genesis also describes him as the son of Isaac and Rebekah.",
+      "kind": "persons",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "Genesis 25:19–26",
+          "GEN",
+          "25",
+          "19",
+          "26"
+        ],
+        [
+          "Genesis 32:28–29",
+          "GEN",
+          "32",
+          "28",
+          "29"
+        ]
+      ],
+      "source": "",
+      "citation": "Genesis 25:19–26 and 32:28–29",
+      "see": [
+        "connection/0a5578a4182247ce",
+        "connection/2039b0452bb3f9da"
+      ],
+      "words": [],
+      "context": "Genesis 32:28 in WEB British corresponds here to 32:29 in NABRE. Distinguish the person from the people and kingdom."
+    },
+    {
+      "id": "connection/df06b1a7099d5359",
+      "revision": "df06b1a7099d535940699c15af4ccc13ede05fa3c5403bfd907e30f629395b01",
+      "group": "People and places",
+      "title": "Melchizedek",
+      "claim": "Genesis introduces the king of Salem as priest of God Most High and has him bless Abram.",
+      "kind": "persons",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "Genesis 14:18–20",
+          "GEN",
+          "14",
+          "18",
+          "20"
+        ]
+      ],
+      "source": "",
+      "citation": "Genesis 14:18–20",
+      "see": [
+        "connection/23ba0c372a448805",
+        "connection/5823f7b718df8617"
+      ],
+      "words": []
+    },
+    {
+      "id": "connection/5823f7b718df8617",
+      "revision": "5823f7b718df86177ef9ff179080be3736fc5e57def6f9b1b8d8b93934a1c690",
+      "group": "People and places",
+      "title": "Salem",
+      "claim": "Salem is the royal title’s place name in Genesis 14.",
+      "kind": "creation",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "Genesis 14:18",
+          "GEN",
+          "14",
+          "18",
+          "18"
+        ],
+        [
+          "Psalms 76:2–3",
+          "PSA",
+          "76",
+          "2",
+          "3"
+        ]
+      ],
+      "source": "",
+      "citation": "Genesis 14:18 and note, Psalm 76:2–3 and note on v. 3",
+      "see": [
+        "connection/df06b1a7099d5359"
+      ],
+      "words": [],
+      "context": "A poetic association with Zion is insufficient for precise coordinates."
+    },
+    {
+      "id": "connection/608aaf1661b621ea",
+      "revision": "608aaf1661b621ea75c5e03d815613e9d4b450bd13f0cb703745ac9d57dd54b7",
+      "group": "People and places",
+      "title": "Mamre",
+      "claim": "The hospitality narrative opens by the oaks of Mamre.",
+      "kind": "creation",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "Genesis 18:1–8",
+          "GEN",
+          "18",
+          "1",
+          "8"
+        ]
+      ],
+      "source": "",
+      "citation": "Genesis 18:1–8",
+      "see": [
+        "connection/23ba0c372a448805"
+      ],
+      "words": [],
+      "context": "The NABRE has a singular oak. The connection concerns the setting."
+    },
+    {
+      "id": "connection/2039b0452bb3f9da",
+      "revision": "2039b0452bb3f9da73abbb3c35a52ac5fcf628238d8bd94337ee1242e9096d1b",
+      "group": "People and places",
+      "title": "Bethel",
+      "claim": "Jacob calls the place Bethel. The narrator also supplies the name Luz.",
+      "kind": "creation",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "Genesis 28:10–19",
+          "GEN",
+          "28",
+          "10",
+          "19"
+        ]
+      ],
+      "source": "",
+      "citation": "Genesis 28:10–19, especially v. 19",
+      "see": [
+        "connection/298a3f1127597349"
+      ],
+      "words": []
+    },
+    {
+      "id": "connection/7f5bc658ca0e1c71",
+      "revision": "7f5bc658ca0e1c7173731aed6a9addc0a8581ce28566f8b542a0c2195e2e1a95",
+      "group": "People and places",
+      "title": "Mary of Magdala",
+      "claim": "John names Mary Magdalene at the tomb.",
+      "kind": "persons",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "John 20:1–18",
+          "JHN",
+          "20",
+          "1",
+          "18"
+        ]
+      ],
+      "source": "",
+      "citation": "John 20:1, 11–18",
+      "see": [],
+      "words": [],
+      "context": "Do not merge her with the sister of Martha by name alone."
+    },
+    {
+      "id": "connection/560a02d4693805d5",
+      "revision": "560a02d4693805d59664a988451ca03ef711ee5fe4233b50be90ba37ae009b4f",
+      "group": "People and places",
+      "title": "Mary of Bethany",
+      "claim": "John identifies Mary with Martha and Lazarus in Bethany.",
+      "kind": "persons",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "John 11:1–5",
+          "JHN",
+          "11",
+          "1",
+          "5"
+        ],
+        [
+          "John 12:1–3",
+          "JHN",
+          "12",
+          "1",
+          "3"
+        ]
+      ],
+      "source": "",
+      "citation": "John 11:1–5 and 12:1–3",
+      "see": [
+        "connection/e6a5634d6d615c93"
+      ],
+      "words": []
+    },
+    {
+      "id": "connection/e6a5634d6d615c93",
+      "revision": "e6a5634d6d615c9367b58c5e7b3cbfd55d6dbf0d81ca5cb26d18f06fcf0d83ff",
+      "group": "People and places",
+      "title": "Bethany",
+      "claim": "John describes the village near Jerusalem in the Lazarus narrative.",
+      "kind": "creation",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "John 11:18",
+          "JHN",
+          "11",
+          "18",
+          "18"
+        ]
+      ],
+      "source": "",
+      "citation": "John 11:18",
+      "see": [
+        "connection/560a02d4693805d5"
+      ],
+      "words": []
+    },
+    {
+      "id": "connection/df7db0303763e66f",
+      "revision": "df7db0303763e66fd4ec2999f42855caf4e036f2cb111a1aedd5a97e9af2a8da",
+      "group": "People and places",
+      "title": "Cleopas",
+      "claim": "Luke names one traveller as Cleopas.",
+      "kind": "persons",
+      "category": "Narrative identity",
+      "readings": [
+        [
+          "Luke 24:18",
+          "LUK",
+          "24",
+          "18",
+          "18"
+        ]
+      ],
+      "source": "",
+      "citation": "Luke 24:18 (NABRE)",
+      "see": [],
+      "words": []
+    },
+    {
+      "id": "connection/e769e32b394acf9b",
+      "revision": "e769e32b394acf9b96c88c4cfd0965a0f32bf3a83270376253a043d1c198aaf8",
+      "group": "Word comparisons",
+      "title": "Beginning · Hebrew and Greek",
+      "claim": "Compare the opening Hebrew form בראשית with Greek ἐν ἀρχῇ as a phrase.",
+      "kind": "scripture",
+      "category": "Phrase comparison",
+      "readings": [
+        [
+          "Genesis 1:1",
+          "GEN",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "source": "https://adfonteslibrary.org/genesis-1-polyglot",
+      "citation": "Genesis 1:1, first Hebrew word and first two Septuagint words",
+      "see": [],
+      "words": [
+        [
+          [
+            "בְּ/רֵאשִׁ֖ית",
+            "#w1/6c83e9fe5e825388a9d2e1e5f3f3640e670ea441e335ad2012a55b60782a28ed/Gen/1/fc1623073ff2f61e00286a82"
+          ]
+        ],
+        [
+          [
+            "ΕΝ",
+            "#w1/219a5eef96b884564b26ebb523530e04c5d4a143df940892abbbe6f1eaaa0248/Genesis/1/f2055187baea73bd76997808"
+          ],
+          [
+            "ΑΡΧΗ",
+            "#w1/219a5eef96b884564b26ebb523530e04c5d4a143df940892abbbe6f1eaaa0248/Genesis/1/d023464f42ded768ada3a0f3"
+          ]
+        ]
+      ],
+      "context": "OSHB marks the prefix with a slash. The Greek opening is shown here in normalised spelling.",
+      "editions": [
+        "oshb",
+        "lxx-swete"
+      ]
+    },
+    {
+      "id": "connection/d56f791f841d9d2e",
+      "revision": "d56f791f841d9d2e7899f11a20674920aaac0db1f3df7a9a14f77550679be90a",
+      "group": "Word comparisons",
+      "title": "Beginning · Greek and Latin",
+      "claim": "Compare ἐν ἀρχῇ with in principio in the opening clause.",
+      "kind": "scripture",
+      "category": "Phrase comparison",
+      "readings": [
+        [
+          "Genesis 1:1",
+          "GEN",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "source": "https://adfonteslibrary.org/genesis-1-polyglot",
+      "citation": "Genesis 1:1, Septuagint and Vulgate openings",
+      "see": [],
+      "words": [
+        [
+          [
+            "ΕΝ",
+            "#w1/219a5eef96b884564b26ebb523530e04c5d4a143df940892abbbe6f1eaaa0248/Genesis/1/f2055187baea73bd76997808"
+          ],
+          [
+            "ΑΡΧΗ",
+            "#w1/219a5eef96b884564b26ebb523530e04c5d4a143df940892abbbe6f1eaaa0248/Genesis/1/d023464f42ded768ada3a0f3"
+          ]
+        ],
+        [
+          [
+            "In",
+            "#w1/3dd92a0483c3b3e5e7f6b5274aa456717cea5045019145748eb2fa4194b42f19/Gen/1/5c967790fd7718b9058705e3"
+          ],
+          [
+            "principio",
+            "#w1/3dd92a0483c3b3e5e7f6b5274aa456717cea5045019145748eb2fa4194b42f19/Gen/1/b3112bd6bd1cb37f30c0aac9"
+          ]
+        ]
+      ],
+      "context": "Compare the phrases as wholes. This does not identify the Greek as the translator’s source.",
+      "editions": [
+        "lxx-swete",
+        "vulgclementine"
+      ]
+    },
+    {
+      "id": "connection/2aede01c46a47780",
+      "revision": "2aede01c46a477808ab6abbe3af55c0ba66fdad19b8a2cd736416db7e05988d3",
+      "group": "Word comparisons",
+      "title": "The Word · second occurrence",
+      "claim": "Compare the second λόγος with the second Verbum in John 1:1.",
+      "kind": "scripture",
+      "category": "Phrase comparison",
+      "readings": [
+        [
+          "John 1:1",
+          "JHN",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "source": "https://vulgata.linguasacra.org/bible/john/1/",
+      "citation": "John 1:1, second clause, SBLGNT and Vulgate",
+      "see": [],
+      "words": [
+        [
+          [
+            "λόγος · 8",
+            "#w1/f80566bff8519e240455fe52d09e304525b44801aaf6a7798881c1dd03cbb10d/John/1/b1179901f325afa697cbec70"
+          ]
+        ],
+        [
+          [
+            "Verbum · 6",
+            "#w1/3dd92a0483c3b3e5e7f6b5274aa456717cea5045019145748eb2fa4194b42f19/John/1/36a4d6f0fa65b113b011749a"
+          ]
+        ]
+      ],
+      "context": "Count from the start of the verse. Greek word 8 corresponds to Latin word 6.",
+      "editions": [
+        "morphgnt-sblgnt",
+        "vulgclementine"
+      ]
+    },
+    {
+      "id": "connection/98845b233f05eeb3",
+      "revision": "98845b233f05eeb3320577ca5fb52487ad74f2a56e8649c91b96cb5cac4643cc",
+      "group": "Word comparisons",
+      "title": "God · object of the preposition",
+      "claim": "Compare πρὸς τὸν θεόν and apud Deum in the second clause of John 1:1.",
+      "kind": "scripture",
+      "category": "Phrase comparison",
+      "readings": [
+        [
+          "John 1:1",
+          "JHN",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "source": "https://vulgata.linguasacra.org/bible/john/1/",
+      "citation": "John 1:1, second clause, SBLGNT and Vulgate",
+      "see": [],
+      "words": [
+        [
+          [
+            "πρὸς",
+            "#w1/f80566bff8519e240455fe52d09e304525b44801aaf6a7798881c1dd03cbb10d/John/1/f4f764a45f60ce92ab41ca2e"
+          ],
+          [
+            "τὸν",
+            "#w1/f80566bff8519e240455fe52d09e304525b44801aaf6a7798881c1dd03cbb10d/John/1/8d915e45030960597de32ab2"
+          ],
+          [
+            "θεόν",
+            "#w1/f80566bff8519e240455fe52d09e304525b44801aaf6a7798881c1dd03cbb10d/John/1/6d1004b5e1b7e73091001260"
+          ]
+        ],
+        [
+          [
+            "apud",
+            "#w1/3dd92a0483c3b3e5e7f6b5274aa456717cea5045019145748eb2fa4194b42f19/John/1/97c8e068184368c80053bc88"
+          ],
+          [
+            "Deum",
+            "#w1/3dd92a0483c3b3e5e7f6b5274aa456717cea5045019145748eb2fa4194b42f19/John/1/f97609f34197c0ed5cafb21b"
+          ]
+        ]
+      ],
+      "context": "Do not join the accusative here to the predicate nominative in the next clause.",
+      "editions": [
+        "morphgnt-sblgnt",
+        "vulgclementine"
+      ]
+    }
+  ]
+}

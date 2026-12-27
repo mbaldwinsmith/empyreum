@@ -1,0 +1,92 @@
+import type {subjects} from './cosmos'
+import type {Reader} from './reader'
+import {tag,action,external} from './guide'
+import {correction} from './correction'
+import type {WritingAccess} from './writing-sky'
+
+export type Connection={
+  id:string,revision:string,title:string,group:string,claim:string,context?:string,
+  category:string,kind:keyof typeof subjects,citation:string,source:string,
+  writing?:string,see:string[],words:[string,string][][],passages:[string,string,string[]][]
+}
+type Collection={version:number,edition:string,snapshot:string,items:Connection[]}
+
+export function catalogue():Connection[] {
+  if (typeof document==='undefined') return []
+  const node=document.getElementById('cosmos-connections')
+  if (!node) return []
+  const data:Collection=JSON.parse(node.textContent!)
+  return data.version===1?data.items:[]
+}
+
+export function connectionsFor(reader:Reader) {
+  const {verse,end}=reader.place
+  const ids=new Set(reader.chapter.verses.slice(verse??0,verse===null?undefined:(end??verse)+1).map(v=>v.id))
+  const prefix=['#v1',reader.edition.source.id,reader.edition.source.snapshot,''].join('/')
+  return catalogue().filter(item=>item.passages.some(([,hash,segments])=>
+    hash.startsWith(prefix) && segments.some(id=>ids.has(id))))
+}
+
+export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:string)=>void,
+  writing:WritingAccess|undefined,focus?:string) {
+  const content=tag('div')
+  content.className='hist'
+  const records=catalogue()
+  const row=()=>{
+    const bar=tag('div')
+    bar.className='hist-row'
+    content.append(bar)
+    return bar
+  }
+  function present(c:Connection,selected?:string) {
+    const title=tag('h2',c.title)
+    title.tabIndex=-1
+    content.replaceChildren(tag('small',c.group+' · '+c.category),title,tag('p',c.claim))
+    if (c.context) content.append(tag('p',c.context))
+    content.append(tag('h3','Evidence'),tag('p',c.citation))
+    if (c.source) row().append(external('Open source',c.source))
+    const digest=c.writing
+    if (writing && digest) {
+      row().append(action('Read in Empyreum',()=>{
+        const body=tag('div')
+        content.replaceChildren(action('Back to '+c.title,()=>present(c,selected)),body)
+        writing.read(body,'writing/'+digest)
+      }))
+    }
+    if (c.words.length) {
+      content.append(tag('h3','Compare the two spans'),tag('p','Open each word in its source edition. Word order and the number of words can differ.'))
+      c.words.forEach((span,i)=>{
+        const links=row()
+        links.append(tag('strong','Span '+(i+1)))
+        for (const [label,hash] of span) links.append(external(label,'?words'+hash))
+      })
+      content.append(tag('small','OSHB · Swete Septuagint · SBL Greek New Testament (Michael W. Holmes) · Clementine Vulgate. Word study includes full credits and terms.'))
+    }
+    if (c.passages.length) {
+      content.append(tag('h3','Suggested readings'),tag('p','WEB British · printed addresses. Numbering can differ across editions. Use References to return to the connection.'))
+      const links=row()
+      for (const [label,hash] of c.passages) {
+        const b=action(label,()=>open(hash))
+        if (hash===selected) b.setAttribute('aria-current','true')
+        links.append(b)
+      }
+    }
+    if (c.see.length) {
+      content.append(tag('h3','Related connections'))
+      const links=row()
+      for (const id of c.see) {
+        const next=records.find(r=>r.id===id)
+        if (next) links.append(action(next.title,()=>present(next)))
+      }
+    }
+    const share=tag('a','Link to this connection')
+    share.href='?view=connections&id='+encodeURIComponent(c.id)
+    row().append(share)
+    content.append(correction({id:c.id,revision:c.revision,claim:c.claim}))
+    title.focus({preventScroll:true})
+    const modal=content.closest('dialog')
+    if (modal) modal.scrollTop=0
+  }
+  root.append(content)
+  present(item,focus)
+}

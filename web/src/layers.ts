@@ -1,3 +1,4 @@
+import { catalogue, connectionDetail, type Connection } from './connections'
 import { writingTopics, type WritingAccess } from './writing-sky'
 import type { Archive } from './history'
 import { sourceFan, sourceModel, type SourceTopic, type SourceReading } from './source-sky'
@@ -8,7 +9,7 @@ import { correction } from './correction'
 import type { Scripture } from './scripture'
 import type { Reader } from './reader'
 
-type Topic={id:string,label:string,kind:keyof typeof subjects,layer:string,card?:Card,refs:Reading[]}
+type Topic={connection?:Connection,id:string,label:string,kind:keyof typeof subjects,layer:string,card?:Card,refs:Reading[]}
 type Reading={hash:string,label:string,detail:string,credit:string}
 export type SkyData={locate?:ReturnType<typeof sourceFan>,stars:Map<string,{id:string,label:string,colour?:string}>,edges:Edge[]}
 type Line=Edge & {caption:string,reading:Reading|SourceReading}
@@ -31,13 +32,17 @@ export function topics(g:Guide,s:Scripture) {
     const refs=card.refs.map(([label,ref])=>({hash:'#'+ref,label,detail:role,credit:author+' · '+work}))
     items.push({id:card.id,kind,card,refs,layer:kind==='fathers'?'fathers':'tradition',label:card.title})
   }
+  for (const c of catalogue()) {
+    const refs=c.passages.map(([label,hash])=>({hash,label,detail:c.category,credit:c.group}))
+    items.push({id:c.id,kind:c.kind,layer:'connections',label:c.title,connection:c,refs})
+  }
   return items
 }
 
 export function matching(items:Topic[],layer:string,query:string) {
   const term=query.trim().toLowerCase()
   return items.filter(t=>(t.layer===layer || (layer==='tradition' && t.card)) &&
-    [t.label,...t.refs.flatMap(r=>[r.label,r.detail,r.credit])].some(text=>text.toLowerCase().includes(term)))
+    [t.label,t.connection?.claim??'',t.connection?.group??'',t.connection?.citation??'',...t.refs.flatMap(r=>[r.label,r.detail,r.credit])].some(text=>text.toLowerCase().includes(term)))
 }
 
 export function reverseTopics(g:Guide,r:Reader) {
@@ -67,6 +72,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   let retry=false
   if (sources) layer.append(new Option('Citations','citations'),new Option('Reading room','documents'))
   if (sources?.writings) layer.append(new Option('Full writings','writings'))
+  if (all.some(t=>t.connection)) layer.append(new Option('Reviewed connections','connections'))
   let page=0
   const active=()=>layer.value!=='scripture'
   const caution='Exact terms in the same verse. Check namesakes, speakers and context. Shared words alone cannot establish identity, quotation or liturgical use.'
@@ -75,6 +81,8 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     if (!item) return
     const root=panel(item.label,trigger)
     const picks=lines?.map(e=>(e as Line).reading)
+    if ('connection' in item && item.connection)
+      return connectionDetail(root,item.connection,open,sources?.writings,picks?.[0]?.hash)
     if (item.layer==='writings' && sources?.writings) {
       const access=sources.writings
       const rows=picks??shown.map(e=>e.reading)
@@ -129,7 +137,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     next.disabled=offset+8>=count
     prev.onclick=()=>render(item?.id,offset-8)
     next.onclick=()=>render(item?.id,offset+8)
-    const description=item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
+    const description=item?.layer==='connections'?'Suggested readings':item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
       item?.layer==='documents'?'Documents':item && 'card' in item && item.card?'Guide':'Text matches'
     const source=item && 'total' in item
     el('skyEdition').textContent=source?
@@ -208,6 +216,14 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       })
     } else search(id,neighbour)
   }
+  function startConnections(id:string,query:string) {
+    if (!all.some(t=>t.connection)) return false
+    layer.value='connections'
+    switchLayer(id,query)
+    if (id && selected?.id===id) queueMicrotask(()=>details(list))
+    else if (id) el('linkCount').textContent='This connection is unavailable in this release.'
+    return true
+  }
   layer.hidden=false
   layer.onchange=()=>switchLayer()
   filter.oninput=()=>search(selected?.id)
@@ -216,7 +232,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     switchLayer(id,query,neighbour)
     if (!neighbour) (loading?layer:list).focus({preventScroll:true})
   }
-  return {active,details,showSource,christ:(trigger:HTMLElement)=>details(trigger,undefined,all.find(t=>t.id===g.layers.centre)),redraw:()=>render(selected?.id,page),
+  return {active,details,startConnections,showSource,christ:(trigger:HTMLElement)=>details(trigger,undefined,all.find(t=>t.id===g.layers.centre)),redraw:()=>render(selected?.id,page),
     leave:()=>{layer.value='scripture';switchLayer()},
     show:(id:string)=>{
       layer.value=all.find(t=>t.id===id)!.layer
@@ -225,7 +241,8 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     },
     choose:(id:string,fromList=false)=>{
       const edge=shown.find(e=>e.to===id)
-      if (id.startsWith('#')) open(id)
+      if (edge && selected?.layer==='connections') details(el('space'),[edge])
+      else if (id.startsWith('#')) open(id)
       else if (edge) details(el('space'),[edge])
       else if (!fromList && id===selected?.id) details(el('space'))
       else render(id)

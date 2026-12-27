@@ -3,6 +3,7 @@ import { writingId } from './writing-sky'
 import { reviewPanel } from './supplement'
 import { historyReader } from './history-panel'
 import { sourcePanel } from './source-panel'
+import { connectionsFor } from './connections'
 import { reverseTopics, topics } from './layers'
 import { publisherPanel } from './publisher'
 import { compare } from './compare'
@@ -468,6 +469,19 @@ function evidence(panel:HTMLElement) {
       claim:group.map(row=>row[0]+' '+row[2]).join(' ↔ ')}))
   }
   if (online() && guide) {
+    const linked=connectionsFor(reader)
+    if (linked.length) {
+      const section=document.createElement('div')
+      section.className='sourceRow'
+      section.textContent='Reviewed connections · '
+      for (const item of linked) section.append(option(item.title,()=>{
+        if (quiet.open) quiet.close()
+        if (dialog.open) closePanel(false)
+        skyHome()
+        syncSky?.showTopic?.(item.id)
+      }))
+      panel.prepend(section)
+    }
     const matches=reverseTopics(guide,reader)
     if (matches.length) {
       const section=document.createElement('div')

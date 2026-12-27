@@ -132,6 +132,10 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   function hint() {
     if (!graphics) return
     const view=(el('layer') as HTMLSelectElement).value
+    if (view==='connections') {
+      state.textContent='Choose a connection and open Details for evidence and suggested readings.'
+      return
+    }
     if (view==='writings') {
       state.textContent='Search by author, title or opening verse · Choose a line to read'
       return
@@ -348,6 +352,9 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   const params=new URLSearchParams(location.search)
   const view=params.get('view')
   if (explore && view==='empyrean') layout(true)
+  else if (!location.hash && explore && view==='connections') {
+    if (!explore.startConnections(params.get('id')??'',(params.get('q')??'').slice(0,300))) refresh()
+  }
   else if (!location.hash && explore && sources && (view==='citations' || view==='documents' || (view==='writings' && sources.writings)))
     showSource(view,(params.get('q')??'').slice(0,300),'')
   else refresh()
