@@ -270,3 +270,9 @@ The Ignatian files interleave parallel versions. Check each retained paragraph a
 ### 27 December 2026 decisions
 
 The owner approved H19 for the 18 ANF entries and I08 separately for the five 2026 services and study references in revision c13d353e18b9b9031abf3ef034ef2dea8aee9e9b9172c2b0e3df119c86405b24. After restore-review.py run `python dev/project-approved.py` to reproduce the public projection. Retain credits and links. New dates, interpretations, additional editions and claims about authorship require separate review. The original file and comparison scores remain private.
+
+### Private witness screening
+
+Run `python dev/screen.py --phrase "breaking of bread"` for a paragraph-level candidate stream. Run `python dev/screen.py --db .local/native/words.sqlite --word WITNESS BOOK ADDRESS FORM` with the exact local source keys for token evidence. Redirect only to private storage. The tool preserves repeated words and original context. Changing the evidence changes the candidate revision. Independent readers must check each claim and its counterreading before submitting a decision to the editorial ledger.
+
+Calendar arithmetic in web/src/calendar.ts covers civil conversions for 1900–2999. The [US Naval Observatory](https://aa.usno.navy.mil/faq/easter) describes Western Easter and [Revised Julian leap rules](https://www.timeanddate.com/calendar/revised-julian-calendar.html) differ from the Gregorian rules. Use a separate Paschal basis. Dates alone never assign services, colours or texts.
