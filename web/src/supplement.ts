@@ -1,11 +1,12 @@
 import { action, external, select, tag } from './guide'
 import pin from './supplement-pin.json'
+import {early,released} from './early'
 
 type Passage={role:string,links:{label:string,hash:string}[]}
 type Service={date:string,feast:string,name:string,type:string,url:string,passages:Passage[]}
 type Use={rite:string,jurisdiction:string,basis:string,cycle:string,services:Service[]}
-type Text={title:string,credit:string,volume:number,section:string,scores:number[],lines:string[],links:{path:string,url:string}[]}
-type Packet={version:number,edition:string,snapshot:string,editionName:string,calendar:Use[],texts:Text[]}
+type Text={title:string,credit:string,volume:number,section:string,scores?:number[],lines:string[],links:{path:string,url:string,digest:string}[]}
+export type Packet={version:number,edition:string,snapshot:string,editionName:string,calendar:Use[],texts:Text[]}
 export type State={calendar:number,date:string,selected:number,mode:'year'|'texts'|'sources',book:number,query:string}
 export const initial=():State=>({calendar:0,date:'',selected:0,mode:'year',book:-1,query:''})
 export const services=(uses:Use[],i:number,date:string)=>uses[i]!.services.filter(s=>!date || s.date===date)
@@ -27,14 +28,14 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
   root.className='hist'
   const content=tag('div')
   root.replaceChildren(row(action('Liturgical Year',()=>change('year')),action('Apostolic Fathers',()=>change('texts')),
-    action('Review notes',()=>change('sources'))),content)
+    action('Sources and scope',()=>change('sources'))),content)
   function change(mode:State['mode']) {
     state.mode=mode
     if (mode==='texts') state.book=-1
     draw()
   }
   function draw() {
-    const title=tag('h2',state.mode==='year'?'Liturgical Year':state.mode==='sources'?'Review notes':'Apostolic Fathers')
+    const title=tag('h2',state.mode==='year'?'Liturgical Year':state.mode==='sources'?'Sources and scope':'Apostolic Fathers')
     content.replaceChildren(title)
     if (state.mode==='year') calendar()
     else if (state.mode==='texts') texts()
@@ -58,7 +59,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
     const results=tag('div')
     const filter=()=>{state.selected=0;state.date=date.value;render()}
     date.onchange=filter
-    content.append(tag('p','Private review · Selected services and passages only. Dates follow each published calendar.'),
+    content.append(tag('p','Selected services and passages only. Dates follow each published calendar.'),
       pick,tag('p',use.basis+' · '+use.cycle),
       row(date,action('Show all dates',()=>{date.value='';filter()})),results)
     function render() {
@@ -96,7 +97,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
       const details=tag('details')
       details.append(tag('summary','Source and comparison'),tag('p','Ante-Nicene Fathers · volume '+t.volume+' · section '+t.section),
         external('Comparison volume','https://ccel.org/ccel/s/schaff/anf0'+t.volume+'.xml#'+t.section),
-        tag('p','Matching seven-word sequences in the transcription and the comparison section respectively · '+t.scores.map(n=>(100*n).toFixed(1)+'%').join(' / ')))
+        t.scores?tag('p','Matching seven-word sequences in the transcription and the comparison section respectively · '+t.scores.map(n=>(100*n).toFixed(1)+'%').join(' / ')):tag('p','Historical English translation. See Sources and scope.'))
       for (const link of t.links) details.append(row(external(link.path,link.url)))
       const jump=select('Jump to a paragraph')
       jump.add(new Option('Jump to a paragraph',''))
@@ -124,7 +125,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
     query.setAttribute('aria-label',query.placeholder)
     query.value=state.query
     const results=tag('div')
-    content.append(tag('p','Private review · Historical English translations. Read the source notes before judging an attribution.'),row(query),results)
+    content.append(tag('p','Historical English translations. Read the source notes before judging an attribution.'),row(query),results)
     function render() {
       state.query=query.value.toLowerCase().trim()
       const status=tag('p')
@@ -145,8 +146,8 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
     content.append(tag('h3','Apostolic Fathers · H19'),tag('p','The selection includes seven letters of Ignatius in the shorter form printed in Ante-Nicene Fathers. Longer and Syriac forms are outside this selection. The martyrdoms are accounts about their subjects. Papias survives here in fragments. The Shepherd is one work in three books. Historical editions can have gaps, disputed endings and editorial headings.'),
       tag('p','Historical Christian Faith describes its Writings Database texts as public domain. These English witnesses were screened against Ante-Nicene Fathers, edited by Alexander Roberts and James Donaldson, American edition revised by A. Cleveland Coxe. Volumes I, II and VII are represented. CCEL XML serves for comparison. Notes, introductory material and modern date claims are omitted. Matching vocabulary does not establish authorship or completeness.'),
       external('Source repository','https://github.com/HistoricalChristianFaith/Writings-Database'),
-      tag('h3','Liturgical Year · I08'),tag('p','Review the published dates, services and references for each local use. Compare the two dates for Easter and the alternatives for Christmas. The short Roman Gospel skips verses 6–8. The preview links to WEB British for study and includes no copied lectionary prose or calendar calculations.'),
-      tag('p','The two review decisions are independent. Neither selection is published by loading this file.'))
+      tag('h3','Liturgical Year · I08'),tag('p','Review the published dates, services and references for each local use. Compare the two dates for Easter and the alternatives for Christmas. The short Roman Gospel skips verses 6–8. This selection links to WEB British for study and includes no copied lectionary prose or calendar calculations.'),
+      tag('p','These selections cover only the listed texts and services.'))
   }
   draw()
 }
@@ -160,6 +161,16 @@ export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
     if (packet) {
       root.prepend(action('Remove review file',()=>{packet=undefined;state=initial();back.hidden=true;show(root)}))
       supplement(host,packet,state,hash=>{back.hidden=false;open(hash)})
+      return
+    }
+    if (released()) {
+      host.textContent='Opening the verified selection…'
+      void early().then(data=>{
+        if (!host.isConnected) return
+        supplement(host,data,state,hash=>{back.hidden=false;open(hash)})
+      }).catch(()=>{
+        if (host.isConnected) host.replaceChildren(tag('p','Selection unavailable.'),action('Retry',()=>show(root)))
+      })
       return
     }
     const input=tag('input')

@@ -29,6 +29,7 @@ def test_publication():
         "words",
         "network",
         "history",
+        "early-" + digest((PINS / "early.json").read_bytes()) + ".json",
         "reception-"
         + json.loads((PINS / "reception-release.json").read_bytes())["accepted"]
         + ".json",
@@ -513,7 +514,16 @@ def test_history_projection():
 
 
 def test_private_supplement_excluded():
-    """The selector is public. Neither review dataset can be in the reader."""
+    """Keep the private wrapper and comparison notes outside the release."""
+    pin = json.loads((ROOT / "web/src/early-pin.json").read_bytes())["sha256"]
+    raw = (DIST / f"early-{pin}.json").read_bytes()
+    assert digest(raw) == pin
+    data = json.loads(raw)
+    assert len(data["texts"]) == 18
+    assert all("scores" not in t and t["links"] and t["lines"] for t in data["texts"])
+    services = [s for use in data["calendar"] for s in use["services"]]
+    assert len(services) == 5
+    assert all("readings" not in s and s["passages"] for s in services)
     assert not list(DIST.rglob("*Review.html"))
     assert not list(DIST.rglob("supplement.json"))
     for path in [DIST / "index.html", *(DIST / "assets").glob("*.js")]:

@@ -3,7 +3,7 @@ import pin from './history-pin.json'
 
 type Dating={start:number,end:number,approx:boolean,credit:string,url:string}
 type Period={name:string,kind:'event'|'reception'|'edition'|'manuscript',dates:Dating[]}
-export type Unit={body?:string,number:number,title:string,period:number,volume:number,credit:string,section:string,
+export type Unit={anf?:{path:string,url:string}[],body?:string,number:number,title:string,period:number,volume:number,credit:string,section:string,
   digest:string,url:string,conflict:string|null,compared:boolean,paragraphs:string[],ref:null|{label:string,printed:string,sid:string}}
 export type Archive={version:number,edition:string,snapshot:string,periods:Period[],units:Unit[],books:Record<string,string>,
   exceptions:{reason:string,path:string,url:string}[]}
@@ -88,7 +88,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
   }
   function review() {
     const title=tag('h2','Sources & exceptions')
-    content.replaceChildren(title,tag('p','Historical English translations from the Nicene and Post-Nicene Fathers (NPNF), edited by Philip Schaff and, in series II, Henry Wace.'),
+    content.replaceChildren(title,tag('p','Historical English translations from the Ante-Nicene Fathers (Roberts and Donaldson, revised by Coxe) and the Nicene and Post-Nicene Fathers (NPNF), edited by Philip Schaff and, in series II, Henry Wace.'),
       external('Historical Christian Faith · Writings Database','https://github.com/HistoricalChristianFaith/Writings-Database'),
       tag('p','The repository identifies the texts as public domain. This selection was reviewed for Empyreum. CCEL volumes serve as comparison witnesses only.'),
       tag('p','Each item passed a two-way comparison of seven-word sequences. Transcription errors may remain. Titles and attributions follow the sources. Notes and modern bibliographies are omitted. Older summaries, headings and editorial comments can remain in the text. The Psalm selections are condensed.'),
@@ -144,10 +144,11 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     }
     const v=String(u.volume)
     const detail=tag('details')
-    detail.append(tag('summary','Edition & evidence'),tag('p','NPNF '+v[0]+'.'+Number(v.slice(1))+' · '+u.credit),
+    detail.append(tag('summary','Edition & evidence'),tag('p',u.anf?'ANF '+v+' · '+u.credit:'NPNF '+v[0]+'.'+Number(v.slice(1))+' · '+u.credit),
       external('Source transcription',u.url),tag('p','SHA-256 · '+u.digest),
-      external('Compare section '+u.section,'https://ccel.org/ccel/s/schaff/npnf'+v+'.xml#'+u.section),
+      external('Compare section '+u.section,'https://ccel.org/ccel/s/schaff/'+(u.anf?'anf0':'npnf')+v+'.xml#'+u.section),
       tag('p','Historical translation. Editorial summaries may be present. Footnotes omitted.'))
+    for (const link of u.anf??[]) detail.append(group(external(link.path,link.url)))
     const body=tag('div')
     body.className='hist-text'
     const jump=select('Jump to a paragraph or chapter')
@@ -225,7 +226,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
         if (!query) return true
         const label=u.ref?address(u.ref.label):''
         if (/^.+ \d+:\d+$/.test(query)) return [label,u.ref?.label].some(t=>t?.toLowerCase()===query)
-        return (p.name+' '+u.title).toLowerCase().includes(query) || (fullText && u.paragraphs.some(t=>t.toLowerCase().includes(query)))
+        return (p.name+' '+u.title+' '+u.credit).toLowerCase().includes(query) || (fullText && u.paragraphs.some(t=>t.toLowerCase().includes(query)))
       })
       status.textContent=matched.length?(offset+1)+'–'+Math.min(offset+pageSize,matched.length)+' of '+matched.length+' texts':'No matching texts in this selection.'
       results.replaceChildren()

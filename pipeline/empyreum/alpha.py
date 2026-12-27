@@ -192,6 +192,12 @@ def publish(store, dist, fetch=False):
     script += f'<script type="application/json" id="network">{data}</script>'
     script += reception.release(PINS, dist, catalogue)
     script += history_release.release(PINS, dist, catalogue)
+    early = (PINS / "early.json").read_bytes()
+    pin = json.loads((ROOT / "web/src/early-pin.json").read_bytes())["sha256"]
+    if digest(early) != pin:
+        raise ValueError("Changed H19 or I08 projection")
+    (dist / f"early-{pin}.json").write_bytes(early)
+    script += f'<meta name="early-release" content="{pin}">'
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 

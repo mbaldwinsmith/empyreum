@@ -338,7 +338,7 @@ function openGuide(hash:string) {
 }
 const review=reviewPanel(openGuide,button('returnYear'))
 function year(trigger:string) {
-  showPanel(trigger,'Private review')
+  showPanel(trigger,'Liturgical Year & Apostolic Fathers')
   review(panel)
 }
 button('year').onclick=()=>year('year')
@@ -348,6 +348,7 @@ const historyPanel=historyReader(scripture,openGuide,(...args)=>{
   skyHome()
   syncSky?.showSource(...args)
 })
+if (document.querySelector('meta[name="early-release"]')) button('year').hidden=false
 if (historyPanel.published) button('openHistory').textContent='History & writings'
 function showHistory(r?:Reader) {
   showPanel(r?'refs':'openHistory','History')

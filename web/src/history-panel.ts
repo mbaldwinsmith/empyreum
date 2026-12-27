@@ -7,6 +7,7 @@ import pin from './history-pin.json'
 import type { MapSource } from './reception'
 import { writingId, seriesId } from './writing-sky'
 import './history.css'
+import {extend,early,released} from './early'
 
 export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:MapSource) {
   const release=document.querySelector<HTMLMetaElement>('meta[name="history-release"]')?.content
@@ -20,6 +21,17 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
     const data=await checked<Archive>('./history/index-'+pin.directory+'.json',pin.directory,signal)
     if (data.version!==1 || !scripture.listings.some(e=>e.source.id===data.edition && e.source.snapshot===data.snapshot))
       throw Error('Edition unavailable')
+    if (released()) {
+      try {
+        const extra=await early()
+        signal.throwIfAborted()
+        extend(data,extra)
+      } catch {
+        signal.throwIfAborted()
+        // Preserve access to H16.
+        return archive=data
+      }
+    }
     return archive=data
   }
   function show(root:HTMLElement,r?:Reader,id?:string) {
@@ -58,7 +70,7 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
         } else {
           const full=await checked<Archive>('./history/collection-'+pin.sha256+'.json',pin.sha256,signal)
           // The pinned directory is derived from these units in the same order.
-          data.units.forEach((u,i)=>{u.paragraphs=full.units[i]!.paragraphs})
+          full.units.forEach((u,i)=>{data.units[i]!.paragraphs=u.paragraphs})
         }
       }:undefined,id?data.units.find(u=>writingId(u)===id):undefined,
         published?u=>map('writings','',seriesId(data,u),writingId(u)):undefined)

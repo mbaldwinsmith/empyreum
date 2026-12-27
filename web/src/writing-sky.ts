@@ -19,7 +19,7 @@ export function writingTopics(data:Archive,text:string) {
     const address=u.ref?.label.replace(/^\S+/,code=>data.books[code]??code)??''
     if (verse) {
       if (![address,u.ref?.label].some(v=>v?.toLowerCase()===query)) continue
-    } else if (![name+' '+u.title,address,u.ref?.label].some(v=>v?.toLowerCase().includes(query))) continue
+    } else if (![name+' '+u.title+' '+u.credit,address,u.ref?.label].some(v=>v?.toLowerCase().includes(query))) continue
     const id=verse?'opening/'+u.ref!.sid:seriesId(data,u)
     const group=groups.get(id)??{
       id,layer:'writings',label:verse?address:name,kind:verse?'scripture':'collection',total:0,refs:[]
