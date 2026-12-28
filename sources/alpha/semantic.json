@@ -1228,14 +1228,15 @@
  [
   "fcdce8bcc2744b6b89c794d28b27f6b2017c10311fd0d787688bdd0739f24431",
   80,
-  "2 Corinthians 3:13–16",
+  "2 Corinthians 3:13–17",
   [
    "segment:894aea905a5346b9b4ef5252f017e970",
    "segment:1df7c0f1983e4f6cbf834a802fb4b1ce",
    "segment:beb6a8f6ef7543e9a1d6841cd6875733",
-   "segment:ee06440362c647ba8ca811ca8df8a3a2"
+   "segment:ee06440362c647ba8ca811ca8df8a3a2",
+   "segment:d1cd61e40a074c71990ac238001ffcee"
   ],
-  "Turning to the Lord removes the veil in v16. Include v17 for the Spirit."
+  "Turning to the Lord removes the veil in v16. Verse 17 connects the Spirit with freedom."
  ],
  [
   "2e475490520504516075b037f8443a644d57b9b03b82305099ec13d64856bb1a",
@@ -1959,8 +1960,10 @@
  [
   "aa0f0afba552d8e5b4996ccedd9606d2c1a9645bf0451cef540dfa58690f1792",
   10,
-  "Luke 16:21–24",
+  "Luke 16:19–24",
   [
+   "segment:13bba10b72fd419dbc2a52be5a51e773",
+   "segment:55331c1b05c5467192ae4051b6d71d2d",
    "segment:c8786df664a947388261547ded2d4270",
    "segment:6b9c8789b2b74b8d803a17ac3a97993b",
    "segment:5cac78cad28a45faa5b8529107a1cc7e",
@@ -2630,14 +2633,15 @@
  [
   "797b44db53ecb2d8cf7ca8a070dd6aae81add5e316e7d3d19096d3033763fb24",
   158,
-  "2 Kings 23:29–32",
+  "2 Kings 23:29–33",
   [
    "segment:80c642257e05430492792bed416ab909",
    "segment:9bd743edc348408fb484b5a0288d4a42",
    "segment:96717d04f1864f80a387b4a7f83718af",
-   "segment:fc705e87356f47608d26c9284eda5d9a"
+   "segment:fc705e87356f47608d26c9284eda5d9a",
+   "segment:846b735c222841f8ab3114936553546b"
   ],
-  "Jehoahaz’s short reign and Egyptian intervention fit. Include verse 33 and check the alternative royal names."
+  "Jehoahaz’s short reign and Egyptian intervention fit. Verse 33 records the intervention. Compare the alternative royal names."
  ],
  [
   "4bb81dc7b8bfecfe123f6abad72179d3d1d27cea385318039764a0350fef33d4",
@@ -2936,7 +2940,17 @@
    "segment:9104d319ccdc456a83626d4c99197f3d",
    "segment:d94ac69c8a4948f78efe3ed67b89298c"
   ],
-  "The sequence of parts identifies Daniel 2:32 before the blow to the feet. Aphrahat interprets the image’s descending parts politically. Include Daniel 2:37–39."
+  "The sequence of parts identifies Daniel 2:32 before the blow to the feet. Aphrahat interprets the image’s descending parts politically. Verses 37–39 interpret the sequence of kingdoms.",
+  [
+   [
+    "Daniel 2:37–39",
+    [
+     "segment:f912784933524c5fb2e4c380c1559f2c",
+     "segment:f84f536cb1eb4cb4b3368dfa4858eb73",
+     "segment:bbe46a10887d465c87006f4a83f75221"
+    ]
+   ]
+  ]
  ],
  [
   "3bd2d247a3c1eb4f2565f26f05d289e1fa6041695bad88461004e86f4359b590",
@@ -2998,14 +3012,16 @@
  [
   "6d65395b5f923116e13a1f09a0a4ee5fd630fb03e3017e5adef5477749aa374e",
   11,
-  "Luke 15:5–8",
+  "Luke 15:5–10",
   [
    "segment:2b6b0149120748d484ff9e46e5049b1a",
    "segment:3d8b3b02ed64462583033e5eea50b515",
    "segment:f2a9f5bd63514beeb79601474a759e4e",
-   "segment:1731bc2ce12e4d288ee6ff0c612901bf"
+   "segment:1731bc2ce12e4d288ee6ff0c612901bf",
+   "segment:998ecd809f0d45f78e9597872881db50",
+   "segment:140bc0fa368c4bf48d1591bc6eea9600"
   ],
-  "Shoulders, joy and transition to the coin identify Luke’s pairing. Extend through verse 10."
+  "Shoulders, joy and transition to the coin identify Luke’s pairing. The woman’s joy completes the pairing in verse 10."
  ],
  [
   "0c2052782b4b8d4ec1aaebb0a537aa6ffdfa1df83b3f18ba02d27207c50636b7",
@@ -3554,13 +3570,14 @@
  [
   "7e85ffcc3e380985ff0ab0f92286dd3518a1dc86fb9931cb066030cc18a3a0ce",
   8,
-  "Psalms 51:17–19",
+  "Psalms 51:16–19",
   [
+   "segment:e7e9ef58d38740d8b37e3b122f1db53d",
    "segment:b8b78b84217a4cc2aad0ce47836e6518",
    "segment:81a3ac4cbd3f4e26b3690b924cd6b8e9",
    "segment:d086e2a1a0c04fea82b624db83c63bec"
   ],
-  "The penitent’s invisible sacrifice identifies Psalm 51. Include the lead-in at verse 16."
+  "The penitent’s invisible sacrifice identifies Psalm 51. Verse 16 introduces the contrast with offerings."
  ],
  [
   "08ecab124cc37c7025ffce4acdde6590fb95df1bbe8d69a4a47093e6c4c5260b",
@@ -3685,12 +3702,13 @@
  [
   "ec3f88ab11fa3b15c6f3a13000093ffa96d89f8f7ca5fa7abba3a69746727356",
   18,
-  "Romans 3:17–20",
+  "Romans 3:17–21",
   [
    "segment:033d9e4f0f774e13b350a841b83fc9af",
    "segment:1fd62a28cbe04792b3414153df94d7d3",
    "segment:896ccb4cf4f445fe87940f8e735a6473",
-   "segment:8ae979fe90a2422589a279715c20b434"
+   "segment:8ae979fe90a2422589a279715c20b434",
+   "segment:68eff9ef3775483895c920423596d736"
   ],
   "Knowledge of sin through law identifies Romans 3:20 within a larger summary extending into v21."
  ],
@@ -4031,14 +4049,15 @@
  [
   "2cc23c3fc3c18606cfd5f1684c71ef17a0dfbae71c29f958c28af6216dd9648c",
   5,
-  "1 Corinthians 3:9–12",
+  "1 Corinthians 3:9–13",
   [
    "segment:286df02d4b2d4833b6e015a8939c0c81",
    "segment:3808e6ea64514867a792a482c4e3ad17",
    "segment:c108532149834dfa9a9af91fc69211b5",
-   "segment:dde4cffb734b4229af603f7ac0078304"
+   "segment:dde4cffb734b4229af603f7ac0078304",
+   "segment:8f0233c73c6144f1b922621290578d33"
   ],
-  "Philoxenus attributes the sequence of building materials and testing fire to Paul. Include verse 13."
+  "Philoxenus attributes the sequence of building materials and testing fire to Paul. Verse 13 describes the test by fire."
  ],
  [
   "865b37e9f9420bd698af481139bd6bde1eb0c5c5058b3f48e7175777225f2f4a",
@@ -4187,14 +4206,15 @@
  [
   "850599ac86fe043a81b082f9f673d0d6050e303081c8ef74a023a162c8aa3c99",
   6,
-  "John 21:13–16",
+  "John 21:13–17",
   [
    "segment:ef61107a2c6f4c6789c2742e628bead6",
    "segment:254370f75be2432e9e243a3260d03238",
    "segment:5070266544254741941b4731fb8a06f3",
-   "segment:7c5887fc9fc5439baa35c9cc47a2d87a"
+   "segment:7c5887fc9fc5439baa35c9cc47a2d87a",
+   "segment:dfbada93fa874eb9ba6a614d9db7cd16"
   ],
-  "Repeated feeding commission joins love and pastoral care. Include verse 17."
+  "Repeated feeding commission joins love and pastoral care. The third question and commission follow in verse 17."
  ],
  [
   "00c202361a60e836fd9805154f4ffd64c510762f6dae1cb5fd6ea3a4c920c875",
@@ -5376,7 +5396,15 @@
    "segment:0089c64f81cf4bc1b05378e5b6795cc8",
    "segment:a78996956c1844f4a7d6ee705719bb21"
   ],
-  "Verse 8 opens the printed lesson on David’s risen descendant. Include verse 9 separately."
+  "Verse 8 opens the printed lesson on David’s risen descendant. Verse 9 continues the lesson with Paul’s imprisonment.",
+  [
+   [
+    "2 Timothy 2:9",
+    [
+     "segment:a231f97383a54663a8d4d0172621bc03"
+    ]
+   ]
+  ]
  ],
  [
   "e44120bc87301dd06a8dc7137fa435fbae6f648694564ad52130f8caf9bfa71b",
@@ -5453,14 +5481,15 @@
  [
   "b3841e1d47d17ec5a60ab035980eb216042f5ea80225f6d19b32685615cb529c",
   3,
-  "Numbers 12:9–12",
+  "Numbers 12:9–13",
   [
    "segment:be3224e21e384da0aa220c312ffc05f5",
    "segment:5c6d3ae23ca344759c206e4e20d9ee57",
    "segment:be4d5ba18dc1462880313cfc0f1f54e6",
-   "segment:cf34cf99a59243d8b2e35a8fc44762a5"
+   "segment:cf34cf99a59243d8b2e35a8fc44762a5",
+   "segment:7201f2bc5d964e1097f57e2fa3e764be"
   ],
-  "Miriam’s leprosy identifies scene. Include subsequent prayer."
+  "Miriam’s leprosy identifies scene. Moses prays for her in verse 13."
  ],
  [
   "93e7832670ff6588fc0af09550d126b11f297b1a882710ddbf829f61a8d756ed",
@@ -5698,7 +5727,15 @@
    "segment:3738ab1455ef4d329ceb022ce932cc38",
    "segment:d6fbb97a207b4a58ac55c40d4b28e3a9"
   ],
-  "The ten thousand talents identify Matthew 18:24. Include the contrasting smaller debt later."
+  "The ten thousand talents identify Matthew 18:24. The hundred denarii in verse 28 supply the contrast.",
+  [
+   [
+    "Matthew 18:28",
+    [
+     "segment:e97e8c287d21477f9e167e19d9a12477"
+    ]
+   ]
+  ]
  ],
  [
   "4051db14fe72ff771dac572311d4ae0e44c8e13a31a3729ab97cae51ff5035ec",

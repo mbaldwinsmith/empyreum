@@ -770,4 +770,4 @@ def test_semantic_links():
                 assert key not in seen
                 seen.add(key)
             routes += 1
-    assert routes == 523
+    assert routes == 526
