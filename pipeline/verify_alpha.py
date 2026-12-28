@@ -751,7 +751,7 @@ def test_semantic_links():
     links = attached(page, "semantic-links")
     raw = (PINS / "semantic.json").read_bytes()
     assert digest(raw) == config["accepted"] and links == json.loads(raw)
-    assert len(links) == 803
+    assert len(links) == 817
     lengths = {u[2]: len(lines) for u, lines in writings(DIST)}
     path = DIST / "scripture" / config["snapshot"][9:] / "read.html"
     edition, = attached(path.read_text(), "local-readings")["editions"]
@@ -770,4 +770,4 @@ def test_semantic_links():
                 assert key not in seen
                 seen.add(key)
             routes += 1
-    assert routes == 808
+    assert routes == 822
