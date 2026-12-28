@@ -1,0 +1,38 @@
+"""Use the Playwright harness in reading_journeys.py with the approved Pages data."""
+def check(page, base):
+    page.goto(base)
+    page.locator('#skyFind').click()
+    form = page.locator('.universalSearch')
+    scope = page.locator('select[aria-label="Collections"]')
+
+    def query(collection, term):
+        scope.select_option(label=collection)
+        form.locator('input').fill(term)
+        form.locator('button').click()
+
+    query('Living Catena', 'Isaiah 6:6')
+    page.locator('.discovery h3').filter(has_text='Living Catena · 7').first.wait_for()
+    query('Living Catena', 'Cyril coal')
+    card = page.locator('.discovery article').first
+    card.wait_for()
+    assert 'Isaiah 6:1–7' in card.inner_text()
+    assert '#w1/' in card.locator('a').first.get_attribute('href')
+    query('Printed references', 'Romans 7:17')
+    page.locator('.discovery article').first.wait_for()
+    assert 'Source note' in page.locator('.discovery article').first.inner_text()
+    query('Full text of writings', 'the Word was made flesh')
+    body = page.locator('.fullSearch')
+    body.locator('form button').click()
+    body.locator('article').first.wait_for(timeout=90000)
+    assert '143 matching paragraphs in 99 of 1897' in body.locator('[role=status]').inner_text()
+    body.locator('input').fill('Augustine')
+    body.locator('form button').click()
+    body.locator('article').first.wait_for(timeout=90000)
+    assert '76 matching paragraphs in 62 of 457' in body.locator('[role=status]').inner_text()
+    body.locator('form button').click()
+    body.get_by_text('Stop', exact=True).click()
+    assert not body.locator('article').count()
+    page.route('**/history/collection-*.json', lambda req: req.fulfill(body='[]'))
+    body.locator('form button').click()
+    body.get_by_text('Incomplete results', exact=False).wait_for(timeout=30000)
+    assert not body.locator('article').count()

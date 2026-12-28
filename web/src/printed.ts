@@ -1,3 +1,4 @@
+import {discoveryQuery,group} from './discover'
 import {action,external,select,tag} from './guide'
 import {checked} from './scripture'
 import {writingLink} from './journeys'
@@ -25,8 +26,7 @@ const warnings:Record<string,string>={
 
 export function printed(parent:HTMLElement,index:()=>Promise<Index>,writing:Unit|undefined,
   edition:string,snapshot:string,passages:Map<string,string>,move?: (n:number)=>void, inspect?:Inspect){
-  if(document.querySelector<HTMLMetaElement>('meta[name="printed-release"]')?.content!==pin.index ||
-     (pin.withdrawn as string[]).includes(pin.accepted))return
+  if(!printedAvailable())return
   const box=tag('details')
   box.className='hist printed'
   const summary=tag('summary','Printed references · notes and inline')
@@ -120,4 +120,40 @@ export function printed(parent:HTMLElement,index:()=>Promise<Index>,writing:Unit
     }
   }
   box.ontoggle=()=>{if(box.open && !host.childElementCount)void load()}
+}
+
+export function printedAvailable(){
+  return document.querySelector<HTMLMetaElement>('meta[name="printed-release"]')?.content===pin.index &&
+    !(pin.withdrawn as string[]).includes(pin.accepted)
+}
+
+export async function printedSearch(host:HTMLElement,index:()=>Promise<Index>,text:string,signal:AbortSignal){
+  if(!printedAvailable())return
+  const box=tag('div')
+  box.className='discovery'
+  box.textContent='Checking printed references…'
+  host.append(box)
+  try{
+    const [base,data]=await Promise.all([index(),fetchPrinted()])
+    if(signal.aborted)return
+    const match=discoveryQuery(text)
+    const byUnit=base.units.map(([name,title])=>match([name,title]))
+    const byTarget=data.targets.map(([,book,ref])=>match([],[book+' '+ref]))
+    const rows=data.rows.filter(r=>byUnit[r[0]] || r[6].some(i=>byTarget[i]) || match([r[4]]))
+    box.replaceChildren(tag('p','Printed markers may come from editors, translators or headings. Ranges use their first verse. Check the original wording and numbering before drawing conclusions.'))
+    if(!rows.length)box.append(tag('p','No printed markers matched. Try a writer or a full verse address.'))
+    group(box,'Printed references').page(rows,([u,p,n,,text,flags,targets])=>{
+      const [author,title,digest,kind]=base.units[u]!
+      const item=tag('article')
+      item.append(external(author+' · '+title+' · ¶'+p,writingLink({digest} as Unit,p)),tag('small',kind),
+        tag('p',text+' · '+(n?'Source note '+n:'Inline')))
+      if(flags.length)item.append(tag('small',flags.map(f=>warnings[f]??f).join(' ')))
+      for(const k of targets){
+        const [e,book,ref,sid]=data.targets[k]!
+        const [name,id,rev]=base.eds[e]!
+        item.append(external(name+' · '+book+' '+ref,['#v1',id,rev,'v',sid].join('/')))
+      }
+      return item
+    })
+  }catch{if(!signal.aborted)box.textContent='Printed references could not be verified. Try again.'}
 }

@@ -1,0 +1,18 @@
+.discovery {overflow-wrap:anywhere}
+.discovery section,.fullSearch {margin:.8rem 0;padding-top:.6rem}
+.discovery h3 {font:1.36rem Georgia,serif;color:var(--gold);margin:.6rem 0}
+.discovery small {display:block;color:var(--muted);margin:.3rem 0}
+.discovery article {padding:.7rem 0;border-bottom:1px solid var(--line)}
+.discovery article p {margin:.45rem 0}
+.discovery a {color:#ffdc99;display:inline-block;padding:.4rem .75rem .4rem 0}
+.discovery article a:first-child {font-weight:600;color:#b6dfff}
+.discovery mark {color:var(--ink);background:#ffe4a4}
+.discovery form {flex-wrap:wrap;gap:.35rem}
+.discovery form input {min-width:0;flex:1 1 12rem}
+#panelBody .discovery button {width:auto;border:1px solid var(--line);font:600 .96rem system-ui;color:var(--gold);padding:.7rem}
+#panelBody .universalSearch button {flex:none;white-space:nowrap}
+#panelBody .universalSearch input {flex:1 1 0}
+#panelBody:has(.universalSearch) select {max-width:100%}
+#panelBody .skyResults .discovery button {padding:.65rem .8rem;border:1px solid var(--line);border-radius:.45rem}
+#panelBody .discovery form button {background:var(--gold);color:var(--ink)}
+#panelBody .discovery .citation {margin-right:.4rem}

@@ -1,4 +1,6 @@
-import { concordance } from './concordance'
+import {catenaAvailable,catenaSearch,offerFullText} from './universal'
+import {printedAvailable,printedSearch} from './printed'
+import { concordance, index as patristicIndex, hasIndex } from './concordance'
 import { writingTarget, journeyLink, serviceMatches } from './journeys'
 import {backup} from './backup'
 import {discoveryQuery,group,witnesses} from './discover'
@@ -998,6 +1000,7 @@ button('skyFind').onclick=()=>{
   input.type='search'
   input.maxLength=150
   input.required=true
+  form.className='universalSearch'
   input.placeholder='Reference, name, title or phrase'
   input.setAttribute('aria-label',input.placeholder)
   const submit=document.createElement('button')
@@ -1017,9 +1020,9 @@ button('skyFind').onclick=()=>{
   related.className='skyResults'
   const choose=document.createElement('select')
   choose.setAttribute('aria-label','Collections')
-  for(const label of ['All collections','Scripture','Cosmos','Calendar','Writings','Citations and documents','Original languages'])
+  for(const label of ['All collections','Scripture','Cosmos','Calendar','Writings','Citations and documents','Original languages','Living Catena','Full text of writings','Printed references'])
     choose.add(new Option(label))
-  const enabled=[true,true,!!guide,released(),!!historyPanel.sky,!!sources.sky,!!document.querySelector('meta[name="word-release"]')]
+  const enabled=[true,true,!!guide,released(),!!historyPanel.sky,!!sources.sky,!!document.querySelector('meta[name="word-release"]'),!!historyPanel.sky && catenaAvailable(),!!historyPanel.sky,!!historyPanel.sky && hasIndex() && printedAvailable()]
   for(const [i,item] of Array.from(choose.options).entries()) item.disabled=item.hidden=!enabled[i]
   related.setAttribute('aria-live','polite')
   related.setAttribute('aria-relevant','additions')
@@ -1055,6 +1058,11 @@ button('skyFind').onclick=()=>{
     const term=input.value.trim().toLowerCase()
     const include=(n:number)=>!choose.selectedIndex || choose.selectedIndex===n
     const text=input.value.trim()
+    if(historyPanel.sky){
+      if(choose.selectedIndex===9 && hasIndex())void printedSearch(related,patristicIndex,text,signal)
+      if(include(7))void catenaSearch(related,text,historyPanel.sky.directory,signal,choose.selectedIndex===7)
+      if(include(8)||choose.selectedIndex===4)offerFullText(related,text,historyPanel.sky.directory,signal)
+    }
     const matches=discoveryQuery(term)
     if(include(2)){
       const found=entries.filter(t=>matches([t.label,t.connection?.category??'',t.connection?.group??'',
