@@ -1,3 +1,5 @@
+import {parseQuery,titleRank} from './query-plan'
+import {nativeResults} from './native-results'
 import {catenaAvailable,catenaSearch,offerFullText} from './universal'
 import {printedAvailable,printedSearch} from './printed'
 import { concordance, index as patristicIndex, hasIndex } from './concordance'
@@ -1031,7 +1033,20 @@ button('skyFind').onclick=()=>{
   hints.id='discovery-hints'
   input.setAttribute('list',hints.id)
   for(const t of entries) hints.append(new Option(t.label,t.label))
-  panel.append(form,hints,choose,area,match,related,state,rows)
+  const help=document.createElement('details')
+  help.className='queryHelp'
+  const head=document.createElement('summary')
+  head.textContent='Search help and examples'
+  help.append(head)
+  for(const sample of ['in:catena Cyril coal','in:catena "Isaiah 6:6" AND Gregory','author:Augustine "Word was made flesh"','in:text work:"On Matthew" before:400 baptism','in:text bread AND wine -water','in:catena resurrection OR ascension','lang:grc lemma:λόγος','lang:he בראשית','lang:he lemma:7225','lang:la Verbum','in:printed Romans 7:17']){
+    help.append(option(sample,()=>{choose.selectedIndex=0;choose.dispatchEvent(new Event('change'));input.value=sample;help.open=false;form.requestSubmit();input.focus()}))
+  }
+  const tips=document.createElement('p')
+  tips.textContent='Choose an example to run it. Catena and full text support AND, OR, -exclusions and quoted phrases. AND binds first. Exclusions apply to all alternatives. Filter catalogue labels with author: or work:. Use before: and after: for complete dated ranges. In word search use exact:, relaxed:, lemma: or Latin classical: for one token. Hebrew lemmas use OSHB identifiers, including quoted suffixes such as lemma:"1254 a".'
+  help.append(tips)
+  const status=document.createElement('p')
+  status.role='status'
+  panel.append(form,hints,choose,area,match,help,status,related,state,rows)
   choose.onchange=()=>{
     clear()
     area.hidden=match.hidden=choose.selectedIndex>1
@@ -1044,7 +1059,9 @@ button('skyFind').onclick=()=>{
   }
   function clear() {
     cancelSkySearch()
+    area.hidden=match.hidden=choose.selectedIndex>1
     state.textContent=''
+    status.textContent=''
     rows.replaceChildren()
     related.replaceChildren()
   }
@@ -1055,32 +1072,34 @@ button('skyFind').onclick=()=>{
     if (!input.value.trim()) return
     skyJob=new AbortController()
     const {signal}=skyJob
-    const term=input.value.trim().toLowerCase()
-    const include=(n:number)=>!choose.selectedIndex || choose.selectedIndex===n
-    const text=input.value.trim()
+    let plan
+    try{plan=parseQuery(input.value,choose.selectedIndex)}
+    catch(error){status.textContent=(error as Error).message;return}
+    const target=plan.scope
+    area.hidden=match.hidden=target!==0&&target!==1
+    if(target>0&&!enabled[target]){status.textContent='This collection is unavailable in this release.';return}
+    const text=plan.text
+    const term=text.toLowerCase()
+    const include=(n:number)=>!target||target===n||(target===-1&&(n===7||n===8))
+    if(target===-1)status.textContent='Filters applied to the Catena and full text of writings. '
+    else if(target!==choose.selectedIndex)status.textContent='Collection · '+choose.options[target]!.text+'. '
+    if(plan.before||plan.after)status.append('Only dated series wholly within the requested years qualify. Undated and overlapping ranges are excluded.')
     if(historyPanel.sky){
-      if(choose.selectedIndex===9 && hasIndex())void printedSearch(related,patristicIndex,text,signal)
-      if(include(7))void catenaSearch(related,text,historyPanel.sky.directory,signal,choose.selectedIndex===7)
-      if(include(8)||choose.selectedIndex===4)offerFullText(related,text,historyPanel.sky.directory,signal)
+      if(target===9 && hasIndex())void printedSearch(related,patristicIndex,text,signal)
+      if(include(7))void catenaSearch(related,plan,historyPanel.sky.directory,signal,target===7)
+      if(include(8)||target===4)offerFullText(related,plan,historyPanel.sky.directory,signal)
     }
     const matches=discoveryQuery(term)
     if(include(2)){
       const found=entries.filter(t=>matches([t.label,t.connection?.category??'',t.connection?.group??'',
         t.connection?.claim??'',t.connection?.citation??''],t.connection?t.refs.map(r=>r.label):[]))
-      group(related,'Cosmos').page(found,t=>option((t.connection?.group??t.layer)+' · '+t.label,()=>{
+      group(related,'Cosmos').page(found.sort((a,b)=>titleRank(text,b.label)-titleRank(text,a.label)),t=>option((t.connection?.group??t.layer)+' · '+t.label,()=>{
         closePanel(false);skyHome();syncSky?.showTopic?.(t.id)
       }))
-      if(choose.selectedIndex) state.textContent=found.length+' matching stars'
+      if(target) state.textContent=found.length+' matching stars'
     }
-    if(include(6) && document.querySelector('meta[name="word-release"]')){
-      const languages=group(related,'Look up this spelling')
-      for(const [id,name] of Object.entries({'oshb':'Hebrew','lxx-swete':'Greek · Septuagint','morphgnt-sblgnt':'Greek · New Testament','vulgclementine':'Latin'})){
-        const link=document.createElement('a')
-        link.href='?words&edition='+id+'&q='+encodeURIComponent(text)
-        link.textContent=name
-        languages.add(link,document.createTextNode(' · '))
-      }
-    }
+    if(include(6)&&enabled[6] && (target===6||/[\p{Script=Greek}\p{Script=Hebrew}]/u.test(text)) && (plan.mode==='lemma'||!/\s/.test(text)))
+      void nativeResults(related,plan,signal)
     if(include(3) && released()){
       const dates=group(related,'Services')
       void early().then(data=>{
@@ -1095,7 +1114,7 @@ button('skyFind').onclick=()=>{
             }))
           }
         }))
-        if(choose.selectedIndex)state.textContent=n+' matching services'
+        if(target)state.textContent=n+' matching services'
       }).catch(()=>{if(!signal.aborted)dates.add('Calendar unavailable.')})
     }
     if(include(4) && historyPanel.sky){
@@ -1103,11 +1122,11 @@ button('skyFind').onclick=()=>{
       void historyPanel.sky.directory(signal).then(data=>{
         if(signal.aborted)return
         const found=data.units.filter(u=>matches([u.title,u.credit,data.periods[u.period]!.name],[u.ref?.label.replace(/^\S+/,code=>data.books[code]??code)??'',u.ref?.label??'']))
-        writings.page(found,u=>option(data.periods[u.period]!.name+' · '+u.title,()=>{
+        writings.page(found.sort((a,b)=>titleRank(text,b.title)-titleRank(text,a.title)),u=>option(data.periods[u.period]!.name+' · '+u.title,()=>{
           showPanel('skyFind','History')
           historyPanel.show(panel,undefined,writingId(u))
         }))
-        if(choose.selectedIndex)state.textContent=found.length+' matching writings'
+        if(target)state.textContent=found.length+' matching writings'
       }).catch(()=>{if(!signal.aborted)writings.add('Writings unavailable.')})
     }
     const access=sources.sky
@@ -1123,14 +1142,14 @@ button('skyFind').onclick=()=>{
           if(!holder.querySelector('article'))holder.append('No matching documents or index entries.')
         }).catch(()=>{if(!signal.aborted)holder.replaceChildren('Index unavailable.')})
       }
-      if(choose.selectedIndex)load()
+      if(target)load()
       else holder.append(option('Include citations and documents',load))
     }
     if(!include(1))return
     state.textContent='Searching Scripture…'
     const scope=area.selectedIndex?[area.selectedIndex-1]:ids
     try {
-      const {hits,missing}=await search(scripture,scope,input.value,match.selectedIndex===1,signal)
+      const {hits,missing}=await search(scripture,scope,text,match.selectedIndex===1,signal)
       if (signal.aborted) return
       state.textContent='Scripture · '+summary(hits,missing)
       let index=0

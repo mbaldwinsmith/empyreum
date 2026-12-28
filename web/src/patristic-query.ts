@@ -1,3 +1,4 @@
+import type {Plan} from "./query-plan"
 // Phrase matching stays inside a single paragraph. Returned snippets use source offsets.
 export function paragraphMatch(query:string){
   const tokens=query.normalize('NFC').toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu)
@@ -13,12 +14,23 @@ export function paragraphMatch(query:string){
   }
 }
 
-export type PassageHit={digest:string,line:number,snippet:readonly [string,string,string]}
+export type PassageHit={digest:string,line:number,rank:number,snippet:readonly [string,string,string]}
 export type TextJob={
-  phrase:string
+  plan:Plan
+  save:boolean
+  cached?:{postings:string,checksum:string}
   bodies:{digest:string,body?:string,paragraphs?:string[]}[]
   kind:'history'|'voices'|'single'|'inline'
   sha:string
   bytes?:ArrayBuffer
 }
-export type TextResult={hits:PassageHit[],total:number,works:number,failed?:boolean}
+export type TextResult={hits:PassageHit[],total:number,works:number,failed?:boolean,reused?:boolean,saved?:boolean,storageError?:boolean}
+
+// Prefer nearby terms, then earlier occurrences and more focused paragraphs.
+// This score estimates search relevance only, never authority.
+export function relevance(length:number,positions:number[]){
+  const first=Math.min(...positions)
+  const spread=Math.max(...positions)-first
+  const proximity=positions.length>1?Math.round(45/(1+spread/80)):0
+  return proximity+(first===0?35:first<80?20:0)+Math.round(35/(1+length/350))
+}
