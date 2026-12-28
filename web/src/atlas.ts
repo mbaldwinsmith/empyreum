@@ -136,7 +136,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   function hint() {
     if (!graphics) return
     const view=(el('layer') as HTMLSelectElement).value
-    if (view==='figures'){state.textContent='Choose Explore for Scripture, typology, Tradition and worship.';return}
+    if (view==='figures'){state.textContent='Gold lines show the current page. Zoom in for more labels.';return}
     if (view==='connections') {
       state.textContent='Choose a connection and open Details for evidence and suggested readings.'
       return
@@ -393,7 +393,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   function pickStar(id:string,pointerType:string) {
     taps.pick(id,mobile.matches || pointerType==='touch',()=>{
       if (explore?.active()) {
-        explore.preview(id)
+        if(explore.preview(id)===false)return
         graphics?.select(id,false)
       } else choose(id,false)
       state.textContent=concentric && level.selectedIndex<2

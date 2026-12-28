@@ -182,3 +182,11 @@ html.spacious #atlas:not([hidden]) ~ #welcome h2 {font-size:1.5rem}
 html.spacious #editions button {padding-inline:.4rem;grid-template-columns:minmax(0,1fr);font-size:1.05rem}
 html.spacious #editions button::after {display:none}
 html.spacious #closeLibrary {font-size:.92rem;padding-inline:.25rem}
+#figureFilters {margin:.55rem 0}
+#figureFilters select {width:100%;color:var(--gold)}
+#figureFilters small:not(:empty) {display:block;margin-top:.35rem}
+#labels .neighbour.current {color:var(--gold);background:#110f18e8}
+#dock:has(#figureFilters:not([hidden])) #related button {border-left:2px solid var(--gold);padding-left:.55rem}
+#labels.figureMap .highlight {background:#060e20e8;border-radius:.35rem;padding:.12rem .3rem}
+#labels .current.badge {display:grid;place-items:center;min-width:1.32rem;height:1.32rem;padding:0 .15rem;box-sizing:border-box;
+  font:600 .75rem/1 system-ui;color:#161021;background:var(--gold);border-radius:1rem;box-shadow:0 0 0 1px #211932,0 0 9px #f4c87399;text-shadow:none}

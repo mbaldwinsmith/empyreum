@@ -98,11 +98,13 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   controls.maxDistance=7
   const field=new Group(), dust=galaxy()
   const links=new LineSegments(new BufferGeometry().setFromPoints([]),new LineBasicMaterial({color:0xc3daf7,transparent:true,opacity:.75}))
+  const gold=new LineSegments(new BufferGeometry().setFromPoints([]),new LineBasicMaterial({color:0xffcd71,transparent:true,opacity:.98}))
+  let accent:Set<string>|undefined
   const stars=batch([])
   const rails=new LineSegments(tracks([]),new LineBasicMaterial({color:0x97bff2,transparent:true,opacity:.33}))
   const christ=document.getElementById('christ')!
   let inRings=false
-  field.add(dust,rails,stars,links)
+  field.add(dust,rails,stars,links,gold)
   scene.add(field)
   const layer=document.getElementById('labels')!
   const labels=Array.from({length:24},()=>{
@@ -122,7 +124,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   const draw=()=>{
     if (stopped || !width || !height) return
     if (renderer) renderer.render(scene,camera)
-    else raster!(camera,field,dust.geometry,rails.geometry,links.geometry,stars.geometry)
+    else raster!(camera,field,dust.geometry,rails.geometry,links.geometry,gold.geometry,stars.geometry,!!accent)
     const projected=new Vector3().project(camera)
     const cx=(1+projected.x)*width/2, cy=(1-projected.y)*height/2
     if (inRings) {
@@ -138,15 +140,37 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
     const used:{x:number,y:number,r:number}[]=[]
     const controlsBox=document.getElementById('camera')!.getBoundingClientRect()
     const viewport=canvas.getBoundingClientRect()
-    const priority=(d:Dot)=>d.id===hover?3:d.id===selected?2:neighbours.has(d.id)?1:0
+    const zoom=accent?Math.max(1,3.45/controls.getDistance()):1
+    const priority=(d:Dot)=>d.id===hover?3:d.id===selected?2:accent?.has(d.id)?1.5:neighbours.has(d.id)?1:0
     const ordered=dots.filter(d=>d.visible).sort((a,b)=>priority(b)-priority(a))
     for (const d of ordered) {
-      const y=d.y>height-52 || (inRings && d.y<cy && d.y>40)?d.y-25:d.y+25
+      if(accent&&!priority(d)&&zoom<1.2)continue
+      let y=d.y>height-52 || (inRings && d.y<cy && d.y>40)?d.y-25:d.y+25
       // Reserve space for the camera on long subject labels, including narrow phones.
       const room=controlsBox.width && viewport.y+y>controlsBox.top-30 &&
         viewport.y+y<controlsBox.bottom+30 ? controlsBox.left-viewport.x-5 : width
-      const r=d.colour?Math.max(1,Math.min(125,(room-6)/2,10+d.name.length*5)):Math.min(115,24+d.name.length*4.8)
-      const x=Math.max(r+2,Math.min(room-r-2,d.x))
+      let r=accent&&neighbours.has(d.id)?Math.min(width<500?62:96,(room-6)/2):d.colour?Math.max(1,Math.min(125,(room-6)/2,10+d.name.length*5)):Math.min(115,24+d.name.length*4.8)
+      let x=Math.max(r+2,Math.min(room-r-2,d.x))
+      // A numbered marker keeps a crowded page identifiable. As stars separate
+      // on zoom, switch to captions without covering another highlighted star.
+      let badge=false
+      if(accent?.has(d.id)&&d.id!==hover){
+        const active=ordered.filter(b=>b!==d&&accent!.has(b.id))
+        const fits=(xx:number,yy:number,half:number)=>yy>12&&yy<height-12&&xx>half&&xx<width-half&&
+          !(viewport.x+xx+half>controlsBox.left&&viewport.y+yy>controlsBox.top-14&&controlsBox.width)&&
+          !used.some(b=>Math.abs(xx-b.x)<half+b.r&&Math.abs(yy-b.y)<25)&&
+          !active.some(b=>Math.abs(xx-b.x)<half+12&&Math.abs(yy-b.y)<22)
+        const caption=[d.y+24,d.y-24].find(yy=>fits(x,yy,r))
+        if(caption!==undefined&&(zoom>1.12||width>=500||visible.length<=8))y=caption
+        else{
+          badge=true
+          r=neighbours.get(d.id)!>99?17:12
+          const point=[[0,0],[0,-21],[0,21],[-22,0],[22,0]].find(([a,b])=>fits(d.x+a!,d.y+b!,r))
+          if(!point)continue
+          x=d.x+point[0]!
+          y=d.y+point[1]!
+        }
+      }
       const behindControls=viewport.x+x+r>controlsBox.left && viewport.y+y>controlsBox.top-14 &&
         viewport.y+y<controlsBox.bottom+14
       if (priority(d)<2 && (behindControls || d.x>room || y<14 || y>height-15)) continue
@@ -157,27 +181,29 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
           used.some(b=>Math.abs(x-b.x)<r+b.r+12 && Math.abs(y-b.y)<55) ||
           ordered.some(b=>b!==d && Math.abs(x-b.x)<r && Math.abs(y-b.y)<16))) ||
           used.some(b=>Math.abs(x-b.x)<r+b.r && Math.abs(y-b.y)<23)) continue
+      if(accent&&priority(d)<1.5&&ordered.some(b=>b!==d&&neighbours.has(b.id)&&Math.abs(x-b.x)<r+4&&Math.abs(y-b.y)<14))continue
       const label=labels[used.length]!
       label.hidden=false
       const n=neighbours.get(d.id)
       // Long collection titles and intermediary chains remain complete in the list.
       const name=d.colour && d.name.length>44?d.name.slice(0,43)+'…':d.name
-      label.textContent=(n?n+' · ':'')+name
+      label.textContent=badge?String(n):(n?n+' · ':'')+name
       label.style.color=d.colour
       label.style.maxWidth=2*r+'px'
-      label.className=priority(d)>1?'highlight':n?'neighbour':''
+      label.className=priority(d)>=2?'highlight':badge?'neighbour current badge':accent?.has(d.id)?'neighbour current':n?'neighbour':''
       label.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'
       label.style.setProperty('--dx',d.x-x+'px')
       label.style.setProperty('--dy',d.y-y+'px')
       label.dataset.id=d.id
       used.push({x,y,r})
-      if (used.length>=Math.min(labels.length,Math.max(5,Math.round(width*height/32500)))) break
+      if (used.length>=Math.min(labels.length,Math.round(Math.max(accent?9:5,width*height/32500)*zoom))) break
     }
     for (let i=used.length;i<labels.length;i++) labels[i]!.hidden=true
   }
   function scaleScene() {
     const scale=Math.min(1,camera.aspect)
-    if (inRings) field.scale.set(Math.min(2,camera.aspect)*.95,Math.max(.8,scale)*.9,.85)
+    if(accent) field.scale.set(Math.min(2,camera.aspect),Math.min(1,scale*1.45),.85)
+    else if (inRings) field.scale.set(Math.min(2,camera.aspect)*.95,Math.max(.8,scale)*.9,.85)
     else field.scale.set(Math.min(2,camera.aspect),Math.max(.85,scale),Math.min(1,scale+.2))
   }
   function scaleStars(pixel:number) {
@@ -322,6 +348,8 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   resize()
   return {
     update(graph:Graph, locate:typeof position, base=Array.from(graph.stars.keys()), bands?:Orbit[]) {
+      accent=graph.accent
+      layer.classList.toggle('figureMap',!!accent)
       edges=graph.edges
       const key=JSON.stringify([!!bands,base])
       if (inventory===key && dots.length===graph.stars.size && dots.every(d=>graph.stars.get(d.id)?.label===d.name)) return
@@ -365,8 +393,12 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       visible=edges.filter(e=>e.from===id || e.to===id)
       neighbours.clear()
       visible.forEach((e,i)=>neighbours.set(e.from===id?e.to:e.from,i+1))
-      links.geometry.dispose()
-      links.geometry=new BufferGeometry().setFromPoints(visible.flatMap(e=>[positions.get(e.from)!,positions.get(e.to)!]))
+      links.material.opacity=accent ? .43 : .75
+      for(const mesh of [links,gold]){
+        mesh.geometry.dispose()
+        const lines=visible.filter(e=>!!accent?.has(e.to)===(mesh===gold))
+        mesh.geometry=new BufferGeometry().setFromPoints(lines.flatMap(e=>[positions.get(e.from)!,positions.get(e.to)!]))
+      }
       draw()
       if (focus || (width && height && !dots.find(d=>d.id===id)?.visible)) {
         if (inRings) reset()
