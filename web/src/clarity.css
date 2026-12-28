@@ -50,7 +50,7 @@ html.spacious #atlas:not([hidden]) ~ #workspace #readerBody {margin-inline:0;pad
  #dock #quickCosmos {display:flex;width:100%;align-items:center;gap:.6rem;justify-content:center;border-color:#536680;color:#d4e6ff;background:#172944;margin:0 0 .9rem}
  #quickCosmos span:first-child {color:var(--gold)}
 }
-@media(max-width:49rem){
+@media(max-width:56rem){
  .skyHead #skyFind {flex:0 0 auto;padding:0 .62rem;gap:.35rem;font-size:.9rem}
  .skyHead #skyFind::after {content:'Search'}
  #panel {width:100%;max-width:100vw;max-height:98dvh;padding:0 1rem 1rem;scroll-padding-top:.8rem}
@@ -109,19 +109,75 @@ html.spacious main:has(#atlas:not([hidden])) {--bar:auto;grid-template-rows:auto
 html.spacious .skyHead {flex-wrap:wrap;justify-content:space-between;gap:.12rem;padding:.25rem}
 html.spacious .skyHead h1 {font-size:1rem;letter-spacing:0}
 html.spacious .skyHead h1 svg,html.spacious #skyFind .icon {display:none}
-html.spacious #atlas {display:flex;flex-direction:column;overflow:auto}
-html.spacious #atlas:has(~ :is(#workspace,#welcome):not([hidden])) {grid-area:1/1/2/-1}
-html.spacious #atlas:has(~ :is(#workspace,#welcome):not([hidden])) :is(#skyView,#dock,#fieldDock){display:none}
-html.spacious #skyView {order:1;flex:none;min-height:24rem;overflow:visible}
-html.spacious #dock,html.spacious #fieldDock {order:2;overflow:visible;flex:none}
+html.stackSky #atlas {display:flex;flex-direction:column;overflow:auto}
+html.stackSky #atlas:has(~ :is(#workspace,#welcome):not([hidden])) {grid-area:1/1/2/-1}
+html.stackSky #atlas:has(~ :is(#workspace,#welcome):not([hidden])) :is(#skyView,#dock,#fieldDock){display:none}
+html.stackSky #skyView {order:1;flex:none;min-height:clamp(18rem,58dvh,30rem);overflow:visible}
+html.stackSky #dock,html.stackSky #fieldDock {order:2;overflow:visible;flex:none}
 html.spacious #atlas #layouts {flex-wrap:wrap;justify-content:center;border-radius:.65rem;margin-top:.2rem}
 html.spacious #atlas #layouts button {font-size:.73rem;padding:.15rem .3rem}
-html.spacious #firmament {min-height:13rem;margin-bottom:5.5rem}
+html.spacious #firmament {min-height:13rem;margin-bottom:2.25rem}
 html.spacious #camera {right:0;left:0;bottom:-2rem;display:flex;justify-content:center;gap:.3rem;background:none;border:0}
 html.spacious #camera button {width:1.8rem;border:1px solid #8998b4;border-radius:.3rem}
-html.spacious #skyState:not(.fallback) {bottom:-5.5rem;min-height:3rem;font-size:.72rem}
+html.spacious #skyState:not(.fallback) {min-height:3rem;font-size:.72rem}
 html.spacious #dock :is(input,select) {flex-basis:100%;width:100%;font-size:.82rem}
 html.spacious #atlas:not([hidden]) ~ #workspace {display:block;overflow:auto;padding-inline:.35rem}
 html.spacious #workspace .mast {position:static}
 html.spacious .skyHead button {font-size:.7rem;min-height:44px;padding:.15rem}
 html.spacious #menu {width:44px;display:flex}
+
+/* A rail, map and inspector must all fit at the reader's actual text size. */
+html.compactNav body main:has(#atlas:not([hidden])) {--rail:0px}
+html.compactNav #rail {display:none}
+html.compactNav #menu {display:flex;order:-1;border:0;padding:.5rem}
+@media (width > 66rem) { html.compactNav #skyView {grid-column:2} }
+html.stackSky #dock,html.stackSky #fieldDock {border:none;border-top:1px solid var(--line)}
+html.stackSky #atlas:has(~ :is(#workspace,#welcome):not([hidden])) {overflow:hidden}
+html.stackSky #atlas:not([hidden]) ~ #workspace {display:block;overflow:auto}
+html.stackSky #workspace .mast {position:static}
+.skyHead {container-type:inline-size}
+.skyHead :is(h1,#library,#menu) {flex:none;overflow-wrap:normal}
+@container (max-width:54rem) {
+ .skyHead :is(#skyFind span,#skyFind kbd,#menu span,#library span) {display:none}
+ .skyHead #skyFind {flex:none;min-width:44px;padding-inline:.4rem}
+ .skyHead #skyFind::after {content:'Search'}
+}
+@container (max-width:24rem) {
+ .skyHead h1 svg,.skyHead #skyFind .icon {display:none}
+ .skyHead h1 {font-size:1.28rem}
+ .skyHead #skyFind {font-size:.86rem}
+}
+#drawer {max-width:100vw}
+html.spacious #drawer,html.spacious #drawer #destinations {padding-inline:.25rem}
+html.spacious #drawer #destinations :is(button,a) {padding-inline:.25rem;gap:.25rem}
+html.spacious #drawer .icon {display:none}
+html.spacious #drawer #destinations h2 {margin-inline:.25rem}
+html.spacious #related button {display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem}
+html.spacious #related small {margin:0;text-align:left}
+html.spacious #fieldDock .fieldInputs {grid-template-columns:minmax(0,1fr)}
+html.spacious .fieldActions {flex-direction:column}
+html.spacious #fieldDock select {padding-inline:.15rem}
+html.spacious #dock :is(#layer,#level,#starFilter,#ringProfile,#stars) {flex-basis:100%}
+html.spacious #dock .picker {padding-inline:.35rem}
+html.spacious #dock .picker #stars {font-size:1rem}
+html.spacious #dock #direction {flex-basis:100%}
+html.spacious #study #wordControls {padding-inline:.35rem}
+html.spacious #study select {padding-inline:.2rem}
+html.spacious #quiet .quietBar,html.spacious #appearancePanel header {position:static}
+html.spacious #appearancePanel {width:96vw;max-width:96vw;padding-inline:.4rem}
+html.spacious #appearancePanel label {grid-template-columns:minmax(0,1fr);gap:.1rem}
+html.spacious #appearancePanel select {padding-inline:.25rem}
+html.spacious #living .lcTop:not(.figureTop),html.spacious #living .lcFoot {display:flex;flex-wrap:wrap;position:static}
+html.spacious #living .lcTop:not(.figureTop) button,html.spacious #living .lcFoot button {flex:1 1 max-content}
+html.spacious :is(#quietTitle,#workspace #heading,#study #nativeTitle) {font-size:1.35rem}
+#workspace #edition,#workspace #match,#study select {text-overflow:ellipsis}
+@container(max-width:14rem){
+ .reception article {padding:.35rem}
+ .reception .sourceFilters {grid-template-columns:minmax(0,1fr)}
+}
+html.spacious #study #lookup #spelling {padding-inline:.1rem;font-size:.94rem}
+html.spacious #atlas:not([hidden]) ~ #welcome {padding-inline:.35rem}
+html.spacious #atlas:not([hidden]) ~ #welcome h2 {font-size:1.5rem}
+html.spacious #editions button {padding-inline:.4rem;grid-template-columns:minmax(0,1fr);font-size:1.05rem}
+html.spacious #editions button::after {display:none}
+html.spacious #closeLibrary {font-size:.92rem;padding-inline:.25rem}

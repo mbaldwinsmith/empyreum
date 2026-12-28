@@ -83,6 +83,8 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
     if(shownYear===year)return
     shownYear=year
     wheel.replaceChildren(tag('strong',year))
+    wheel.classList.remove('crowded')
+    const centres:{x:number,y:number}[]=[]
     for (const [i,s] of use.services.entries()) {
       if(!s.date.startsWith(year+'-'))continue
       const angle=(Date.parse(s.date)-Date.parse(year+'-01-01'))/(Date.parse((Number(year)+1)+'-01-01')-Date.parse(year+'-01-01'))*2*Math.PI
@@ -93,9 +95,15 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
         render()
         results.querySelector('select')?.focus()
       })
-      const radius=39-use.services.slice(0,i).filter(v=>v.date===s.date).length*20
-      b.style.left=50+radius*Math.sin(angle)+'%'
-      b.style.top=50-radius*Math.cos(angle)+'%'
+      // Keep the date angle. Near neighbours, including December/January,
+      // use the inner ring. Switch to a list if both rings are occupied.
+      const point=(r:number)=>({x:50+r*Math.sin(angle),y:50-r*Math.cos(angle)})
+      const centre=[point(39),point(19)].find(p=>centres.every(q=>Math.hypot(p.x-q.x,p.y-q.y)>=19))
+      if(centre){
+        centres.push(centre)
+        b.style.left=centre.x+'%'
+        b.style.top=centre.y+'%'
+      }else wheel.classList.add('crowded')
       b.title=format(s.date)+' · '+s.feast+' · '+s.name
       b.setAttribute('aria-label',(i+1)+' · '+b.title)
       wheel.append(b)
@@ -103,7 +111,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
     }
     content.append(tag('p','Selected services and passages only. Dates follow each published calendar.'),
       ...(published?[feastComparison(data)]:[]),jump,pick,tag('p',use.basis+' · '+use.cycle),
-      wheel,tag('small','January at the top · clockwise through December. Numbers follow the service list.'),
+      wheel,tag('small','Numbers follow the service list. On the wheel, dates run clockwise from January at the top.'),
       row(date,action('Today',()=>{date.value=today();filter()}),action('Show all dates',()=>{date.value='';filter()})),results)
     function render() {
       const entries=services(data.calendar,state.calendar,state.date)

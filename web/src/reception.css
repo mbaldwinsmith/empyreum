@@ -11,7 +11,7 @@
 .reception button:disabled { opacity:.55; }
 .reception :focus-visible { outline:3px solid #97cbff; outline-offset:2px; }
 .reception .sourceTabs { display:flex; flex-wrap:wrap; gap:.4rem; }
-.reception .sourceTabs button { flex:1; margin:0; }
+.reception .sourceTabs button { flex:1 1 9rem; margin:0; }
 .reception .sourceFilters { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem; margin-top:.55rem; align-items:center; }
 .reception .sourceFilters select { grid-column:1/-1; width:100%; margin:0; text-overflow:ellipsis; }
 .reception article { margin:1rem 0; border:1px solid #415678; border-left:3px solid #c4a0ff; border-radius:.75rem; background:#14233d; padding:1rem; }

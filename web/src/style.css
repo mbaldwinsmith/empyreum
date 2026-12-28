@@ -205,6 +205,8 @@ main:has(#atlas[hidden]):has(#online:not([hidden])):has(#workspace[hidden]) { pa
 #nativeText button[aria-current] { background:var(--gold); color:var(--ink); }
 #nativeText sup { color:var(--gold); font: .85rem system-ui; }
 #study .nativeRow select { text-overflow:ellipsis; }
+#wordControls { container-type:inline-size; }
+@container (max-width:30rem){#study #lookup,#study .nativeRow {grid-template-columns:minmax(0,1fr)}}
 .lineKey { display:inline-block; margin:0 .8rem .2rem 0; width:3rem; border-top-width:4px; }
 @media (max-width:32rem) {
   #lookup { grid-template-columns:1fr 1fr; }
@@ -233,9 +235,9 @@ body:has(#atlas:not([hidden])) { background:#050a19; }
   width:1.6rem; height:1.6rem; transform:translate(-50%,-50%); border:1px solid #ffda83cf;
   border-radius:50%; box-shadow:0 0 14px #ffda833b,inset 0 0 8px #ffda833b;
 }
-#skyState { position:absolute; bottom:0; width:100%; margin:0; padding:.55rem; color:var(--muted);
+#skyState { flex:none; width:100%; margin:0; padding:.55rem; color:var(--muted);
   text-align:center; font-size:.82rem; pointer-events:none; text-shadow:0 1px 6px black; }
-#skyState.fallback { inset:40% 5% auto; width:90%; font:1.35rem/1.5 Georgia,serif; }
+#skyState.fallback { align-self:center; width:90%; font:1.35rem/1.5 Georgia,serif; }
 #closeLibrary { position:sticky; top:0; width:100%; text-align:right; border:0; background:var(--ink); z-index:2; }
 #welcome:has(#closeLibrary:not([hidden])) > :is(svg,h1,.subtitle) { display:none; }
 #welcome:has(#closeLibrary:not([hidden])) section { margin:0; padding-top:.75rem; }
@@ -266,8 +268,8 @@ body:has(#atlas:not([hidden])) { background:#050a19; }
   padding:0 max(5%,(100% - 38rem)/2) 5rem; color:#f6f1e7; background:#101726;
 }
 #quiet::backdrop { background:#101726; }
-.quietBar { display:flex; position:sticky; top:0; padding:.5rem 0; gap:.5rem; background:#101726; }
-.quietBar button { border:none; font-size:.96rem; }
+.quietBar { display:flex;flex-wrap:wrap; position:sticky; top:0; padding:.5rem 0; gap:.5rem; background:#101726; }
+.quietBar button { flex:0 0 auto;max-width:100%;padding-inline:.4rem;border:none; font-size:.96rem; }
 #quietExit { margin-right:auto; }
 #quietEdition { color:#e1c488; font-size:.85rem; margin:6vh auto .6rem; text-align:center; }
 #quietTitle { font-size:2.15rem; text-align:center; }
@@ -311,6 +313,7 @@ body:has(#atlas:not([hidden])) { background:#050a19; }
 
 .thread { display:grid; gap:.45rem; grid-template-columns:minmax(0,1fr); }
 .thread label { display:flex; align-items:center; gap:.6rem; min-height:44px; }
+.thread label:has(select) { display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem }
 .thread select { min-width:0; text-overflow:ellipsis; }
 .thread input[type=checkbox] { width:1.25rem; height:1.25rem; min-height:0; accent-color:var(--gold); }
 .thread > button { background:var(--gold); color:#101e35; }
@@ -438,10 +441,10 @@ body:has(#atlas:not([hidden])) { background:#050a19; }
 .skyHead h1 svg { width:2.35rem; }
 .skyHead button { justify-content:center; gap:.65rem; font-size:.91rem; min-width:44px; }
 #skyFind {
-  flex:0 1 30rem; font-weight:400; background:#131e32; color:var(--muted);
+  min-width:0; flex:0 1 30rem; font-weight:400; background:#131e32; color:var(--muted);
   border-radius:.7rem; padding-inline:1rem .65rem;
 }
-#skyFind span { flex:1; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#skyFind span { min-width:0; flex:1; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 #skyFind:hover, #dock select:hover { border-color:#87a6ce; }
 kbd { border:1px solid var(--line); padding:.1rem .43rem; border-radius:.3rem; font: .86rem system-ui; }
 #library { border-color:#e0bf864d; }
@@ -478,11 +481,11 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
 #layouts { align-self:center; margin:1.4rem auto 0; gap:.25rem; padding:.22rem; border:1px solid var(--line); background:#0c162a; border-radius:2rem; }
 #layouts button { gap:.5rem; min-height:2.75rem; color:#b4c6e2; font:500 .92rem system-ui; border:1px solid transparent; border-radius:2rem; padding:.45rem 1.1rem; }
 #layouts [aria-pressed=true] { color:var(--gold); background:#24314b; border-color:#aecaf83b; }
-#firmament { flex:1; margin-bottom:3.5rem; isolation:isolate; }
+#firmament { flex:1; isolation:isolate; }
 #camera { position:absolute; right:1.1rem; bottom:.2rem; display:grid; border:1px solid var(--line); background:#0d182ee8; border-radius:.8rem; }
 #camera button { padding:0; border:none; width:2.75rem; color:#e1ebff; font:1.3rem system-ui; }
 #camera button+button { border-top:1px solid var(--line); border-radius:0; }
-#skyState:not(.fallback) { bottom:-3.3rem; padding:.35rem .8rem; min-height:2.85rem; }
+#skyState:not(.fallback) { padding:.35rem .8rem; min-height:2.85rem; }
 
 /* Selection and references use a single scrolling surface. */
 #dock,#fieldDock { min-width:0; overflow:auto; overscroll-behavior:contain; border-left:1px solid var(--line); padding:1.75rem 1.15rem 1rem; }
@@ -498,10 +501,14 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
 #readStar { flex:auto; background:var(--gold); color:var(--ink); }
 #readStar:hover { background:#ffe2a8; }
 #networkTools { border-top:1px solid var(--line); padding-top:.85rem; gap:.35rem; }
-#networkTools h2 { flex:1; }
+/* Reserve a complete row when no filter is present. Keep both arrows together. */
+#networkTools h2 { flex:1 0 max-content; overflow-wrap:normal; }
+#networkTools:has(#direction[hidden]) h2 { flex-basis:100%; }
+#networkTools .linkPages { display:flex; gap:inherit; margin-left:auto; }
+#networkTools .linkPages:not(:has(button:not([hidden]))) { display:none; }
 #networkTools #direction { flex:0 1 9rem; font-size:.86rem; background:transparent; border:0; padding:0; color:#d1dff6; }
 #direction option { background:#142139; }
-#linkCount { flex:1 1 55%; color:var(--muted); font-size:.8rem; }
+#linkCount { flex:1 1 min(100%, 10rem); overflow-wrap:normal; color:var(--muted); font-size:.8rem; }
 #networkTools button { min-width:44px; padding:.3rem; }
 #prevLinks,#nextLinks { font-size:1.25rem; }
 #related { margin-top:.55rem; }
@@ -532,7 +539,7 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
   .skyHead h1 { font-size:1.55rem; margin-right:auto; }
   #skyFind { flex-basis:23rem; }
 }
-@media (max-width:49rem) {
+@media (max-width:56rem) {
   #skyFind span,#skyFind kbd,#library span,#menu span { display:none; }
   .skyHead { padding:0 .6rem; gap:.25rem; }
   #skyFind,#library { flex:0 0 44px; padding:0; }
@@ -557,15 +564,12 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
   #readStar { flex:0 0 auto; }
   #networkTools { padding-top:.25rem; }
   #networkTools #direction { flex-basis:7rem; }
-  #networkTools h2 { flex-basis:42%; }
-  #firmament { margin-bottom:2.8rem; }
-  #skyState:not(.fallback) { bottom:-2.8rem; min-height:2.5rem; }
+  #skyState:not(.fallback) { min-height:2.5rem; }
 }
 @media (max-height:31rem) {
   body main:has(#atlas:not([hidden])) { --bar:3.25rem; --inspector:16rem; }
   #layouts { margin:0; padding:0; }
   #layouts button { padding:.25rem .55rem; }
-  #firmament { margin-bottom:0; }
   #skyState:not(.fallback) { display:none; }
   #camera { right:.2rem; bottom:0; }
   #dock,#fieldDock { padding:.8rem; }
@@ -580,7 +584,7 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
 }
 
 /* Whole Scripture shares the sky slot and keeps its own camera on return. */
-#atlas:not(.whole) :is(#verseView,#fieldDock),#atlas.whole :is(#firmament,#dock) { display:none; }
+#atlas:not(.whole) :is(#verseView,#fieldDock),#atlas.whole :is(#firmament,#dock,#skyState) { display:none; }
 #skyView { container-type:inline-size; }
 #verseView { display:flex; flex:1; flex-direction:column; min-height:0; }
 #verseStage { flex:1; position:relative; min-height:0; overflow:hidden; isolation:isolate; }

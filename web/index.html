@@ -80,8 +80,8 @@
           <button id="farther" title="Zoom out" aria-label="Zoom out">−</button>
           <button id="reset" title="Reset view" aria-label="Reset view">⟲</button>
         </div>
-        <p id="skyState" role="status">Opening the constellation…</p>
       </div>
+      <p id="skyState" role="status">Opening the constellation…</p>
       </div>
       <aside id="fieldDock" aria-label="Whole Scripture">
         <h2 class="eyebrow">Whole Scripture</h2>
@@ -138,8 +138,10 @@
           <span id="linkCount" role="status"></span>
           <button hidden id="bookLinks">Book links</button>
           <button id="retryLinks" hidden>Retry</button>
-          <button id="prevLinks" aria-label="Previous connections">‹</button>
-          <button id="nextLinks" aria-label="Next connections">›</button>
+          <div class="linkPages">
+            <button id="prevLinks" aria-label="Previous connections">‹</button>
+            <button id="nextLinks" aria-label="Next connections">›</button>
+          </div>
         </div>
         <div id="related" hidden></div>
       </aside>

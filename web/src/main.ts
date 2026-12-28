@@ -68,8 +68,9 @@ const drawer=el<HTMLDialogElement>('drawer')
 const destinations=el('destinations')
 const compact=matchMedia('(max-width: 66rem)')
 function placeMenu() {
+  const host=compact.matches||document.documentElement.classList.contains('compactNav')?drawer:el('rail')
+  if(destinations.parentElement===host)return
   drawer.close()
-  const host=compact.matches?drawer:el('rail')
   host.append(destinations)
 }
 placeMenu()
@@ -537,7 +538,7 @@ function closePanel(restore = true) {
   cancelSkySearch()
   dialog.close()
   if(restore && location.hash.startsWith('#w1/'))address('',true)
-  if (restore) (compact.matches && opener && destinations.contains(opener)?button('menu'):opener)?.focus({ preventScroll: true })
+  if (restore) (drawer.contains(destinations) && opener && destinations.contains(opener)?button('menu'):opener)?.focus({ preventScroll: true })
 }
 
 button('dismiss').onclick = () => closePanel()
@@ -1385,8 +1386,18 @@ async function start() {
 void start()
 
 // The root font can change independently of the viewport.
-const measure=()=>document.documentElement.classList.toggle('spacious',
-  innerWidth/parseFloat(getComputedStyle(document.documentElement).fontSize)<18)
+function measure(){
+  const root=document.documentElement
+  const rem=parseFloat(getComputedStyle(root).fontSize)
+  const width=innerWidth/rem
+  const spacious=width<18 || (rem>18 && width<22)
+  root.classList.toggle('spacious',spacious)
+  // Root text enlargement can leave less room than viewport media queries predict.
+  root.classList.toggle('compactNav',width<66)
+  root.classList.toggle('stackSky',spacious || (width<39 && (innerWidth>704 || innerHeight/rem<31)) ||
+    (innerHeight/rem<24 && innerWidth<=560))
+  placeMenu()
+}
 const ruler=document.createElement('div')
 ruler.style.cssText='position:absolute;width:1rem;height:1px;pointer-events:none;visibility:hidden;top:0'
 document.body.append(ruler)
