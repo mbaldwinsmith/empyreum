@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from . import cosmos_release, history_release, network, reception, shelf
+from . import cosmos_release, history_release, network, reception, shelf, voices
 from .bundle import ROOT, Bundle, Profile, build
 from .connections import project_links, publisher_network
 from .guide import compile_guide
@@ -195,6 +195,7 @@ def publish(store, dist, fetch=False):
     script += f'<script type="application/json" id="network">{data}</script>'
     script += reception.release(PINS, dist, catalogue)
     script += history_release.release(PINS, dist, catalogue)
+    script += voices.release(PINS, dist, store, fetch)
     book = (PINS / "incarnation.json").read_bytes()
     stamp = json.loads((ROOT / "web/src/incarnation.json").read_bytes())["sha256"]
     if digest(book) != stamp:

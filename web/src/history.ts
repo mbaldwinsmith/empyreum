@@ -5,9 +5,10 @@ import pin from './history-pin.json'
 
 type Dating={start:number,end:number,approx:boolean,credit:string,url:string}
 type Period={name:string,kind:'event'|'reception'|'edition'|'manuscript',dates:Dating[]}
-export type Unit={anf?:{path:string,url:string}[],body?:string,number:number,title:string,period:number,volume:number,credit:string,section:string,
+type Voice={author:string,folder:string,group:string,status:string,flags:string[],related:string,reference:string,witness:string}
+export type Unit={voice?:Voice,anf?:{path:string,url:string}[],body?:string,number:number,title:string,period:number,volume:number,credit:string,section:string,
   digest:string,url:string,conflict:string|null,compared:boolean,paragraphs:string[],ref:null|{label:string,printed:string,sid:string}}
-export type Archive={version:number,edition:string,snapshot:string,periods:Period[],units:Unit[],books:Record<string,string>,
+export type Archive={voiceBulk?:string,voicesMissing?:boolean,version:number,edition:string,snapshot:string,periods:Period[],units:Unit[],books:Record<string,string>,
   exceptions:{reason:string,path:string,url:string}[]}
 type Selection={label:string,ids:Set<string>,edition:string,snapshot:string}
 
@@ -50,14 +51,15 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
   const same=selection && selection.edition===data.edition && selection.snapshot===data.snapshot
   let limit=same?selection:undefined
   let fullText=!load
-  let query='',collection='',offset=0,era:number|undefined
+  let writingType='',query='',collection='',offset=0,era:number|undefined
   let century='',chronology=false
   const pageSize=12
   const content=tag('div')
   root.className='hist'
-  const reset=()=>{century='';chronology=false;fullText=!load;query='';collection='';offset=0;era=undefined;limit=undefined}
+  const reset=()=>{writingType='';century='';chronology=false;fullText=!load;query='';collection='';offset=0;era=undefined;limit=undefined}
   root.replaceChildren(group(action('Timeline',()=>{reset();timeline()}),
     action('Writings',()=>{reset();list()}),action('Sources & exceptions',review)),content)
+  if(data.voicesMissing)root.prepend(tag('p','The additional writings could not be verified. The original collection remains available. Reload to retry.'))
   const series=Array.from(new Set(units.map(u=>period(u).name)))
   const dated=periods.filter(p=>p.dates.length)
   const years=dated.flatMap(p=>p.dates.flatMap(d=>[d.start,d.end]))
@@ -93,8 +95,9 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     const title=tag('h2','Sources & exceptions')
     content.replaceChildren(title,tag('p','Historical English translations from the Ante-Nicene Fathers (Roberts and Donaldson, revised by Coxe) and the Nicene and Post-Nicene Fathers (NPNF), edited by Philip Schaff and, in series II, Henry Wace.'),
       external('Historical Christian Faith · Writings Database','https://github.com/HistoricalChristianFaith/Writings-Database'),
+      tag('p','The additional writings include pseudonymous texts, fragments, letters to and from the named author, and later commentaries. See each attribution and its evidence. Comparison with another transcription does not establish authorship.'),
       tag('p','The repository identifies the texts as public domain. This selection was reviewed for Empyreum. CCEL volumes serve as comparison witnesses only.'),
-      tag('p','Each item passed a two-way comparison of seven-word sequences. Transcription errors may remain. Titles and attributions follow the sources. Notes and modern bibliographies are omitted. Older summaries, headings and editorial comments can remain in the text. The Psalm selections are condensed.'),
+      tag('p','The first 1,027 items passed a two-way comparison of seven-word sequences. Transcription errors may remain. Titles and attributions follow the sources. Notes and modern bibliographies are omitted. Older summaries, headings and editorial comments can remain in the text. The Psalm selections are condensed.'),
       tag('p','Only the first explicit verse in a recognised heading is linked by printed address to WEB British. This does not establish a quotation, interpretation or identical numbering across editions.'),
       tag('h3',exceptions.length+' files withheld'))
     for (const x of exceptions) {
@@ -151,7 +154,21 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     const v=String(u.volume)
     const detail=tag('details')
     const numbered=u.digest===book.sha256
-    if(numbered){
+    if(u.voice){
+      const v=u.voice
+      content.append(tag('strong',v.author+' · '+v.status))
+      for(const note of v.flags) content.append(tag('p',note))
+      if(v.related){
+        const related=units.filter(other=>other!==u && other.voice?.related===v.related)
+        content.append(tag('h3','Compare · '+v.related),group(...related.map(other=>
+          action(other.voice!.author+' · '+other.title,()=>read(other)))))
+      }
+      detail.append(tag('summary','Edition & evidence'),tag('p',u.credit),
+        tag('p','Transmitted in the '+v.folder+' collection. Source headings and editorial comments may remain.'),
+        group(external('Source transcription',u.url),external('Comparison witness',v.witness)))
+      if(v.reference) detail.append(external('Attribution evidence',v.reference))
+      detail.append(tag('p','Reviewed revision · '+u.digest))
+    } else if(numbered){
       detail.append(tag('summary','Edition & evidence'),tag('p','NPNF II.4 · '+book.credit),
         external('Source transcription',u.url),tag('p','SHA-256 · '+u.digest),
         tag('p','All 57 sections. The editorial headings and footnotes are omitted. The transcription numbers the last paragraph of §5 as 5, where CCEL has 8. The unusual reading “impossible” in §54.3 is retained as printed in both online witnesses.'))
@@ -253,6 +270,11 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     const form=tag('form')
     const submit=tag('button','Search')
     submit.textContent=load?'Find titles & verses':'Search'
+    const type=select('Writing type')
+    type.add(new Option('All writing types',''))
+    for(const name of [...new Set(units.flatMap(u=>u.voice?[u.voice.status]:[]))].sort())type.add(new Option(name,name))
+    type.value=writingType
+    type.onchange=()=>{writingType=type.value;offset=0;render()}
     const periodFilter=select('Century of series or work')
     periodFilter.add(new Option('All dates',''))
     for(let c=Math.ceil(start/100);c<=Math.ceil(finish/100);c++){
@@ -267,11 +289,11 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     sort.add(new Option('Earliest proposed date first'))
     sort.selectedIndex=chronology?1:0
     sort.onchange=()=>{chronology=!!sort.selectedIndex;offset=0;render()}
-    form.append(choose,periodFilter,sort,tag('small','Dates describe a work or series. Overlapping ranges can appear in two centuries.'),group(search,submit))
+    form.append(choose,type,periodFilter,sort,tag('small','Dates describe a work or series. Overlapping ranges can appear in two centuries.'),group(search,submit))
     if (load) {
       const full=action('Search full text',()=>run(true))
       full.type='button'
-      form.append(group(full,tag('small','Search all writings · up to 27 MB on first use')))
+      form.append(group(full,tag('small','Search all writings · up to 49 MB on first use')))
     }
     const status=tag('p')
     status.setAttribute('role','status')
@@ -299,11 +321,12 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
         if (limit && (u.conflict || !u.ref || !limit.ids.has(u.ref.sid))) return false
         if (era!==undefined && (era===-1?p.dates.length>0:u.period!==era)) return false
         if(century && (century==='unknown'?p.dates.length>0:!p.dates.some(d=>d.start<=100*Number(century) && d.end>100*(Number(century)-1))))return false
+        if (writingType && u.voice?.status!==writingType) return false
         if (collection && p.name!==collection) return false
         if (!query) return true
         const label=u.ref?address(u.ref.label):''
         if (/^.+ \d+:\d+$/.test(query)) return [label,u.ref?.label].some(t=>t?.toLowerCase()===query)
-        return (p.name+' '+u.title+' '+u.credit).toLowerCase().includes(query) || (fullText && u.paragraphs.some(t=>t.toLowerCase().includes(query)))
+        return [p.name,u.title,u.credit,u.voice?.folder,u.voice?.status,...(u.voice?.flags??[])].join(' ').toLowerCase().includes(query) || (fullText && u.paragraphs.some(t=>t.toLowerCase().includes(query)))
       })
       if(chronology){
         const first=(u:Unit)=>Math.min(99999,...period(u).dates.map(d=>d.start))
@@ -317,6 +340,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
         const card=tag('article')
         const b=action(u.title,()=>read(u))
         card.append(tag('h3',period(u).name),b,tag('p',(u.ref?address(u.ref.label)+' · ':'')+(period(u).dates.map(dateLabel).join(' or ')||'Date unknown')))
+        if(u.voice) card.append(tag('small',u.voice.author+' · '+u.voice.status))
         results.append(card)
         if (u===returnTo) b.focus()
       }

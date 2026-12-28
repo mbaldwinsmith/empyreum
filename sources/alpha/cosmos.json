@@ -6756,7 +6756,7 @@
     },
     {
       "id": "connection/c2ffc61e718b7795",
-      "revision": "c2ffc61e718b77953fff17eb0025264be9aa3760421aa15800cf58d8c4da3c1a",
+      "revision": "29020a6d94d8037ccb147c439a87f0514c8f586ea9a87a3a2dee63cd905e7486",
       "title": "A19 · The heavenly image · Aphrahat",
       "group": "New Adam · Fathers",
       "category": "Patristic reading",
@@ -6764,7 +6764,7 @@
       "claim": "Aphrahat reads Paul’s two Adams through the change of the resurrected body. To bear the heavenly image is to put on incorruption.",
       "context": "His distinction between those changed and those left in the dust belongs to his account of judgement. Do not generalise this destiny to everyone.",
       "source": "https://www.newadvent.org/fathers/370106.htm",
-      "citation": "Aphrahat · Demonstration VI.18 · John Gwynn, NPNF II.13",
+      "citation": "Aphrahat · Demonstration VI.18 · A. Edward Johnston, translated from Syriac, edited by John Gwynn, NPNF II.13",
       "readings": [
         [
           "1 Corinthians 15:44–49",
@@ -6789,11 +6789,17 @@
         "connection/22e5ad8c91f9e8e5"
       ],
       "collection": "connection/6b3b2742c6bbb367",
-      "theme": "The heavenly image"
+      "theme": "The heavenly image",
+      "sources": [
+        [
+          "Translation credit · Gwynn’s preface",
+          "https://ccel.org/ccel/schaff/npnf213.iii.ii.html"
+        ]
+      ]
     },
     {
       "id": "connection/68556fe47926db78",
-      "revision": "68556fe47926db785dcd11544feac8e6e041d4f22a103a89a5613f132df2ee18",
+      "revision": "7fe88b678781726d231bc6c3c6e5d03996f487efffdd84925a2accabd6019f0a",
       "title": "A20 · The heavenly image · Aphrahat",
       "group": "New Adam · Fathers",
       "category": "Patristic reading",
@@ -6801,7 +6807,7 @@
       "claim": "If God could form Adam from dust, Aphrahat argues, he can raise a body sown like seed in the ground.",
       "context": "The creation of Adam grounds an argument for resurrection. Paul’s seed is a parallel here. This paragraph does not name Christ as the second Adam.",
       "source": "https://www.newadvent.org/fathers/370108.htm",
-      "citation": "Aphrahat · Demonstration VIII.6 · John Gwynn, NPNF II.13",
+      "citation": "Aphrahat · Demonstration VIII.6 · A. Edward Johnston, translated from Syriac, edited by John Gwynn, NPNF II.13",
       "readings": [
         [
           "Genesis 2:7",
@@ -6825,7 +6831,13 @@
         "connection/3a038574ee1c2b1b"
       ],
       "collection": "connection/6b3b2742c6bbb367",
-      "theme": "The heavenly image"
+      "theme": "The heavenly image",
+      "sources": [
+        [
+          "Translation credit · Gwynn’s preface",
+          "https://ccel.org/ccel/schaff/npnf213.iii.ii.html"
+        ]
+      ]
     },
     {
       "id": "connection/2081b3690ab41fb6",
@@ -7449,7 +7461,7 @@
     },
     {
       "id": "connection/22e5ad8c91f9e8e5",
-      "revision": "22e5ad8c91f9e8e5e32149088326154a098d18f6e68cb1948478a226334c1748",
+      "revision": "77167b64e83f4247c2a81df9460166d6c3b700752edb873bdd116e441895282b",
       "title": "B20 · Jordan and the Spirit · Aphrahat",
       "group": "Baptism · Fathers",
       "category": "Patristic reading",
@@ -7457,7 +7469,7 @@
       "claim": "Aphrahat draws attention to the order of baptism, reception of the Spirit and temptation in the life of Jesus. He uses that sequence to counsel vigilance.",
       "context": "Read this alongside his affirmation that Christ was already born from the Spirit. His ascetic account of temptation needs its own context.",
       "source": "https://www.newadvent.org/fathers/370106.htm",
-      "citation": "Aphrahat · Demonstration VI.17 · John Gwynn, NPNF II.13",
+      "citation": "Aphrahat · Demonstration VI.17 · A. Edward Johnston, translated from Syriac, edited by John Gwynn, NPNF II.13",
       "readings": [
         [
           "Matthew 3:16–17",
@@ -7483,7 +7495,13 @@
         "connection/5f9149a734e25c73"
       ],
       "collection": "connection/43ce551ea6316576",
-      "theme": "Jordan and the Spirit"
+      "theme": "Jordan and the Spirit",
+      "sources": [
+        [
+          "Translation credit · Gwynn’s preface",
+          "https://ccel.org/ccel/schaff/npnf213.iii.ii.html"
+        ]
+      ]
     },
     {
       "id": "connection/e47f38b44e8e9a26",
@@ -8144,7 +8162,7 @@
     },
     {
       "id": "connection/5f9149a734e25c73",
-      "revision": "5f9149a734e25c731241131ede4cedd0795b2f740b687362ac3a179b5c8f6a36",
+      "revision": "b0074c90781badbeb50414d45703b95339c8ac6786eb5aec37756a59b027fc39",
       "title": "T20 · Living stones · Aphrahat",
       "group": "The Temple · Fathers",
       "category": "Patristic reading",
@@ -8152,7 +8170,7 @@
       "claim": "Faith grows into a house where Christ can dwell. Aphrahat brings Jeremiah’s demand for amended conduct into conversation with Paul’s temple and John’s mutual indwelling.",
       "context": "His wording turns the temple saying towards the hearer. Compare the warning against false confidence in Jeremiah before applying the image to a believer.",
       "source": "https://www.newadvent.org/fathers/370101.htm",
-      "citation": "Aphrahat · Demonstration I.3 · John Gwynn, NPNF II.13",
+      "citation": "Aphrahat · Demonstration I.3 · A. Edward Johnston, translated from Syriac, edited by John Gwynn, NPNF II.13",
       "readings": [
         [
           "Jeremiah 7:4–5",
@@ -8188,7 +8206,13 @@
         "connection/cceff5445f42cf1b"
       ],
       "collection": "connection/82809a1e993da5dd",
-      "theme": "Living stones"
+      "theme": "Living stones",
+      "sources": [
+        [
+          "Translation credit · Gwynn’s preface",
+          "https://ccel.org/ccel/schaff/npnf213.iii.ii.html"
+        ]
+      ]
     },
     {
       "id": "connection/845bb1aa834ca116",
@@ -10208,7 +10232,7 @@
     },
     {
       "id": "connection/cceff5445f42cf1b",
-      "revision": "cceff5445f42cf1b6de690c6e3794e8fbe2b0ca3c833984588cf12b9f755fcae",
+      "revision": "9f00d5742f2e62a1eb855e8c9627b392f776a19b3dc6dfcebc2080f5bd67b159",
       "title": "D25 · Gift and participation · Aphrahat",
       "group": "Theosis · Fathers",
       "category": "Patristic reading",
@@ -10216,7 +10240,7 @@
       "claim": "Aphrahat asks his readers to imitate Christ’s humility. Christ took what was ours and gave the Spirit as a pledge of future participation in his nature.",
       "context": "Keep the future hope alongside the present pledge. The image of exchange leaves room for his command to remain humble in our own nature.",
       "source": "https://www.newadvent.org/fathers/370106.htm",
-      "citation": "Aphrahat · Demonstration VI.10 · John Gwynn, NPNF II.13",
+      "citation": "Aphrahat · Demonstration VI.10 · A. Edward Johnston, translated from Syriac, edited by John Gwynn, NPNF II.13",
       "readings": [
         [
           "Ephesians 2:6",
@@ -10243,11 +10267,17 @@
         "connection/0d2f597eeb1503f2"
       ],
       "collection": "connection/0b16083f844d2f67",
-      "theme": "Gift and participation"
+      "theme": "Gift and participation",
+      "sources": [
+        [
+          "Translation credit · Gwynn’s preface",
+          "https://ccel.org/ccel/schaff/npnf213.iii.ii.html"
+        ]
+      ]
     },
     {
       "id": "connection/0d2f597eeb1503f2",
-      "revision": "0d2f597eeb1503f249fea817e99758fbcc8e6a3dac10534fc8d22ff177834f5d",
+      "revision": "32431500c024969e53277aa75201f626fe302afb911665a179a23615ebc29286",
       "title": "D26 · Names and adoption · Aphrahat",
       "group": "Theosis · Fathers",
       "category": "Patristic reading",
@@ -10255,7 +10285,7 @@
       "claim": "Aphrahat gathers biblical uses of divine and filial titles in defending the titles of Christ. The psalm’s warning of death follows its address to human beings as gods.",
       "context": "A control on the use of Psalm 82. This argument about names does not itself explain participation in divine life.",
       "source": "https://www.newadvent.org/fathers/370117.htm",
-      "citation": "Aphrahat · Demonstration XVII.4 · John Gwynn, NPNF II.13",
+      "citation": "Aphrahat · Demonstration XVII.4 · A. Edward Johnston, translated from Syriac, edited by John Gwynn, NPNF II.13",
       "readings": [
         [
           "Psalm 82:6–7",
@@ -10280,7 +10310,13 @@
         "connection/82f7c0eaf6d2efe2"
       ],
       "collection": "connection/0b16083f844d2f67",
-      "theme": "Names and adoption"
+      "theme": "Names and adoption",
+      "sources": [
+        [
+          "Translation credit · Gwynn’s preface",
+          "https://ccel.org/ccel/schaff/npnf213.iii.ii.html"
+        ]
+      ]
     },
     {
       "id": "connection/037ff58c6770bd7a",
@@ -10995,7 +11031,7 @@
     },
     {
       "id": "connection/82f7c0eaf6d2efe2",
-      "revision": "82f7c0eaf6d2efe2cbac01eb0d4f986f77401b81b879232ffe0705001aeb7110",
+      "revision": "5045987d43d6047d7f990a042708aeeff3258bba4f8116a5a865020e59a9c368",
       "title": "R20 · Waiting for the bridegroom · Aphrahat",
       "group": "The Bride · Fathers",
       "category": "Patristic reading",
@@ -11003,7 +11039,7 @@
       "claim": "Aphrahat calls his hearers to wakefulness. Preparing oil for their lamps means being ready to enter the wedding chamber with the bridegroom.",
       "context": "The hearers go out to meet the bridegroom. The image does not directly identify them as the bride.",
       "source": "https://www.newadvent.org/fathers/370106.htm",
-      "citation": "Aphrahat · Demonstration VI.1 · John Gwynn, NPNF II.13",
+      "citation": "Aphrahat · Demonstration VI.1 · A. Edward Johnston, translated from Syriac, edited by John Gwynn, NPNF II.13",
       "readings": [
         [
           "Matthew 25:1–13",
@@ -11029,7 +11065,13 @@
         "connection/b5c44273469f5ef4"
       ],
       "collection": "connection/ecb827225f40697c",
-      "theme": "Waiting for the bridegroom"
+      "theme": "Waiting for the bridegroom",
+      "sources": [
+        [
+          "Translation credit · Gwynn’s preface",
+          "https://ccel.org/ccel/schaff/npnf213.iii.ii.html"
+        ]
+      ]
     },
     {
       "id": "connection/16106c140c0cb81f",
@@ -11780,7 +11822,7 @@
     },
     {
       "id": "connection/b5c44273469f5ef4",
-      "revision": "b5c44273469f5ef49d6841cc7393764b9d7151732eac2b0c0e31471eab0fe2d7",
+      "revision": "60e8e1b76871156ee0ba321d213ad147826e23e53a7120c60b829e7051a4bda6",
       "title": "L21 · The restored garden · Aphrahat",
       "group": "Tree of Life · Fathers",
       "category": "Patristic reading",
@@ -11788,7 +11830,7 @@
       "claim": "Aphrahat imagines the world to come as a place of common abundance. Trees keep their fruit and leaves, and neighbours no longer divide their inheritance into mine and yours.",
       "context": "Both passages are editorial parallels. He speaks of many trees here and does not identify one of them as the tree of life.",
       "source": "https://www.newadvent.org/fathers/370122.htm",
-      "citation": "Aphrahat · Demonstration XXII.12 · John Gwynn, NPNF II.13",
+      "citation": "Aphrahat · Demonstration XXII.12 · A. Edward Johnston, translated from Syriac, edited by John Gwynn, NPNF II.13",
       "readings": [
         [
           "Ezekiel 47:12",
@@ -11812,7 +11854,13 @@
         "connection/82f7c0eaf6d2efe2"
       ],
       "collection": "connection/499dc7afb069377b",
-      "theme": "The restored garden"
+      "theme": "The restored garden",
+      "sources": [
+        [
+          "Translation credit · Gwynn’s preface",
+          "https://ccel.org/ccel/schaff/npnf213.iii.ii.html"
+        ]
+      ]
     },
     {
       "id": "connection/b9514ebc9f66f41a",

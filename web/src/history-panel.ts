@@ -5,6 +5,7 @@ import { reference } from './places'
 import type { Reader } from './reader'
 import { checked, type Scripture } from './scripture'
 import book from './incarnation.json'
+import voices from './voices-pin.json'
 import pin from './history-pin.json'
 import type { MapSource } from './reception'
 import { writingId, seriesId } from './writing-sky'
@@ -28,6 +29,26 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
       data.periods.push({name:book.author,kind:'reception',dates:[]})
       data.units.push({title:book.title,period,credit:book.credit,volume:204,section:'vii.ii',number:1,
         url:book.source,paragraphs:[],digest:book.sha256,body:book.sha256,ref:null,compared:false,conflict:null})
+    }
+    if(document.querySelector('meta[name="voices-release"]')?.getAttribute('content')===voices.directory){
+      try {
+        const extra=await checked<{bulk:string,units:Archive['units']}>('./voices/'+voices.directory+'.json',voices.directory,signal)
+        data.voiceBulk=extra.bulk
+        const groups=new Map<string,number>()
+        for(const unit of extra.units){
+          const v=unit.voice!
+          const name=v.group+' · '+v.author
+          if(!groups.has(name)){
+            groups.set(name,data.periods.length)
+            data.periods.push({name,kind:'reception',dates:[]})
+          }
+          unit.period=groups.get(name)!
+          data.units.push(unit)
+        }
+      } catch {
+        signal.throwIfAborted()
+        data.voicesMissing=true
+      }
     }
     if (released()) {
       try {
@@ -86,10 +107,14 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
         if(unit && unit===extra)return loadBook()
         if (unit) {
           if (!unit.body) throw Error('Missing text')
-          unit.paragraphs=await checked<string[]>('./history/'+unit.body+'.json',unit.body,signal)
+          unit.paragraphs=await checked<string[]>((unit.voice?'./voices/':'./history/')+unit.body+'.json',unit.body,signal)
         } else {
           await loadBook()
           const full=await checked<Archive>('./history/collection-'+pin.sha256+'.json',pin.sha256,signal)
+          if(data.voiceBulk){
+            const texts=await checked<Record<string,string[]>>('./voices/'+data.voiceBulk+'.json',data.voiceBulk,signal)
+            for(const u of data.units)if(u.voice)u.paragraphs=texts[u.body!]!
+          }
           // The pinned directory is derived from these units in the same order.
           full.units.forEach((u,i)=>{data.units[i]!.paragraphs=u.paragraphs})
         }

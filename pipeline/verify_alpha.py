@@ -30,6 +30,7 @@ def test_publication():
         "words",
         "network",
         "history",
+        "voices",
         "incarnation-" + digest((PINS / "incarnation.json").read_bytes()) + ".json",
         "early-" + digest((PINS / "early.json").read_bytes()) + ".json",
         "reception-"
@@ -665,3 +666,29 @@ def test_incarnation_and_following_the_word():
     assert sorted(r["claim"] for r in calendar if len(r["passages"]) > 1) == [
         "John 20:1–18 or Mark 16:1–8", "John 7:37–52, 8:12"
     ]
+
+def test_approved_voices():
+    pin = json.loads((ROOT / "web/src/voices-pin.json").read_bytes())
+    raw = (PINS / "voices.json").read_bytes()
+    assert digest(raw) == pin["accepted"] and pin["accepted"] not in pin["withdrawn"]
+    approved = json.loads(raw)["units"]
+    root = DIST / "voices"
+    def load(stamp):
+        body = (root / (stamp + ".json")).read_bytes()
+        assert digest(body) == stamp
+        return json.loads(body)
+    index = load(pin["directory"])
+    assert f'name="voices-release" content="{pin["directory"]}"' in (DIST / "index.html").read_text()
+    bulk = load(index["bulk"])
+    assert len(index["units"]) == len(bulk) == 851
+    assert {p.name for p in root.iterdir()} == {
+        k + ".json" for k in [*bulk, pin["directory"], index["bulk"]]
+    }
+    for row, unit in zip(approved, index["units"], strict=True):
+        lines = load(unit["body"])
+        assert lines == bulk[unit["body"]]
+        assert digest("\n\n".join(lines).encode()) == row["digest"]
+        assert unit["digest"] == row["revision"]
+        assert unit["voice"]["flags"] == row["flags"]
+        assert unit["voice"]["author"] == row["author"]
+        assert not {"decision", "scope", "previous", "priorRevision"} & unit.keys()
