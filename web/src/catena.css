@@ -1,0 +1,141 @@
+:root { --type:clamp(1.14rem,1.06rem + .38vw,1.36rem); --focus:#89ccff; }
+:root[data-size="1"] { --type:1rem; }
+:root[data-size="3"] { --type:1.55rem; }
+:root[data-size="4"] { --type:1.9rem; }
+@media screen {
+  :root:is([data-page="paper"],[data-page="day"]) :is(#workspace,#appearancePanel,#chain,#quiet) {
+    color-scheme:light; --ink:#fcf4df; --gold:#80440f; --muted:#61513f; --line:#97795969;
+    --focus:#105488; background:var(--ink); color:#332820;
+  }
+  :root[data-page="day"] :is(#workspace,#appearancePanel,#chain,#quiet) {
+    --ink:#fff; --gold:#174f83; --muted:#41556e; --line:#40597955; color:#17283d;
+  }
+  :is(#workspace,#appearancePanel,#chain,#quiet) :focus-visible {outline-color:var(--focus);outline-offset:-2px}
+  #quiet,#appearancePanel,#chain,#quiet .quietBar {background:var(--ink)}
+  #quiet :is(#quietEdition,#quietCredit,#trail),#workspace :is(#credit,#feedback,#position,#byline),
+  #chain .hist :is(small,p),#workspace #passages .linked::after {color:var(--muted)}
+  #chain .hist :is(a,strong),#workspace #controls :is(button,a),#workspace #amend :is(summary,a) {color:var(--gold)}
+  #workspace .tools [aria-pressed=true],#workspace #passages :is([aria-current],.in-range) {background:color-mix(in srgb,var(--gold) 10%,transparent)}
+  #workspace #passages,#leaf p,#typeSample,#quiet #quietText,#chain blockquote {font:var(--type)/var(--leading) Georgia,serif}
+  #quiet.larger #quietText {font-size:calc(var(--type) * 1.25)}
+  #workspace #passages,#typeSample {padding-inline:calc(var(--margin) * 3%)}
+  #workspace #passages p {padding-block:.32em;margin:0}
+  #workspace #passages button {top:.36em;min-height:44px}
+  #workspace #passages button.hasReading::before {content:'✦';display:block;font-size:.74rem;position:absolute;top:calc(50% + .48rem);left:50%;transform:translateX(-50%);color:var(--gold)}
+  #workspace #passages p:focus-visible {outline:2px solid var(--focus);outline-offset:-2px}
+  #workspace #passages .in-range:not(:has(+ .in-range)) {border-radius:0 0 .6rem 0}
+  #workspace #byline {font-size:.7rem;letter-spacing:.14em;margin-top:.65rem}
+  #workspace #heading {margin:.4rem 0 .9rem;font-size:clamp(1.8rem,4vw,2.3rem)}
+  #workspace .mast header {padding:0;gap:.4rem}
+  #workspace #position {color:inherit;flex:1;max-width:100%;min-width:0}
+  #appearance {font:1.2rem Georgia,serif;min-width:44px}
+  #workspace .mast .tools:has(#catena) {display:flex;align-items:center;gap:.15rem;justify-content:space-between}
+  #workspace .mast .tools button {min-height:44px;font-size:.88rem;padding:.35rem}
+  #workspace .mast #catena {background:var(--gold);color:var(--ink);padding-inline:.75rem;border-radius:1.4rem;box-shadow:inset 0 0 0 3px var(--ink)}
+  #workspace .mast #catena:focus-visible {outline:3px solid var(--focus);outline-offset:0}
+  #moreActions {display:contents}
+  #moreTools {display:none}
+  #appearancePanel {width:min(94vw,27rem);padding:0 1rem 1rem}
+  #appearancePanel label {display:grid;grid-template-columns:1fr 1.4fr;align-items:center;margin:.6rem 0;gap:.5rem}
+  #appearancePanel select {min-width:0;width:100%}
+  #typeSample {max-height:7em;overflow:auto;border-left:2px solid var(--gold)}
+  #chain {width:min(96vw,78rem);height:92dvh;max-width:100%;max-height:100%;padding:0;overflow:hidden;--share:40%}
+  #chain[open] {display:flex;flex-direction:column;container-type:size}
+  #chain header {padding:.25rem 1.3rem;flex-wrap:wrap;gap:.3rem}
+  #chain h2 {font-size:1.62rem}
+  #chain form,#appearancePanel form {margin:0}
+  #chain header button,#appearancePanel header button {border:1px solid var(--line);padding:.45rem .7rem}
+  .folio {display:grid;grid-template-columns:var(--share) 2rem minmax(0,1fr);min-height:0;flex:1;grid-template-rows:minmax(0,1fr)}
+  #leaf,#witnesses {overflow:auto;overscroll-behavior:contain;padding:1.4rem clamp(1rem,2.2vw,2.25rem) 3rem;overflow-wrap:anywhere}
+  #leaf h2 {font-size:1.9rem;margin:.6rem 0 1.4rem}
+  #leaf p {margin:.6rem 0}
+  #leaf sup,#leaf small,.witness small {color:var(--gold);font:600 .8rem/1.5 system-ui}
+  #leaf sup {vertical-align:super}
+  #division {display:flex;align-items:center;justify-content:center;gap:.55rem;font:500 .8rem system-ui;color:var(--muted);background:color-mix(in srgb,var(--muted) 7%,transparent)}
+  #division input {min-height:2rem;height:2rem;width:45%;max-width:14rem;accent-color:var(--gold);padding:0;margin:0;cursor:pointer}
+  #witnesses [role=status] {color:var(--gold);font-weight:600;margin:.6rem 0}
+  #chain .witness {margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1.2rem}
+  #chain .witness h3 {font:1.35rem/1.3 Georgia,serif;color:inherit;margin:.4rem 0}
+  .witness p {margin:.4rem 0}
+  .witness strong,.witness .sourceCredit {display:block;font-size:.9rem;color:var(--muted)}
+  .witness .gloss {padding:.8rem 1rem;border-left:2px solid var(--gold);border-radius:0 .4rem .4rem 0;background:color-mix(in srgb,var(--muted) 9%,transparent);margin-top:.8rem}
+  .witness a {display:inline-flex;align-items:center;min-height:44px;color:var(--gold);margin-right:.7rem}
+  #chain summary {min-height:44px}
+  #chain blockquote {padding-left:.85rem}
+  #chain #witnesses input::placeholder {color:var(--muted)}
+}
+@container (max-width:40rem) {
+  #moreTools {display:block}
+  #workspace .mast .tools:has(#catena) button {font-size:.82rem;padding-inline:.15rem}
+  #workspace .mast #moreActions {display:flex;flex-wrap:wrap;justify-content:space-around;width:100%}
+}
+@container (max-width:21rem) {
+  #workspace .mast .tools:has(#catena) button {font-size:.76rem;padding-inline:.05rem}
+  #workspace #passages {padding-inline:calc(var(--margin) * 1.5%)}
+}
+@media screen and (max-width:46rem) {
+  #chain {width:100%;height:96dvh;margin:auto 0 0;border-radius:1rem 1rem 0 0}
+  #chain header {padding:.1rem .75rem}
+  #chain header h2 {font-size:1.2rem}
+  #chain header button {font-size:.86rem;padding-inline:.45rem}
+  .folio {grid-template-columns:100%;grid-template-rows:var(--share) 2rem minmax(0,1fr)}
+  #leaf,#witnesses {padding:.8rem 1rem 1rem}
+  #leaf h2 {font-size:1.35rem;margin:.2rem 0}
+}
+@media screen and (max-height:27rem) {
+  #chain {height:100dvh}
+  .folio {display:block;overflow:auto}
+  #chain :is(#leaf,#witnesses) {overflow:visible}
+  #division {display:none}
+}
+#workspace #controls #find button[type=submit] {background:var(--gold);color:var(--ink)}
+#appearancePanel header button {white-space:nowrap}
+#chainTitle span {color:var(--gold)}
+#chain .folio {position:relative}
+#chain .witness small {font-weight:500;letter-spacing:.035em}
+@media (min-width:46.01rem) and (min-height:27.01rem) {
+  #chain .folio {grid-template-columns:var(--share) minmax(0,1fr);grid-template-rows:2.6rem minmax(0,1fr)}
+  #chain #division {grid-column:1;grid-row:1;border-bottom:1px solid var(--line)}
+  #leaf {grid-column:1;grid-row:2}
+  #witnesses {grid-column:2;grid-row:1/3;border-left:1px solid var(--line)}
+}
+@container (max-width:40rem) {
+  #workspace .mast #moreTools[aria-expanded=false]+#moreActions {display:none}
+  #workspace .mast .tools:has(#catena) #catena {padding-inline:.72rem}
+}
+@container (max-width:21rem) {
+  #workspace #reading nav {gap:.1rem}
+  #workspace #reading nav button {font-size:.85rem}
+}
+@container (max-width:18rem) {
+  #workspace #passages button.hasReading {position:relative;top:auto}
+}
+#witnesses>details:first-child {padding:0}
+#witnesses>details:first-child summary {padding-top:.3rem}
+#chain .gloss b {font-size:.88rem;color:var(--gold)}
+#workspace #reading nav button {white-space:normal}
+@media (max-width:22rem){
+  #chain header {gap:0;padding-inline:.5rem}
+  #chain header h2 {font-size:1.08rem}
+  #chain header button {font-size:.79rem}
+}
+@media screen and (max-width:24rem) {
+  :root:is([data-size="3"],[data-size="4"]) #chain .folio {display:block;overflow:auto}
+  :root:is([data-size="3"],[data-size="4"]) #chain :is(#leaf,#witnesses) {overflow:visible}
+  :root:is([data-size="3"],[data-size="4"]) #chain #division {display:none}
+}
+
+/* With enlarged browser text the split can leave less than a paragraph visible. */
+#toEvidence {display:none}
+@container (max-height:26em) {
+  #chain .folio {display:block;overflow:auto}
+  #chain :is(#leaf,#witnesses) {overflow:visible}
+  #chain #division {display:none}
+  #chain #toEvidence {display:block}
+}
+@media (max-height:27rem) {
+  #chain #toEvidence {display:block}
+}
+@media (max-width:24rem) {
+  :root:is([data-size="3"],[data-size="4"]) #chain #toEvidence {display:block}
+}

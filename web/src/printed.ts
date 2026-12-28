@@ -2,7 +2,7 @@ import {action,external,select,tag} from './guide'
 import {checked} from './scripture'
 import {writingLink} from './journeys'
 import type {Unit} from './history'
-import type {Index} from './concordance'
+import type {Index,Inspect} from './concordance'
 import pin from './printed-pin.json'
 
 type Target=Index['verses'][number]
@@ -24,7 +24,7 @@ const warnings:Record<string,string>={
 }
 
 export function printed(parent:HTMLElement,index:()=>Promise<Index>,writing:Unit|undefined,
-  edition:string,snapshot:string,passages:Map<string,string>,move?: (n:number)=>void){
+  edition:string,snapshot:string,passages:Map<string,string>,move?: (n:number)=>void, inspect?:Inspect){
   if(document.querySelector<HTMLMetaElement>('meta[name="printed-release"]')?.content!==pin.index ||
      (pin.withdrawn as string[]).includes(pin.accepted))return
   const box=tag('details')
@@ -106,7 +106,9 @@ export function printed(parent:HTMLElement,index:()=>Promise<Index>,writing:Unit
             }
             item.append(links)
           }
-          item.append(external('Source transcription',data.urls[u]!))
+          if(!inspect)item.append(external('Source transcription',data.urls[u]!))
+          const source=item.querySelector<HTMLAnchorElement>('a[href^="#w1/"]')
+          if(source)inspect?.(item,source,digest,p)
           list.append(item)
         }
         if(start+8<rows.length)list.append(action('Next references',()=>turn(start+8)))

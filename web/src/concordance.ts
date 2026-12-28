@@ -14,12 +14,13 @@ export type Index={
   eds:[string,string,string][], hits:Hit[]
 }
 let pending:Promise<Index>|undefined
-function index(){
+export function index(){
   return pending??=checked<Index>('./concordance-'+pin.index+'.json',pin.index,new AbortController().signal)
     .catch(error=>{pending=undefined;throw error})
 }
 
-export function concordance(parent:HTMLElement,selection:Reader|Unit,move?:(n:number)=>void){
+export type Inspect=(item:HTMLElement,link:HTMLAnchorElement,digest:string,paragraph:number)=>void
+export function concordance(parent:HTMLElement,selection:Reader|Unit,move?:(n:number)=>void, inspect?:Inspect){
   if(document.querySelector<HTMLMetaElement>('meta[name="concordance-release"]')?.content!==pin.index ||
     (pin.withdrawn as string[]).includes(pin.accepted))return
   const writing='digest' in selection?selection:undefined
@@ -34,12 +35,12 @@ export function concordance(parent:HTMLElement,selection:Reader|Unit,move?:(n:nu
   }
   const box=tag('details')
   box.className='hist'
-  box.append(tag('summary',writing?'Concordance · Scripture parallels':'Concordance · patristic parallels'))
+  box.append(tag('summary',inspect?'Shared English wording':writing?'Concordance · Scripture parallels':'Concordance · patristic parallels'))
   const host=tag('div')
   box.append(host)
-  printed(parent,index,writing,edition,snapshot,passages,move)
+  printed(parent,index,writing,edition,snapshot,passages,move,inspect)
   parent.prepend(box)
-  semanticLinks(parent,writing,edition,snapshot,passages,move)
+  if(!inspect)semanticLinks(parent,writing,edition,snapshot,passages,move)
   const load=async()=>{
     const status=tag('p','Checking shared wording…')
     status.setAttribute('role','status')
@@ -96,6 +97,7 @@ export function concordance(parent:HTMLElement,selection:Reader|Unit,move?:(n:nu
             article.append(peers)
           }
           if(writing && move)article.append(action('Read paragraph '+p,()=>move(p)))
+          inspect?.(article,link,digest,p)
           list.append(article)
         }
         if(start+10<rows.length)list.append(action('Next matches',()=>next(start+10)))
@@ -109,7 +111,21 @@ export function concordance(parent:HTMLElement,selection:Reader|Unit,move?:(n:nu
   box.ontoggle=()=>{if(box.open && !host.childElementCount)void load()}
 }
 
-type Parallel=[string,number,string,string[],string,[string,string[]][]?]
+export type Parallel=[string,number,string,string[],string,[string,string[]][]?]
+let verified:Promise<Parallel[]>|undefined
+export function readings(){
+  const raw=document.getElementById('semantic-links')?.textContent
+  if(!raw || (semantic.withdrawn as string[]).includes(semantic.accepted))return Promise.resolve<Parallel[]>([])
+  return verified??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)).then(bytes=>{
+    if(Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')!==semantic.accepted)
+      throw Error('Reading verification failed')
+    return JSON.parse(raw) as Parallel[]
+  })
+}
+export function hasIndex(){
+  return document.querySelector<HTMLMetaElement>('meta[name="concordance-release"]')?.content===pin.index &&
+    !(pin.withdrawn as string[]).includes(pin.accepted)
+}
 function semanticLinks(parent:HTMLElement,writing:Unit|undefined,edition:string,snapshot:string,
   passages:Map<string,string>,move?: (n:number)=>void){
   const raw=document.getElementById('semantic-links')?.textContent
@@ -117,9 +133,8 @@ function semanticLinks(parent:HTMLElement,writing:Unit|undefined,edition:string,
   if(!writing && (edition!==semantic.edition || snapshot!==semantic.snapshot))return
   const box=tag('details')
   box.className='hist semantic'
-  void crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)).then(bytes=>{
-    if(Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')!==semantic.accepted)return
-    const rows=(JSON.parse(raw) as Parallel[]).filter(([id,,,vs,,other])=>writing?id===writing.digest:[vs,...(other??[]).map(t=>t[1])].some(group=>group.some(v=>passages.has(v))))
+  void readings().then(all=>{
+    const rows=all.filter(([id,,,vs,,other])=>writing?id===writing.digest:[vs,...(other??[]).map(t=>t[1])].some(group=>group.some(v=>passages.has(v))))
     if(!rows.length)return
     box.append(tag('summary','Interpretive parallels · '+rows.length))
     parent.prepend(box)

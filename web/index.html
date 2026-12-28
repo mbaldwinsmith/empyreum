@@ -213,14 +213,19 @@
         <header>
           <button id="home" title="Return to the library"><span aria-hidden="true">✦</span> Empyreum</button>
           <button id="position" title="Find passages and change chapter"></button>
+          <button id="appearance" aria-label="Reading appearance" aria-haspopup="dialog">Aa</button>
         </header>
         <div class="tools" role="group" aria-label="Reading tools">
           <button id="lectio" title="Quiet reading · Lectio Divina">Lectio</button>
+          <button id="catena" hidden aria-haspopup="dialog" aria-controls="chain" title="Living Catena · read with the Fathers">Catena</button>
+          <button id="refs">References</button>
+          <button id="moreTools" aria-expanded="false" aria-controls="moreActions">More</button>
+          <div id="moreActions">
           <button id="save" aria-pressed="false">Save</button>
           <button id="saved">Bookmarks</button>
           <button id="copy">Copy link</button>
           <button id="compare" hidden>Compare</button>
-          <button id="refs">References</button>
+          </div>
         </div>
         <button id="returnYear" hidden>Return to Liturgical Year</button>
         <p id="feedback" role="status"></p>
@@ -261,9 +266,9 @@
         </div>
         <article id="reading" aria-labelledby="heading">
           <nav aria-label="Chapter navigation">
-            <button class="prev" aria-label="Previous chapter">← Prev</button>
+            <button class="prev" aria-label="Previous chapter"><span aria-hidden="true">← </span>Previous</button>
             <button id="back" disabled>Go back</button>
-            <button class="next" aria-label="Next chapter">Next →</button>
+            <button class="next" aria-label="Next chapter">Next<span aria-hidden="true"> →</span></button>
           </nav>
           <div id="byline"></div>
           <h2 id="heading" tabindex="-1"></h2>
@@ -278,6 +283,23 @@
         </article>
       </div>
     </div>
+    <dialog id="appearancePanel" aria-labelledby="appearanceTitle">
+      <header><h2 id="appearanceTitle">Reading appearance</h2><form method="dialog"><button autofocus>Done</button></form></header>
+      <label>Page<select id="palette"><option value="night">Midnight</option><option value="paper">Parchment</option><option value="day">Daylight</option></select></label>
+      <label>Text size<select id="scale"><option value="1">Small</option><option value="2" selected>Standard</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+      <label>Line spacing<select id="leading"><option value="1.48">Close</option><option value="1.72" selected>Standard</option><option value="2">Open</option></select></label>
+      <label>Margins<select id="margin"><option value="0">Narrow</option><option value="1" selected>Standard</option><option value="2">Wide</option></select></label>
+      <p id="typeSample" tabindex="0"></p>
+      <button id="resetType">Restore defaults</button>
+    </dialog>
+    <dialog id="chain" aria-labelledby="chainTitle">
+      <header><h2 id="chainTitle"><span aria-hidden="true">✦ </span>Living Catena</h2><form method="dialog"><button autofocus>Back to passage</button></form></header>
+      <div class="folio">
+        <div id="leaf" role="region" tabindex="0" aria-label="Selected Scripture"></div>
+        <div id="division"><span>Scripture size</span><input type="range" min="25" max="60" value="40" aria-label="Scripture size" step="5"></div>
+        <div id="witnesses" role="region" tabindex="0" aria-label="Evidence for this passage"></div>
+      </div>
+    </dialog>
     <dialog id="quiet" aria-labelledby="quietTitle">
       <div class="quietBar">
         <button id="quietExit" autofocus>← Return</button>

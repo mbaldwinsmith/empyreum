@@ -1,6 +1,6 @@
 import { findWriting, isOpening } from './journeys'
 import { action, tag } from './guide'
-import { readHistory, historyView, type Archive } from './history'
+import { readHistory, historyView, type Archive, type Unit } from './history'
 import { reference } from './places'
 import type { Reader } from './reader'
 import { checked, type Scripture } from './scripture'
@@ -12,15 +12,23 @@ import { writingId, seriesId } from './writing-sky'
 import './history.css'
 import {extend,early,released} from './early'
 
+export async function loadUnit(unit:Unit,signal:AbortSignal){
+  if(unit.paragraphs.length)return
+  if(!unit.body)throw Error('Missing text')
+  const path=unit.digest===book.sha256?'./incarnation-':unit.voice?'./voices/':'./history/'
+  unit.paragraphs=await checked<string[]>(path+unit.body+'.json',unit.body,signal)
+}
+
 export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:MapSource) {
   const release=document.querySelector<HTMLMetaElement>('meta[name="history-release"]')?.content
   const published=release===pin.directory && new URLSearchParams(location.search).get('history')!=='local'
   let task:AbortController|undefined
   const cancel=()=>{ task?.abort(); task=undefined }
   let archive:Awaited<ReturnType<typeof readHistory>>|undefined
+  let partial=false
   async function directory(signal:AbortSignal) {
     if (!published) throw Error('Unpublished collection')
-    if (archive) return archive
+    if (archive && !partial) return archive
     const data=await checked<Archive>('./history/index-'+pin.directory+'.json',pin.directory,signal)
     if (data.version!==1 || !scripture.listings.some(e=>e.source.id===data.edition && e.source.snapshot===data.snapshot))
       throw Error('Edition unavailable')
@@ -57,10 +65,12 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
         extend(data,extra)
       } catch {
         signal.throwIfAborted()
-        // Preserve access to H16.
+        // Preserve access to H16 and retry missing directories on the next request.
+        partial=true
         return archive=data
       }
     }
+    partial=!!data.voicesMissing
     return archive=data
   }
   function show(root:HTMLElement,r?:Reader,id?:string,line=0,returnGroup?:()=>void,journey?:(path:string)=>string) {
@@ -104,11 +114,8 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
           extra.paragraphs=await checked<string[]>('./incarnation-'+book.sha256+'.json',book.sha256,signal)
       }
       historyView(host,data,open,selection,published?async unit=>{
-        if(unit && unit===extra)return loadBook()
-        if (unit) {
-          if (!unit.body) throw Error('Missing text')
-          unit.paragraphs=await checked<string[]>((unit.voice?'./voices/':'./history/')+unit.body+'.json',unit.body,signal)
-        } else {
+        if(unit)return loadUnit(unit,signal)
+        else {
           await loadBook()
           const full=await checked<Archive>('./history/collection-'+pin.sha256+'.json',pin.sha256,signal)
           if(data.voiceBulk){

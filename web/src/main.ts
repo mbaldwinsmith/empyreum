@@ -15,6 +15,7 @@ import { browse, dual, trails, type Guide } from './guide'
 import { correction } from './correction'
 import { thread } from './thread'
 import './style.css'
+import {bindReader, refreshChain, leaveChain} from './catena'
 import { lectio } from './lectio'
 import { search } from './search'
 import { networkPanel } from './network-panel'
@@ -88,7 +89,7 @@ button('key').onclick=()=>{
   key(panel)
 }
 document.addEventListener('keydown',event=>{
-  if (drawer.open) return
+  if (drawer.open || document.querySelector("#chain[open],#appearancePanel[open]")) return
   if (event.key==='/' && !event.ctrlKey && !event.altKey && !event.metaKey && !event.repeat &&
       syncSky && !pending && !dialog.open && !quiet.open && !button('skyFind').hidden &&
       !(event.target instanceof Element && event.target.closest('input,select,textarea,[contenteditable]'))) {
@@ -178,6 +179,7 @@ function source() {
 }
 
 function mark() {
+  refreshChain(reader, online() && !!historyPanel.sky)
   syncSky?.(reader)
   if (el('layouts').hidden) whole?.exit()
   tools()
@@ -392,6 +394,7 @@ const historyPanel=historyReader(scripture,openGuide,(...args)=>{
   syncSky?.showSource(...args)
 })
 if (document.querySelector('meta[name="early-release"]')) button('year').hidden=false
+bindReader(()=>reader,historyPanel.sky?.directory)
 if (historyPanel.published) button('openHistory').querySelector('span')!.textContent='History & writings'
 function showHistory(r?:Reader,writing?:string|null) {
   showPanel(r?'refs':'openHistory','History')
@@ -877,6 +880,7 @@ const initialReading=location.hash
 let serviceRequest=released()?initialParams.get('fromService'):null
 
 function restore() {
+  leaveChain()
   if (quiet.open) quiet.close()
   idle()
   if (dialog.open) closePanel(false)
