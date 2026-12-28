@@ -1860,14 +1860,18 @@
  [
   "3e5b13f3299b3199e276a26aa0d0ef5c5aa93e52b1876a84cba9dd836e4cf6a6",
   20,
-  "Exodus 14:21–24",
+  "Exodus 14:21–28",
   [
    "segment:56932ab1344e40e8907868d900d3eab4",
    "segment:bbbbef8d260a4649bb7c8f7f05c5a858",
    "segment:1f0b0735d9f24d18b0ffcf351140eae2",
-   "segment:3c41fbdf19854dceab16e9ef02dead05"
+   "segment:3c41fbdf19854dceab16e9ef02dead05",
+   "segment:e2e40423ae654b508fec718fd7794461",
+   "segment:b9bf79fe1b04470fa6091acad896c38c",
+   "segment:0ea39629e5f940ebb051cce4d84e98e7",
+   "segment:12d504b1054d424aa6dbce0b02da9445"
   ],
-  "The dry crossing through divided waters recalls Exodus 14:21–22 in a broader retelling."
+  "The dry crossing through divided waters recalls Exodus 14:21–22 in a broader retelling. Pursuers drowning after Israel’s dry crossing identifies vv.27–28 within Augustine’s retelling of Psalm 77."
  ],
  [
   "7e57fb96abbf9d5e0a8e8493d36e8150ee6a0b3d9b111e0ae98dd05f0162337a",
@@ -6283,7 +6287,7 @@
    "segment:03e4df9ff73849e8a9d3e8a1624f3309",
    "segment:2580d204e6064f39a1479eaea1846afd"
   ],
-  "Recognition of the shepherd’s voice contrasts with flight from a stranger in verses 4–5. Augustine glosses the thieves as coming apart from Christ. Distinguish this gloss from the verse wording."
+  "Recognition of the shepherd’s voice contrasts with flight from a stranger in verses 4–5. Augustine glosses the thieves as coming apart from Christ. Distinguish this gloss from the verse wording. The objection about straying Catholics explicitly joins stranger and unheard voices in vv5,8."
  ],
  [
   "12dc5923fe1bb86909c15c6e85716852ad9183a0675dd4b1a288c1acce8156f5",
@@ -6729,14 +6733,18 @@
  [
   "e4facec3494686696bb7604f1086e41bf6319073798fb3816a7d4cfcc03f7211",
   9,
-  "Matthew 1:13–16",
+  "Matthew 1:13–20",
   [
    "segment:63542bd807524c9da83cec8b56e9d1d4",
    "segment:bad7eb23ce524849b424dac6e2c7d562",
    "segment:dda265b2fb00422cb1dfbb2213234acb",
-   "segment:39d46ef8e2014b4e985c0f7beadd2b75"
+   "segment:39d46ef8e2014b4e985c0f7beadd2b75",
+   "segment:227d9c0d7f2044f096b56780b0e1baff",
+   "segment:4978f200bfee461db74d4f9b6279e891",
+   "segment:6fe0ad0b9a384504b322bc1b76c2e35e",
+   "segment:856b3f228a824e25b4dbd35ee4e1fdc2"
   ],
-  "Joseph as Mary’s husband explains genealogy."
+  "Joseph as Mary’s husband explains genealogy. Augustine resolves Joseph’s Davidic genealogy and marriage alongside virgin conception, the transition in vv.17–20."
  ],
  [
   "ff7a9ebcfe8d607b13341092da551bd5b81e6b76be451140ba9f25e132b619d3",
@@ -7423,7 +7431,7 @@
    "segment:dc6464c994c04cd1a0164ba0a2ae9dc6",
    "segment:5953b4c52bc94a638a3f6da4ef989f2f"
   ],
-  "Jacob’s witness heap recalled, compare nearby verses."
+  "Jacob’s witness heap recalled, compare nearby verses. Basil sets the heap beside Joshua’s stone. Laban speaks the words about the witness in verse 52."
  ],
  [
   "536a74811cfa9048266a3c41b4da8bbfe7c56e0e5266d799451903267d73f957",
@@ -8115,5 +8123,671 @@
    "segment:1139c8d5fa214ae996a78fce1f6f75ba"
   ],
   "People’s gladness glossed with shifted pronoun."
+ ],
+ [
+  "144712c6306f629aa5c7ff082e01b1bcb1c224689fa2ee6b09c58c2770e5aa2e",
+  33,
+  "John 4:9–12",
+  [
+   "segment:e26831549f404b589c78d5fe1fff49c2",
+   "segment:11d6780941c248548e4c4d96d74dad73",
+   "segment:950aaeaa4b3f44d7ae752e0c9ae88e2c",
+   "segment:7be4e079fd6f459e9939a1ab1bfd2d47"
+  ],
+  "Chrysostom applies the request for a drink at the Samaritan well to the holiness Christ seeks from his hearers."
+ ],
+ [
+  "536a74811cfa9048266a3c41b4da8bbfe7c56e0e5266d799451903267d73f957",
+  8,
+  "Genesis 10:21–24",
+  [
+   "segment:0445182b0fb741bf8cfda5ca65e172c1",
+   "segment:4026940c8b60494eab1a599587417f77",
+   "segment:161b9ea5035e4fe4821e45c49804ce66",
+   "segment:52f29febcba84293ad6c5e785d893d9a"
+  ],
+  "Augustine asks why just two lines continue in vv.23–24. His six sons differ from the five in v.22."
+ ],
+ [
+  "8bec578b8a216e794365fad7805c0b8c5eddaeb03088a3c2cdb7ad62afdcb344",
+  8,
+  "2 Corinthians 2:16–17",
+  [
+   "segment:71889eadd2204da2a32f4615b2d5a3e3",
+   "segment:a7afbe6ee90a4ed9a31649d1ad3b4047"
+  ],
+  "Augustine asks how one fragrance can bring life and death in verse 16. The printed reference already covers 2 Corinthians 2:14–16."
+ ],
+ [
+  "bde03cde181a6cae01d0dcf7872eba66909c089e95e4843e7195a57f5700ae18",
+  43,
+  "1 Kings 12:17–20",
+  [
+   "segment:043ec979617d4d4c93a0fce40b1efc33",
+   "segment:bf7010e7919a4abb9b7e277b6513f0a5",
+   "segment:c9b5d7dc507c49fcae9f894faf4ac00d",
+   "segment:7c2f76ca623b4104808eab3a0caa62da"
+  ],
+  "The two rulers and divided allegiances match vv.17,20, followed by the ban on war in vv.21–24."
+ ],
+ [
+  "8a44aab617c672890095d13e5375d3cae1663ca82c98abddebabbed139f9443f",
+  13,
+  "Daniel (Greek) 2:37–44",
+  [
+   "segment:da65d528a48449278addc93f93141b0f",
+   "segment:8021ae29fdb347d29ed7148996f8d178",
+   "segment:f53df09c897948cd9a3a61fba5d13afe",
+   "segment:ce02d3552cbe4e959a883cf58bd53395",
+   "segment:da86d295f8b4424c94258b3241a3decc",
+   "segment:0410782e20c649f1b48d7949536210e1",
+   "segment:43b05004874747d0b15262615f22d08d",
+   "segment:6484ba6e0825439abffb5e291401ad61"
+  ],
+  "Aphrahat interprets the crushing iron kingdom and the mixture of iron, clay and human seed. The printed notes identify Daniel 2:40 and 43. The parallel does not establish which recension he used."
+ ],
+ [
+  "14669797f55d90f23d00aa9a6aadadd7041988b880a89bc92d71e32d566c0eda",
+  105,
+  "Romans 4:13–16",
+  [
+   "segment:62e7f73fd67845468a01dae4349d6a92",
+   "segment:da1fb66e1a6e48fa8728f5c62c3b8b03",
+   "segment:99b7997875ca4860ad054a9cc1e5d74a",
+   "segment:059a05fcb386400a8aa46a56cd2bd162"
+  ],
+  "Cyril connects righteousness before law with Abraham’s promised multinational fatherhood, spanning Romans 4:10–17 and especially vv.13,16."
+ ],
+ [
+  "cf0cd827d5cf1ab20bf1c19d19ca1904df2dc459bd17b05ecdc384f2fd35815e",
+  6,
+  "John 3:1–5",
+  [
+   "segment:d1747754e4a6403b968a756992da6654",
+   "segment:d08d5bcecff849e5a0d3fc313e63a638",
+   "segment:92154ee6adff406e9c9762cbe28baffb",
+   "segment:8a4eeb8cad524c778e14f3046f8ef51a",
+   "segment:fc2a272920cc4d00bd0b557c77953bb7"
+  ],
+  "Augustine interprets Nicodemus’ return to the womb in v.4 through Jesus’ answer in v.5."
+ ],
+ [
+  "3b9e541e5102d5e94d76658d49d06948a30e951641c88c3482b3a157f7350552",
+  5,
+  "1 Corinthians 12:21–24",
+  [
+   "segment:629980ae4f054206b1a93033f6c7e6e4",
+   "segment:305150e0a8a840fc86206c47736ed1a4",
+   "segment:6d081ba970bc433691d2438b8e91d991",
+   "segment:c3812bd14ca248eabac653bd5479df49"
+  ],
+  "Chrysostom combines necessary lesser members with compensating honor, a distinctive reading of vv.22–24 within Ephesians."
+ ],
+ [
+  "e4facec3494686696bb7604f1086e41bf6319073798fb3816a7d4cfcc03f7211",
+  4,
+  "Matthew 1:17–20",
+  [
+   "segment:227d9c0d7f2044f096b56780b0e1baff",
+   "segment:4978f200bfee461db74d4f9b6279e891",
+   "segment:6fe0ad0b9a384504b322bc1b76c2e35e",
+   "segment:856b3f228a824e25b4dbd35ee4e1fdc2"
+  ],
+  "Faustus challenges the transition from Joseph’s genealogy to the conception of Jesus in verses 17–18. Augustine reports this objection in order to answer it."
+ ],
+ [
+  "92be59acd5f864327c94f06878fadb316a6c6e9b585b2fc61e8547b559026c80",
+  2,
+  "Exodus 1:5–8",
+  [
+   "segment:239251313d1c4780899b1ded8ef06fd9",
+   "segment:aba0142c84994f3e8b0cfc86d0045dd1",
+   "segment:08773faa4ca64336a5b9f8c9ee2e3c4c",
+   "segment:1c4ebdc6470348818b3b0904f88a8f49"
+  ],
+  "Acts 7:17–18 reproduces growth and the new king ignorant of Joseph in vv.7–8. Acts counts 75 versus 70 in v.5."
+ ],
+ [
+  "582fdd5f63429eb9fa657c485242907e2f3a8e1287598cfe0c7030d7eb9f8087",
+  21,
+  "1 Corinthians 12:13–17",
+  [
+   "segment:fb1e079c8f8045378ea907e9a16062b7",
+   "segment:3375632362e541ca96c2edadcbb91632",
+   "segment:fca519f5f581418ebb9b91e209547a46",
+   "segment:359308246636459fb0bb6c003b3ebb4c",
+   "segment:e7b1e8884a664555867ad24c206fbe6b"
+  ],
+  "The one body, foot, hand, ear and eye closely retrace vv.14–16 and continue into v.17."
+ ],
+ [
+  "fab6ee486cec7bd0b2d6c737550ae98beb186793a86b32d8cef05e84ce30f70b",
+  37,
+  "Matthew 5:41–44",
+  [
+   "segment:eadc09ed6f3745dcb42bf506b4db407a",
+   "segment:51ea7dbf4ecf477c9446ca9625fd065e",
+   "segment:70cbc93a895e4c12ba5008b4dc9075c5",
+   "segment:2f270b7dada4447995aac60cf6d7aa82"
+  ],
+  "Chrysostom explains loving enemies as imitating God and cites Matthew 5:46 immediately after, anchoring v.44."
+ ],
+ [
+  "33b1d303593a31a6e437ad089393e70c11465e42a9f7cb1c65ffe5152ff808bc",
+  16,
+  "Genesis 36:1–4",
+  [
+   "segment:7d5ebb0ce1df4301a964915cfd0d164a",
+   "segment:d75a6bcb8001476e8272ec702efa947d",
+   "segment:c318ad23708b4b788e8f1e85c8e5db57",
+   "segment:6480f1f1cd5a468fa09a84cb70e5fb18"
+  ],
+  "Basemath as Ishmael’s daughter specifically matches v.3 alongside the earlier marriage narrative."
+ ],
+ [
+  "9b39da0f0b8b109e8b7acbb3b79b170d8224fa1453c6b0ca42ec2dbb97763d5d",
+  11,
+  "Daniel (Greek) 3:57–60",
+  [
+   "segment:9d45d5df760a494796736e2ad0a741af",
+   "segment:9be0b99e906f44adadfb7b840cff3069",
+   "segment:4529f996bfd64bbeb4f34c6be5e962ea",
+   "segment:054e804486b3476aaf32e7705a96f0d0"
+  ],
+  "Augustine names the Three Children and recalls the summons to creation. His list continues beyond these verses of the hymn."
+ ],
+ [
+  "08a1079e51d9cc224e701bdd66029ab3de3647de57e455a554a77a4bf704febe",
+  14,
+  "John 2:5–8",
+  [
+   "segment:fd915910333d4746b69092db48ae7c63",
+   "segment:2621d25d3b0847c48bf176cd2ea4bd97",
+   "segment:2072e9534e2d4db091dbbeb843bac879",
+   "segment:ffbf8357c4d04a2f8f8c0d9ef74c302e"
+  ],
+  "Cana’s jars, mother and steward identify vv5–8, with interpretation deferred."
+ ],
+ [
+  "5e7a834e3eb2cb7b1fa385eacb3c0d28891f66590bbebe2363092bffb8767ef4",
+  6,
+  "Matthew 25:17–20",
+  [
+   "segment:ac827e2f556346939769421fb51f1297",
+   "segment:e1f50533524540978c49e00ea6c3f639",
+   "segment:f937b561d63c400095cef7e38f6e41c6",
+   "segment:cccdae0ffe7e45d599301c6bec2e955c"
+  ],
+  "The preceding lines double two and five talents and contrast concealment in vv17–20 before quoting judgment."
+ ],
+ [
+  "9acd6ea5b2af444db8d38ab9941f9ba16ab955dd7d2c14b0db0b42d37b60ba85",
+  36,
+  "Genesis 1:21–24",
+  [
+   "segment:55fcb56f879f4b5483246ddc7c3710ac",
+   "segment:0b1098c6df9847aa85181c1c6a959e4a",
+   "segment:3356bcbc6d3c4d32960d71e4f27165c1",
+   "segment:272199f3399d4d7c8778025f88ec445a"
+  ],
+  "Augustine singles out fish and birds receiving the fertility blessing in v.22 alongside humanity in v.28."
+ ],
+ [
+  "f5c09b36b761294b5866438d85d2a6c451cadfd72f4b72e0084f1db099d14933",
+  21,
+  "Deuteronomy 25:5–8",
+  [
+   "segment:0eca05ef523940d58499f6b1a28ff0c2",
+   "segment:041d01952fc747eab50c3e169dba6f24",
+   "segment:822325f597ab40b097881a0e17cc1936",
+   "segment:35559389ed4c406ebd66d8a5bf81786f"
+  ],
+  "Origen tests Herod’s marriage against v5’s childless widow rule while disputing Philip’s death."
+ ],
+ [
+  "450ee78e2fa640f95c9948611effaa640d7ec148397949d8888d0cd3b3bc6cc2",
+  16,
+  "Exodus 12:5–8",
+  [
+   "segment:6bb6ab8da0974abfa1ba69be70d3780c",
+   "segment:f8465ee739f84de7a23764fc35293dd5",
+   "segment:4fd53a04b43b474d9198a6f8b82b4f9d",
+   "segment:afaeeaf393744fc2ba9f126b9a9899f1"
+  ],
+  "Slaughter and unleavened bread identify vv.6–8 beneath Paul’s Passover interpretation."
+ ],
+ [
+  "d186b8190e7af3fb6fac6eea94ebded289fb6aef938621641359e404d7e74b75",
+  1,
+  "1 Samuel 24:5–8",
+  [
+   "segment:c76699252d944c798ca1e3acf9502e3b",
+   "segment:956fa3d19cc648abab9fd63c605b901a",
+   "segment:1d4e29a672534ba1ab12d47c4016db0e",
+   "segment:d90ec5a6f4284913a652189efdf378cd"
+  ],
+  "David deliberately spares Saul in the cave, the decision of vv.6–7 following the opportunity in v.4."
+ ],
+ [
+  "e1f176da8b4b62a083602a60eb1ecfa526b62559d6c2446ebb6d696850042e64",
+  17,
+  "Matthew 26:9–12",
+  [
+   "segment:a1849cb7d50b4e93a24e59a588741c38",
+   "segment:3a4bfc8b2e184b67b297da6b0c547a7d",
+   "segment:05578438dadc43e5bf37e347cae77328",
+   "segment:c6a42fbe25064b648859ed1c3a58eb95"
+  ],
+  "Chrysostom explains Jesus’ defense of the woman against the proposed alms in vv.9–10."
+ ],
+ [
+  "402b1bdf1e89b261ffd9c5096fe4bd558f30b141fc1fcdc436cda079b8901a9b",
+  7,
+  "John 18:17–20",
+  [
+   "segment:910cc5daabcb40e78dc4fde21139ce62",
+   "segment:54ffbce215254263b83d4e88549c0d6c",
+   "segment:b1ac5c1201d641b28a16a5956867084e",
+   "segment:39e7de80ed334fa4b68f6cb5d61a301b"
+  ],
+  "Augustine explicitly links the later denial to the first and repeated warming in vv17–18."
+ ],
+ [
+  "1b5aaf679d48fdd9be36073ae01d80ea90a80ab9fb8971771c62fa4a16edf5de",
+  7,
+  "Hebrews 10:1–4",
+  [
+   "segment:f2a06ec119f34cc79d034a9d729bbbbf",
+   "segment:35832ffa94254da29f2b56aa0911ce15",
+   "segment:38b9546d46a54d92a7bd5773a24f3bea",
+   "segment:a05c0e35a7574b40b69efdce4d4ef099"
+  ],
+  "Repeated animal offerings, their inability to remove sin and the shadow of things to come connect Augustine’s explanation of sin offerings with Hebrews. Direct dependence remains open."
+ ],
+ [
+  "01385d1c5be504dd356a037fb56e5130fdf412cbc674d26d4632d384a2068137",
+  81,
+  "1 Corinthians 15:21–24",
+  [
+   "segment:c2a3e31063d74999a2081a65e3fecc37",
+   "segment:d1b15763c10645a885b003a91ad4c07a",
+   "segment:16cc2d82c2444554a9e275ec583b9450",
+   "segment:affa965dc46b4f3b8446df6a3861c342"
+  ],
+  "The surviving lines contrast death through Adam with life in the Second Adam. The palimpsest has gaps and the plain text may obscure conjectural readings."
+ ],
+ [
+  "ee0ef5d4702417b11a0affb4c9e19797726b96069b9e8236323fde63ac3ddb9b",
+  3,
+  "Acts 27:9–12",
+  [
+   "segment:f589ba0563934e12b63d62a87a0b259e",
+   "segment:563eb3e5f846440d8ab257c2db6e9a30",
+   "segment:adaa3bf06c7745aeb9d918e1c89b8b9a",
+   "segment:2c2fbe8c25c0467eb2af351766b3644e"
+  ],
+  "Ignoring the sailing warning in vv10–11 becomes an allegory of present disobedience."
+ ],
+ [
+  "45d3504ad87b10eaf00a3ed37669b794cbe178fbb7c3cd7536f0fbdd5847df57",
+  6,
+  "Acts 19:1–5",
+  [
+   "segment:50f5c7aef2584e7d9c18c9b8ce2c0bec",
+   "segment:6d9e69bf460d4e1eb348c5d86b800ccf",
+   "segment:e75e8cb78c5c48b1908c703581fe4217",
+   "segment:7c63267533bf47cbb515f48acc42aac3",
+   "segment:f143bd2d9b194cb28e3e50757e9f8ea5"
+  ],
+  "Augustine distinguishes John’s baptism from the baptism into Christ that follows in Acts 19:5."
+ ],
+ [
+  "5a6d261bd3c8c983599d4769cc3863d33d4e718fd3baa651b00f39e91a3d4009",
+  38,
+  "John 4:5–8",
+  [
+   "segment:3d735c5b831245b8995e6a625cde08c7",
+   "segment:2b0f1b4f15f4408fba55b512f465116d",
+   "segment:b6595de9936148a287d68dbd499f1bf8",
+   "segment:bdd9acb34ec14485b56bb5f105e7dbc9"
+  ],
+  "Augustine’s following sentence quotes the request for water at the Samaritan well in v.7."
+ ],
+ [
+  "a22eca4af8be8d02fa92a992859245abfb0124ba2cdc4525915431e9dcda1869",
+  23,
+  "Matthew 21:33–36",
+  [
+   "segment:e28492812c3f457e977940b1a1f61f9c",
+   "segment:9448fa56813f4b319f678c53d30473e5",
+   "segment:7025405fddf14b1ab20865d1352b16dd",
+   "segment:bb7558a7225446b596d684dd64bdec92"
+  ],
+  "Vineyard and successive murdered missions match vv.33–36 before the wedding analogy."
+ ],
+ [
+  "582fdd5f63429eb9fa657c485242907e2f3a8e1287598cfe0c7030d7eb9f8087",
+  25,
+  "1 Kings 6:17–20",
+  [
+   "segment:021ed7ce6b1349a2af6dec68d7b3de24",
+   "segment:b5fed6c5090545f2b0486479fc7c059c",
+   "segment:20327f66e51a4b8b93f36064219a2227",
+   "segment:3a4df42a0cc540b1b99b535039750bb4"
+  ],
+  "Origen locates the covenant ark in the inner chamber in v19 and discusses the translation of Dabir."
+ ],
+ [
+  "9acd6ea5b2af444db8d38ab9941f9ba16ab955dd7d2c14b0db0b42d37b60ba85",
+  16,
+  "Psalms 42:5–8",
+  [
+   "segment:11ec3720f68b4a83b3015a3703bebe41",
+   "segment:4a3dfd6d8e3e489984eccba9c3f82e32",
+   "segment:38cbb19181e9476faac149138948dd90",
+   "segment:29840c0f81dd40aeb396958efb065e4f"
+  ],
+  "Festival procession, downcast soul and deep anchor vv5–7 despite the repeated Ps 43:5 refrain."
+ ],
+ [
+  "e8e78e0436908b29e9a91c14db3c477c198ce26b148a6d7498d5adef08dd3dde",
+  11,
+  "Romans 6:17–20",
+  [
+   "segment:67641267621f470a80f41abc88e786ec",
+   "segment:9b27680fa6fb49759f1a9d199462e306",
+   "segment:c1016b238d574ac89517d39d1e1bf767",
+   "segment:0f8ebd48924b4bb79e804766a96d84c1"
+  ],
+  "Freedom from sin paired with service to righteousness distinctly reworks v.18."
+ ],
+ [
+  "5bb70e14ca46a551a32c37d8cedb53caecafc4a04498194ef89448ed635d613e",
+  14,
+  "Hebrews 11:21–24",
+  [
+   "segment:a1d0ede43fea44c0b5fc1c62e19a03d2",
+   "segment:be1e0c1308594173b0d291e94a5871a2",
+   "segment:bbab0fffa4064aa792312d0d6f4a4217",
+   "segment:d8c51aa8c5ad4c88974c74c73ade1f38"
+  ],
+  "Chrysostom explains how the infant’s appearance prompted parental faith under Pharaoh’s decree in v.23."
+ ],
+ [
+  "3503debd634b493c9a3748f2ec92a1249299806c55231181a3b9c1d3889ece27",
+  44,
+  "Tobit 1:5–8",
+  [
+   "segment:bdd98d23a18d4b3ebac2295cc81c4f93",
+   "segment:c196ee199bba4a969e3ebfd815ccef82",
+   "segment:911126ea9f0347babdd882da87b17a87",
+   "segment:9ae97f5bea434d7aacf3ca1799b820a1"
+  ],
+  "Chrysostom describes three successive tenths and first fruits. Compare the practice in Tobit 1:6–8. He does not name Tobit here."
+ ],
+ [
+  "7467494ca92d57db1cf2f91021b988ae894a6dc82387a170c61bed811b90503e",
+  6,
+  "Hebrews 2:5–8",
+  [
+   "segment:640d34edddb943bda3406f352f412a59",
+   "segment:7dc4548d5222408ca0ccede304dcefde",
+   "segment:79db2e4769ec4b1abcfd360bbdbf7dc8",
+   "segment:5aca1b8bf9644c84a1078316e3e1a192"
+  ],
+  "Chrysostom parses the coming world and excludes angelic rule exactly at v.5."
+ ],
+ [
+  "4fc1fceaec7e54a48c69974d49570d16cef09c081ecd6065a34c5b6c6f74fcc2",
+  17,
+  "Matthew 14:5–8",
+  [
+   "segment:7e66bf06e60241769a96d642cccef293",
+   "segment:93cd8c58d33d490b8d0aa2d345c7f9cd",
+   "segment:aaf938b0ee0c4e1db8fd6f811c3b5ff3",
+   "segment:0d78b4bbbd1446a789965fc0cdd78367"
+  ],
+  "The mother, dance and requested head in vv6–8 lead to an explicit Matt 14:2 cross-reference. Compare Mark 6."
+ ],
+ [
+  "7864a270d8153948f947d5ef3cfed693c172e8a665498fc9597320c57cdc7554",
+  53,
+  "John 6:1–4",
+  [
+   "segment:c9dd998d47694f65a883a5aa0d96b047",
+   "segment:3a91aa66c1364f61a6154779607bb68e",
+   "segment:08368cb46df84462b83bf1386362aafb",
+   "segment:20a8bd6113bd4ac5bc7ad8c8555107d0"
+  ],
+  "Cyril explicitly connects crossing Tiberias in v1 to impending Passover in v4."
+ ],
+ [
+  "8a44aab617c672890095d13e5375d3cae1663ca82c98abddebabbed139f9443f",
+  3,
+  "2 Samuel 18:13–16",
+  [
+   "segment:59edcb4e9fbe41ea841f473809f8a316",
+   "segment:d418f932a6a344dd9778fa47aef8596e",
+   "segment:c8215ebac6c64b699224251386961e25",
+   "segment:accfeb8709f94abe8f77c40e13c020ca"
+  ],
+  "Joab killing Absalom condenses vv.14–15, attributing the attendants’ finishing act to their leader."
+ ],
+ [
+  "600e28db7a2c4aca8c42c3bd20850229ddf36556df9f356730756e5fd8ce1a95",
+  3,
+  "Joshua 3:13–16",
+  [
+   "segment:e543f1f2a71c4f0e9b287c22df1b9099",
+   "segment:9389e9497a1b4c39961e74c0af0f9115",
+   "segment:a9c3405c0ce54dc48ece182882c84b0e",
+   "segment:e97ecc8ea29f4130bdad179cbdc52060"
+  ],
+  "Joshua’s Jordan crossing is explicitly distinguished from Moses’ sea crossing, anchoring vv.15–16."
+ ],
+ [
+  "99a0227de2cdb9073abda6f4eb8b27c14924a099d776a83604d425bf1085ab9f",
+  22,
+  "John 14:25–28",
+  [
+   "segment:4eae30c8a3b5422ba41a388e71712fd8",
+   "segment:c5496199f78748109dc3a8bb26e07bcd",
+   "segment:0ab580be4d744cecaae2e9a54d41ffa9",
+   "segment:7da94317d7eb47fe801567562d7a5508"
+  ],
+  "Explicit chapter and verse accompany Christ’s peace in v27 alongside John 16:33."
+ ],
+ [
+  "e283d07c1e2b556db87d79127591b735c89c27313381ca2ae34fc20341e4de0d",
+  321,
+  "John 5:1–4",
+  [
+   "segment:883f8c38007b4d76a404b360b96b00d1",
+   "segment:5419b6d9dbd74e7381d2adac03c3c9e8",
+   "segment:dddca70249b9453bab4d74980274a545",
+   "segment:6d3dc3db75544a63ae492d571b41be43"
+  ],
+  "Cyril identifies the unnamed feast in verse 1 as Pentecost. This is his interpretation of the setting of the healing."
+ ],
+ [
+  "c017851230de4d5d8226f63510776388529791af09dc5b30e53fb86c5655b730",
+  13,
+  "Genesis 4:5–8",
+  [
+   "segment:c488edb36b8440db95b04d9433dc0808",
+   "segment:c0977a57ae17466db7f348ea8d786572",
+   "segment:f8d1539bbcbd4948bea20587418793c3",
+   "segment:612852b659db473e8700533385a132af"
+  ],
+  "Cain’s resentment, divine intervention and murder of Abel trace vv5–8."
+ ],
+ [
+  "cba904585b5c8d06ba947ca6fb4e762328d9d811a679d2373f00026cc5f6ba0a",
+  7,
+  "2 Kings 4:29–32",
+  [
+   "segment:e4029c1e426841318a1df633614b41d6",
+   "segment:0a7094a00ffc4a01973e9aa600e0871e",
+   "segment:8a659f21cc984830a788e1ead1449995",
+   "segment:30b7b3616f5949d1bf9e95f78ba98a24"
+  ],
+  "The servant’s ineffective staff and Elisha finding the dead child identify vv.29–32 before bodily contact in v.34."
+ ],
+ [
+  "960e6159bbb6bd7e22842a323632295e6b2def831bf82176bb59c67a6322e803",
+  32,
+  "1 Corinthians 10:5–8",
+  [
+   "segment:0d34990713424a7ea2f0c6236366d3e3",
+   "segment:2dc2fc5831464134ae96be717d9119d1",
+   "segment:be427ce3d5ea40159ad36c1eac2d3894",
+   "segment:1d95bbd392524090b5ad3e6f612c3a00"
+  ],
+  "West Syriac author Philoxenus connects wilderness deaths, craving and rising from table to worship the calf in the order of vv.5–7."
+ ],
+ [
+  "fcaaab67c146379e15d3f080a666aeb339262c06fa50dcbc29f8630b84c94bab",
+  6,
+  "Hebrews 9:9–12",
+  [
+   "segment:ac8f4720bfff4c33885c98759bef273a",
+   "segment:c98516017404417f857684d4bead1c93",
+   "segment:ebbe134572c141b9afc843cbad4a88e9",
+   "segment:1cdbe694aae346c499971f025eccdde7"
+  ],
+  "Aphrahat connects entry into a sanctuary made without hands with the offering of Christ’s own blood. The journal edition has separate reuse considerations."
+ ],
+ [
+  "eea0c1f5e3d3c86ea5c98bb73c9c71f9330f1e484185b3bd6e4bc65e5c30da5d",
+  2,
+  "Hebrews 9:9–12",
+  [
+   "segment:ac8f4720bfff4c33885c98759bef273a",
+   "segment:c98516017404417f857684d4bead1c93",
+   "segment:ebbe134572c141b9afc843cbad4a88e9",
+   "segment:1cdbe694aae346c499971f025eccdde7"
+  ],
+  "Chrysostom identifies Hebrews 9:11–12 inline and contrasts sanctuary construction and sacrificial blood."
+ ],
+ [
+  "89818dac725dc93f0f237c07a2c2f11de889164f60c79e07a7e019d443c8f6b3",
+  17,
+  "2 Kings 6:29–32",
+  [
+   "segment:4f313a6a406e4cbdab4112f5aa2edd5b",
+   "segment:53568a02f4cb45c2b02de5b73755165b",
+   "segment:6b4955fae2ee4b718e4f039a09ada0f0",
+   "segment:183bc5388dc54cb4be273d69769937e0"
+  ],
+  "Chrysostom retells the siege episode. The second mother withholding her child points to verse 29 beyond the printed reference to verse 28. His account describes roasting rather than boiling."
+ ],
+ [
+  "14bb9c1e4114e98308f345d5f1d6d8d9b495d7a5d52603974d6d0b121b48138a",
+  6,
+  "Genesis 24:13–16",
+  [
+   "segment:e703aad09ef34f428ea6c3522e52af82",
+   "segment:4e80a64a1de34e1f9d37c275abb57abd",
+   "segment:3795f96ccbe449dbba4f578f52d3b0ae",
+   "segment:4003c21f934b467d951acfcb82ea0c6f"
+  ],
+  "Gregory reads Rebekah’s meeting with Abraham’s servant at the well as a sign of baptism. Water marks the beginning of a marriage in Christ’s ancestry."
+ ],
+ [
+  "536a74811cfa9048266a3c41b4da8bbfe7c56e0e5266d799451903267d73f957",
+  6,
+  "Genesis 10:9–12",
+  [
+   "segment:024cb1bff58648bc8ceef5031d4ed24f",
+   "segment:58271238769e490ca2572d6b96a221be",
+   "segment:4aee1ee1352649f8b6fabe3cb76f9e8e",
+   "segment:988e81e308d84ead8e4f668e6812dcf5"
+  ],
+  "Augustine reads Assur as the one going out in v.11 and links Nineveh’s name to Ninus."
+ ],
+ [
+  "b573447854ae90af556a89070e13d74b6194a200d48b6d92b9f874efb3f26192",
+  25,
+  "Jonah 1:1–4",
+  [
+   "segment:20937305ee3b4ac58f7f1a80ac2cec8a",
+   "segment:18ab2b488cee4d0aa940fbf9179641ec",
+   "segment:8eaf13ac1fff47b09631526f081d6cdf",
+   "segment:e36c4b98c38149428a2b217190575b37"
+  ],
+  "Cyril explicitly contrasts Jonah’s commission and flight into the storm in vv.1–4 with Jesus’ willing mission."
+ ],
+ [
+  "cc7bdc1226eec8a959cb1f4dd4135cb8787a73d5ddb6a14ab083558542a694aa",
+  4,
+  "Matthew 9:9–12",
+  [
+   "segment:7aee74d2bf99488981b4c3af52fbccda",
+   "segment:a6466c4835774c079b5f5308f7529e9e",
+   "segment:7a403f299c024983b8b8c6a5a6eef2a3",
+   "segment:b3817bf160604a15a1f040c3dbc45724"
+  ],
+  "Origen applies v.12’s maxim about healthy people needing no physician to disciples within Matthew."
+ ],
+ [
+  "ed08fe61f0f67ee5419ee86a86a90fde12d384095104a326f5e205293e6edcd9",
+  6,
+  "Matthew 20:5–8",
+  [
+   "segment:4ad446423de64def8c827b9928b0756b",
+   "segment:d3c42ee0f9d24a56b1b6febece1a20fb",
+   "segment:3b7e93ff1de9432fbfad3e5914f5609a",
+   "segment:30d893cb1cab42598b536cc3dab4d848"
+  ],
+  "Augustine asks why last workers receive first in v8, distinguishing Matt 25’s collective reward."
+ ],
+ [
+  "57ac08e913a9f091a7633e8548cb8639ec904054ab34857feb87e16f5a222892",
+  3,
+  "Psalms 78:21–25",
+  [
+   "segment:47e3e31e2c4a47708ecf679423fdf1d1",
+   "segment:b67c3cac95fd4eac8d85bf55852871b1",
+   "segment:a1792225131a4954ae1a2ff9e3e91faa",
+   "segment:f6a935367dba4ff5a593cce8fb5ba665",
+   "segment:2c4b25ad7c2c4835b1e3c9307ed908b8"
+  ],
+  "The quotation about manna as heavenly bread continues into verse 25. Compare Psalm 77 in the alternate numbering."
+ ],
+ [
+  "be2ccc27c27d5fd75bf1400afe03b80ae0fd3572eaa4919bb5dcc49705c0f183",
+  3,
+  "Job 12:5–8",
+  [
+   "segment:a2c040dff0a743568423a3837e325657",
+   "segment:4d459b4a1ec84fe2bbcbd4fb529a5575",
+   "segment:eedcf779feb34c4d8007ca841c819591",
+   "segment:f82f3f1629834e3eba822d7cce830c66"
+  ],
+  "Asking earth, animals, birds and fish for testimony closely follows vv7–8 within an exposition of Rom 1."
+ ],
+ [
+  "7e57fb96abbf9d5e0a8e8493d36e8150ee6a0b3d9b111e0ae98dd05f0162337a",
+  18,
+  "Hebrews 11:13–16",
+  [
+   "segment:9d0eb0dd726549ba9c5f118db3f57a3e",
+   "segment:c98393ffed2b4ba283c14921cd39fea6",
+   "segment:1f63f9bcc34f48a79d3a34655a25fdb7",
+   "segment:487a2068c4e8426f964bfbe40d24f585"
+  ],
+  "Earthly strangers seeking a country above unite vv.13–16 in Augustine’s interpretation."
+ ],
+ [
+  "314a4e6aa023b6beaf1e14b2b2120d35d82c39833ae011beaf4a28de2d538eb7",
+  24,
+  "Ezekiel 14:13–16",
+  [
+   "segment:41ca2e79a0554447ba35ced6841356e0",
+   "segment:7ed6869ca9434a56adbe3900f16ef927",
+   "segment:ef6e8ff16105483f911cf22e722cb1e2",
+   "segment:e45fa2eed31d4a4c9249b7867ffe78bd"
+  ],
+  "Noah, Job and Daniel unable to save children join vv.14,16, repeated also in v.20."
  ]
 ]
