@@ -27,7 +27,7 @@ export function writingTopics(data:Archive,text:string) {
     } satisfies SourceTopic
     const label=verse?name+' · '+u.title:u.title+(address?' · '+address:'')
     group.total++
-    group.refs.push({kind:'fathers',label,hash:writingId(u),detail:verse?'Opening address':'In this collection'})
+    group.refs.push({...(u.voice?.author?{author:u.voice.author}:{}),...(u.ref&&address?{book:address.replace(/ \d+:.*/,'')}:{}),kind:'fathers',label,hash:writingId(u),detail:verse?'Opening address':'In this collection'})
     groups.set(id,group)
   }
   return [...groups.values()]

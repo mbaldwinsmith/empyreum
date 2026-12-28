@@ -1,3 +1,4 @@
+import {clusterPicker,facets,bookOf} from './clusters'
 import {categories,figureGroups,figureLayout,type Reading} from './figure-sky'
 import {people,pathHash,available,type Person} from './figures'
 import { catalogue, connectionDetail, type Connection } from './connections'
@@ -62,6 +63,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   panel:(title:string,trigger:HTMLElement)=>HTMLElement,
   draw:(data:SkyData,id:string)=>void,restore:()=>void,sources?:SourceAccess) {
   const records=catalogue()
+  const byId=new Map(records.map(c=>[c.id,c]))
   const all=topics(g,s,records)
   const category=tag('select')
   category.id='figureCategory'
@@ -265,11 +267,19 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       status.textContent=pending?'Gathering related readings…':failed?'Some related readings are unavailable.':
         scope==='2'||scope==='3'?'Shared readings may concern another figure.':''
       again.hidden=!failed
+
+    }
+    const unfiltered=refs
+    refs=clusterPicker(JSON.stringify([layer.value,item?.id,scope,mode.value,filter.value]),refs,
+      r=>facets(r,byId.get(r.hash)),()=>render(item?.id))
+    const cluster=(el('cluster') as HTMLSelectElement).value
+    const count=refs.length
+    if(offset>=count)offset=0
+    if (neighbour) offset=Math.floor(Math.max(0,refs.findIndex(r=>r.hash===neighbour))/8)*8
+    if(figure){
       data.locate=figureLayout(item.id,refs.map(r=>r.hash),matches.map(t=>t.id))
       data.accent=new Set(refs.slice(offset,offset+8).map(r=>r.hash))
     }
-    const count=refs.length
-    if (neighbour) offset=Math.floor(Math.max(0,refs.findIndex(r=>r.hash===neighbour))/8)*8
     page=offset
     prev.hidden=next.hidden=count<=8
     prev.disabled=!offset
@@ -291,7 +301,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     shown=[]
     if (item) {
       const visible=figure?refs:refs.slice(offset,offset+8)
-      if (source && matches.length===1) data.locate=sourceFan(item.id,visible.map(ref=>ref.hash))
+      if (!figure && (refs!==unfiltered || source && matches.length===1)) data.locate=sourceFan(item.id,visible.map(ref=>ref.hash))
       for (const [index,ref] of visible.entries()) {
         const interpreted='interpretation' in ref && ref.interpretation
         const label=interpreted?ref.label+' · '+(figure?ref.detail:interpreted.category):ref.label
@@ -302,7 +312,10 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
         shown.push(edge)
         data.edges.push(edge)
         if(figure&&(index<offset||index>=offset+8))continue
-        const link=action((index+1)+' · '+(network?caption:label),()=>network?visit(ref.hash):details(link,[edge]))
+        const match=byId.get(ref.hash)?.passages.find(([title])=>'Book · '+bookOf(title)===cluster)?.[0]
+        const context=match&&!label.includes(match)?' · '+match:''
+        const link=action((index+1)+' · '+(network?caption:label)+context,()=>network?visit(ref.hash):details(link,[edge]))
+        link.dataset.star=ref.hash
         link.title=ref.detail
         related.append(link)
       }
@@ -314,11 +327,12 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     }
     draw(data,item?.id??'')
     if (neighbour) {
-      const target=related.children[shown.findIndex(e=>e.to===neighbour)] as HTMLElement|undefined
+      const target=Array.from(related.querySelectorAll('button')).find(row=>row.dataset.star===neighbour)
       target?.focus()
     }
   }
   function switchLayer(id='',query='',neighbour='') {
+    el('cluster').hidden=true
     loading?.abort()
     loading=undefined
     retry=false

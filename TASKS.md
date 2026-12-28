@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · E05 / E06 / G08 · cosmos-labels branch, pending integration · web/src, web/index.html, web/tests, README · Active thread tracing, adaptive labels, focus and reference clusters. Typecheck, build and 92 unit tests passed. Playwright sky_navigation.py passed desktop and touch, sky_labels.py passed 320, 393 and 1366 px against the staged app with public data. Physical device review remains open for E07. No editorial changes.
+
 Codex · K03 preview · web/CNAME, web/src, Vite and preview checks, pipeline/empyreum/portable.py · GitHub Pages and Namecheap already list www.empyreum.live. The Actions build reads web/CNAME for public links. Typecheck and build passed for both the domain root and /empyreum/. Offline asset matching passed for both paths. Verify DNS, TLS and a live passage after propagation. K09 and K10 remain separate.
 
 Codex · G07 / G08 / G09 · integration · sources/alpha, pipeline/verify_alpha.py, dev/connections.md and README · Publish five approved Marian readings and check figure and Cosmos navigation.

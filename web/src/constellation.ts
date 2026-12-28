@@ -1,3 +1,4 @@
+import {drawLabels} from './sky-labels'
 import {
   AdditiveBlending, BufferGeometry, Float32BufferAttribute, Group, LineBasicMaterial,
   LineSegments, PerspectiveCamera, Points, Scene, ShaderMaterial, Spherical,
@@ -97,14 +98,12 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   const card=preview(document.getElementById('skyPreview') as HTMLButtonElement,load,read)
   const bar=document.getElementById('skyNav')!
   const field=new Group(), dust=galaxy()
-  const links=new LineSegments(new BufferGeometry().setFromPoints([]),new LineBasicMaterial({color:0xc3daf7,transparent:true,opacity:.75}))
-  const gold=new LineSegments(new BufferGeometry().setFromPoints([]),new LineBasicMaterial({color:0xffcd71,transparent:true,opacity:.98}))
   let accent:Set<string>|undefined
   const stars=batch([])
   const rails=new LineSegments(tracks([]),new LineBasicMaterial({color:0x97bff2,transparent:true,opacity:.33}))
   const christ=document.getElementById('christ')!
   let inRings=false
-  field.add(dust,rails,stars,links,gold)
+  field.add(dust,rails,stars)
   scene.add(field)
   const layer=document.getElementById('labels')!
   const labels=Array.from({length:24},()=>{
@@ -119,7 +118,9 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   const projectedDots=new Map<string,Dot>()
   let inventory=''
   const cameras=new Map<string,CameraView>()
-  const positions=new Map<string,Vector3>()
+  const captions=drawLabels(layer,labels)
+  const rows=document.getElementById('related')!
+  let lastPage=''
   let shadeKey:string|undefined
   const draw=()=>{
     if (stopped || !width || !height) return
@@ -128,14 +129,14 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
     camera.lookAt(0,0,0)
     camera.zoom=v.zoom
     camera.setViewOffset(width,height,-v.x,-v.y,width,height)
-    const key=v.focus?selected:''
+    const key=v.focus?selected:accent?'figure':''
     if(key!==shadeKey){
       shadeKey=key
       stars.geometry.setAttribute('lightness',new Float32BufferAttribute(dots.map(d=>
-        !v.focus||d.id===selected||neighbours.has(d.id)?1:.12),1))
+        d.id===selected||(accent??neighbours).has(d.id)?1:v.focus?.09:accent?neighbours.has(d.id)?.66:.43:1),1))
     }
     if (renderer) renderer.render(scene,camera)
-    else raster!(camera,field,dust.geometry,rails.geometry,links.geometry,gold.geometry,stars.geometry,!!accent)
+    else raster!(camera,field,dust.geometry,rails.geometry,stars.geometry)
     const projected=new Vector3().project(camera)
     const cx=(1+projected.x)*width/2, cy=(1-projected.y)*height/2
     if (inRings) {
@@ -153,87 +154,22 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       dot.y=(1-projected.y)*height/2
       dot.visible=Math.abs(projected.z)<1 && dot.x>0 && dot.x<width && dot.y>0 && dot.y<height
     }
-    const used:{x:number,y:number,r:number}[]=[]
-    const controlsBox=document.getElementById('camera')!.getBoundingClientRect()
-    const viewport=canvas.getBoundingClientRect()
     const zoom=v.zoom
-    let near:Dot|undefined,distance=Infinity
+    let near:Dot|undefined,distance=Math.min(90,Math.min(width,height)*.18)**2
     if(zoom>=2.9)for(const d of dots){
-      if(!d.visible)continue
+      if(!d.visible||v.focus&&d.id!==selected&&!(accent??neighbours).has(d.id))continue
       const delta=(d.x-width/2)**2+(d.y-height/2)**2
       if(delta<distance){distance=delta;near=d}
     }
     const pinned=projectedDots.get(v.pin)
     const target=projectedDots.get(hover)??(pinned?.visible&&Math.hypot(pinned.x-width/2,pinned.y-height/2)<45?pinned:near)
-    if(target&&(zoom>=2.9||!v.focus&&v.pin&&pinned?.visible)){
+    if(target&&!(accent&&target.id===selected&&!hover)&&(zoom>=2.9||!v.focus&&v.pin&&pinned?.visible)){
       const line=visible.find(e=>e.to===target.id||e.from===target.id) as {caption?:string}|undefined
       card(target.id,target.name,target.id===selected?'':line?.caption===target.name?'':line?.caption??'')
     }else card()
-    const priority=(d:Dot)=>d.id===hover||d.id===v.pin?3:d.id===selected?2:accent?.has(d.id)?1.5:neighbours.has(d.id)?1:0
-    const barWidth=bar.offsetWidth
-    const ordered=dots.filter(d=>d.visible).sort((a,b)=>priority(b)-priority(a))
-    for (const d of ordered) {
-      if(!priority(d)&&(v.focus||accent&&zoom<1.2))continue
-      if(zoom<.85&&priority(d)<1.5)continue
-      let y=d.y>height-52 || (inRings && d.y<cy && d.y>40)?d.y-25:d.y+25
-      // Reserve space for the camera on long subject labels, including narrow phones.
-      const room=controlsBox.width && viewport.y+y>controlsBox.top-30 &&
-        viewport.y+y<controlsBox.bottom+30 ? controlsBox.left-viewport.x-5 : width
-      let r=accent&&neighbours.has(d.id)?Math.min(width<500?62:96,(room-6)/2):d.colour?Math.max(1,Math.min(125,(room-6)/2,10+d.name.length*5)):Math.min(115,24+d.name.length*4.8)
-      let x=Math.max(r+2,Math.min(room-r-2,d.x))
-      // A numbered marker keeps a crowded page identifiable. As stars separate
-      // on zoom, switch to captions without covering another highlighted star.
-      let badge=false
-      if(accent?.has(d.id)&&d.id!==hover){
-        const active=ordered.filter(b=>b!==d&&accent!.has(b.id))
-        const fits=(xx:number,yy:number,half:number)=>yy>12&&yy<height-12&&xx>half&&xx<width-half&&
-          !(viewport.x+xx+half>controlsBox.left&&viewport.y+yy>controlsBox.top-14&&controlsBox.width)&&
-          !used.some(b=>Math.abs(xx-b.x)<half+b.r&&Math.abs(yy-b.y)<25)&&
-          !active.some(b=>Math.abs(xx-b.x)<half+12&&Math.abs(yy-b.y)<22)
-        const caption=[d.y+24,d.y-24].find(yy=>fits(x,yy,r))
-        if(caption!==undefined&&(zoom>1.12||width>=500||visible.length<=8))y=caption
-        else{
-          badge=true
-          r=neighbours.get(d.id)!>99?17:12
-          const point=[[0,0],[0,-21],[0,21],[-22,0],[22,0]].find(([a,b])=>fits(d.x+a!,d.y+b!,r))
-          if(!point)continue
-          x=d.x+point[0]!
-          y=d.y+point[1]!
-        }
-      }
-      if(zoom>=1.9&&!badge){
-        r=Math.min(width*.42,Math.max(r,Math.min(220,d.name.length*5+24)))
-        x=Math.max(r+2,Math.min(room-r-2,d.x))
-      }
-      if(y>height-62&&x-r<barWidth+15)continue
-      const behindControls=viewport.x+x+r>controlsBox.left && viewport.y+y>controlsBox.top-14 &&
-        viewport.y+y<controlsBox.bottom+14
-      if (priority(d)<2 && (behindControls || d.x>room || y<14 || y>height-15)) continue
-      if (inRings && priority(d)<2 && (behindControls || y<10 || y>height-35 ||
-          (Math.abs(x-cx)<r+40 && Math.abs(y-cy)<60) ||
-          ordered.some(b=>b!==d && Math.abs(x-b.x)<r && Math.abs(y-b.y)<11))) continue
-      if ((!priority(d) && (behindControls || Math.abs(d.x-x)>10 || y<10 || y>height-37 ||
-          used.some(b=>Math.abs(x-b.x)<r+b.r+12 && Math.abs(y-b.y)<55) ||
-          ordered.some(b=>b!==d && Math.abs(x-b.x)<r && Math.abs(y-b.y)<16))) ||
-          used.some(b=>Math.abs(x-b.x)<r+b.r && Math.abs(y-b.y)<23)) continue
-      if(accent&&priority(d)<1.5&&ordered.some(b=>b!==d&&neighbours.has(b.id)&&Math.abs(x-b.x)<r+4&&Math.abs(y-b.y)<14))continue
-      const label=labels[used.length]!
-      label.hidden=false
-      const n=neighbours.get(d.id)
-      // Long collection titles and intermediary chains remain complete in the list.
-      const name=zoom<1.9&&d.colour && d.name.length>44?d.name.slice(0,43)+'…':d.name
-      label.textContent=badge?String(n):(n?n+' · ':'')+name
-      label.style.color=d.colour
-      label.style.maxWidth=2*r+'px'
-      label.className=priority(d)>=2?'highlight':badge?'neighbour current badge':accent?.has(d.id)?'neighbour current':n?'neighbour':''
-      label.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'
-      label.style.setProperty('--dx',d.x-x+'px')
-      label.style.setProperty('--dy',d.y-y+'px')
-      label.dataset.id=d.id
-      used.push({x,y,r})
-      if (used.length>=Math.min(labels.length,Math.round(Math.max(accent?9:5,width*height/32500)*zoom))) break
-    }
-    for (let i=used.length;i<labels.length;i++) labels[i]!.hidden=true
+    captions(width,height,dots,projectedDots,selected,neighbours,accent,hover,v.pin,zoom,v.focus)
+    for(const row of rows.querySelectorAll<HTMLElement>('[data-star]'))
+      row.classList.toggle('traced',row.dataset.star===(hover||v.pin))
   }
   function scaleScene() {
     const scale=Math.min(1,camera.aspect)
@@ -273,14 +209,15 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   function fit(){
     const d=projectedDots.get(selected)
     if(!d)return
-    let zoom=3
-    for(const id of neighbours.keys()){
-      const other=projectedDots.get(id)
-      if(!other)continue
-      zoom=Math.min(zoom,nav.view.zoom*Math.min(Math.max(width*.28,width/2-64)/Math.max(1,Math.abs(d.x-other.x)),
-        Math.max(height*.25,height/2-62)/Math.max(1,Math.abs(d.y-other.y))))
-    }
-    nav.centre(d.id,d.x,d.y,zoom,true)
+    const group=[d,...Array.from((accent??neighbours).keys(),id=>projectedDots.get(id)!).filter(Boolean)]
+    const xs=group.map(p=>p.x),ys=group.map(p=>p.y)
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys)
+    const widest=Math.max(0,...Array.from(layer.querySelectorAll('span.current:not([hidden])'),el=>el.getBoundingClientRect().width))
+    const margin=Math.min(width*.16,Math.max(width<500?44:72,widest/2))
+    const safeWidth=width-2*margin-42,safeHeight=height-Math.min(190,height*.49)
+    const z=Math.max(.6,Math.min(2.8,nav.view.zoom*Math.min(safeWidth/Math.max(1,right-left),safeHeight/Math.max(1,bottom-top))))
+    const k=nav.view.zoom/z
+    nav.centre(d.id,(left+right)/2+18*k,(top+bottom)/2-6*k,z,true)
   }
   function move(yaw:number,pitch:number){
     nav.save()
@@ -307,6 +244,22 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       const b=label.getBoundingClientRect()
       if (b.left<=e.clientX && b.right>=e.clientX && b.top<=e.clientY && b.bottom>=e.clientY) return label.dataset.id!
     }
+    // Extend small markers to a thumb-sized target without stealing a
+    // direct hit on another label. Prefer the nearest centre in shared space.
+    if(e.pointerType==='touch'){
+      let hit='',closest=Infinity
+      for(const label of labels){
+        if(label.hidden||!label.classList.contains('current'))continue
+        const r=label.getBoundingClientRect()
+        const dx=Math.abs(e.clientX-r.left-r.width/2),dy=Math.abs(e.clientY-r.top-r.height/2)
+        const distance=Math.hypot(dx,dy)
+        if(dx<=Math.max(22,r.width/2)&&dy<=22&&distance<closest){
+          hit=label.dataset.id!
+          closest=distance
+        }
+      }
+      if(hit)return hit
+    }
     let best='', distance=e.pointerType==='touch'?22:15
     for (const d of dots) {
       const delta=Math.hypot(d.x-e.offsetX,d.y-e.offsetY)
@@ -327,13 +280,23 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
     canvas.style.cursor=id?'pointer':'grab'
     draw()
   }
+  const highlightRow=(event:Event)=>{
+    const row=(event.target as Element).closest<HTMLElement>('[data-star]')
+    if(row)highlight(row.dataset.star??'')
+  }
+  rows.addEventListener('pointerover',highlightRow)
+  rows.addEventListener('focusin',highlightRow)
+  rows.addEventListener('pointerleave',()=>highlight(''))
+  rows.addEventListener('focusout',()=>highlight(''))
+  window.addEventListener('sky-density',draw)
   function hoverStar(e:PointerEvent){
     hint.hidden=true
     if (e.buttons) highlight('')
     else if (e.pointerType!=='touch') {
       const id=nearest(e)
-      highlight(id)
       const lines=id?[]:linesAt(e)
+      const edge=lines[0]
+      highlight(id||(edge?(edge.from===selected?edge.to:edge.from):''))
       canvas.style.cursor=id || lines.length?'pointer':'grab'
       if (lines.length) {
         hint.textContent=lines.map(edge=>(visible.indexOf(edge)+1)+' · '+
@@ -349,7 +312,12 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
     enabled:()=>!stopped,
     fly:id=>{hover='';centre(id,Math.max(2,nav.view.zoom))},
     tap:(id,e)=>{
-      if(id&&projectedDots.has(id)){highlight('');open(id,e.pointerType)}
+      if(id&&projectedDots.has(id)){
+        if(labels.some(l=>!l.hidden&&l.dataset.fly&&l.dataset.id===id)){
+          highlight('')
+          centre(id,Math.max(2,nav.view.zoom))
+        }else{open(id,e.pointerType);highlight(id)}
+      }
       else {
         const chosen=linesAt(e)
         if(chosen.length)inspect(chosen)
@@ -390,10 +358,8 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       rails.geometry=tracks(bands??[])
       const points=bands && ringPositions(bands)
       projectedDots.clear()
-      positions.clear()
       dots=Array.from(graph.stars.values(),star=>{
         const p=new Vector3(...(points?.get(star.id)??locate(star.id)))
-        positions.set(star.id,p)
         return {id:star.id,name:star.label,colour:star.colour??'',p,x:0,y:0,visible:false}
       })
       stars.geometry.dispose()
@@ -412,14 +378,12 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       visible=edges.filter(e=>e.from===id || e.to===id)
       neighbours.clear()
       visible.forEach((e,i)=>neighbours.set(e.from===id?e.to:e.from,i+1))
-      links.material.opacity=accent ? .43 : .75
-      for(const mesh of [links,gold]){
-        mesh.geometry.dispose()
-        const lines=visible.filter(e=>!!accent?.has(e.to)===(mesh===gold))
-        mesh.geometry=new BufferGeometry().setFromPoints(lines.flatMap(e=>[positions.get(e.from)!,positions.get(e.to)!]))
-      }
+      const page=JSON.stringify([...(accent??neighbours).keys()])
+      const refit=nav.view.focus&&(changed||lastPage!==page)
+      lastPage=page
+      hover=''
       draw()
-      if(changed&&nav.view.focus)fit()
+      if(refit)fit()
       else if (focus || (changed&&width && height && !dots.find(d=>d.id===id)?.visible)) {
         if (inRings) nav.reset()
         else centre()

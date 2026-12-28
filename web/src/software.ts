@@ -20,7 +20,7 @@ export function software(canvas:HTMLCanvasElement) {
   pen.fill(new Path2D('M48 12 L50 46 L84 48 L50 50 L48 84 L46 50 L12 48 L46 46Z'))
 
   const view=new Matrix4(), point=new Vector3()
-  return (camera:PerspectiveCamera,field:Group,dust:BufferGeometry,rails:BufferGeometry,links:BufferGeometry,gold:BufferGeometry,stars:BufferGeometry,figure:boolean)=>{
+  return (camera:PerspectiveCamera,field:Group,dust:BufferGeometry,rails:BufferGeometry,stars:BufferGeometry)=>{
     camera.updateMatrixWorld()
     field.updateMatrixWorld()
     view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(field.matrixWorld)
@@ -43,9 +43,10 @@ export function software(canvas:HTMLCanvasElement) {
       const size=pixel*(i%7===0?1.6:.85)
       ctx.fillRect(point.x,point.y,size,size)
     }
-    for (const lines of [rails,links,gold]) {
-      ctx.strokeStyle=lines===rails?'#97bff254':lines===gold?'#ffcd71':figure?'#bbd2ec72':'#bbd2ece0'
-      ctx.lineWidth=lines===gold?1.6*pixel:pixel
+    {
+      const lines=rails
+      ctx.strokeStyle='#97bff254'
+      ctx.lineWidth=pixel
       ctx.beginPath()
       for (let i=0;i<lines.getAttribute('position').count;i+=2) {
         if (!project(lines,i)) continue

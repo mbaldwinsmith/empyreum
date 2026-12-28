@@ -1,3 +1,4 @@
+import {density} from './density'
 import {navigation} from './sky-navigation'
 import {preview,excerpt} from './sky-preview'
 import type {Scripture} from './scripture'
@@ -77,7 +78,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
   // Name a few widely spaced books without covering the selected address.
   function labels(x:number,y:number) {
     const view=nav.view
-    const limit=Math.min(names.length,Math.max(2,Math.floor(width*height/46000*Math.min(3,view.zoom))))
+    const limit=density==='Minimal'?0:density==='Detailed'?names.length:Math.min(density==='Balanced'?5:names.length,Math.max(2,Math.floor(width*height/46000*Math.min(3,view.zoom))))
     const used=[[x,y+14]]
     if (view.zoom<=4) for (let i=0;i<centres.length && used.length<=limit;i++) {
       const j=centres.length-1-i
@@ -123,12 +124,21 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
     if(view.zoom>=28&&target>=0)card(String(target),reference(scripture.editions,data.places[target]!))
     else card()
     const x=xy[2*chosen]!,y=xy[2*chosen+1]!
-    labels(x,y)
     mark.hidden=x<0 || y<0 || x>width || y>height
     mark.style.left=x+'px'
     mark.style.top=y+'px'
     mark.classList.toggle('above',y>height-42)
     mark.style.setProperty('--shift',Math.max(0,Math.min(width/2,84)-x)-Math.max(0,x-width+Math.min(width/2,84))+'px')
+    labels(x,y)
+    // Respect the actual font, chapter marker, preview and camera controls.
+    const reserved=[mark,el('verseNav'),el('fieldCamera'),el('versePreview')].filter(e=>!e.hidden).map(e=>e.getBoundingClientRect())
+    const bounds=canvas.getBoundingClientRect()
+    const boxes=names.filter(n=>!n.hidden).map(n=>[n,n.getBoundingClientRect()] as const)
+    for(const [name,b] of boxes){
+      if(b.left<bounds.left||b.right>bounds.right||b.bottom>bounds.bottom||
+        reserved.some(a=>b.right+4>a.left&&b.left<a.right+4&&b.top<a.bottom+4&&b.bottom+4>a.top))name.hidden=true
+      else reserved.push(b)
+    }
   }
   function resize() {
     width=canvas.clientWidth
@@ -186,6 +196,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
   el('fieldRead').onclick=read
 
   const card=preview(el('versePreview') as HTMLButtonElement,(id,signal)=>excerpt(scripture,'',signal,data.places[+id]),id=>{choose(+id);read()})
+  window.addEventListener('sky-density',draw)
   const nav=navigation(canvas,el('verseNav'),{limit:200,draw,focus:fit,enabled:()=>!!xyz&&index>=0&&!testing,
     hit:e=>{
       for(const node of [mark,...names]){

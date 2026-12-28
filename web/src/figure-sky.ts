@@ -25,7 +25,7 @@ export function figureLayout(centre:string,refs:string[],directory:string[]):typ
   const slots=new Map<string,ReturnType<typeof position>>([[centre,[0,0,0]]])
   refs.forEach((id,i)=>{
     const a=i*Math.PI*(3-Math.sqrt(5))-.6
-    const r=Math.sqrt(.115+.55*(i+.5)/refs.length)
+    const r=Math.sqrt(.265+.415*(i+.5)/refs.length)
     slots.set(id,[r*Math.cos(a),r*Math.sin(a),position(id)[2]*.32])
   })
   const others=directory.filter(id=>id!==centre)

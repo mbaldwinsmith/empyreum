@@ -9,6 +9,7 @@ type Kind=keyof typeof subjects
 type Section=Reception['links'][number]
 export type SourceReading={
   hash:string,label:string,detail:string,kind:Kind,
+  author?:string,book?:string,works?:string[]
   group?:Group,rows?:Entry[],section?:Section
 }
 export type SourceTopic={total:number,id:string,label:string,kind:Kind,layer:SourceView|'writings',refs:SourceReading[]}
@@ -71,7 +72,7 @@ export function sourceModel(data:Reception) {
           if (!groups.has(group)) groups.set(group,[])
           groups.get(group)!.push(entry)
         }
-        refs=[...groups].map(([g,rows])=>reading(g,rows,addressId(g),address(g),addressKind(g)))
+        refs=[...groups].map(([g,rows])=>({...reading(g,rows,addressId(g),address(g),addressKind(g)),works:rows.map(row=>data.works[row[2]]??'')} ))
         return refs
       }
     }))

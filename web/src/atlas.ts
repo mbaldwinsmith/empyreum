@@ -1,3 +1,5 @@
+import {clusterPicker} from './clusters'
+import {densityControl} from './density'
 import {excerpt} from './sky-preview'
 import {people} from './figures'
 import type { MapSource } from './reception'
@@ -24,6 +26,7 @@ const previous=el('prevLinks') as HTMLButtonElement
 const next=el('nextLinks') as HTMLButtonElement
 
 export function key(panel:HTMLElement) {
+  panel.append(densityControl(),tag('p','The large ring marks your selection. Small gold rings and numbers match the current references. Pale halos mark other links. Numbered arrows fly to destinations outside the view. Point to a reference or focus it to trace its thread. Use All clusters to narrow the map to readings sharing a book, theme, author or other recorded detail. Grouping implies no new interpretation.'))
   const intro = document.createElement('p')
   intro.textContent = 'Choose Scripture, Figures, Shared wording, Patristics, Tradition or Liturgy. Select a subject to see its readings. Choose a line to inspect the match or a passage star to read. Figures and worship searches find exact terms in a verse. Check the context for namesakes and local liturgical use. The faint dust is decorative. A ring marks the selection. WEB British notes also connect Deuterocanonical books. Choose a WEB note to open it in that edition.'
   panel.append(tag('h3','Moving around the sky'),tag('p','Double-click or double-tap a star to fly to it. Scroll or pinch over a star to zoom. Drag to rotate, or pan with two fingers, right-drag or Shift and drag. Focus fits the selection and its links. Back restores the previous camera position in this map.'),tag('p','With the sky selected, use + and − to zoom, Shift and arrows to pan, F to focus, Backspace to go back and Home to reset. Zoom in for full addresses and short readings.'),intro)
@@ -189,6 +192,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     const mode:Direction=enabled?direction.value as Direction:'both'
     const code=focus?.book.code??first!.contents[base.get(id)!.place.book]![0]
     const index=net?.books.findIndex(b=>b[1]===code)??-1
+    el('cluster').hidden=true
     el('networkTools').hidden=!enabled
     const published=net && enabled?publisherEdges(net,scripture,base,id,code,scale,mode,focus):new Map<string,Connection>()
     const bookLinks=el('bookLinks')
@@ -213,7 +217,13 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
         edge.group=group
         byStar.set(other,edge)
       }
-      const edges=[...byStar.values()].sort((a,b)=>Number(a.from===a.to)-Number(b.from===b.to))
+      const ordered=[...byStar.values()].sort((a,b)=>Number(a.from===a.to)-Number(b.from===b.to))
+      const edges=clusterPicker(JSON.stringify([source.id,id,mode,scale]),ordered,e=>{
+        const star=e.group?.star??e.published?.star??base.get(e.from===id?e.to:e.from)
+        const place=star?.place
+        return [['Book',place?scripture.listings[place.edition]?.contents[place.book]?.[1]:undefined],
+          ['Source',e.group?'OpenBible':undefined],['Source',e.published?'WEB notes':undefined],['Source',e.notes?'Publisher':undefined]]
+      },()=>draw(groups,notice))
       const size=enabled?8:Math.max(1,edges.length)
       function page(offset:number) {
         const shown=edges.slice(offset,offset+size)
@@ -245,6 +255,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
           const arrow=other.id===id?'Within':out && into?'↔':out?'→':'←'
           const suffix=(g?' · '+(g.out+g.into).toLocaleString('en-GB'):'')+(edge.notes?' · Note':'')+(pub?' · WEB '+pub.refs.size:'')
           edge.caption=label+' '+other.label+suffix
+          link.dataset.star=other.id
           link.title=edge.caption
           const marker=document.createElement('span')
           marker.textContent=number+arrow+' '
