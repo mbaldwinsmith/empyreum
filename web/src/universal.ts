@@ -83,7 +83,7 @@ export async function catenaSearch(parent:HTMLElement,plan:Plan,directory:Direct
       return
     }
     const cards=group(host,'Living Catena')
-    cards.add(tag('small','WEB British · ranked by verse overlap and wording in editorial notes or titles. Rank does not indicate authority. Links open in a new tab.'))
+    cards.add(tag('small','WEB British · Closer matches appear first. The order says nothing about a writer’s authority. Links open in new tabs.'))
     cards.page(found,({u,n,note,spans})=>{
       const item=source(a,u,n)
       item.append(tag('p',note))

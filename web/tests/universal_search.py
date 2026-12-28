@@ -1,6 +1,8 @@
 """Use the Playwright harness in reading_journeys.py with the approved Pages data."""
 def check(page, base):
     page.goto(base)
+    page.locator('#firmament').wait_for()
+    assert not page.locator('dialog[open]').count()
     page.locator('#skyFind').click()
     form = page.locator('.universalSearch')
     scope = page.locator('select[aria-label="Collections"]')
@@ -9,6 +11,20 @@ def check(page, base):
         scope.select_option(label=collection)
         form.locator('input').fill(term)
         form.locator('button').click()
+
+    query('All collections', 'xyzabcdefg')
+    page.get_by_text('No Scripture matches.', exact=False).first.wait_for()
+    query('All collections', 'John 1:1')
+    hit = page.locator('.skyResults > button').first
+    hit.wait_for()
+    assert 'WEB British' in hit.inner_text()
+    assert hit.evaluate('e => e.getBoundingClientRect().top < innerHeight')
+    hit.click()
+    page.locator('#passages p').first.wait_for()
+    page.locator('#returnSearch').click()
+    page.locator('.skyResults > button:focus').wait_for()
+    assert hit.evaluate('e => e === document.activeElement')
+    assert form.locator('input').input_value() == 'John 1:1'
 
     query('Living Catena', 'Isaiah 6:6')
     page.locator('.discovery h3').filter(has_text='Living Catena · 7').first.wait_for()

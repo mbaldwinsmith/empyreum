@@ -32,7 +32,7 @@ export function action(name:string,click:()=>void) {
   return b
 }
 export function external(label:string,href:string) {
-  const a=tag('a',label+' ↗')
+  const a=tag('a',label+' ↗︎')
   a.href=href
   a.target='_blank'
   a.rel='noreferrer'

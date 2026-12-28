@@ -139,12 +139,13 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
     for (const d of ordered) {
       const y=d.y>height-52 || (inRings && d.y<cy && d.y>40)?d.y-25:d.y+25
       // Reserve space for the camera on long subject labels, including narrow phones.
-      const room=d.colour && controlsBox.width && viewport.y+y>controlsBox.top-30 &&
+      const room=controlsBox.width && viewport.y+y>controlsBox.top-30 &&
         viewport.y+y<controlsBox.bottom+30 ? controlsBox.left-viewport.x-5 : width
-      const r=d.colour?Math.max(1,Math.min(125,(room-6)/2,10+d.name.length*5)):Math.min(95,8+d.name.length*4.3)
+      const r=d.colour?Math.max(1,Math.min(125,(room-6)/2,10+d.name.length*5)):Math.min(115,24+d.name.length*4.8)
       const x=Math.max(r+2,Math.min(room-r-2,d.x))
       const behindControls=viewport.x+x+r>controlsBox.left && viewport.y+y>controlsBox.top-14 &&
         viewport.y+y<controlsBox.bottom+14
+      if (priority(d)<2 && (behindControls || d.x>room || y<14 || y>height-15)) continue
       if (inRings && priority(d)<2 && (behindControls || y<10 || y>height-35 ||
           (Math.abs(x-cx)<r+40 && Math.abs(y-cy)<60) ||
           ordered.some(b=>b!==d && Math.abs(x-b.x)<r && Math.abs(y-b.y)<11))) continue
@@ -159,7 +160,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       const name=d.colour && d.name.length>44?d.name.slice(0,43)+'…':d.name
       label.textContent=(n?n+' · ':'')+name
       label.style.color=d.colour
-      label.style.maxWidth=d.colour?2*r+'px':''
+      label.style.maxWidth=2*r+'px'
       label.className=priority(d)>1?'highlight':n?'neighbour':''
       label.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'
       label.style.setProperty('--dx',d.x-x+'px')

@@ -18,14 +18,16 @@ export function living(opener:HTMLButtonElement,directory?: (signal:AbortSignal)
   let model:ReturnType<typeof graph>|undefined
   let warning=''
   let request:AbortController|undefined
+  let trigger:HTMLElement=opener
   dialog.onclose=()=>{
     request?.abort()
-    const back=opener.getClientRects().length?opener:document.getElementById('menu')
+    const back=trigger.getClientRects().length?trigger:document.getElementById('menu')
     back?.focus()
   }
   const close=()=>dialog.close()
   const home=()=>{trail.length=0;current=fresh();draw()}
   opener.onclick=async()=>{
+    trigger=document.activeElement?.id==='quickCosmos'?document.activeElement as HTMLElement:opener
     dialog.replaceChildren(tag('p','Gathering the constellations…'),action('Close',close))
     dialog.showModal()
     if(!model||warning){
@@ -49,20 +51,21 @@ export function living(opener:HTMLButtonElement,directory?: (signal:AbortSignal)
     const here=stars.get(current.id)
     const top=tag('div'),grid=tag('div'),sky=tag('section'),detail=tag('section')
     top.className='lcTop';grid.className='lcGrid';sky.className='lcSky';detail.className='lcStory'
+    dialog.classList.toggle('overview',!here)
     const back=action('← Back',()=>{current=trail.pop()!;draw()})
     back.disabled=!trail.length
     const prev=trail.slice(-2).map(s=>stars.get(s.id)?.name??'Cosmos').join(' › ')
     const crumbs=tag('small',prev||'Empyreum')
     crumbs.title=prev
     top.append(action('✦ Living Cosmos',home),back,crumbs,action(list?'Star map':'Text list',()=>{list=!list;draw()}),action('Close',close))
-    const heading=tag('h2',here?.name??'Explore the sky')
+    const heading=tag('h2',here?.name??'Living Cosmos')
     heading.tabIndex=-1
     detail.append(tag('small',here?.kind??'Scripture & Tradition'),heading)
     if(here){
       const jump=action('Explore links ↓',()=>query.focus())
       detail.append(jump)
     }
-    for(const line of here?.body??['Choose a star to follow its passages and evidence. Search across the sky by verse, title or writer.','A shared verse signals overlap only. Editorial links and Catena comparisons retain their own explanations.']){
+    for(const line of here?.body??['Choose a star to explore connections between Scripture, writers and feasts.']){
       detail.append(tag('p',line))
     }
     for(const [name,url] of here?.links??[])detail.append(external(name,url))
@@ -82,7 +85,7 @@ export function living(opener:HTMLButtonElement,directory?: (signal:AbortSignal)
     if(warning)detail.append(tag('p',warning))
     const controls=tag('div'),query=tag('input'),layer=select('Layer'),relation=select('Relationship')
     controls.className='lcControls'
-    query.type='search';query.placeholder=here?'Filter neighbours':'Search the sky'
+    query.type='search';query.placeholder=here?'Search these links':'Verse, topic or writer'
     query.setAttribute('aria-label',query.placeholder);query.value=current.term
     const paths:Path[]=here?nearby(here):Array.from(stars.values(),star=>({star,why:star.kind}))
     layer.add(new Option('All layers',''))
@@ -142,7 +145,8 @@ export function living(opener:HTMLButtonElement,directory?: (signal:AbortSignal)
         b.style.setProperty('--tone',['#ffda85','#ffa997','#b9e6ae','#d6b6ff','#92dfff','#ffc2dc'][layers.indexOf(star.layer)]!)
         const title=tag('strong',star.name)
         b.title=star.name+' · '+why
-        b.append(tag('small',star.layer),title,tag('span',why))
+        const caption=here||list?why:why.split(' · ').at(-1)!
+        b.append(tag('small',star.layer),title,tag('span',!here&&!list&&star.layer==='Living Catena'?'Reviewed comparison':caption))
         if(!list){
           const pos=shown.length===8?i:order[i]!
           const [x,y]=[[50,10],[82,21],[82,50],[82,79],[50,90],[18,79],[18,50],[18,21]][pos]! as [number,number]

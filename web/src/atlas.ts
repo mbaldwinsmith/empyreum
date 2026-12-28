@@ -69,7 +69,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   const unfold=el('unfold') as HTMLButtonElement
   const taps=starTaps()
   const mobile=matchMedia('(max-width: 44rem), (pointer: coarse)')
-  const cosmosHint='Drag to rotate · Scroll or pinch to zoom · Select a star to read'
+  const cosmosHint='Drag to rotate · Scroll to zoom · Select a star to read'
   let concentric=false
   let orbits:Orbit[]|undefined
   let visibleStars=graph.stars
@@ -148,7 +148,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       return
     }
     if (mobile.matches && !explore?.active() && (!concentric || level.selectedIndex===2)) {
-      state.textContent='Tap a star to select · Tap it again to read'
+      state.textContent='Tap a star to select it. Tap again to read.'
       return
     }
     state.textContent=!concentric?cosmosHint:[
@@ -222,7 +222,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
         const count=edges.length
         el('linkCount').textContent=notice || (count ?
           (groups.length?'OpenBible'+(publisher.length||published.size?' + notes':''):published.size?'WEB notes':'Publisher')+' · '+
-          (count>size?(offset+1)+'–'+Math.min(count,offset+size)+' / ':'')+count :
+          (count>size?(offset+1)+'–'+Math.min(count,offset+size)+' of ':'')+count+' linked selections' :
           !bookLinks.hidden?'No local notes':mode==='off'?'No notes here':index<0?'Outside OpenBible':'No matching links')
         if (count) bookLinks.hidden=true
         graph.stars=new Map(base)
@@ -246,9 +246,9 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
           const marker=document.createElement('span')
           marker.textContent=number+arrow+' '
           const totalLabel=document.createElement('small')
-          totalLabel.textContent=suffix.replace(/^ · /,'')
+          totalLabel.textContent=suffix.replace(/^ · /,'')+(g&&!edge.notes&&!pub?' refs':'')
           link.append(marker,other.label,totalLabel)
-          link.setAttribute('aria-label',number+arrow+' '+other.label+suffix+' · '+label)
+          link.setAttribute('aria-label',link.textContent+' · '+label)
           link.onclick=()=>evidence([edge],link)
           related.append(link)
         }
@@ -297,6 +297,9 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
         }
         graphics?.update({stars:visibleStars,edges:graph.edges},position,inventory,orbits)
         list.value=id
+        const title=list.selectedOptions[0]?.text??''
+        el('readStar').textContent=title.length<=20?'Read '+title:'Read selection'
+        el('readStar').setAttribute('aria-description','Open '+title+' in the reader')
         graphics?.select(id,centre && !concentric)
         centre=false
       }

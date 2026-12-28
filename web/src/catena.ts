@@ -29,7 +29,7 @@ export function refreshChain(r:Reader,published:boolean){
   const current=++revision
   const btn=el('catena')
   btn.hidden=!published || !hasIndex()
-  btn.textContent='Catena'
+  btn.textContent='Fathers'
   if(btn.hidden || !supported(r))return
   const selected=new Set(selection(r).map(v=>v.id))
   void readings().then(rows=>{
@@ -46,7 +46,7 @@ export function refreshChain(r:Reader,published:boolean){
       const anchor=el('passages').children[i]?.querySelector('button')
       if(!anchor || !marked.has(v.id))return
       anchor.classList.add('hasReading')
-      anchor.title='Select this verse, then open Catena for reviewed readings'
+      anchor.title='Select this verse, then open Fathers for reviewed readings'
       anchor.setAttribute('aria-description',anchor.title)
     })
   }).catch(()=>{ /* The panel reports verification failures. */ })

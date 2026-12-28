@@ -1,4 +1,5 @@
 import { readerURL } from './site'
+import {edition as semanticEdition} from './semantic-pin.json'
 import {living} from './living'
 import {parseQuery,titleRank} from './query-plan'
 import {nativeResults} from './native-results'
@@ -21,6 +22,7 @@ import { browse, dual, trails, type Guide } from './guide'
 import { correction } from './correction'
 import { thread } from './thread'
 import './style.css'
+import './clarity.css'
 import {bindReader, refreshChain, leaveChain} from './catena'
 import { lectio } from './lectio'
 import { search } from './search'
@@ -96,7 +98,7 @@ button('key').onclick=()=>{
 }
 document.addEventListener('keydown',event=>{
   if (document.querySelector('#living[open]') || drawer.open || document.querySelector("#chain[open],#appearancePanel[open]")) return
-  if (event.key==='/' && !event.ctrlKey && !event.altKey && !event.metaKey && !event.repeat &&
+  if (event.key.toLowerCase()==='k' && (event.ctrlKey||event.metaKey) && !event.altKey && !event.repeat &&
       syncSky && !pending && !dialog.open && !quiet.open && !button('skyFind').hidden &&
       !(event.target instanceof Element && event.target.closest('input,select,textarea,[contenteditable]'))) {
     event.preventDefault()
@@ -402,6 +404,8 @@ const historyPanel=historyReader(scripture,openGuide,(...args)=>{
 if (document.querySelector('meta[name="early-release"]')) button('year').hidden=false
 bindReader(()=>reader,historyPanel.sky?.directory)
 if(document.getElementById('cosmos-connections')){
+  button('quickCosmos').hidden=false
+  button('quickCosmos').onclick=()=>{button('quickCosmos').focus();button('livingOpen').click()}
   button('livingOpen').hidden=false
   living(button('livingOpen'),historyPanel.sky?.directory)
 }
@@ -1001,16 +1005,20 @@ function cancelSkySearch() {
   skyJob=undefined
 }
 
-button('skyFind').onclick=()=>{
-  showPanel('skyFind','Search Empyreum')
+type ReturnPoint={query:string,scope:number,edition:number,match:number,index:number,scroll:number}
+let lastResult:ReturnPoint|undefined
+button('returnSearch').onclick=()=>{if(lastResult) openSearch(lastResult)}
+button('skyFind').onclick=()=>openSearch()
+function openSearch(restore?:ReturnPoint){
+  showPanel(restore?'returnSearch':'skyFind','Find a passage or topic')
   const form=document.createElement('form')
   const input=document.createElement('input')
   input.type='search'
   input.maxLength=150
   input.required=true
   form.className='universalSearch'
-  input.placeholder='Reference, name, title or phrase'
-  input.setAttribute('aria-label',input.placeholder)
+  input.placeholder='John 1:1 or mercy'
+  input.setAttribute('aria-label','Bible reference, name, title or phrase')
   const submit=document.createElement('button')
   submit.textContent='Find'
   form.append(input,submit)
@@ -1037,7 +1045,7 @@ button('skyFind').onclick=()=>{
   const entries=guide?topics(guide,scripture):[]
   const hints=document.createElement('datalist')
   hints.id='discovery-hints'
-  input.setAttribute('list',hints.id)
+  input.autocomplete='off'
   for(const t of entries) hints.append(new Option(t.label,t.label))
   const help=document.createElement('details')
   help.className='queryHelp'
@@ -1052,7 +1060,17 @@ button('skyFind').onclick=()=>{
   help.append(tips)
   const status=document.createElement('p')
   status.role='status'
-  panel.append(form,hints,choose,area,match,help,status,related,state,rows)
+  const filters=document.createElement('details')
+  filters.className='refine'
+  const summaryLabel=document.createElement('summary')
+  summaryLabel.textContent='Refine search'
+  filters.append(summaryLabel,area,match,help)
+  const examples=document.createElement('div')
+  examples.className='sampleQueries'
+  for (const term of ['John 1:1','Psalm 23','Mary','Augustine']){
+    examples.append(option(term,()=>{input.value=term;form.requestSubmit()}))
+  }
+  panel.append(form,hints,choose,filters,examples,status,state,rows,related)
   choose.onchange=()=>{
     clear()
     area.hidden=match.hidden=choose.selectedIndex>1
@@ -1061,11 +1079,12 @@ button('skyFind').onclick=()=>{
     const native=document.createElement('a')
     native.href='?words'
     native.textContent='Hebrew, Greek and Latin · word and lemma search'
-    panel.append(native)
+    filters.append(native)
   }
   function clear() {
     cancelSkySearch()
     area.hidden=match.hidden=choose.selectedIndex>1
+    examples.hidden=false
     state.textContent=''
     status.textContent=''
     rows.replaceChildren()
@@ -1074,6 +1093,8 @@ button('skyFind').onclick=()=>{
   input.oninput=area.onchange=match.onchange=clear
   form.onsubmit=async e=>{
     e.preventDefault()
+    const resume=restore
+    restore=undefined
     clear()
     if (!input.value.trim()) return
     skyJob=new AbortController()
@@ -1081,10 +1102,15 @@ button('skyFind').onclick=()=>{
     let plan
     try{plan=parseQuery(input.value,choose.selectedIndex)}
     catch(error){status.textContent=(error as Error).message;return}
+    examples.hidden=true
+    filters.open=false
     const target=plan.scope
     area.hidden=match.hidden=target!==0&&target!==1
     if(target>0&&!enabled[target]){status.textContent='This collection is unavailable in this release.';return}
     const text=plan.text
+    const direct=/\d+:\d+|\s\d+$/.test(text)
+    if(!target && !direct)panel.append(related,state,rows)
+    else panel.append(state,rows,related)
     const term=text.toLowerCase()
     const include=(n:number)=>!target||target===n||(target===-1&&(n===7||n===8))
     if(target===-1)status.textContent='Filters applied to the Catena and full text of writings. '
@@ -1157,17 +1183,34 @@ button('skyFind').onclick=()=>{
     try {
       const {hits,missing}=await search(scripture,scope,text,match.selectedIndex===1,signal)
       if (signal.aborted) return
-      state.textContent='Scripture · '+summary(hits,missing)
+      if(!hits.length && !missing.length){
+        status.append('No Scripture matches. Check the spelling or try fewer words.')
+        state.textContent=''
+      }else state.textContent='Scripture · '+summary(hits,missing)
+      if(direct&&hits.length>1){
+        const web=historyPanel.sky && document.getElementById('semantic-links')?semanticEdition:''
+        const score=(h:Hit)=>Number(scripture.listings[h.place.edition]?.source.id===web)
+        hits.sort((a,b)=>score(b)-score(a))
+      }
       let index=0
       function next() {
-        for (const hit of hits.slice(index,index+25)) {
+        for (const hit of hits.slice(index, index===0 && resume ? Math.max(25,resume.index+1) : index+25)) {
           const row=option('',()=>{
+            lastResult={query:input.value,scope:choose.selectedIndex,edition:area.selectedIndex,match:match.selectedIndex,index:hits.indexOf(hit),scroll:dialog.scrollTop}
+            button('returnSearch').hidden=false
             closePanel(false)
             openEdition(hit.place.edition,'',false,hit.place)
           })
           const label=document.createElement('strong')
           label.textContent=hit.label
-          row.append(label,hit.excerpt)
+          const excerpt=document.createElement('span')
+          excerpt.textContent=hit.excerpt
+          row.append(label,excerpt)
+          if(direct && scripture.listings[hit.place.edition]?.source.id===semanticEdition && historyPanel.sky){
+            const cue=document.createElement('small')
+            cue.textContent='✦ Check for readings from the Fathers'
+            row.append(cue)
+          }
           rows.append(row)
           index++
         }
@@ -1177,9 +1220,22 @@ button('skyFind').onclick=()=>{
         }
       }
       next()
+      if(resume && document.activeElement===input){
+        dialog.scrollTop=resume.scroll
+        const row=rows.children[resume.index] as HTMLElement|undefined
+        row?.focus({preventScroll:true})
+        row?.scrollIntoView({block:'nearest'})
+      }
     } catch { if (!signal.aborted) state.textContent='Search unavailable. Please try again.' }
   }
   input.focus()
+  if(restore){
+    input.value=restore.query
+    choose.selectedIndex=restore.scope
+    area.selectedIndex=restore.edition
+    match.selectedIndex=restore.match
+    form.requestSubmit()
+  }
 }
 function summary(found:Hit[], missing:string[]) {
   const count=found.length+' '+(found.length===1?'result':'results')
@@ -1277,8 +1333,8 @@ async function start() {
     },sources.sky || historyPanel.sky?{...sources.sky,writings:historyPanel.sky}:undefined)
     if (guide && scripture.listings.length)
       whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p))
-    button('home').title='Close reader and return to the constellation'
-    button('home').textContent='← Sky'
+    button('home').title='Return to the star map'
+    button('home').textContent='← Map'
     button('closeLibrary').hidden=false
     restore()
     if (whole && !location.hash && new URLSearchParams(location.search).get('view')==='all')
@@ -1299,3 +1355,13 @@ async function start() {
 }
 
 void start()
+
+// The root font can change independently of the viewport.
+const measure=()=>document.documentElement.classList.toggle('spacious',
+  innerWidth/parseFloat(getComputedStyle(document.documentElement).fontSize)<18)
+const ruler=document.createElement('div')
+ruler.style.cssText='position:absolute;width:1rem;height:1px;pointer-events:none;visibility:hidden;top:0'
+document.body.append(ruler)
+new ResizeObserver(measure).observe(ruler)
+window.addEventListener('resize',measure)
+measure()

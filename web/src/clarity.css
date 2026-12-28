@@ -1,0 +1,127 @@
+/* Keep the opening sky unobstructed and group the actions for the selected star. */
+#quickCosmos {display:none}
+#dock .picker {background:linear-gradient(110deg,#192b45,#152039);border:1px solid #53607b;border-radius:.85rem;padding:1rem;gap:.6rem}
+#dock #stars {padding-right:.3rem;color:#fff3d6;line-height:1.25}
+#dock .caption select,#networkTools #direction {background-color:#111e33;border:1px solid #485b77}
+#networkTools #direction {padding:.4rem}
+#dock #readStar {border-radius:.58rem;overflow-wrap:anywhere}
+#related small {white-space:normal;text-align:right}
+#skyState:not(.fallback) {color:#c8d8ef}
+#labels .neighbour {border-radius:6px;background:#060e20cf}
+.skyHead #skyFind {border:1px solid #526987;color:#edf4ff}
+#atlas #skyFind kbd {white-space:nowrap}
+#panel {overflow-wrap:anywhere;scroll-padding-block:5.5rem 1rem}
+#panel>.row {z-index:3}
+#panelBody .universalSearch {margin:.85rem 0 .3rem;gap:.5rem}
+#panelBody .universalSearch input {background:#081426;border-color:#667997;padding:.72rem}
+#panelBody .universalSearch button {border-radius:.5rem;min-height:48px;padding:0 1rem}
+#panelBody .universalSearch input::placeholder,#living input::placeholder {color:#b4c8e4;opacity:1}
+#panelBody:has(.universalSearch)>select {background:#192b47;padding:.45rem;width:100%;font-size:.94rem}
+#panelBody .refine {border:0;padding:0}
+#panelBody .refine summary {padding:.55rem 0;min-height:44px}
+#panelBody .refine select {width:100%}
+#panelBody .refine a {display:inline-block;padding:.65rem 0}
+#panelBody .sampleQueries {display:flex;flex-wrap:wrap;gap:.35rem;padding:.45rem 0 1.1rem}
+#panelBody .sampleQueries button {font-size:.94rem;font-weight:500;margin:0;color:#dceaff;background:#1a2b47;border:1px solid #475f81;border-radius:1.6rem}
+#panelBody:has(.universalSearch)>[role=status] {margin:.4rem 0;color:#cbdaf1;font-size:.93rem}
+#panelBody:has(.universalSearch)>[role=status]:empty {margin:0}
+#panelBody:has(.universalSearch)>.skyResults>button {padding:.85rem;border-radius:.65rem;border:1px solid #465974;margin:.45rem 0;background:#14253f}
+#panelBody:has(.universalSearch)>.skyResults>button:hover {background:#223957;border-color:var(--gold)}
+#panelBody:has(.universalSearch)>.skyResults>button strong {font-size:.94rem;line-height:1.35;font-weight:600;margin-bottom:.35rem}
+#panelBody:has(.universalSearch)>.skyResults>button small {display:block;color:#a4e0db;font:500 .88rem system-ui;margin-top:.5rem}
+#panelBody:has(.universalSearch)>.skyResults>button>span {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#panelBody .discovery section {margin-top:1rem}
+#workspace #position::after {content:' ▾';color:var(--gold)}
+#workspace #position {overflow-wrap:anywhere;white-space:normal;line-height:1.24}
+#workspace #returnSearch {font-size:.86rem;color:var(--gold);padding:.25rem .4rem}
+#back:disabled {display:none}
+html.spacious #atlas:not([hidden]) ~ #workspace #readerBody {margin-inline:0;padding-inline:0}
+#workspace .mast .tools:has(#catena) {flex-wrap:wrap}
+#workspace .mast header {flex-wrap:wrap}
+#workspace #controls {padding-block:0}
+#workspace #controls summary {padding-block:.5rem}
+#workspace .mast #home {font-size:1rem}
+#living .lcTop {z-index:5}
+#living .lcStar {line-height:1.35}
+#living .lcStory h2 {scroll-margin-top:6rem}
+#living.overview .lcStory>small {display:none}
+#living .lcMap .lcStar span {font-size:.8rem}
+@media(max-width:66rem){
+ #dock #quickCosmos {display:flex;width:100%;align-items:center;gap:.6rem;justify-content:center;border-color:#536680;color:#d4e6ff;background:#172944;margin:0 0 .9rem}
+ #quickCosmos span:first-child {color:var(--gold)}
+}
+@media(max-width:49rem){
+ .skyHead #skyFind {flex:0 0 auto;padding:0 .62rem;gap:.35rem;font-size:.9rem}
+ .skyHead #skyFind::after {content:'Search'}
+ #panel {width:100%;max-width:100vw;max-height:98dvh;padding:0 1rem 1rem;scroll-padding-top:.8rem}
+ #panel>.row {position:static;padding:.5rem 0}
+ #panel #panelTitle {font-size:1.28rem;flex:1 1 9rem}
+ #panelBody .universalSearch {margin-top:.7rem}
+ #panelBody .sampleQueries button {padding:.46rem .8rem}
+ #panelBody:has(.universalSearch)>.skyResults>button {font-size:1.03rem;padding:.7rem}
+ #living.overview .lcStory {padding:.75rem 1rem 0;background:transparent}
+ #living.overview .lcStory h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #living.overview .lcSun {display:none}
+ #living.overview .lcStory p {margin:0}
+ #living .lcTop {position:static}
+}
+@media(max-width:44rem) and (min-height:31rem), (max-width:35rem){
+ #dock .picker {margin:.55rem 0;padding:.5rem .75rem;gap:.18rem .45rem}
+ #dock #stars {flex:1 1 40%;font-size:1.33rem}
+ #dock #readStar {flex:0 1 auto;max-width:100%;padding:.55rem .85rem}
+ #dock .caption {margin:0}
+ #dock #skyEdition {font-size:.8rem}
+ #atlas #layouts {gap:0;padding:.2rem}
+ #atlas #layouts button {padding-inline:.66rem}
+ #atlas #skyState:not(.fallback) {font-size:.82rem}
+ #dock #layer,#dock #level {padding:.45rem .5rem}
+}
+@media(max-width:23rem){
+ .skyHead #skyFind .icon {display:none}
+ .skyHead #skyFind {font-size:.86rem;padding:0 .4rem}
+ #atlas #layouts button {padding-inline:.49rem}
+ #workspace .mast header {gap:.15rem}
+ #workspace .mast #home {padding-inline:.15rem}
+ #workspace #position {font-size:.94rem;padding-inline:0}
+ #workspace #returnSearch {font-size:.8rem}
+ #panel {padding:0 .72rem .75rem}
+}
+@media(max-height:34rem){#panel>.row,.lcTop {position:static}}
+/* Container widths in rem account for enlarged text even when the viewport is unchanged. */
+#panelBody {container-type:inline-size}
+@container (max-width:16rem) {
+ #panelBody .universalSearch {display:grid;grid-template-columns:minmax(0,1fr)}
+ #panelBody .universalSearch input {padding:.45rem;font-size:.88rem}
+ #panelBody .refine select,#panelBody>select {font-size:.8rem;padding-inline:0}
+}
+@container (max-width:18rem) {
+ #workspace .mast #position {order:4;flex-basis:100%;white-space:normal}
+ #workspace .mast header {justify-content:space-between}
+ #workspace .mast .tools:has(#catena) button {flex:auto}
+ #workspace #reading nav {flex-wrap:wrap}
+}
+html.spacious #panel>.row,html.spacious #living .lcTop {position:static}
+html.spacious #panel {scroll-padding-top:.3rem}
+html.spacious #panel #panelTitle {font-size:1.1rem}
+html.spacious #panel .row {gap:.1rem}
+html.spacious #panel #dismiss {padding:.3rem}
+html.spacious main:has(#atlas:not([hidden])) {--bar:auto;grid-template-rows:auto minmax(0,1fr)}
+html.spacious .skyHead {flex-wrap:wrap;justify-content:space-between;gap:.12rem;padding:.25rem}
+html.spacious .skyHead h1 {font-size:1rem;letter-spacing:0}
+html.spacious .skyHead h1 svg,html.spacious #skyFind .icon {display:none}
+html.spacious #atlas {display:flex;flex-direction:column;overflow:auto}
+html.spacious #atlas:has(~ :is(#workspace,#welcome):not([hidden])) {grid-area:1/1/2/-1}
+html.spacious #atlas:has(~ :is(#workspace,#welcome):not([hidden])) :is(#skyView,#dock,#fieldDock){display:none}
+html.spacious #skyView {order:1;flex:none;min-height:24rem;overflow:visible}
+html.spacious #dock,html.spacious #fieldDock {order:2;overflow:visible;flex:none}
+html.spacious #atlas #layouts {flex-wrap:wrap;justify-content:center;border-radius:.65rem;margin-top:.2rem}
+html.spacious #atlas #layouts button {font-size:.73rem;padding:.15rem .3rem}
+html.spacious #firmament {min-height:13rem;margin-bottom:5.5rem}
+html.spacious #camera {right:0;left:0;bottom:-2rem;display:flex;justify-content:center;gap:.3rem;background:none;border:0}
+html.spacious #camera button {width:1.8rem;border:1px solid #8998b4;border-radius:.3rem}
+html.spacious #skyState:not(.fallback) {bottom:-5.5rem;min-height:3rem;font-size:.72rem}
+html.spacious #dock :is(input,select) {flex-basis:100%;width:100%;font-size:.82rem}
+html.spacious #atlas:not([hidden]) ~ #workspace {display:block;overflow:auto;padding-inline:.35rem}
+html.spacious #workspace .mast {position:static}
+html.spacious .skyHead button {font-size:.7rem;min-height:44px;padding:.15rem}
+html.spacious #menu {width:44px;display:flex}
