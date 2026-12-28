@@ -7,8 +7,16 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from . import printed_references
-from . import patristic_parallels, cosmos_release, history_release, network, reception, shelf, voices
+from . import (
+    cosmos_release,
+    history_release,
+    network,
+    patristic_parallels,
+    printed_references,
+    reception,
+    shelf,
+    voices,
+)
 from .bundle import ROOT, Bundle, Profile, build
 from .connections import project_links, publisher_network
 from .guide import compile_guide

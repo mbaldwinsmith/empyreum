@@ -59,9 +59,9 @@ export function groupLayout(centre:string,groups:Island[],directory:string[]){
   return (id:string)=>slots.get(id)??position(id)
 }
 
-export function arrangement(records:RecordTags[],refresh:()=>void){
+export function arrangement(records:RecordTags[],refresh:()=>void,requested?:string){
   const menu=document.getElementById('arrange') as HTMLSelectElement
-  const saved=menu.value
+  const saved=requested??menu.value
   const layouts=new Map<string,Island[]>()
   let best:Island[]=[],score=-Infinity
   for(const axis of axes){

@@ -36,23 +36,33 @@ def check(page, base):
     page.locator("#dismiss").click()
     assert page.locator("#starFilter").input_value() == "John 1:1"
 
-    page.goto(urljoin(base, "?year&service=" + key + "&view=empyrean"))
-    text("John 1:1–5").click()
+    page.goto(urljoin(base, "?year&service=" + key))
+    page.get_by_role("button", name="John 1:1–5", exact=True).first.click()
     page.locator("#refs").click()
     text("History · read the Fathers").click()
+    text("Search & filter writings").click()
+    page.get_by_label("Writing order").select_option(index=1)
     page.locator(".hist article button").first.click()
     page.locator(".hist-text").wait_for()
     page.get_by_label("Jump to a paragraph or chapter").select_option(index=2)
     paragraph = page.evaluate("document.activeElement.textContent")
+    page.locator("#dismiss").click()
+    page.locator("#home").click()
+    page.locator("#rings").click()
+    if not page.locator("#openHistory").is_visible():
+        page.locator("#menu").click()
+    page.locator("#openHistory").click()
+    page.locator(".hist-text").wait_for()
+    assert page.evaluate("document.activeElement.textContent") == paragraph
     target = text("Link to this passage · 2").evaluate("el => el.href")
-    assert "writing=" in target and "view=empyrean" in target
+    assert "order=date" in target and "writing=" in target and "view=empyrean" in target
     page.goto(target)
     page.locator(".hist-text").wait_for()
     assert page.evaluate("document.activeElement.textContent") == paragraph
     assert page.locator("#rings").get_attribute("aria-pressed") == "true"
     page.locator("#dismiss").click()
     page.locator("#returnYear").click()
-    text("John 1:1–5").wait_for()
+    page.get_by_role("button", name="John 1:1–5", exact=True).first.wait_for()
     page.get_by_label("Civil date").fill("2099-01-02")
     page.get_by_text("No entry for this date", exact=False).wait_for()
     assert page.locator(".hist article").count() == 0
@@ -60,7 +70,7 @@ def check(page, base):
     page.locator("#refs").click()
     text("Find this passage in the Liturgical Year").click()
     page.locator("#panelBody button", has_text="John 1:1–5").first.click()
-    text("John 1:1–5").wait_for()
+    page.get_by_role("button", name="John 1:1–5", exact=True).first.wait_for()
     assert not errors, errors
 
 

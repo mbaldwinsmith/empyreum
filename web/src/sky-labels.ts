@@ -95,6 +95,7 @@ export function drawLabels(layer:HTMLElement,labels:HTMLElement[],fly:(g:Island)
     const endpoints=[...neighbours.keys()].map(id=>lookup.get(id)!).filter(Boolean)
     const dense=endpoints.length>12
     const compact=width<510
+    const elRings=!!overlay.closest('.empyrean')
     const overview=islands.length>1&&zoom<(compact?1.5:1.35)
     const palette=new Map<string,string>()
     const leaders:Leader[]=[]
@@ -235,7 +236,7 @@ export function drawLabels(layer:HTMLElement,labels:HTMLElement[],fly:(g:Island)
       const code=/^[A-Z]+\d+$/.test(parts[0]!)?parts[0]:undefined
       const concise=code&&parts[2]?code+' · '+parts[2].split(' ')[0]:short.split(' · ')[0]!
       const address=duplicate&&/ \d+:\d+/.test(short)&&parts[1]?short+' · '+parts[1].split(/[ –-]/)[0]:''
-      const choices=main?[d.name,titleFor(d.name,1)]:current&&(density==='Minimal'||zoom<.85||width<350&&anchors.length>=7&&zoom<1.15)?[]:address?[address,address.replace(/^(\S{2})[a-z]+ /,'$1 ')]:[edition,name,short,...(current?[concise]:[])]
+      const choices=main?[d.name,titleFor(d.name,1)]:current&&(density==='Minimal'||zoom<.85||width<350&&!elRings&&anchors.length>=7&&zoom<1.15)?[]:address?[address,address.replace(/^(\S{2})[a-z]+ /,'$1 ')]:[edition,name,short,...(current?[concise]:[])]
       if(n&&current&&(!dense||!choices.length||d===target))choices.push('')
       if(covered&&current)choices.splice(0,choices.length,'')
       if(!primary&&d===target&&n)choices.push('')

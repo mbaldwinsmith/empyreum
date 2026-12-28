@@ -249,15 +249,15 @@ html.spacious #firmament {overflow:visible}
 
 /* Give clustered skies an uninterrupted touch surface. */
 @container (width < 510px) {
-  html:not(.spacious) #firmament.grouped {margin-bottom:51px;overflow:visible}
-  #firmament.grouped #camera {display:flex;bottom:-49px;right:5px}
-  #firmament.grouped #camera button+button {border:0;border-left:1px solid var(--line)}
-  #firmament.grouped #skyNav {bottom:-48px}
-  #firmament.grouped #labels {overflow:hidden}
-  #firmament.grouped .starGroup {font-size:13px}
+  html:not(.spacious) :is(#firmament.grouped,.empyrean #firmament) {margin-bottom:51px;overflow:visible}
+  :is(#firmament.grouped,.empyrean #firmament) #camera {display:flex;bottom:-49px;right:5px}
+  :is(#firmament.grouped,.empyrean #firmament) #camera button+button {border:0;border-left:1px solid var(--line)}
+  :is(#firmament.grouped,.empyrean #firmament) #skyNav {bottom:-48px}
+  :is(#firmament.grouped,.empyrean #firmament) #labels {overflow:hidden}
+  :is(#firmament.grouped,.empyrean #firmament) .starGroup {font-size:13px}
 }
 @media (max-width:44rem) and (min-height:580px) {
-  html:not(.stackSky) #atlas:not(.whole):has(#firmament.grouped) {
+  html:not(.stackSky) #atlas:not(.whole):has(:is(#firmament.grouped,.empyrean #firmament)) {
     grid-template-rows:var(--bar) minmax(0,1fr) clamp(9rem,23dvh,15rem)
   }
 }
@@ -311,4 +311,22 @@ html.spacious #firmament {overflow:visible}
 #verseStage #fieldMark.compactMark {font-size:0;overflow:visible}
 @media (max-width:400px) and (min-height:580px){
   html:not(.stackSky) #atlas.whole {grid-template-rows:var(--bar) minmax(0,1fr) 22dvh}
+}
+
+/* Keep the return action in reach when a link opens deep in a panel. */
+#panel:has(.hist,.thread,.year-wheel) {scroll-padding-top:5rem}
+#panel:has(.hist,.thread,.year-wheel)>.row {position:sticky;top:0;padding-block:.45rem;border-bottom:1px solid #394862}
+#panel:has(.hist,.thread,.year-wheel) #panelTitle {font-size:1.16rem;margin:0}
+#panelBody .thread>button:is(:hover,:focus,:active) {color:#0c1930;background:#ffe1a0}
+#panelBody .thread+div:focus,#panelBody:has(.year-wheel) article:focus {outline:0}
+#panelBody .thread+div:not(:empty) {border-top:1px solid #b8985c;padding-block:.7rem;margin-block:1rem}
+#panelBody .thread+div h3 {color:#ffdf9a}
+#panelBody .hist-text>* {scroll-margin-top:1.5rem}
+#panelBody .hist summary {padding:.6rem 0;color:#ffda89}
+#atlas.textSky #firmament {display:none}
+#atlas.textSky #skyState {padding:1rem}
+#atlas.textSky #verseStage[hidden] {display:none}
+@media (max-height:420px) {
+  #panel:has(.hist,.thread,.year-wheel)>.row {position:static}
+  #panel:has(.hist,.thread,.year-wheel) {scroll-padding-top:.5rem}
 }

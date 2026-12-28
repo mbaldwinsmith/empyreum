@@ -58,7 +58,7 @@ def check(p, base):
     )
     click("rings")
     print("rings", q("#stars").evaluate("s=>s.selectedOptions[0]?.textContent"))
-    assert q("#stars").evaluate("s=>s.selectedOptions[0]?.textContent") == "John 1:1"
+    assert q("#stars").evaluate("s=>s.selectedOptions[0]?.textContent") == "John 1:1–5"
     click("freeSky")
     menu("readBible")
     assert q("#edition").input_value() == edition

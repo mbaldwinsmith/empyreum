@@ -85,8 +85,11 @@ export function thread(panel:HTMLElement, s:Scripture, data:Release, hash:string
     controls.className='thread'
     const output=element('div')
     output.setAttribute('aria-live','polite')
-    panel.replaceChildren(element('p','Trace up to six steps between verses with published links. A route shows connections, not a theological conclusion.'),controls,output)
-    if (guided) panel.prepend(guided)
+    panel.replaceChildren(element('p','Trace up to six steps between verses with published links. A route shows how references connect. Interpret each step in context.'),controls,output)
+    if (guided) {
+      if(selection || hash)panel.append(guided)
+      else panel.prepend(guided)
+    }
     const choices=ids.map(id=>[id,label(id)] as const).sort((a,b)=>a[1].localeCompare(b[1],'en',{numeric:true}))
     function picker(title:string,id:string) {
       const select=element('select')
@@ -119,7 +122,7 @@ export function thread(panel:HTMLElement, s:Scripture, data:Release, hash:string
     if(selection){
       const name=reference(s.editions,selection)
       const note=element('p',selected?'Starting at '+label(selected)+' within '+name+'.':
-        'No published thread endpoint in '+name+' in this edition. Choose other verses below or close to return to your reading.')
+        'No published thread endpoint in '+name+' in this edition. The verses below are an example. Choose your own or close to return to your reading.')
       note.setAttribute('role','status')
       controls.before(note)
     }
@@ -207,6 +210,11 @@ export function thread(panel:HTMLElement, s:Scripture, data:Release, hash:string
             claim:label(e.from)+' → '+label(e.to)+' · '+info.text}))
           output.append(element('h3','Step '+(i+1)),passage(next),details)
         })
+        if(shared || document.activeElement===submit || selection){
+          output.tabIndex=-1
+          output.focus({preventScroll:true})
+          output.scrollIntoView({block:'start'})
+        }
       }
       worker.postMessage({edges,start,end,kinds:kinds.filter((_,i)=>flags[i]!.checked),backwards:flags[3]!.checked})
     }

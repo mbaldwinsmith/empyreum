@@ -269,6 +269,7 @@ body:has(#atlas:not([hidden])) { background:#050a19; }
 }
 #quiet::backdrop { background:#101726; }
 .quietBar { display:flex;flex-wrap:wrap; position:sticky; top:0; padding:.5rem 0; gap:.5rem; background:#101726; }
+.quietBar a { align-self:center; padding:.55rem .25rem; font-size:.92rem; }
 .quietBar button { flex:0 0 auto;max-width:100%;padding-inline:.4rem;border:none; font-size:.96rem; }
 #quietExit { margin-right:auto; }
 #quietEdition { color:#e1c488; font-size:.85rem; margin:6vh auto .6rem; text-align:center; }

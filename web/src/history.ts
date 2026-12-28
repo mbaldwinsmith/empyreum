@@ -12,6 +12,12 @@ export type Unit={voice?:Voice,anf?:{path:string,url:string}[],body?:string,numb
   digest:string,url:string,conflict:string|null,compared:boolean,paragraphs:string[],ref:null|{label:string,printed:string,sid:string}}
 export type Archive={voiceBulk?:string,voicesMissing?:boolean,version:number,edition:string,snapshot:string,periods:Period[],units:Unit[],books:Record<string,string>,
   exceptions:{reason:string,path:string,url:string}[]}
+export type ReceptionFilters={collection:string,kind:string,century:string,chronology:boolean}
+export type ReceptionLink={
+  (path?:string):string
+  filters:Partial<ReceptionFilters>
+  update:(filters:ReceptionFilters)=>void
+}
 type Selection={label:string,ids:Set<string>,edition:string,snapshot:string}
 
 export async function readHistory(json:string):Promise<Archive> {
@@ -46,7 +52,7 @@ function group(...items:HTMLElement[]) {
   row.append(...items)
   return row
 }
-export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>void,selection?:Selection,load?:(unit?:Unit)=>Promise<void>,initial?:Unit,locate?:(unit:Unit)=>void,section=0,line=0,returnGroup?:()=>void,journey?:(path:string)=>string) {
+export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>void,selection?:Selection,load?:(unit?:Unit)=>Promise<void>,initial?:Unit,locate?:(unit:Unit)=>void,section=0,line=0,returnGroup?:()=>void,journey?:ReceptionLink) {
   const {periods,units,exceptions}=data
   const address=(label:string)=>label.replace(/^\S+/,code=>data.books[code]??code)
   const period=(u:Unit)=>periods[u.period]!
@@ -66,6 +72,18 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
   const dated=periods.filter(p=>p.dates.length)
   const years=dated.flatMap(p=>p.dates.flatMap(d=>[d.start,d.end]))
   const start=Math.min(...years),finish=Math.max(...years)
+  // Only published menu values travel with a passage. Free-text searches stay local.
+  if(journey && same){
+    const f=journey.filters
+    if(f.collection && series.includes(f.collection))collection=f.collection
+    if(f.kind && units.some(u=>u.voice?.status===f.kind))writingType=f.kind
+    if(f.century==='unknown' || (f.century && units.some(u=>period(u).dates.some(d=>
+      d.start<=100*Number(f.century) && d.end>100*(Number(f.century)-1))) &&
+      /^[1-9][0-9]?$/.test(f.century)))century=f.century
+    chronology=!!f.chronology
+  }
+  const publishFilters=()=>journey?.update({collection,kind:writingType,century,chronology})
+  publishFilters()
   function timeline() {
     const heading=tag('h2','History')
     content.replaceChildren(heading,tag('p',units.length.toLocaleString('en-GB')+' texts · '+series.length+' collections'),
@@ -240,10 +258,17 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
       concordance(holder,u,n=>{const block=blocks[n-1];if(block)move(block)})
       content.append(holder)
     }
-    content.append(detail,jump)
+    if(selection && isOpening(data,u,selection)){
+      const context=tag('details')
+      context.append(tag('summary','Opening address, dates & sources'))
+      while(heading.nextSibling)context.append(heading.nextSibling)
+      context.append(detail)
+      content.append(context,jump)
+    }else content.append(detail,jump)
     if (matches.length) content.append(action('First matching paragraph · '+matches.length+' found',()=>move(matches[0]!)))
     content.append(body,action('Back to results',back))
     top(heading)
+    if(selection)heading.previousElementSibling?.scrollIntoView({block:'start'})
     const target=sections.get(section)
     if(line){
       const block=blocks[line-1]
@@ -309,9 +334,16 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     if (limit) content.append(tag('p','Opening addresses in '+limit.label+' · WEB British'))
     else if (selection && !same) content.append(tag('p','Passage lookup uses WEB British only. Showing the library.'))
     if (era!==undefined) content.append(era===-1?tag('p','Date unknown'):when(periods[era]!))
-    content.append(form,action('Clear filters',()=>{reset();list()}),status,results)
+    const clear=action('Clear filters',()=>{reset();list()})
+    if(limit){
+      const filters=tag('details')
+      filters.open=!!(query||collection||writingType||century||chronology)
+      filters.append(tag('summary','Search & filter writings'),form,clear)
+      content.append(filters,status,results)
+    }else content.append(form,clear,status,results)
     let request=0
     function render() {
+      publishFilters()
       const turn=++request
       if (load && query && fullText && units.some(u=>!u.paragraphs.length)) {
         status.textContent='Opening the full collection for search…'
@@ -340,7 +372,8 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
         matched.sort((a,b)=>first(a)-first(b))
       }
       if(returnTo && matched.includes(returnTo))offset=Math.floor(matched.indexOf(returnTo)/pageSize)*pageSize
-      status.textContent=matched.length?(offset+1)+'–'+Math.min(offset+pageSize,matched.length)+' of '+matched.length+' texts':'No matching texts in this selection.'
+      status.textContent=limit && !matched.length && !query && !collection && !writingType && !century
+        ?'No verified opening address matches this passage. Close to return to your reading.':matched.length?(offset+1)+'–'+Math.min(offset+pageSize,matched.length)+' of '+matched.length+' texts':'No matching texts in this selection.'
       results.replaceChildren()
       if (load && query && !fullText && !matched.length) status.textContent+=' Try Search full text to look inside the writings.'
       for (const u of matched.slice(offset,offset+pageSize)) {

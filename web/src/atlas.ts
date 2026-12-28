@@ -1,3 +1,4 @@
+import {reference} from './places'
 import {arrangement,groupLayout,type Island} from './star-groups'
 import {clusterPicker} from './clusters'
 import {densityControl} from './density'
@@ -58,7 +59,7 @@ export function key(panel:HTMLElement) {
 }
 
 export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, inspect:(r:Reader|undefined,edges:Connection[],opener:HTMLElement,p:Place,network?:Network)=>void,
-  guide:Guide|null,openHash:(hash:string)=>void,show:(title:string,trigger:HTMLElement)=>HTMLElement,sources?:SourceAccess) {
+  guide:Guide|null,openHash:(hash:string)=>void,show:(title:string,trigger:HTMLElement)=>HTMLElement,sources?:SourceAccess, changed?:(r:Reader)=>void) {
   if (net) attachPublisher(net,scripture)
   const first=scripture.listings[0]
   let reader:Reader | undefined = first ? undefined : sample
@@ -165,6 +166,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     ][level.selectedIndex]!
   }
   mobile.addEventListener('change',()=>{taps.reset();hint()})
+  let restoreFilters:{cluster:string,axis:string}|undefined
   function refresh(s=level.selectedIndex,centre=false) {
     taps.reset()
     task?.abort()
@@ -183,6 +185,8 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       level.add(new Option(chosen.label+' · verses'))
     }
     const scale=level.selectedIndex
+    const range=scale===2 && focus?.place.end!==undefined?reference(focus.editions,focus.place):''
+    if(range)graph.stars.get(graph.selected)!.label=range
     unfold.hidden=!concentric || scale===2
     unfold.textContent=scale===0?'Chapters ›':'Verses ›'
     hint()
@@ -204,6 +208,12 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     }
     const publisher=graph.edges.filter(e=>(e.from===id && mode!=='in') || (e.to===id && mode!=='out'))
     el('retryLinks').hidden=true
+    const cluster=el('cluster') as HTMLSelectElement
+    const arrange=el('arrange') as HTMLSelectElement
+    const scopeKey=JSON.stringify([source.id,id,mode,scale])
+    // An interim empty list must not clear a choice before the link shard arrives.
+    const requested=cluster.dataset.scope===scopeKey?cluster.value:''
+    const axis=arrange.value
     function draw(groups:Group[],notice='') {
       const byStar=new Map(published)
       for (const note of publisher) {
@@ -225,8 +235,14 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
         return [['Book',place?scripture.listings[place.edition]?.contents[place.book]?.[1]:undefined],
           ['Source',e.group?'OpenBible':undefined],['Source',e.published?'WEB notes':undefined],['Source',e.notes?'Publisher':undefined]]
       }
-      const edges=clusterPicker(JSON.stringify([source.id,id,mode,scale]),ordered,tags,()=>draw(groups,notice))
-      islands=concentric?[]:arrangement(edges.filter(e=>e.from!==e.to).map(e=>({id:e.from===id?e.to:e.from,tags:tags(e)})),()=>draw(groups,notice))
+      const edges=clusterPicker(scopeKey,ordered,tags,()=>draw(groups,notice),
+        restoreFilters?.cluster??(cluster.hidden?requested:undefined))
+      islands=concentric?[]:arrangement(edges.filter(e=>e.from!==e.to).map(e=>({id:e.from===id?e.to:e.from,tags:tags(e)})),()=>draw(groups,notice),
+        restoreFilters?.axis??(arrange.hidden?axis:undefined))
+      if(notice!=='Checking links…'){
+        restoreFilters=undefined
+        if(focus && focus.editions===scripture.editions)changed?.(focus)
+      }
       hint()
       const count=edges.length
       el('linkCount').textContent=notice || (count ?
@@ -297,7 +313,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
         }
         const title=edition.title.split(' · ')[0]!
         const count=result.pages.length>1?'Group '+(result.page+1)+' of '+result.pages.length:
-          !localIds.has(id)?'Outside profile':local.length+' '+units+(local.length===1?'':'s')
+          !localIds.has(id)?'Outside profile':local.length+' local '+units+(local.length===1?'':'s')
         el('skyEdition').textContent=title+' · '+count
         visibleStars=new Map([...current,...result.outer].map(star=>[star.id,star]))
       } else {
@@ -308,7 +324,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       locate=islands.length>1?groupLayout(id,islands,[...visibleStars.keys()]):position
       graphics?.update({stars:visibleStars,edges:graph.edges,islands},locate,inventory,orbits)
       list.value=id
-      const title=list.selectedOptions[0]?.text??''
+      const title=range||list.selectedOptions[0]?.text||''
       el('readStar').textContent=title.length<=20?'Read '+title:'Read selection'
       el('readStar').setAttribute('aria-description','Open '+title+' in the reader')
       graphics?.select(id,centre && !concentric)
@@ -394,6 +410,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     christ.style.cssText=''
     el('skyNav').hidden=el('skyPreview').hidden=el('camera').hidden=canvas.hidden=true
     el('labels').replaceChildren()
+    el('atlas').classList.add('textSky')
     state.textContent='3D is unavailable. Choose a reading from the list below or open the library.'
     state.className='fallback'
   }
@@ -442,7 +459,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     else if (next.place.chapter>0 && level.selectedIndex===0) refresh(1)
     else refresh()
   }
-  return Object.assign(sync,{showSource,showTopic:(id:string)=>{
+  return Object.assign(sync,{filters:(cluster:string,axis:string)=>{restoreFilters={cluster,axis}},selection:()=>explore?.active()?undefined:focus,layout,showSource,showTopic:(id:string)=>{
     if (concentric) layout(false)
     explore?.show(id)
   }})

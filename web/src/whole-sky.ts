@@ -62,12 +62,14 @@ function painter(canvas:HTMLCanvasElement) {
   }
 }
 
-export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net?:Network) {
+export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net:Network|undefined, current:()=>Place|undefined,
+  changed:(p:Place,links:boolean)=>void) {
   const host=el('atlas'),canvas=el('verseCanvas') as HTMLCanvasElement
   const edition=select('fieldEdition'),book=select('fieldBook'),chapter=select('fieldChapter'),verse=select('fieldVerse')
   const message=el('fieldMessage'),mark=el('fieldMark'),test=el('runFieldTest'),report=el('fieldReport')
   const toggle=el('allVerses'),start=el('freeSky'),rings=el('rings')
   const paint=painter(canvas),taps=starTaps()
+  if(!paint)el('verseStage').hidden=el('fieldFocus').hidden=true
   const stage=el('verseStage'),background=night(stage)
   const region=select('fieldRegion'),toggleLinks=el('threadsToggle'),threadPanel=el('fieldThreads')
   const linkList=el('threadList'),linkState=el('threadState')
@@ -80,7 +82,10 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net?:Network) 
   let request:AbortController|undefined,testing=false,animation=0,timer=0
   const active=()=>host.classList.contains('whole')
   const place=()=>data.places[chosen]!
-  const label=()=>reference(scripture.editions,place())
+  // A range has one leading star. Keep the entire address until a different star is selected.
+  let range:Place|undefined
+  const selection=()=>range??place()
+  const label=()=>reference(scripture.editions,selection())
   const names=Array.from({length:42},()=>{
     const name=document.createElement('button')
     name.className='fieldName'
@@ -139,6 +144,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net?:Network) 
   }
   function threads(){
     pending?.abort();pending=undefined;links=[]
+    if(active())changed(selection(),showLinks)
     toggleLinks.setAttribute('aria-pressed',String(showLinks))
     toggleLinks.textContent=showLinks?'Hide threads':'Show threads'
     threadPanel.hidden=!showLinks
@@ -153,6 +159,8 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net?:Network) 
       const count=links.length
       linkState.textContent=(count?fmt(count)+' linked '+(count===1?'verse':'verses')+' · Select to follow':
         result.failed?'Reference check incomplete':result.supported?'No matching cross-references':'Outside OpenBible coverage')+(result.failed?' · OpenBible unavailable':'')
+      if(range && (range.end!==undefined||range.verse===null))
+        linkState.textContent+=' · Links for '+reference(scripture.editions,place())
       if(result.failed){
         const retry=document.createElement('button')
         retry.textContent='Retry';retry.onclick=threads;linkList.append(retry)
@@ -337,6 +345,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net?:Network) 
     if(centre)flyTo(i,nav.view.zoom)
     const before=data.places[chosen]
     if(before&&i!==chosen)showLinks=link
+    if(before && i!==chosen)range=undefined
     chosen=i
     const p=place(),b=scripture.editions[index]!.books[p.book]!
     if (!before || before.book!==p.book) {
@@ -379,17 +388,19 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net?:Network) 
   el('fieldOut').onclick=()=>nav.view.zoom<=2&&nav.view.zoom>1?nav.reset():nav.zoom(.5)
   el('fieldReset').onclick=()=>nav.reset()
   el('fieldFocus').onclick=fit
-  function read() { taps.reset();stopTest();open(place()) }
+  function read() { taps.reset();stopTest();open(selection()) }
   el('fieldRead').onclick=read
 
   const card=preview(el('versePreview') as HTMLButtonElement,(id,signal)=>excerpt(scripture,'',signal,data.places[+id]),id=>{choose(+id);read()})
   window.addEventListener('sky-density',draw)
   const nav=navigation(canvas,el('verseNav'),{limit:200,draw,focus:fit,
     remember:()=>{
-      const id=chosen,visible=showLinks
+      const id=chosen,visible=showLinks,prior=range
       return ()=>{
         taps.reset()
-        if(id!==chosen||visible!==showLinks){
+        if(id!==chosen||visible!==showLinks||range!==prior){
+          range=prior
+          chosen=-1
           showLinks=visible
           choose(id,false,visible)
         }
@@ -524,7 +535,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net?:Network) 
     taps.reset()
     nav.stop();nav.cancelTap()
   }
-  async function show(i:number) {
+  async function show(i:number,target?:Place,links=false) {
     stopTest()
     pending?.abort()
     request?.abort()
@@ -565,9 +576,23 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net?:Network) 
       panel.hidden=false
       test.hidden=canvas.hidden=!paint
       taps.reset()
-      choose(Math.max(0,chosen))
+      const group=target && data.groups[target.book]?.[target.chapter]
+      const id=target && group?.find(j=>target.verse===null||data.places[j]!.verse===target.verse)
+      if(target && id===undefined){
+        panel.hidden=true
+        message.textContent='No star for this passage. Publisher notes have no star. Use Bible to return to the text.'
+        return
+      }
+      if(target && id!==undefined){
+        chosen=-1
+        range=target
+        showLinks=links
+        nav.restore()
+      }else range=undefined
+      choose(id??Math.max(0,chosen))
       status()
       resize()
+      if(id!==undefined && paint && width && height) flyTo(id,32)
     } catch {
       if (controller.signal.aborted) return
       index=-1
@@ -580,6 +605,10 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net?:Network) 
   start.addEventListener('click',exit)
   rings.addEventListener('click',exit)
   toggle.hidden=false
-  toggle.onclick=()=>{if(!active())void show(Math.max(0,index))}
-  return {active,exit,back:()=>{stopTest();taps.reset();status();canvas.focus({preventScroll:true});draw()}}
+  toggle.onclick=()=>{
+    if(active())return
+    const p=current()
+    void show(p?.edition??Math.max(0,index),p)
+  }
+  return {active,exit,show,selection:()=>active()&&!el('versePanel').hidden?selection():undefined,back:()=>{stopTest();taps.reset();status();canvas.focus({preventScroll:true});draw()}}
 }

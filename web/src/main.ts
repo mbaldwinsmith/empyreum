@@ -8,7 +8,7 @@ import {nativeResults} from './native-results'
 import {catenaAvailable,catenaSearch,offerFullText} from './universal'
 import {printedAvailable,printedSearch} from './printed'
 import { concordance, index as patristicIndex, hasIndex } from './concordance'
-import { writingTarget, journeyLink, serviceMatches } from './journeys'
+import { writingTarget, serviceMatches } from './journeys'
 import {backup} from './backup'
 import {discoveryQuery,group,witnesses} from './discover'
 import { released,early } from './early'
@@ -55,12 +55,20 @@ const libraryVisible = (show:boolean) => {
 }
 let whole:ReturnType<typeof wholeSky>|undefined
 function skyHome(verses=false,returnToField=false) {
-  address('')
+  if(location.hash)writeURL(new URL(location.pathname,location.href),false)
   el('workspace').hidden=true
   libraryVisible(false)
-  if (returnToField && whole?.active() && !el('layouts').hidden) return whole.back()
+  if (returnToField && whole?.active() && !el('layouts').hidden) {
+    const selected=whole.selection()
+    if(online() && selected && fragment(new Reader(scripture.editions,selected))!==fragment(reader))
+      return void whole.show(reader.place.edition,reader.place)
+    whole.back()
+    refreshMapAddress()
+    return
+  }
   whole?.exit()
   if (reader && verses) syncSky?.(reader,true)
+  refreshMapAddress()
   select('stars').focus({preventScroll:true})
 }
 // One navigation tree keeps the desktop rail and modal menu in sync.
@@ -82,6 +90,9 @@ destinations.addEventListener('click',e=>{
 },true)
 button('skyHome').onclick=()=>skyHome()
 button('readBible').onclick=()=>{
+  const r=skySelection()
+  if(el('workspace').hidden && r?.editions===scripture.editions && (!online()||fragment(r)!==fragment(reader)))
+    return openEdition(r.place.edition,'',false,r.place)
   if (reader) enter(null,false)
   else if (scripture.listings.length && scripture.match(shelf.last)>=0) button('continue').click()
   else if (el('welcome').hidden) button('library').click()
@@ -433,23 +444,55 @@ if(document.getElementById('cosmos-connections')){
   button('peopleOpen').onclick=()=>cosmos?.directoryView()
 }
 if (historyPanel.published) button('openHistory').querySelector('span')!.textContent='History & writings'
+let reception:{hash:string,writing:string,filters:Partial<import('./history').ReceptionFilters>}|undefined
 function showHistory(r?:Reader,writing?:string|null) {
   showPanel(r?'refs':'openHistory','History')
   const host=document.createElement('div')
   panel.append(host)
   const origin=review.origin()
-  if(r && origin && fragment(r)===origin.hash && historyPanel.published){
+  if(r && r.editions===scripture.editions && historyPanel.published){
     const link=document.createElement('a')
-    const href=(path?:string)=>journeyLink(origin.key,origin.hash,button('rings').getAttribute('aria-pressed')==='true',path)
-    link.href=href()
-    link.textContent='Link to this service reading in History'
+    const hash=fragment(r)
+    const params=new URLSearchParams(location.search)
+    if(reception?.hash!==hash || writing!==undefined){
+      reception={hash,writing:'',filters:writing===undefined?{}:{
+        collection:params.get('collection')??'',kind:params.get('kind')??'',
+        century:params.get('century')??'',chronology:params.get('order')==='date'
+      }}
+    }
+    const state=reception
+    const href=(path?:string)=>{
+      state.writing=path??''
+      const url=readingURL(r)
+      url.searchParams.set('reception','1')
+      if(path)url.searchParams.set('writing',path)
+      for(const key of ['collection','kind','century'] as const){
+        const value=state.filters[key]
+        if(value)url.searchParams.set(key,value)
+      }
+      if(state.filters.chronology)url.searchParams.set('order','date')
+      return url.href
+    }
+    writing??=state.writing
+    link.hidden=true
+    link.textContent=origin?.hash===fragment(r)?'Link to this service reading in History':'Link to this passage in History'
     panel.prepend(link)
     const target=writing?writingTarget(writing):undefined
     if(writing && !target)link.after(' The linked writing is unavailable in this release.')
-    historyPanel.show(host,r,target?.id,target?.line,undefined,href)
+    historyPanel.show(host,r,target?.id,target?.line,undefined,Object.assign(href,{
+      filters:state.filters,update:(filters:import('./history').ReceptionFilters)=>{
+        state.filters=filters
+        link.hidden=false
+        link.href=href()
+      }
+    }))
   } else historyPanel.show(host,r)
 }
-button('openHistory').onclick=()=>showHistory()
+button('openHistory').onclick=()=>{
+  const r=el('workspace').hidden?skySelection():reader
+  showHistory(r?.editions===scripture.editions?r:undefined)
+  opener=button('openHistory')
+}
 const sources=sourcePanel(scripture,openGuide,(view,query,id,neighbour)=>{
   if (quiet.open) quiet.close()
   if (dialog.open) closePanel(false)
@@ -504,8 +547,9 @@ let endThread: (()=>void) | undefined
 let threadOrigin=''
 function traceThread(hash='') {
   if (!threads) return
-  threadOrigin=hash?'':location.hash
-  const selection=!hash && online() && !el('workspace').hidden?reader.place:undefined
+  threadOrigin=hash?(new URLSearchParams(location.search).get('returnTo')??''):location.hash
+  const current=el('workspace').hidden?skySelection():reader
+  const selection=!hash && current?.editions===scripture.editions?current.place:undefined
   showPanel('thread','Golden Thread')
   const guided=guide?trails(guide,openGuide):undefined
   if (guided && sources.published) guided.prepend(option('Browse Fathers and Tradition',()=>{
@@ -537,6 +581,8 @@ function closePanel(restore = true) {
   }
   cancelSkySearch()
   dialog.close()
+  if(restore && online() && !el('workspace').hidden && new URLSearchParams(location.search).has('reception'))
+    writeURL(readingURL(reader),true)
   if(restore && location.hash.startsWith('#w1/'))address('',true)
   if (restore) (drawer.contains(destinations) && opener && destinations.contains(opener)?button('menu'):opener)?.focus({ preventScroll: true })
 }
@@ -596,7 +642,20 @@ button('refs').onclick = () => {
   }
   if(online() && historyPanel.published)concordance(panel,reader)
 }
-button('lectio').onclick=()=>lectio(reader,evidence)
+quiet.addEventListener('close',()=>{
+  if(online() && !el('workspace').hidden && new URLSearchParams(location.search).has('quiet'))
+    writeURL(readingURL(reader),true)
+})
+button('lectio').onclick=()=>{
+  const link=el<HTMLAnchorElement>('quietLink')
+  link.hidden=!online()
+  if(online()){
+    const url=readingURL(reader)
+    url.searchParams.set('quiet','1')
+    link.href=url.href
+  }
+  lectio(reader,evidence)
+}
 
 function evidence(panel:HTMLElement) {
   const related=parallels()
@@ -779,14 +838,54 @@ button('saved').onclick = () => {
   }, show)
 }
 
-button('copy').onclick = async () => {
-  const url = new URL(readerURL)
-  url.hash = fragment(reader)
+// Construct links from published identifiers and known controls only. Never
+// propagate a search, a private file, a trail or arbitrary incoming parameters.
+function readingURL(r:Reader,base=location.href) {
+  const url=new URL(base)
+  url.search=''
+  url.hash=fragment(r)
+  if(r.editions!==scripture.editions)return url
   const origin=review.origin()
-  if(online() && origin && url.hash===origin.hash){
-    url.searchParams.set('fromService',origin.key)
-    if(button('rings').getAttribute('aria-pressed')==='true')url.searchParams.set('view','empyrean')
-  }
+  if(origin?.hash===url.hash)url.searchParams.set('fromService',origin.key)
+  if(el('atlas').classList.contains('empyrean'))url.searchParams.set('view','empyrean')
+  if(!select('cluster').hidden && select('cluster').selectedIndex>0 && syncSky?.selection())
+    url.searchParams.set('cluster',select('cluster').value)
+  if(!select('arrange').hidden && select('arrange').selectedIndex>0 && syncSky?.selection())
+    url.searchParams.set('axis',select('arrange').value)
+  if(select('direction').selectedIndex>0)url.searchParams.set('direction',select('direction').value)
+  if(select('ringProfile').selectedIndex>0)url.searchParams.set('profile',select('ringProfile').value)
+  return url
+}
+
+function writeURL(url:URL,replace:boolean){
+  if(url.href===location.href)return
+  try {
+    if(replace)history.replaceState(null,'',url)
+    else history.pushState(null,'',url)
+  } catch { feedback('Unable to update the address. You can still copy a link.') }
+}
+function mapAddress(r:Reader,links?:boolean) {
+  if(dialog.open || !el('workspace').hidden || !el('welcome').hidden || r.editions!==scripture.editions)return
+  if(links===undefined && whole?.active())return
+  const url=readingURL(r)
+  url.searchParams.set('map','1')
+  if(links!==undefined){
+    url.searchParams.set('view','all')
+    if(links)url.searchParams.set('threads','1')
+  }else url.searchParams.set('scale',String(select('level').selectedIndex))
+  writeURL(url,true)
+}
+function skySelection(){
+  const field=whole?.selection()
+  return field?new Reader(scripture.editions,field):syncSky?.selection()
+}
+function refreshMapAddress(){
+  const r=skySelection()
+  if(r)mapAddress(r,whole?.active()?button('threadsToggle').getAttribute('aria-pressed')==='true':undefined)
+}
+
+button('copy').onclick = async () => {
+  const url=readingURL(reader,readerURL)
   const hint = online() || offlineCopy() ? 'Opens the passage on Empyreum.'
     : reader.edition.source.snapshot === sample.source.snapshot ? 'Opens the sample.'
     : 'Private readings may require the same file.'
@@ -807,7 +906,17 @@ button('copy').onclick = async () => {
 
 function address(hash: string, replace = false) {
   if (hash === location.hash) return
-  const dest = hash || location.href.split('#')[0]!
+  const url=new URL(location.href)
+  if(hash.startsWith('#t1/')){
+    url.searchParams.delete('q')
+    url.searchParams.delete('quiet')
+    url.searchParams.delete('reception')
+  }
+  if(hash.startsWith('#t1/') && scripture.match(threadOrigin)>=0)
+    url.searchParams.set('returnTo',threadOrigin)
+  else url.searchParams.delete('returnTo')
+  url.hash=hash
+  const dest=url.href
   try {
     if (replace) history.replaceState(null, '', dest)
     else history.pushState(null, '', dest)
@@ -818,7 +927,9 @@ function address(hash: string, replace = false) {
 
 function remember(replace = false) {
   const key = fragment(reader)
-  address(key, replace)
+  if(online()){
+    if(!replace || location.hash!==key)writeURL(readingURL(reader),replace)
+  }else address(key,replace)
   void shelf.remember(key)
 }
 
@@ -875,19 +986,61 @@ function openEdition(index: number, hash = '', fromHistory = false, target?: Pla
       return
     }
     reader = active ?? new Reader(scripture.editions, place)
-    enter(place, fromHistory)
-    if(fromHistory && hash && hash===initialReading && serviceRequest!==null){
-      const key=serviceRequest
-      serviceRequest=null
-      void early().then(data=>{
-        if(location.hash!==hash || !online() || fragment(reader)!==hash) return
-        if(!review.remember(data,key,hash))return feedback('The service does not list this reading. Showing Scripture only.')
-        if(initialParams.has('reception') && !dialog.open && !quiet.open){
-          if(historyPanel.published) showHistory(reader,initialParams.get('writing'))
-          else feedback('History is unavailable. You can still return to the service.')
+    if(!fromHistory)return enter(place,false)
+    const params=new URLSearchParams(location.search)
+    const route=location.hash
+    const threadRoute=route.startsWith('#t1/')
+    const key=params.get('fromService')
+    function present(){
+      if(location.hash!==route || !online())return
+      for(const [id,name] of [['direction','direction'],['ringProfile','profile']] as const){
+        const ctrl=select(id)
+        ctrl.selectedIndex=Math.max(0,Array.from(ctrl.options).findIndex(o=>o.value===params.get(name)))
+      }
+      whole?.exit()
+      syncSky?.layout(params.get('view')==='empyrean')
+      syncSky?.filters(params.get('cluster')??'',params.get('axis')??'')
+      enter(place, true)
+      if(threadRoute){
+        const url=readingURL(reader)
+        if(params.get('map')==='1' && syncSky){
+          el('workspace').hidden=true
+          libraryVisible(false)
+          url.searchParams.set('map','1')
+          if(params.get('view')==='all' && whole){
+            url.searchParams.set('view','all')
+            if(params.get('threads')==='1')url.searchParams.set('threads','1')
+            void whole.show(index,reader.place,params.get('threads')==='1')
+          }else syncSky(reader,true)
         }
-      }).catch(()=>{if(location.hash===hash)feedback('Calendar unavailable. Showing Scripture only.')})
+        url.hash=route
+        url.searchParams.set('returnTo',hash)
+        writeURL(url,true)
+        traceThread(route)
+      }else if(params.get('map')==='1' && syncSky){
+        libraryVisible(false)
+        el('workspace').hidden=true
+        if(params.get('view')==='all' && whole)void whole.show(index,reader.place,params.get('threads')==='1')
+        else {
+          syncSky(reader,true)
+          const scale=params.get('scale')
+          if(scale && /^[012]$/.test(scale)){
+            select('level').selectedIndex=Number(scale)
+            select('level').dispatchEvent(new Event('change'))
+          }
+          refreshMapAddress()
+        }
+      }else if(params.has('reception')){
+        if(historyPanel.published)showHistory(reader,params.get('writing'))
+        else feedback('History is unavailable. The reading remains open.')
+      }else if(params.has('quiet'))button('lectio').click()
     }
+    if(key && released())void early().then(data=>{
+      if(location.hash!==route)return
+      if(!review.remember(data,key,hash))feedback('The service does not list this reading. Showing Scripture only.')
+      present()
+    }).catch(()=>{feedback('Calendar unavailable. Showing Scripture only.');present()})
+    else present()
   })
 }
 
@@ -912,10 +1065,6 @@ function library() {
   })
 }
 
-const initialParams=new URLSearchParams(location.search)
-const initialReading=location.hash
-let serviceRequest=released()?initialParams.get('fromService'):null
-
 function restore() {
   leaveChain()
   if (quiet.open) quiet.close()
@@ -934,6 +1083,9 @@ function restore() {
   if (threads && location.hash.startsWith('#t1/')) {
     el('workspace').hidden=true
     libraryVisible(false)
+    const back=new URLSearchParams(location.search).get('returnTo')??''
+    const index=scripture.match(back)
+    if(index>=0)return openEdition(index,back,true)
     return traceThread(location.hash)
   }
   const index = scripture.match(location.hash)
@@ -1310,7 +1462,7 @@ async function start() {
   await shelf.init()
   library()
   document.body.classList.toggle('large', shelf.large)
-  window.addEventListener('hashchange', restore)
+  window.addEventListener('popstate', restore)
   const attached = document.getElementById('local-readings')
   if (attached?.textContent) {
     try { open(attached.textContent, false, !!document.querySelector('meta[name="scripture-copy"]')) }
@@ -1359,9 +1511,19 @@ async function start() {
       showPanel('stars',title)
       opener=trigger
       return panel
-    },sources.sky || historyPanel.sky || figureAccess?{...sources.sky,writings:historyPanel.sky,...(figureAccess?{figure:(p:Person)=>cosmos?.person(p)}:{})}:undefined)
+    },sources.sky || historyPanel.sky || figureAccess?{...sources.sky,writings:historyPanel.sky,...(figureAccess?{figure:(p:Person)=>cosmos?.person(p)}:{})}:undefined,mapAddress)
     if (guide && scripture.listings.length)
-      whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p),net)
+      whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p),net,()=>{
+        const r=syncSky?.selection()
+        return r?.editions===scripture.editions?r.place:undefined
+      },(p,links)=>mapAddress(new Reader(scripture.editions,p),links))
+    for(const id of ['freeSky','rings']){
+      button(id).addEventListener('click',()=>{
+        const p=whole?.selection()
+        if(p)syncSky?.(new Reader(scripture.editions,p),true)
+      },true)
+      button(id).addEventListener('click',refreshMapAddress)
+    }
     button('home').title='Return to the star map'
     button('home').textContent='← Map'
     button('closeLibrary').hidden=false

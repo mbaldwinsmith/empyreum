@@ -32,3 +32,23 @@ it('resolves printed references by native address, merging reciprocal links and 
   expect(links).toHaveLength(1)
   expect(links[0]).toMatchObject({out:true,into:true,index:groups[5]![0]![0]})
 })
+
+import regions from '../src/galaxy-regions.v1.json'
+
+it('defines unique public collection codes, finite anchors and an unassigned fallback',()=>{
+  const codes=new Set<string>()
+  const names=new Set<string>()
+  for(const [name,colour,group,x,y] of regions){
+    expect(name).toBeTruthy()
+    expect(names.has(String(name))).toBe(false)
+    names.add(String(name))
+    expect(colour).toMatch(/^#[a-f0-9]{6}$/i)
+    expect([x,y].every(Number.isFinite)).toBe(true)
+    if(group)for(const code of String(group).split(' ')){
+      expect(codes.has(code)).toBe(false)
+      codes.add(code)
+    }
+  }
+  expect(regions.at(-1)?.[2]).toBe('')
+  expect(family('unknown')).toBe(regions.length-1)
+})

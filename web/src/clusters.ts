@@ -35,9 +35,9 @@ export function clusters<T>(rows:T[],tags:(r:T)=>Facet[]){
   }
   return [...groups].filter(([,g])=>g.size>1&&g.size<rows.length).sort(([a],[b])=>a.localeCompare(b,'en'))
 }
-export function clusterPicker<T>(key:string,rows:T[],tags:(r:T)=>Facet[],refresh:()=>void){
+export function clusterPicker<T>(key:string,rows:T[],tags:(r:T)=>Facet[],refresh:()=>void,requested?:string){
   const menu=document.getElementById('cluster') as HTMLSelectElement
-  const value=menu.dataset.scope===key?menu.value:''
+  const value=requested??(menu.dataset.scope===key?menu.value:'')
   menu.dataset.scope=key
   const groups=clusters(rows,tags)
   menu.hidden=!groups.length

@@ -199,6 +199,22 @@ uv run --locked --offline pytest -q -s verify_alpha.py
 
 Serve the packaged build with the preview command above. Run `python3 dev/check-network.py`, `python3 dev/check-alpha.py`, `python3 dev/check-constellation.py`, `python3 dev/check-words.py` and `python3 dev/check-discovery.py` (requires `pdftotext`) from the root to exercise public links, bookmarks, failed downloads, local phrase search and standalone offline editions. Use the same Playwright setup as the private study check. On Pages, open each edition, try a copied link in a fresh tab and check the attribution. Revert the affected main-branch changes and verify the replacement deployment to roll back. A failed build leaves the previous Pages deployment in place.
 
+### Six-view acceptance checks (I09 and I10)
+
+Run from the project root against a packaged preview containing the approved indexes and payloads. Set `CHROMIUM` to an installed Chromium executable if necessary. Replace the base URL with the preview address, keeping the project prefix and trailing slash.
+
+```sh
+python3 web/tests/cross_views.py http://localhost:4173/empyreum/
+python3 web/tests/reading_journeys.py http://localhost:4173/empyreum/
+python3 web/tests/shared_views.py http://localhost:4173/empyreum/
+```
+
+The first two runs compare WebGL and its fallback. The third disables all canvas contexts as a separate check and reopens links in clean browser contexts. Verify that a range remains intact, an unsupported date has no service, the same writing and paragraph reopen after changing layout, and a prayer trail stays private. Browser viewport checks do not satisfy the physical measurements in K01.
+
+A published reading uses the revision and segment IDs in `#v1/`. Map links add `map=1`, layout, scale and applicable menu choices. For a shared example, `#t1/` carries the checked steps and switches, and `returnTo` can identify a published starting passage. History links use `reception` and a pinned `writing` address. `fromService` is accepted only for a reading listed in that service. Lectio uses `quiet=1`. Keep ordinary selections in the fragment and never copy local notes, trails or search fields into generated journey links. Query parameters can be visible to the host. Camera movements are local. [Galaxy regions](web/src/galaxy-regions.v1.json) list display name, colour, book codes and two layout seeds. The final entry catches unassigned books. No authorship or canon claim follows from proximity.
+
+### Published reader and downloads
+
 The landing page contains credits and file hashes. Selecting an edition fetches its address index and the requested chapter. Phrase search loads one verified edition at a time into an inline MiniSearch worker. Only the latest partition stays indexed. Searching several editions may reload earlier files from the HTTP cache or network. Changing the sky query cancels pending work. Book titles and references use the address index. Offline files keep their self-contained reader search. The host can see requests for editions, books, chapters and numbered index partitions. A partition may narrow the set of possible search terms. Search terms and bookmark keys are never sent. Each offline HTML contains one complete approved text and the reader, with no network dependency. Public file layout and verification are described in [contracts](contracts/README.md#scripture-alpha).
 
 ## Source cross-references

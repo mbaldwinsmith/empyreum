@@ -2,19 +2,8 @@ import type {Address} from './verse-field'
 
 // Display families, not a new canon or an attribution of authorship.
 // The last two coordinates seed the overall composition before packing.
-const families:[string,string,string,number,number][]=[
-  ['Pentateuch','#ffd198','GEN EXO LEV NUM DEU',-.54,-.68],
-  ['History','#8ec6ff','JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST ESG TOB JDT 1MA 2MA 3MA 4MA 1ES 2ES',.39,-.62],
-  ['Wisdom & Poetry','#d5afff','JOB PSA PS2 PRO ECC SNG WIS SIR MAN',-.59,-.01],
-  ['Major Prophets','#ffac9f','ISA JER LAM BAR LJE EZK DAN DAG BEL SUS',.07,.01],
-  ['Minor Prophets','#84e6de','HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL',.79,-.08],
-  ['Gospels','#ffe89e','MAT MRK LUK JHN',-.60,.64],
-  ['Acts','#9ee4ff','ACT',-.24,.42],
-  ['Pauline Epistles','#a7b6ff','ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB',.15,.69],
-  ['Catholic Epistles','#95ebbf','JAS 1PE 2PE 1JN 2JN 3JN JUD',.78,.31],
-  ['Revelation','#ffabc9','REV',.7,.79],
-  ['Other writings','#d1daef','',-.86,.65]
-]
+import regions from './galaxy-regions.v1.json'
+const families=regions as [string,string,string,number,number][]
 const codes=new Map(families.flatMap((f,i)=>f[2].split(' ').map(code=>[code,i] as const)))
 export function family(code:string){return codes.get(code)??families.length-1}
 type Disc={x:number,y:number,r:number}

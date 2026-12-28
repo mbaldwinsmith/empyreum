@@ -129,7 +129,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
       function display() {
         const s=entries[state.selected]!
         drawWheel(s.date.slice(0,4))
-        detail.replaceChildren(tag('small',s.type+' · '+format(s.date)),tag('h3',s.feast+' · '+s.name),
+        detail.replaceChildren(tag('small',use.rite+' · '+use.jurisdiction+' · '+s.type+' · '+format(s.date)),tag('h3',s.feast+' · '+s.name),
           external('Source calendar and readings',s.url),
           tag('p','Compare in '+data.editionName+'. Each button opens one continuous range. The wording may differ from the liturgical edition.'))
         const key=published?serviceKey(data,state.calendar,use.services.indexOf(s)):undefined
@@ -251,6 +251,7 @@ export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
       host.textContent='Opening the verified selection…'
       void early().then(data=>{
         if (!host.isConnected) return
+        const linked=!!direct||!!target
         if(direct){
           const target=serviceTarget(data,direct)
           if(!target){
@@ -265,6 +266,13 @@ export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
           if(key)remember(data,key,hash)
           open(hash)
         },true)
+        const service=linked && host.querySelector<HTMLElement>('article h3')
+        if(service){
+          const entry=service.closest('article')!
+          entry.tabIndex=-1
+          entry.focus({preventScroll:true})
+          entry.scrollIntoView({block:'start'})
+        }
       }).catch(()=>{
         if (host.isConnected) host.replaceChildren(tag('p','Selection unavailable.'),action('Retry',()=>show(root)))
       })

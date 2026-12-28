@@ -1,6 +1,6 @@
 import { findWriting, isOpening } from './journeys'
 import { action, tag } from './guide'
-import { readHistory, historyView, type Archive, type Unit } from './history'
+import { readHistory, historyView, type Archive, type Unit, type ReceptionLink } from './history'
 import { reference } from './places'
 import type { Reader } from './reader'
 import { checked, type Scripture } from './scripture'
@@ -73,7 +73,7 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
     partial=!!data.voicesMissing
     return archive=data
   }
-  function show(root:HTMLElement,r?:Reader,id?:string,line=0,returnGroup?:()=>void,journey?:(path:string)=>string) {
+  function show(root:HTMLElement,r?:Reader,id?:string,line=0,returnGroup?:()=>void,journey?:ReceptionLink) {
     cancel()
     const active=new AbortController()
     task=active

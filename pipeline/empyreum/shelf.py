@@ -2,10 +2,10 @@
 import hashlib
 import json
 import math
-from pathlib import Path
 import re
 import struct
 import zlib
+from pathlib import Path
 
 ASSETS = Path(__file__).with_name("offline")
 

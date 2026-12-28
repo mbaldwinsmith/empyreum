@@ -1,11 +1,12 @@
 """Printed address metadata from the historical editions. Never publish note prose."""
 
-import re
 import json
+import re
 from collections import Counter, defaultdict
 from html import unescape
 from urllib.parse import unquote
-from .patristic_parallels import verified, words, writings, pin
+
+from .patristic_parallels import pin, verified, words, writings
 from .voices import archive, digest, encode
 
 

@@ -52,7 +52,7 @@ In **Reading room**, choose **Councils** for 15 sections covering the seven Ecum
 
 **Patristics** opens the Fathers and their transmission. **Tradition** shows the complete set of guide cards from the two reviewed trails. Choose **Details** for the role of the witness, source links and any attribution caveats. In **Golden Thread** filter by author or source, work and tradition. Each hidden step keeps its place in the sequence.
 
-On phones the reader fills the screen. On tablets and desktops it opens on the right, leaving the sky interactive. **Close reader** returns to the constellation. **Library** offers **Douay–Rheims**, **Brenton Septuagint**, **WEB British**, offline downloads and local files.
+Choose **← Map** to return to the constellation. **Bible reader** reopens your selection. **Library** offers **Douay–Rheims**, **Brenton Septuagint**, **WEB British**, offline downloads and local files.
 
 Try [the opening prayer of the Miserere](https://mbaldwinsmith.github.io/empyreum/#v1/edition:engDRA/snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15/v/segment:584ea07ad17d42c2848bc368b87a7623) and choose **Compare**. Douay–Rheims and Brenton number the heading, so their Psalm 50 verse 3 corresponds to WEB British Psalm 51 verse 1. Search **Miserere** to see all three. Where a verse crosses a boundary, Compare keeps the whole group together. Use **Choose a chapter manually** for any other pair of chapters. On phones the two readings stack in pairs.
 
@@ -364,29 +364,21 @@ Start with static hosting. Consider a separate service if editors need a shared 
 
 Each stage ends with something a reader can try. Expand the collection only when the preceding journey remains usable and its sources can be checked.
 
-### Immediate — Index all three editions
+### Current Scripture alpha
 
-Import and index every book. Include Greek, Hebrew and Latin word search and reviewed links in the first reader. Review text batches and individual claims separately. Build chapter navigation, starfield, key, list, evidence, history and sharing. Test with readers.
+Three English editions, original-language search, reviewed connections, six views and 1,046 writings are available for exploration. Published selections have specific limits. The [implementation plan](TASKS.md) records separate decisions for text batches, comparisons, interpretations and release readiness. Earlier alpha releases cover only their recorded scope.
 
-**Ready when** every book passes import checks, readers can find words in all three languages, follow a reviewed word link and return, and the Benedicite journey works in both offices.
+### Follow a reading through the six views
 
-### Near term — Compare traditions
+In Liturgical Year, open a service and choose a reading. Open **References → History** and choose a writing with a matching opening address. Select a paragraph. Close History, choose **← Map**, switch from Cosmos to Book rings and open **History & writings** again. Use the numbered paragraph link to share the reading, service, layout and exact witness. A missing opening address says nothing about references elsewhere in a work.
 
-Audit the imported books against named Catholic and Orthodox canon profiles. Publish coverage gaps, dual Psalm numbering and reviewed cross-references. Keep local text readable wherever a parallel is missing.
+Switch to **All verses** to explore the same passage in the Scripture Galaxy. A range has one leading star. The reader opens the whole range, while threads in this layout describe the leading star. Selecting another star starts a new passage. In **Golden Thread**, inspect the source at each step. A selection without an endpoint offers an example that you can trace deliberately. **Quiet reading** opens Lectio Divina. Its reading link leaves your personal trail behind.
 
-**Ready when** readers can find the Miserere under Psalm 50 or 51, compare the two versions of Daniel and see why Psalm 151 is available in one view. Every displayed reference must resolve or carry a clear warning.
+### Next checks
 
-### Medium term — Follow the Fathers
-
-Pilot patristic commentary on John 1 and an editorially reviewed Eucharistic thread from Exodus 16 to John 6. Add the Golden Thread route finder, author filters and a correction form. Invite Catholic and Orthodox readers to review the same journeys. Test whether readers can tell a direct quotation from one preserved through an anthology.
-
-**Ready when** a reader can distinguish biblical wording, commentary and liturgical use, open each cited source and report a disputed interpretation.
-
-### Long term — Explore the Church year
-
-Develop the concentric and historical views, feast calendars, deeper grammatical analysis and a wider collection of councils and commentaries. Introduce offline reading and licensed audio as coverage allows.
-
-**Ready when** a reader can choose a named calendar, open a feast, trace a reading to its scriptural and patristic witnesses and share that route intact.
+- Verify the six-view journey and the return to a writing group on the integration branch. Use both text and graphical navigation.
+- Review C09, F09 and G07 independently. Keep disputed comparisons out of published links while preserving approved text. Recheck the Benedicite, the two offices and an unrelated journey when the approved catalogue is ready.
+- Prepare a permitted recording and installable reading downloads. Keep the full offline journey, named-device measurements, independent reader trials and release approval as separate checks.
 
 ### Ongoing — Care for the collection
 
