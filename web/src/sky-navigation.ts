@@ -16,13 +16,14 @@ type Options={
   hover?:(e:PointerEvent)=>void
   enabled?:()=>boolean
   flat?:boolean
+  remember?:()=>()=>void
 }
 
 // Screen-space transforms keep the point under the fingers fixed at every depth.
 // A whole drag, pinch or wheel burst contributes one camera history entry.
 export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
   let view=homeView(),frame=0,wheelTime=0
-  const trail:CameraView[]=[]
+  const trail:(CameraView&{recall?:(()=>void)|undefined})[]=[]
   const back=bar.querySelector<HTMLButtonElement>('[data-back]')!
   const focus=bar.querySelector<HTMLButtonElement>('[data-focus]')!
   const points=new Map<number,Point>()
@@ -34,7 +35,7 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
     stop()
     cancelTap()
     wheelTime=0
-    trail.push({...view})
+    trail.push({...view,recall:options.remember?.()})
     if(trail.length>40)trail.shift()
     back.disabled=false
   }
@@ -50,7 +51,7 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
   function undo(){
     stop();cancelTap();wheelTime=0
     const previous=trail.pop()
-    if(previous)set(previous)
+    if(previous){const {recall,...camera}=previous;recall?.();set(camera)}
     back.disabled=!trail.length
   }
   function fly(next:CameraView){
@@ -62,7 +63,7 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
       const t=Math.min(1,Math.max(0,(now-time)/350)),f=t*t*(3-2*t)
       const v={...next}
       for(const key of ['x','y','zoom','yaw','pitch'] as const)v[key]=before[key]+(next[key]-before[key])*f
-      set(v)
+      set(t===1?next:v)
       if(t<1)frame=requestAnimationFrame(tick)
     }
     frame=requestAnimationFrame(tick)

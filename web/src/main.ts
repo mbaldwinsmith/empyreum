@@ -30,7 +30,7 @@ import { lectio } from './lectio'
 import { search } from './search'
 import { networkPanel } from './network-panel'
 import { wholeSky } from './whole-sky'
-import { atlas, key } from './atlas'
+import { atlas, key, net } from './atlas'
 import { openWords } from './words'
 import { fragment, groups, parseRoute, reference, resolve } from './places'
 import { renderReferences } from './references'
@@ -1361,7 +1361,7 @@ async function start() {
       return panel
     },sources.sky || historyPanel.sky || figureAccess?{...sources.sky,writings:historyPanel.sky,...(figureAccess?{figure:(p:Person)=>cosmos?.person(p)}:{})}:undefined)
     if (guide && scripture.listings.length)
-      whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p))
+      whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p),net)
     button('home').title='Return to the star map'
     button('home').textContent='← Map'
     button('closeLibrary').hidden=false

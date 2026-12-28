@@ -99,17 +99,26 @@
         <button id="fieldError" hidden>Retry</button>
         <div id="versePanel" hidden>
           <p id="fieldCount"></p>
+          <div class="fieldSelection">
+            <h2 id="fieldTitle" aria-live="polite"></h2>
+            <button id="threadsToggle" aria-pressed="false">Show threads</button>
+          </div>
+          <div id="fieldThreads" hidden>
+            <p id="threadState" role="status"></p>
+            <div id="threadList"></div>
+            <details><summary>Sources &amp; numbering</summary><div id="threadCredits"></div></details>
+          </div>
+          <label class="fieldRegion">Explore a region<select id="fieldRegion"></select></label>
           <div class="fieldInputs">
             <label>Book<select id="fieldBook"></select></label>
             <label>Chapter<select id="fieldChapter"></select></label>
             <label>Verse<select id="fieldVerse"></select></label>
           </div>
-          <h2 id="fieldTitle" aria-live="polite"></h2>
           <div class="fieldActions">
             <button id="fieldFocus">Centre &amp; zoom</button>
             <button id="fieldRead">Read →</button>
           </div>
-          <p>Each cluster is a book. Zoom in to see chapters and their verses. Each star marks one text entry, including any verses printed together. Publisher notes are excluded.</p>
+          <p>Select a region, then a book and chapter. Larger books have more text entries. Gold threads show cross-references, never proximity. The letters are grouped by traditional collection, including Hebrews with Paul. Each star marks one text entry, including any verses printed together. Publisher notes are excluded.</p>
         </div>
         <button id="runFieldTest" hidden>Test performance</button>
         <div id="testStatus" role="status"></div>

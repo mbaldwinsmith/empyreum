@@ -21,7 +21,7 @@ const related = el('related')
 const state = el('skyState')
 
 const data=document.getElementById('network')?.textContent
-const net:Network|undefined=data?JSON.parse(data):undefined
+export const net:Network|undefined=data?JSON.parse(data):undefined
 const direction=el('direction') as HTMLSelectElement
 export function key(panel:HTMLElement) {
   panel.append(densityControl(),tag('p','The large ring marks your selection. Each coloured group gathers related stars. Choose its name to zoom in, then use Back to return. Group by changes the arrangement while keeping every reference. A reading shared by several groups is placed once, using its first matching value. Numbered arrows fly to destinations outside the view. Point to a reference or focus it to trace its thread. Use All clusters to narrow the map to readings sharing a book, theme, author or other recorded detail. Grouping implies no new interpretation.'))

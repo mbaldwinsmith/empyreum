@@ -261,3 +261,54 @@ html.spacious #firmament {overflow:visible}
     grid-template-rows:var(--bar) minmax(0,1fr) clamp(9rem,23dvh,15rem)
   }
 }
+
+/* Whole Scripture */
+#verseStage .night {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#verseStage .fieldName {transform:translate(-50%,-50%);max-width:none;min-height:0;min-width:0;
+  padding:0 3px;pointer-events:auto;background:#060c1dee;border:1px solid #7784ac55;
+  font:16px Georgia,serif;line-height:1;cursor:pointer;z-index:1}
+#verseStage .regionName {border-radius:1rem;border-color:currentColor;background:#090e20f5;box-shadow:0 3px 12px #03071788}
+#verseStage .fieldName:hover,#verseStage .fieldName:focus-visible {background:#273958;outline:1px solid currentColor}
+#fieldMark {z-index:1;background:#0a1125f5;border:1px solid #c49452}
+#fieldCamera {z-index:2}
+#fieldEdition {margin-top:.3rem}
+.fieldRegion {display:grid;gap:.2rem;margin:1rem 0 .6rem}
+.fieldSelection {display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+#fieldTitle {margin:0;font:1.35rem Georgia,serif;color:#ffdc9f}
+#threadsToggle {color:#ffdc9f;border-color:#947445;flex:none;font-size:.86rem}
+#threadsToggle[aria-pressed=true] {background:#392b23}
+#threadList {display:grid;max-height:12rem;overflow:auto}
+#threadList button {display:flex;justify-content:space-between;align-items:center;border-width:0 0 1px;border-radius:0;
+  text-align:left;color:#ffe0af;background:#0a162b}
+#threadList button:hover {background:#1b304a}
+#threadList small {color:#bccfe6}
+#fieldThreads details {margin-top:.6rem;overflow-wrap:anywhere}
+@container (width < 540px) {
+  #verseView #fieldCamera {display:flex;bottom:4px;right:5px}
+  #verseView #verseNav {bottom:4px;left:5px}
+  #verseView #verseNav button {padding-inline:.44rem}
+  #fieldMessage {padding:.35rem;min-height:2rem}
+}
+@media (max-width:44rem) and (min-height:580px){
+  html:not(.stackSky) #atlas.whole {grid-template-rows:var(--bar) minmax(0,1fr) 27dvh}
+}
+#verseStage .regionName {
+  background:linear-gradient(90deg,transparent,#060a1bec 12% 88%,transparent);
+  border:0;border-radius:0;box-shadow:none;text-shadow:0 0 3px #000,0 1px 4px #000;
+}
+#verseStage .regionName::after {
+  content:"";position:absolute;bottom:0;left:12%;width:76%;height:1px;
+  background:linear-gradient(90deg,transparent,currentColor,transparent)
+}
+#fieldDock .fieldActions {margin-top:.85rem}
+@container (width < 540px) {
+  html:not(.spacious) #verseStage {margin-bottom:50px;overflow:visible}
+  html:not(.spacious) #verseStage #fieldCamera,html:not(.spacious) #verseStage #verseNav {bottom:-49px}
+  #verseStage #fieldMark {font-size:.88rem}
+}
+#fieldMark.compactMark {font-size:0;width:24px;height:24px;background:transparent;border:none;transform:translate(-50%,-50%);padding:0}
+#fieldMark.compactMark::before {inset:50% auto auto 50%;border-color:#ffdd98}
+#verseStage #fieldMark.compactMark {font-size:0;overflow:visible}
+@media (max-width:400px) and (min-height:580px){
+  html:not(.stackSky) #atlas.whole {grid-template-rows:var(--bar) minmax(0,1fr) 22dvh}
+}

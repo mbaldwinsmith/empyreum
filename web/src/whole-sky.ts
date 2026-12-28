@@ -1,3 +1,8 @@
+import {galaxy,type Cluster} from './galaxy'
+import {beacon,night} from './galaxy-light'
+import {verseThreads,type Thread} from './verse-threads'
+import type {Network} from './network'
+import {credits} from './network-panel'
 import {density} from './density'
 import {navigation} from './sky-navigation'
 import {preview,excerpt} from './sky-preview'
@@ -5,7 +10,7 @@ import type {Scripture} from './scripture'
 import type {Place} from './reader'
 import {reference} from './places'
 import {starTaps} from './cosmos'
-import {addresses,nearest,overview,positions,project,synthetic} from './verse-field'
+import {addresses,nearest,overview,project,synthetic} from './verse-field'
 
 const el=(id:string)=>document.getElementById(id)!
 const select=(id:string)=>el(id) as HTMLSelectElement
@@ -17,134 +22,308 @@ function painter(canvas:HTMLCanvasElement) {
   const ctx=canvas.getContext('2d')
   if (!ctx) return
   let image:ImageData|undefined
-  return (xy:Float32Array,ratio:number,zoom:number,group?:number[])=>{
+  return (xy:Float32Array,ratio:number,zoom:number,group?:number[],colours?:Uint8Array)=>{
     const {width,height}=canvas
     if (!image || image.width!==width || image.height!==height) image=ctx.createImageData(width,height)
     const pixels=image.data
+    const selected=group?new Set(group):undefined
     pixels.fill(0)
-    const large=zoom>3, spread=large?2:1
     const stride=width*4
+    const spread=zoom>=12?2:1
     for (let j=0;j<xy.length;j+=2) {
       const x=Math.round(xy[j]!*ratio),y=Math.round(xy[j+1]!*ratio)
       if (x<spread || y<spread || x>=width-spread || y>=height-spread) continue
-      const i=y*stride+4*x
-      const gold=j%14===0 || (j%900<300 && j%4===0)
-      const dim=group&&(j/2<group[0]!||j/2>group.at(-1)!)
-      const light=dim?28:large?255:65+((j*73)%172)
-      pixels[i]=gold?255:129
-      pixels[i+1]=gold?212:188
-      pixels[i+2]=gold?140:255
-      pixels[i+3]=pixels[i+3]!+light
-      if(dim)continue
-      if (ratio>1 || large || light>190) {
-        for (let k=1;k<=spread;k++) {
-          const glow=large?175/k:light*.19
-          for (let step=-1;step<=1;step+=2) {
-            let p=i+k*step*4
-            pixels[p]=pixels[p]!+95;pixels[p+1]=pixels[p+1]!+150;pixels[p+2]=255;pixels[p+3]=pixels[p+3]!+glow
-            p=i+k*step*stride
-            pixels[p]=pixels[p]!+95;pixels[p+1]=pixels[p+1]!+150;pixels[p+2]=255;pixels[p+3]=pixels[p+3]!+glow
-          }
-        }
+      const i=y*stride+4*x,id=j/2,k=3*id
+      const dim=selected&&!selected.has(id)
+      const light=(id*73%173)/173
+      const intensity=dim?26:zoom>8?185:Math.min(247,(22+157*light**4)*Math.min(1.85,.82*ratio+.14*zoom))
+      const red=colours?.[k]??154,green=colours?.[k+1]??198,blue=colours?.[k+2]??255
+      const white=light>.94||zoom>10?48:0
+      pixels[i]=red+white;pixels[i+1]=green+white;pixels[i+2]=blue+white
+      pixels[i+3]=pixels[i+3]!+intensity
+      if(dim||light<.68&&zoom<5&&ratio<1.5)continue
+      for(let l=1;l<=spread;l++)for(let axis=0;axis<2;axis++)for(let sign=-1;sign<=1;sign+=2){
+        const p=i+l*sign*(axis?stride:4)
+        if(!pixels[p+3]){pixels[p]=red;pixels[p+1]=green;pixels[p+2]=blue}
+        pixels[p+3]=pixels[p+3]!+intensity*(zoom>=8?.36:.14)/l
       }
     }
     ctx.putImageData(image,0,0)
+    ctx.setTransform(ratio,0,0,ratio,0,0)
+    ctx.globalCompositeOperation='lighter'
+    const step=zoom>14?3:zoom>5?27:zoom>2?89:321
+    for(let i=0;i<xy.length/2;i+=step){
+      const x=xy[2*i]!,y=xy[2*i+1]!
+      if(x<0||x>width/ratio||y<0||y>height/ratio||selected&&!selected.has(i))continue
+      beacon(ctx,x,y,(zoom>14?5:3)+i%4,'#a6c4ff')
+    }
+    ctx.globalCompositeOperation='source-over'
+    return ctx
   }
 }
 
-export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
+export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net?:Network) {
   const host=el('atlas'),canvas=el('verseCanvas') as HTMLCanvasElement
   const edition=select('fieldEdition'),book=select('fieldBook'),chapter=select('fieldChapter'),verse=select('fieldVerse')
   const message=el('fieldMessage'),mark=el('fieldMark'),test=el('runFieldTest'),report=el('fieldReport')
   const toggle=el('allVerses'),start=el('freeSky'),rings=el('rings')
   const paint=painter(canvas),taps=starTaps()
-  const names=Array.from({length:9},()=>{
-    const name=document.createElement('span')
-    name.className='fieldName'
-    name.setAttribute('aria-hidden','true')
-    name.hidden=true
-    el('verseStage').append(name)
-    return name
-  })
-  let centres:number[]=[]
-  const mobile=matchMedia('(max-width:44rem), (pointer:coarse)')
+  const stage=el('verseStage'),background=night(stage)
+  const region=select('fieldRegion'),toggleLinks=el('threadsToggle'),threadPanel=el('fieldThreads')
+  const linkList=el('threadList'),linkState=el('threadState')
+  if(net)credits(el('threadCredits'),net)
+  let sky:ReturnType<typeof galaxy>,resolveLinks:ReturnType<typeof verseThreads>
+  let links:Thread[]=[],pending:AbortController|undefined,showLinks=false
+
   let index=-1,data:ReturnType<typeof addresses>,xyz:Float32Array,xy:Float32Array
   let chosen=0,width=0,height=0,ratio=1
   let request:AbortController|undefined,testing=false,animation=0,timer=0
   const active=()=>host.classList.contains('whole')
   const place=()=>data.places[chosen]!
   const label=()=>reference(scripture.editions,place())
-
-  // Name a few widely spaced books without covering the selected address.
-  function labels(x:number,y:number) {
-    const view=nav.view
-    const limit=density==='Minimal'?0:density==='Detailed'?names.length:Math.min(density==='Balanced'?5:names.length,Math.max(2,Math.floor(width*height/46000*Math.min(3,view.zoom))))
-    const used=[[x,y+14]]
-    if (view.zoom<=4) for (let i=0;i<centres.length && used.length<=limit;i++) {
-      const j=centres.length-1-i
-      const id=centres[j]!
-      if (id<0 || j===place().book) continue
-      const cx=xy[2*id]!,cy=xy[2*id+1]!+Math.min(width,height)*.047*view.zoom
-      if (cx<60 || cx>width-60 || cy<15 || cy>height-36) continue
-      if (used.some(([a,b])=>Math.hypot((a!-cx)*.7,b!-cy)<Math.min(width,height)*.21)) continue
-      const name=names[used.length-1]!
-      name.dataset.index=String(id)
-      name.textContent=scripture.editions[index]!.books[j]!.name
-      name.style.left=cx+'px'
-      name.style.top=cy+'px'
-      name.hidden=false
-      used.push([cx,cy])
+  const names=Array.from({length:42},()=>{
+    const name=document.createElement('button')
+    name.className='fieldName'
+    name.hidden=true
+    stage.append(name)
+    return name
+  })
+  function bounds(ids:number[]){
+    let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity
+    for(const i of ids){
+      const x=xy[i*2]!,y=xy[i*2+1]!
+      left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)
     }
-    const titles=new Set<string>()
-    if(view.zoom>4)for(let i=0;i<xy.length&&used.length<=limit;i+=2){
-      const a=xy[i]!,b=xy[i+1]!+12
-      if(a<80||a>width-80||b<18||b>height-62||i===chosen*2)continue
-      if(used.some(([u,v])=>Math.abs(u!-a)<174&&Math.abs(v!-b)<34))continue
-      const p=data.places[i/2]!
-      if(view.focus&&(p.book!==place().book||p.chapter!==place().chapter))continue
-      const name=names[used.length-1]!
-      name.dataset.index=String(i/2)
-      const title=reference(scripture.editions,view.zoom<14?{...p,verse:null}:p)
-      if(titles.has(title))continue
-      titles.add(title)
-      name.textContent=title
-      name.style.left=a+'px';name.style.top=b+'px';name.hidden=false
-      used.push([a,b])
-    }
-    for(let i=used.length-1;i<names.length;i++) names[i]!.hidden=true
+    return {x:(left+right)/2,y:(top+bottom)/2,w:right-left,h:bottom-top}
   }
+  const scopes=new Map<string,Cluster>()
+  function enter(group:Cluster,level:number){
+    taps.reset()
+    const id=group.ids[0]!
+    const b=bounds(group.ids)
+    const z=Math.min(200,Math.max(level,nav.view.zoom*Math.min(width*.70/(b.w||1),height*.65/(b.h||1))))
+    const token=level+':'+id+':'+z
+    scopes.set(token,group)
+    nav.centre(token,b.x,b.y,z)
+    showLinks=false
+    choose(id,false,false)
+  }
+  region.onchange=()=>{
+    const item=sky.regions[+region.value]
+    if(region.value&&item)enter(item,2)
+    else nav.reset()
+    region.value=''
+  }
+  function illuminate(ctx:CanvasRenderingContext2D,x:number,y:number){
+    if(!showLinks||nav.view.focus)return
+    ctx.save()
+    const visible=links.filter(l=>xy[2*l.index]!>=0&&xy[2*l.index]!<=width&&xy[2*l.index+1]!>=0&&xy[2*l.index+1]!<=height)
+    const origin=x>=0&&x<=width&&y>=0&&y<=height
+    ctx.lineWidth=1
+    ctx.strokeStyle='rgba(255,211,130,'+Math.max(.12,Math.min(.68,3/Math.sqrt(links.length)))+')'
+    for(const l of links){
+      const a=xy[2*l.index]!,b=xy[2*l.index+1]!
+      if(!origin&&(a<0||a>width||b<0||b>height))continue
+      const bend=Math.min(.13,56/Math.max(1,Math.hypot(x-a,y-b)))
+      ctx.beginPath();ctx.moveTo(x,y)
+      ctx.quadraticCurveTo((x+a)/2+(b-y)*bend,(y+b)/2+(x-a)*bend,a,b)
+      ctx.stroke()
+    }
+    ctx.strokeStyle='#ffdc8e'
+    for(const l of visible){
+      const a=xy[2*l.index]!,b=xy[2*l.index+1]!
+      ctx.beginPath();ctx.arc(a,b,links.length>30?3:5,0,Math.PI*2);ctx.stroke()
+      ctx.fillStyle='#fff1bf';ctx.fillRect(a-1,b-1,2,2)
+    }
+    ctx.restore()
+  }
+  function threads(){
+    pending?.abort();pending=undefined;links=[]
+    toggleLinks.setAttribute('aria-pressed',String(showLinks))
+    toggleLinks.textContent=showLinks?'Hide threads':'Show threads'
+    threadPanel.hidden=!showLinks
+    linkList.replaceChildren()
+    if(!showLinks)return
+    const {signal}=pending=new AbortController()
+    linkState.textContent='Checking references…'
+    void resolveLinks(chosen,signal).then(result=>{
+      if(signal.aborted)return
+      pending=undefined
+      links=result.links
+      const count=links.length
+      linkState.textContent=(count?fmt(count)+' linked '+(count===1?'verse':'verses')+' · Select to follow':
+        result.failed?'Reference check incomplete':result.supported?'No matching cross-references':'Outside OpenBible coverage')+(result.failed?' · OpenBible unavailable':'')
+      if(result.failed){
+        const retry=document.createElement('button')
+        retry.textContent='Retry';retry.onclick=threads;linkList.append(retry)
+      }
+      for(const l of links){
+        const button=document.createElement('button')
+        const direction=l.out&&l.into?'↔':l.out?'→':'←'
+        button.textContent=direction+' '+l.label
+        const note=document.createElement('small')
+        note.textContent=[...l.source].join(' + ')
+        button.append(note)
+        button.setAttribute('aria-label',(l.out&&l.into?'Both directions':l.out?'To':'From')+' '+l.label+', '+note.textContent)
+        button.onclick=()=>{
+          flyTo(l.index,32)
+          choose(l.index)
+          el('fieldDock').scrollTop=0
+          canvas.focus({preventScroll:true})
+        }
+        linkList.append(button)
+      }
+      linkList.scrollTop=0
+      draw()
+    }).catch(()=>{
+      if(signal.aborted)return
+      pending=undefined
+      linkState.textContent='Reference check failed. Hide and reopen threads to retry.'
+    })
+  }
+  toggleLinks.onclick=()=>{showLinks=!showLinks;threads();draw()}
 
+  function labels(ctx:CanvasRenderingContext2D,x:number,y:number){
+    const {zoom,focus}=nav.view,compact=width<520
+    const {pin}=nav.view
+    const level=Number(pin.split(':')[0])
+    const scope=Number(pin.split(':')[2])===zoom?scopes.get(pin):undefined
+    const overview=!scope&&zoom<1.8&&!focus
+    const books=scope?level===2:!overview&&zoom<5&&!focus
+    const chapters=scope?level===5:!books&&!overview&&zoom<14&&!focus
+    const screen=canvas.getBoundingClientRect()
+    const occupied=[mark,el('verseNav'),el('fieldCamera'),el('versePreview')].filter(e=>!e.hidden).map(e=>{
+      const b=e.getBoundingClientRect()
+      return {x:b.left-screen.left+b.width/2,y:b.top-screen.top+b.height/2,w:b.width,h:b.height}
+    })
+    let used=0
+    const limit=density==='Minimal'?0:overview?names.length:Math.max(5,Math.min(names.length,Math.round(width*height/(density==='Detailed'?9500:density==='Balanced'?23000:15600))))
+    const associated:{x:number,y:number}[]=[]
+    const candidates:{x:number,y:number,title:string,colour:string,id:number,group?:Cluster,priority:number,offset:number}[]=[]
+    if(overview||books||chapters){
+      const source=overview?sky.regions:books?sky.volumes:sky.chapters
+      for(const group of source){
+        const id=group.ids[0]
+        if(id===undefined||scope&&!scope.ids.includes(id))continue
+        const b=bounds(group.ids)
+        if(b.x+b.w/2<0||b.y+b.h/2<0||b.x-b.w/2>width||b.y-b.h/2>height)continue
+        const title=chapters?reference(scripture.editions,{...data.places[id]!,verse:null}):group.name
+        candidates.push({...b,title,colour:group.colour,id,group,priority:group.ids.length+(group.ids.includes(chosen)?100000:0),offset:b.h*.41+9})
+      }
+    }else{
+      const linked=new Set(links.map(l=>l.index))
+      for(let i=0;i<xy.length/2;i++){
+        const a=xy[2*i]!,b=xy[2*i+1]!
+        if(i===chosen||a<0||a>width||b<0||b>height)continue
+        const p=data.places[i]!
+        if(scope&&!scope.ids.includes(i))continue
+        if(focus&&(p.book!==place().book||p.chapter!==place().chapter))continue
+        candidates.push({x:a,y:b,title:reference(scripture.editions,p),colour:linked.has(i)?'#ffe49f':'#e3edff',id:i,
+          priority:(linked.has(i)?10000:0)-Math.hypot(a-width/2,b-height/2),offset:21})
+      }
+    }
+    candidates.sort((a,b)=>overview?b.id-a.id:b.priority-a.priority)
+    for(const c of candidates){
+      if(used>=limit||(!c.group&&used>=(compact?9:17)&&density!=='Detailed'))break
+      const size=overview?(compact?15:19):(compact?14:16)
+      ctx.font=size+'px Georgia,serif'
+      const w=Math.ceil(ctx.measureText(c.title).width)+16,h=overview?(compact?25:32):26
+      const a=Math.max(w/2+4,Math.min(width-w/2-4,c.x))
+      if(w>width-8||Math.abs(a-c.x)>(c.group?w*.8:30))continue
+      const dy=Math.min(overview?height*.13:40,c.offset)
+      const offsets=overview&&compact?[-dy,dy,-26,26,-30,30,-34,34,-39,39,-44,44,-50,50,-56,56,-66,66,-76,76,0]:
+        c.group?[-dy,dy,-dy-24,dy+24,-26,26,0,-72,72,-40,40,-55,55,-92,92,-110,110]:[dy,-dy,31,-31]
+      const options=offsets.flatMap(dy=>(overview?[0,-18,18,-36,36,-54,54,-70,70,-92,92,-116,116]:[0]).map(dx=>({x:a+dx,y:c.y+dy,w,h})))
+      if(!c.group&&occupied.some(b=>Math.abs(c.x-b.x)<b.w/2+8&&Math.abs(c.y-b.y)<b.h/2+8))continue
+      const available=options.filter(p=>p.x>=w/2+3&&p.x<=width-w/2-3&&p.y>=h/2+3&&p.y<=height-h/2-3&&
+        !occupied.some(b=>Math.abs(p.x-b.x)<(w+b.w)/2+4&&Math.abs(p.y-b.y)<(h+b.h)/2+4)&&
+        !associated.some(b=>Math.abs(p.x-b.x)<w/2+7&&Math.abs(p.y-b.y)<h/2+7)&&
+        (mark.hidden||Math.abs(p.x-x)>w/2+10||Math.abs(p.y-y)>h/2+10))
+      if(overview){
+        const cost=(p:{x:number,y:number})=>{
+          const dx=p.x-c.x,dy=p.y-c.y
+          const length=Math.hypot(dx,dy)
+          let score=length*.7+Math.abs(dx)*.2
+          if(compact)score+=Math.max(0,length-Math.max(32,c.offset+6))*7
+          for(const b of candidates){
+            const gap=Math.hypot(Math.max(0,Math.abs(p.x-b.x)-w/2),Math.max(0,Math.abs(p.y-b.y)-h/2))
+            score+=Math.max(0,Math.min(compact?44:74,b.offset)-gap)*(b===c?2:3)
+            if(gap<10)score+=250+(10-gap)*10
+            if(b!==c&&Math.abs(b.x-c.x)<17&&Math.abs(b.y-c.y)<Math.abs(dy)&&dy*(b.y-c.y)>0)score+=100
+          }
+          return score
+        }
+        let best=Infinity
+        for(const p of available){
+          const score=cost(p)
+          if(score<best){best=score;available[0]=p}
+        }
+      }
+      const box=available[0]
+      if(!box)continue
+      occupied.push(box)
+      if(!c.group){
+        associated.push(c)
+        ctx.strokeStyle=c.colour
+        ctx.beginPath();ctx.arc(c.x,c.y,6,0,2*Math.PI);ctx.stroke()
+      }
+      if(Math.hypot(box.x-c.x,box.y-c.y)>h/2){
+        ctx.strokeStyle=c.colour+'b0';ctx.lineWidth=1
+        ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(box.x,box.y);ctx.stroke()
+      }
+      const node=names[used++]!
+      node.hidden=false
+      node.classList.toggle('regionName',overview)
+      node.style.cssText='left:'+box.x+'px;top:'+box.y+'px;width:'+w+'px;height:'+h+'px;color:'+c.colour+';font-size:'+size+'px'
+      node.textContent=c.title
+      node.dataset.index=String(c.id)
+      node.onclick=()=>{
+        if(c.group)enter(c.group,overview?2:books?5:16)
+        else{flyTo(c.id,Math.max(32,zoom));showLinks=true;choose(c.id)}
+      }
+    }
+    for(let i=used;i<names.length;i++)names[i]!.hidden=true
+    const hint=overview?'Choose a region':books?'Choose a book':chapters?'Choose a chapter':'Choose a verse'
+    const location=scope?(level===16?reference(scripture.editions,{...data.places[scope.ids[0]!]!,verse:null}):scope.name):''
+    const text=(location?location+' · ':'')+hint+' · '+Number(zoom.toFixed(1))+'× · '+(focus?'Chapter focus':showLinks?(pending?'Checking…':links.length+' linked'):compact?'Zoom / pan':'Pinch or scroll to zoom')
+    if(message.textContent!==text)message.textContent=text
+  }
   function draw() {
     if (!xyz || chosen<0 || index<0 || !active() || !width || !height || testing || !paint) return
     const view=nav.view
     project(xyz,xy,{...view,anchor:-1},width,height)
-    paint(xy,ratio,view.zoom,view.focus?data.groups[place().book]![place().chapter]:undefined)
-    const closest=nearest(xy,width/2,height/2,Math.min(width,height)*.42)
-    const target=view.pin&&+view.pin===chosen&&Math.abs(xy[2*chosen]!-width/2)<40&&Math.abs(xy[2*chosen+1]!-height/2)<40?chosen:closest
-    if(view.zoom>=28&&target>=0)card(String(target),reference(scripture.editions,data.places[target]!))
+    const scope=Number(view.pin.split(':')[2])===view.zoom?scopes.get(view.pin):undefined
+    const highlight=view.focus?data.groups[place().book]![place().chapter]:scope?.ids
+    const ctx=paint(xy,ratio,view.zoom,highlight,sky.colours)
+    ctx.globalCompositeOperation='lighter'
+    for(const group of sky.volumes){
+      if(!group.ids.length||scope&&group.region!==scope.region)continue
+      const b=bounds(group.ids),r=Math.max(12,b.w,b.h)*.94
+      if(b.x+r<0||b.x-r>width||b.y+r<0||b.y-r>height||r>width*2)continue
+      const light=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,r)
+      light.addColorStop(0,group.colour+'24');light.addColorStop(1,group.colour+'00')
+      ctx.fillStyle=light;ctx.fillRect(b.x-r,b.y-r,r*2,r*2)
+    }
+    ctx.globalCompositeOperation='source-over'
+    illuminate(ctx,xy[2*chosen]!,xy[2*chosen+1]!)
+    const target=view.pin===String(chosen)&&Math.abs(xy[2*chosen]!-width/2)<40&&Math.abs(xy[2*chosen+1]!-height/2)<40?chosen:-1
+    if(view.zoom>=28&&target>=0&&!view.focus)card(String(target),reference(scripture.editions,data.places[target]!))
     else card()
     const x=xy[2*chosen]!,y=xy[2*chosen+1]!
     mark.hidden=x<0 || y<0 || x>width || y>height
+    mark.classList.toggle('compactMark',!showLinks&&view.zoom<1.8)
     mark.style.left=x+'px'
     mark.style.top=y+'px'
     mark.classList.toggle('above',y>height-42)
     mark.style.setProperty('--shift',Math.max(0,Math.min(width/2,84)-x)-Math.max(0,x-width+Math.min(width/2,84))+'px')
-    labels(x,y)
-    // Respect the actual font, chapter marker, preview and camera controls.
-    const reserved=[mark,el('verseNav'),el('fieldCamera'),el('versePreview')].filter(e=>!e.hidden).map(e=>e.getBoundingClientRect())
-    const bounds=canvas.getBoundingClientRect()
-    const boxes=names.filter(n=>!n.hidden).map(n=>[n,n.getBoundingClientRect()] as const)
-    for(const [name,b] of boxes){
-      if(b.left<bounds.left||b.right>bounds.right||b.bottom>bounds.bottom||
-        reserved.some(a=>b.right+4>a.left&&b.left<a.right+4&&b.top<a.bottom+4&&b.bottom+4>a.top))name.hidden=true
-      else reserved.push(b)
-    }
+    labels(ctx,x,y)
   }
   function resize() {
     width=canvas.clientWidth
     height=canvas.clientHeight
     if (!width || !height) return
     ratio=Math.min(2,devicePixelRatio,Math.sqrt(1400000/(width*height)))
+    background(width,height,ratio)
     canvas.width=Math.round(width*ratio)
     canvas.height=Math.round(height*ratio)
     if (testing) stopTest('Size changed. Run again.')
@@ -152,10 +331,12 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
   }
   new ResizeObserver(resize).observe(canvas)
   function status() {
-    message.textContent=paint?'Double-tap or double-click to fly · Focus fits a chapter':'Graphics unavailable. Choose a passage below.'
+    if(!paint)message.textContent='Graphics unavailable. Choose a passage below.'
   }
-  function choose(i:number,centre=false) {
+  function choose(i:number,centre=false,link=true) {
+    if(centre)flyTo(i,nav.view.zoom)
     const before=data.places[chosen]
+    if(before&&i!==chosen)showLinks=link
     chosen=i
     const p=place(),b=scripture.editions[index]!.books[p.book]!
     if (!before || before.book!==p.book) {
@@ -169,9 +350,9 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
       verse.replaceChildren(...data.groups[p.book]![p.chapter]!.map(j=>new Option(lines[data.places[j]!.verse]!.label,String(j))))
     }
     verse.value=String(chosen)
+    threads()
     mark.textContent=el('fieldTitle').textContent=label()
     draw()
-    if(centre)flyTo(chosen,nav.view.zoom)
   }
   function flyTo(i:number,zoom:number,focus=false){
     nav.centre(String(i),xy[i*2]!,xy[i*2+1]!,zoom,focus)
@@ -188,8 +369,14 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
   book.onchange=()=>navigate(data.groups[+book.value]!.find(c=>c.length)![0]!)
   chapter.onchange=()=>navigate(data.groups[+book.value]![+chapter.value]![0]!)
   verse.onchange=()=>navigate(+verse.value)
-  el('fieldIn').onclick=()=>nav.zoom(2)
-  el('fieldOut').onclick=()=>nav.zoom(.5)
+  el('fieldIn').onclick=()=>{
+    const v=nav.view
+    const onScreen=xy[chosen*2]!>=0&&xy[chosen*2]!<=width&&xy[chosen*2+1]!>=0&&xy[chosen*2+1]!<=height
+    const i=onScreen?chosen:nearest(xy,width/2,height/2,Math.max(width,height))
+    if(i>=0)nav.centre('',xy[i*2]!,xy[i*2+1]!,Math.min(200,v.zoom*2),v.focus)
+    else nav.zoom(2)
+  }
+  el('fieldOut').onclick=()=>nav.view.zoom<=2&&nav.view.zoom>1?nav.reset():nav.zoom(.5)
   el('fieldReset').onclick=()=>nav.reset()
   el('fieldFocus').onclick=fit
   function read() { taps.reset();stopTest();open(place()) }
@@ -197,9 +384,19 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
 
   const card=preview(el('versePreview') as HTMLButtonElement,(id,signal)=>excerpt(scripture,'',signal,data.places[+id]),id=>{choose(+id);read()})
   window.addEventListener('sky-density',draw)
-  const nav=navigation(canvas,el('verseNav'),{limit:200,draw,focus:fit,enabled:()=>!!xyz&&index>=0&&!testing,
+  const nav=navigation(canvas,el('verseNav'),{limit:200,draw,focus:fit,
+    remember:()=>{
+      const id=chosen,visible=showLinks
+      return ()=>{
+        taps.reset()
+        if(id!==chosen||visible!==showLinks){
+          showLinks=visible
+          choose(id,false,visible)
+        }
+      }
+    },enabled:()=>!!xyz&&index>=0&&!testing,
     hit:e=>{
-      for(const node of [mark,...names]){
+      for(const node of [mark]){
         if(node.hidden)continue
         const r=node.getBoundingClientRect()
         if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)
@@ -209,12 +406,12 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
       const hit=nearest(xy,e.offsetX,e.offsetY,e.pointerType==='touch'?18:11)
       return hit<0?'':String(hit)
     },
-    fly:id=>{taps.reset();choose(+id);flyTo(+id,Math.max(32,nav.view.zoom))},
+    fly:id=>{taps.reset();flyTo(+id,Math.max(32,nav.view.zoom));showLinks=true;choose(+id)},
     tap:(id,e)=>{
       if(!id)return
-      taps.pick(id,mobile.matches||e.pointerType==='touch',()=>{
+      taps.pick(id,true,()=>{
+        showLinks=true
         choose(+id)
-        message.textContent='Double-tap to fly · Read opens the selected verse'
       },()=>{choose(+id);read()})
     }
   })
@@ -317,6 +514,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
   function exit() {
     if (!active()) return
     stopTest()
+    pending?.abort()
     request?.abort()
     host.classList.remove('whole')
     toggle.setAttribute('aria-pressed','false')
@@ -328,6 +526,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
   }
   async function show(i:number) {
     stopTest()
+    pending?.abort()
     request?.abort()
     const controller=request=new AbortController()
     host.classList.add('whole')
@@ -347,8 +546,12 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
         const books=scripture.editions[i]!.books
         data=addresses(books,i)
         if (!data.places.length) throw Error('No text')
-        centres=data.groups.map(group=>group.find(c=>c.length)?.[0]??-1)
-        xyz=positions(data.groups,data.places.length)
+        scopes.clear()
+        sky=galaxy(books,data.groups,data.places)
+        xyz=sky.xyz
+        resolveLinks=verseThreads(scripture,data.places,i,net)
+        showLinks=false
+        region.replaceChildren(new Option('Whole Scripture',''),...sky.regions.map((g,j)=>new Option(g.name,String(j))))
         xy=new Float32Array(data.places.length*2)
         book.replaceChildren(...books.map((b,j)=>new Option(b.name,String(j))))
         for (const o of book.options) o.disabled=!data.groups[+o.value]!.some(c=>c.length)
