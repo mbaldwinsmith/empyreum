@@ -460,8 +460,11 @@ button('connections').onclick=()=>{
 }
 const threads = document.getElementById('threads')?.textContent
 let endThread: (()=>void) | undefined
+let threadOrigin=''
 function traceThread(hash='') {
   if (!threads) return
+  threadOrigin=hash?'':location.hash
+  const selection=!hash && online() && !el('workspace').hidden?reader.place:undefined
   showPanel('thread','Golden Thread')
   const guided=guide?trails(guide,openGuide):undefined
   if (guided && sources.published) guided.prepend(option('Browse Fathers and Tradition',()=>{
@@ -471,7 +474,7 @@ function traceThread(hash='') {
   endThread=thread(panel,scripture,JSON.parse(threads),hash,address,p=>{
     closePanel(false)
     openEdition(p.edition,'',false,p)
-  },guided)
+  },guided,selection,threadOrigin)
 }
 button('thread').hidden=!threads
 button('thread').onclick=()=>traceThread()
@@ -488,7 +491,8 @@ function closePanel(restore = true) {
   if (endThread) {
     endThread()
     endThread=undefined
-    if (restore && location.hash.startsWith('#t1/')) address('',true)
+    if (restore && location.hash.startsWith('#t1/')) address(threadOrigin,true)
+    threadOrigin=''
   }
   cancelSkySearch()
   dialog.close()

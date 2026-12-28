@@ -55,7 +55,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag:K,text='') {
 }
 
 export function thread(panel:HTMLElement, s:Scripture, data:Release, hash:string,
-  address:(hash:string,replace?:boolean)=>void, read:(place:Place)=>void, guided?:HTMLElement) {
+  address:(hash:string,replace?:boolean)=>void, read:(place:Place)=>void, guided?:HTMLElement,selection?:Place,origin='') {
   const active = new AbortController()
   let worker:Worker|undefined
   panel.textContent = 'Checking the published address indexes…'
@@ -109,8 +109,22 @@ export function thread(panel:HTMLElement, s:Scripture, data:Release, hash:string
       controls.append(search,box)
       return select
     }
-    const from=picker('From',restored?ids[Number(a)]!:first.from)
-    const to=picker('To',restored?ids[Number(b)]!:second?.to??first.to)
+    const selected=selection && ids.find(id=>{
+      const p=places.get(id)!
+      return p.edition===selection.edition && p.book===selection.book && p.chapter===selection.chapter &&
+        (selection.verse===null || (p.verse!==null && p.verse>=selection.verse && p.verse<=(selection.end??selection.verse)))
+    })
+    const neighbour=selected && (edges.find(e=>e.from===selected && e.to!==selected)?.to ??
+      edges.find(e=>e.to===selected && e.from!==selected)?.from)
+    if(selection){
+      const name=reference(s.editions,selection)
+      const note=element('p',selected?'Starting at '+label(selected)+' within '+name+'.':
+        'No published thread endpoint in '+name+' in this edition. Choose other verses below or close to return to your reading.')
+      note.setAttribute('role','status')
+      controls.before(note)
+    }
+    const from=picker('From',restored?ids[Number(a)]!:selected??first.from)
+    const to=picker('To',restored?ids[Number(b)]!:neighbour??second?.to??first.to)
     const flags=['Publisher references','Parallel passages','Reviewed commentary','Allow reverse steps'].map((title,i)=>{
       const box=element('label')
       const input=element('input')
@@ -130,7 +144,7 @@ export function thread(panel:HTMLElement, s:Scripture, data:Release, hash:string
     function reset() {
       worker?.terminate()
       output.replaceChildren()
-      if (location.hash.startsWith('#t1/')) address('',true)
+      if (location.hash.startsWith('#t1/')) address(origin,true)
     }
     controls.oninput=reset
     controls.onchange=event=>{ if (event.target instanceof HTMLSelectElement) reset() }
@@ -198,7 +212,7 @@ export function thread(panel:HTMLElement, s:Scripture, data:Release, hash:string
     }
     submit.onclick=()=>find('')
     if (hash && !restored) output.textContent='This thread is unavailable in this release. Trace a new route.'
-    else find(hash)
+    else if (!selection || selected) find(hash)
   }).catch(()=>{ if (!active.signal.aborted) panel.textContent='The address indexes could not be checked. Reconnect and try again.' })
   return ()=>{ active.abort(); worker?.terminate() }
 }
