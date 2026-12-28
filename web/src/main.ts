@@ -1,4 +1,5 @@
 import { readerURL } from './site'
+import {living} from './living'
 import {parseQuery,titleRank} from './query-plan'
 import {nativeResults} from './native-results'
 import {catenaAvailable,catenaSearch,offerFullText} from './universal'
@@ -94,7 +95,7 @@ button('key').onclick=()=>{
   key(panel)
 }
 document.addEventListener('keydown',event=>{
-  if (drawer.open || document.querySelector("#chain[open],#appearancePanel[open]")) return
+  if (document.querySelector('#living[open]') || drawer.open || document.querySelector("#chain[open],#appearancePanel[open]")) return
   if (event.key==='/' && !event.ctrlKey && !event.altKey && !event.metaKey && !event.repeat &&
       syncSky && !pending && !dialog.open && !quiet.open && !button('skyFind').hidden &&
       !(event.target instanceof Element && event.target.closest('input,select,textarea,[contenteditable]'))) {
@@ -400,6 +401,10 @@ const historyPanel=historyReader(scripture,openGuide,(...args)=>{
 })
 if (document.querySelector('meta[name="early-release"]')) button('year').hidden=false
 bindReader(()=>reader,historyPanel.sky?.directory)
+if(document.getElementById('cosmos-connections')){
+  button('livingOpen').hidden=false
+  living(button('livingOpen'),historyPanel.sky?.directory)
+}
 if (historyPanel.published) button('openHistory').querySelector('span')!.textContent='History & writings'
 function showHistory(r?:Reader,writing?:string|null) {
   showPanel(r?'refs':'openHistory','History')

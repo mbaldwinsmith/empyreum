@@ -1,0 +1,247 @@
+{
+  "year": 2027,
+  "accepted": [
+    "f08c07048ea2f487d2a792e7b1fe83219cd53d989b613f1d8985bb10bfecdb2a",
+    "3cb734e351728c5b19e9474b47272c712c004986540163a579cf2b541652d86d"
+  ],
+  "groups": [
+    {
+      "key": "manifestation",
+      "title": "Epiphany & Theophany",
+      "note": "The US Gospel tells of the Magi. The OCA selection concerns the Baptism of Christ.",
+      "dates": [
+        {
+          "date": "2027-01-03",
+          "feast": "Epiphany",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=16"
+        },
+        {
+          "date": "2027-01-06",
+          "feast": "Theophany",
+          "jurisdiction": "Orthodox Church in America",
+          "rite": "Byzantine",
+          "area": "",
+          "source": "https://www.oca.org/readings/daily/2027/01/06"
+        }
+      ]
+    },
+    {
+      "key": "meeting",
+      "title": "Presentation & Meeting",
+      "note": "The two calendars name the meeting in the Temple differently.",
+      "dates": [
+        {
+          "date": "2027-02-02",
+          "feast": "Presentation",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=19"
+        },
+        {
+          "date": "2027-02-02",
+          "feast": "Meeting of the Lord",
+          "jurisdiction": "Orthodox Church in America",
+          "rite": "Byzantine",
+          "area": "",
+          "source": "https://www.oca.org/readings/daily/2027/02/02"
+        }
+      ]
+    },
+    {
+      "key": "annunciation",
+      "title": "Annunciation",
+      "note": "In the US calendar, 25 March falls on Holy Thursday. The feast moves to 5 April.",
+      "dates": [
+        {
+          "date": "2027-04-05",
+          "feast": "Annunciation",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=25"
+        },
+        {
+          "date": "2027-03-25",
+          "feast": "Annunciation",
+          "jurisdiction": "Orthodox Church in America",
+          "rite": "Byzantine",
+          "area": "",
+          "source": "https://www.oca.org/readings/daily/2027/03/25"
+        }
+      ]
+    },
+    {
+      "key": "easter",
+      "title": "Easter & Pascha",
+      "note": "These calendars celebrate the Resurrection five weeks apart in 2027.",
+      "dates": [
+        {
+          "date": "2027-03-28",
+          "feast": "Easter Sunday",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=24"
+        },
+        {
+          "date": "2027-05-02",
+          "feast": "Holy Pascha",
+          "jurisdiction": "Orthodox Church in America",
+          "rite": "Byzantine",
+          "area": "",
+          "source": "https://www.oca.org/readings/daily/2027/05/02"
+        }
+      ]
+    },
+    {
+      "key": "ascension",
+      "title": "Ascension",
+      "note": "Check the ecclesiastical province. Both US dates are shown for comparison.",
+      "dates": [
+        {
+          "date": "2027-05-06",
+          "feast": "Ascension",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "Boston, Hartford, New York, Omaha and Philadelphia ecclesiastical provinces",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=28"
+        },
+        {
+          "date": "2027-05-09",
+          "feast": "Ascension",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "Other US ecclesiastical provinces",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=28"
+        },
+        {
+          "date": "2027-06-10",
+          "feast": "Ascension",
+          "jurisdiction": "Orthodox Church in America",
+          "rite": "Byzantine",
+          "area": "",
+          "source": "https://www.oca.org/readings/daily/2027/06/10"
+        }
+      ]
+    },
+    {
+      "key": "pentecost",
+      "title": "Pentecost",
+      "note": "The vigil and daytime Mass have different readings. The feast date does not specify when a vigil starts.",
+      "dates": [
+        {
+          "date": "2027-05-16",
+          "feast": "Pentecost",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=29"
+        },
+        {
+          "date": "2027-06-20",
+          "feast": "Holy Pentecost",
+          "jurisdiction": "Orthodox Church in America",
+          "rite": "Byzantine",
+          "area": "",
+          "source": "https://www.oca.org/readings/daily/2027/06/20"
+        }
+      ]
+    },
+    {
+      "key": "transfiguration",
+      "title": "Transfiguration",
+      "note": "Compare the accounts of the mountain in the two published selections.",
+      "dates": [
+        {
+          "date": "2027-08-06",
+          "feast": "Transfiguration",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=37"
+        },
+        {
+          "date": "2027-08-06",
+          "feast": "Transfiguration",
+          "jurisdiction": "Orthodox Church in America",
+          "rite": "Byzantine",
+          "area": "",
+          "source": "https://www.oca.org/readings/daily/2027/08/06"
+        }
+      ]
+    },
+    {
+      "key": "mary",
+      "title": "Assumption & Dormition",
+      "note": "Distinguish the US vigil from the daytime Mass when comparing the two traditions.",
+      "dates": [
+        {
+          "date": "2027-08-15",
+          "feast": "Assumption",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=38"
+        },
+        {
+          "date": "2027-08-15",
+          "feast": "Dormition",
+          "jurisdiction": "Orthodox Church in America",
+          "rite": "Byzantine",
+          "area": "",
+          "source": "https://www.oca.org/readings/daily/2027/08/15"
+        }
+      ]
+    },
+    {
+      "key": "cross",
+      "title": "The Cross",
+      "note": "Some readings move between separated parts of the same chapter. Keep each gap intact.",
+      "dates": [
+        {
+          "date": "2027-09-14",
+          "feast": "Exaltation of the Holy Cross",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=40"
+        },
+        {
+          "date": "2027-09-14",
+          "feast": "Elevation of the Cross",
+          "jurisdiction": "Orthodox Church in America",
+          "rite": "Byzantine",
+          "area": "",
+          "source": "https://www.oca.org/readings/daily/2027/09/14"
+        }
+      ]
+    },
+    {
+      "key": "nativity",
+      "title": "Nativity",
+      "note": "The time of the Mass affects the reading. These selections do not cover every service.",
+      "dates": [
+        {
+          "date": "2027-12-25",
+          "feast": "Christmas",
+          "jurisdiction": "United States · USCCB",
+          "rite": "Roman",
+          "area": "",
+          "source": "https://www.usccb.org/resources/2027cal.pdf#page=50"
+        },
+        {
+          "date": "2027-12-25",
+          "feast": "Nativity",
+          "jurisdiction": "Orthodox Church in America",
+          "rite": "Byzantine",
+          "area": "",
+          "source": "https://www.oca.org/readings/daily/2027/12/25"
+        }
+      ]
+    }
+  ]
+}

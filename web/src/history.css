@@ -27,3 +27,10 @@
 #panelBody details p { overflow-wrap:anywhere; white-space:pre-wrap }
 @media (pointer:coarse) { #panelBody button, #study button { min-height:44px } }
 @media (prefers-reduced-motion:no-preference) { .skyResults button { transition:background-color .15s ease } }
+.hist .feastCompare {border:1px solid #60738e;border-radius:.7rem;padding:.2rem .8rem;margin:.8rem 0}
+.hist .feastCompare summary {font-weight:600}
+.hist .feastCompare input {display:block;width:100%;margin-top:.5rem}
+.hist .feastCompare [hidden] {display:none}
+.hist .feastCompare h4 {color:#ffe1a6;margin:.9rem 0 .3rem}
+.hist .feastCompare a {display:inline-block;padding:.4rem 0}
+.hist .feastDate {border-top:1px solid #425572;padding:.75rem 0}

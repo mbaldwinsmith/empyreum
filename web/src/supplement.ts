@@ -1,3 +1,4 @@
+import {feastComparison} from './feast-comparison'
 import { readerURL } from './site'
 import { serviceKey, serviceTarget } from './journeys'
 import { action, external, select, tag } from './guide'
@@ -101,7 +102,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
     }
     }
     content.append(tag('p','Selected services and passages only. Dates follow each published calendar.'),
-      jump,pick,tag('p',use.basis+' · '+use.cycle),
+      ...(published?[feastComparison(data)]:[]),jump,pick,tag('p',use.basis+' · '+use.cycle),
       wheel,tag('small','January at the top · clockwise through December. Numbers follow the service list.'),
       row(date,action('Today',()=>{date.value=today();filter()}),action('Show all dates',()=>{date.value='';filter()})),results)
     function render() {
