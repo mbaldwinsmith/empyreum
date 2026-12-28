@@ -163,6 +163,7 @@ html.spacious #dock .picker #stars {font-size:1rem}
 html.spacious #dock #direction {flex-basis:100%}
 html.spacious #study #wordControls {padding-inline:.35rem}
 html.spacious #study select {padding-inline:.2rem}
+#appearancePanel header {flex-wrap:wrap}
 html.spacious #quiet .quietBar,html.spacious #appearancePanel header {position:static}
 html.spacious #appearancePanel {width:96vw;max-width:96vw;padding-inline:.4rem}
 html.spacious #appearancePanel label {grid-template-columns:minmax(0,1fr);gap:.1rem}

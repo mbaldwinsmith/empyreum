@@ -86,6 +86,17 @@ def check(page, base):
             }""")
             assert not collisions, (i,width,root)
     print('Writings and calendar targets passed')
+    page.keyboard.press('Escape')
+    panel = page.locator('#appearancePanel')
+    panel.evaluate('el => el.showModal()')
+    for width, height in SIZES:
+        for root in (16, 24, 32):
+            resize(page, width, height, root)
+            intact(page, '#appearanceTitle, #appearancePanel header button')
+            assert panel.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    panel.get_by_role('button', name='Done').click()
+    assert not panel.is_visible()
+    print('Reading appearance passed at 39 sizes')
 
 
 if __name__ == '__main__':
