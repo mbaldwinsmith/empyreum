@@ -1,0 +1,1493 @@
+{
+  "version": 1,
+  "edition": "edition:eng-webbe",
+  "snapshot": "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4",
+  "people": [
+    {
+      "id": "mary",
+      "name": "The Virgin Mary",
+      "aliases": [
+        "Mary",
+        "Virgin Mary",
+        "Mary mother of Jesus",
+        "Mother of God",
+        "Theotokos",
+        "Our Lady",
+        "Blessed Virgin Mary",
+        "Mother of Jesus",
+        "Mary of Nazareth",
+        "Madonna",
+        "BVM",
+        "Saint Mary"
+      ],
+      "paths": [
+        {
+          "title": "Annunciation",
+          "label": "Luke 1:26–38",
+          "first": "7284fb1d74424c6bbba2935384282340",
+          "last": "ac9bbfef7ed14cf788fa3aa801a00624"
+        },
+        {
+          "title": "Visitation",
+          "label": "Luke 1:39–45",
+          "first": "929c4a3c1e6e4d17a5410bbf3b53611c",
+          "last": "3fb284bd30514296af19f4430b5249d9"
+        },
+        {
+          "title": "Magnificat",
+          "label": "Luke 1:46–56",
+          "first": "0531ee6203fe462ea72cde3b0fd4a0cf",
+          "last": "d6ab0ab7052d409a9d770a49fae712d5"
+        },
+        {
+          "title": "Joseph’s dream",
+          "label": "Matthew 1:18–25",
+          "first": "4978f200bfee461db74d4f9b6279e891",
+          "last": "70e5f91d67ff441db1a7472a02ea4c84"
+        },
+        {
+          "title": "Nativity",
+          "label": "Luke 2:1–20",
+          "first": "50e1b7c8a51a4095b7b3e2b01ecf2ebc",
+          "last": "d290f8ad454b4435821b1493475eea5c"
+        },
+        {
+          "title": "Presentation in the Temple",
+          "label": "Luke 2:22–38",
+          "first": "3a76b4c6f6c341b49af2b5bf5aecb0d6",
+          "last": "5783fd800da54d7da5e2c57f75a8aa4f"
+        },
+        {
+          "title": "The Magi",
+          "label": "Matthew 2:1–12",
+          "first": "ebc1a5f2f619490dacfcc050918e7044",
+          "last": "dcd7084d2763449188549e544bb6f9b6"
+        },
+        {
+          "title": "Flight into Egypt",
+          "label": "Matthew 2:13–15",
+          "first": "db8d021e578c462dad4a7fc6d8735297",
+          "last": "4f1698a9402b43649c3a98fa618f02cd"
+        },
+        {
+          "title": "Jesus in the Temple",
+          "label": "Luke 2:41–52",
+          "first": "ccad860ba62a43e6a3f4763f7d5a0c25",
+          "last": "1ac049851c544b949f8e14d684fc4410"
+        },
+        {
+          "title": "Wedding at Cana",
+          "label": "John 2:1–11",
+          "first": "feb536ed8bd34502ae0e48db245b0aa4",
+          "last": "82188efa7d0744c1be410787f1ea8abb"
+        },
+        {
+          "title": "At the cross",
+          "label": "John 19:25–27",
+          "first": "d1dcdec4f7ec4a0d85c94fc7c6ae31fd",
+          "last": "b35ee922b74b414ebdb392948634aacc"
+        },
+        {
+          "title": "Prayer before Pentecost",
+          "label": "Acts 1:12–14",
+          "first": "5b96e76d338f4b878785490d9738652f",
+          "last": "c3868ba03f2b46faba86fae307363347"
+        }
+      ],
+      "themes": [
+        "The New Eve",
+        "New Eve · companion",
+        "Ark of the Covenant"
+      ],
+      "groups": [
+        "The New Eve · Fathers",
+        "Mary in song"
+      ]
+    },
+    {
+      "id": "father",
+      "name": "The Father",
+      "aliases": [
+        "God the Father"
+      ],
+      "paths": [
+        {
+          "title": "The baptism of Jesus",
+          "label": "Matthew 3:16–17",
+          "first": "c4134219dee64fd4a70f10a056315ec9",
+          "last": "319ac8a0bb064e71b19207e21122a1d5"
+        },
+        {
+          "title": "The Lord’s Prayer",
+          "label": "Matthew 6:9–13",
+          "first": "098890e045194b61907a17cb871a56e0",
+          "last": "988cd2d276074495b7d1004be3eb2861"
+        },
+        {
+          "title": "Jesus speaks of the Father",
+          "label": "John 14:6–11",
+          "first": "1720eecdecfd418a9b17a3c27ad967a1",
+          "last": "cd377f1bf77247459a0a0cd3fd0ea88a"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "son",
+      "name": "The Son · Jesus Christ",
+      "aliases": [
+        "Jesus",
+        "Christ",
+        "The Son",
+        "Jesus of Nazareth",
+        "Son of God"
+      ],
+      "paths": [
+        {
+          "title": "Nativity",
+          "label": "Luke 2:1–20",
+          "first": "50e1b7c8a51a4095b7b3e2b01ecf2ebc",
+          "last": "d290f8ad454b4435821b1493475eea5c"
+        },
+        {
+          "title": "Baptism",
+          "label": "Mark 1:9–11",
+          "first": "b8312148685042868b1e5bc0ac3d66dc",
+          "last": "ff28e78a36e3458b83b0dac83d8b8529"
+        },
+        {
+          "title": "Beatitudes",
+          "label": "Matthew 5:1–12",
+          "first": "2392d00991c34a2b98aa9ce653622af3",
+          "last": "00dd412754244c1c94c5481c08c561e2"
+        },
+        {
+          "title": "Cana",
+          "label": "John 2:1–11",
+          "first": "feb536ed8bd34502ae0e48db245b0aa4",
+          "last": "82188efa7d0744c1be410787f1ea8abb"
+        },
+        {
+          "title": "Transfiguration",
+          "label": "Matthew 17:1–9",
+          "first": "ddc6b31e69ce4c4da38c3e8bdfcefc8f",
+          "last": "af573d66fee64509b7def3239b6e9213"
+        },
+        {
+          "title": "Last Supper",
+          "label": "Luke 22:14–20",
+          "first": "b3a53cc11ef6471586398c7922bb23dc",
+          "last": "0ccc2692f22746fbb3af872df33ed300"
+        },
+        {
+          "title": "The cross",
+          "label": "John 19:25–30",
+          "first": "d1dcdec4f7ec4a0d85c94fc7c6ae31fd",
+          "last": "cb8e994749d14a7781286e0dee239a28"
+        },
+        {
+          "title": "Resurrection",
+          "label": "John 20:1–18",
+          "first": "62c9c60865094382a13a2b0f8af368e0",
+          "last": "8f913c3403e6406ca514a98334717fd7"
+        },
+        {
+          "title": "Ascension",
+          "label": "Acts 1:6–11",
+          "first": "c7ee458424784127a64a4615ebe585c3",
+          "last": "f1e970a72c334fcaaee19310e7673240"
+        }
+      ],
+      "themes": [
+        "The New Adam",
+        "The Word",
+        "Good Shepherd",
+        "The Divine Bridegroom",
+        "Kenosis"
+      ],
+      "groups": [
+        "New Adam · Fathers"
+      ]
+    },
+    {
+      "id": "spirit",
+      "name": "The Holy Spirit",
+      "aliases": [
+        "Holy Ghost",
+        "Spirit of God"
+      ],
+      "paths": [
+        {
+          "title": "The angel’s reply",
+          "label": "Luke 1:34–38",
+          "first": "d48520b5d953414597a82a09b0eec886",
+          "last": "ac9bbfef7ed14cf788fa3aa801a00624"
+        },
+        {
+          "title": "The promise",
+          "label": "John 14:15–26",
+          "first": "658cd1e4297342e3863ce66e206ced1f",
+          "last": "c5496199f78748109dc3a8bb26e07bcd"
+        },
+        {
+          "title": "Pentecost",
+          "label": "Acts 2:1–13",
+          "first": "cb785c1853d04f288e35dda265344cba",
+          "last": "696f60e1657b481c8bc992dd07109109"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "peter",
+      "name": "Simon Peter",
+      "aliases": [
+        "Peter",
+        "Saint Peter",
+        "St Peter"
+      ],
+      "paths": [
+        {
+          "title": "The fishermen",
+          "label": "Matthew 4:18–20",
+          "first": "00fc8a6e8fab488691b602513da04846",
+          "last": "b6ac3908171f49928d8cbcb7f51a70b0"
+        },
+        {
+          "title": "Peter’s confession",
+          "label": "Matthew 16:13–20",
+          "first": "c3235e92d10749b8960cbf96e877a1d4",
+          "last": "d1e0da116076400bab76699f96f587ed"
+        },
+        {
+          "title": "The denial",
+          "label": "Luke 22:54–62",
+          "first": "b64d7e77a0584751a8f4d62b2c54ab0c",
+          "last": "98212f8ab6e045a29177aa6a7a545e96"
+        },
+        {
+          "title": "By the lake",
+          "label": "John 21:15–19",
+          "first": "5070266544254741941b4731fb8a06f3",
+          "last": "85a4001374154e2b9b2700911fffe753"
+        },
+        {
+          "title": "Pentecost",
+          "label": "Acts 2:14–21",
+          "first": "e34f143a35fe401e92b3bfc66a163861",
+          "last": "83ba9ab101884a16b90b1f66da7345c8"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "andrew",
+      "name": "Andrew",
+      "aliases": [
+        "Saint Andrew"
+      ],
+      "paths": [
+        {
+          "title": "Meeting Jesus",
+          "label": "John 1:35–42",
+          "first": "982611fba32645e49775da81debe94c6",
+          "last": "9a9fb9073fce40bda10e56f4c96d2f47"
+        },
+        {
+          "title": "Loaves and fish",
+          "label": "John 6:8–13",
+          "first": "ccea8a04692746d6b3501eaddde878be",
+          "last": "0d90435f81cd4efabcd0fc2ae911a1c9"
+        },
+        {
+          "title": "The Greeks",
+          "label": "John 12:20–22",
+          "first": "9f265d11ecbf4a08b8cc1da75922d18a",
+          "last": "d8c25d7bc1fc4c8f932319082552437b"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "james-z",
+      "name": "James · Zebedee",
+      "aliases": [
+        "James son of Zebedee",
+        "James the Greater"
+      ],
+      "paths": [
+        {
+          "title": "In the boat",
+          "label": "Matthew 4:21–22",
+          "first": "79f017a41e8d46cb9dbd701aaac68e02",
+          "last": "4dc66b3295094e78bb2ada7695132259"
+        },
+        {
+          "title": "The Twelve",
+          "label": "Mark 3:16–19",
+          "first": "3ef623b5221846daa1a4f4fb11b241f8",
+          "last": "83592c513b4c4c07b166ed860eb2d8fe"
+        },
+        {
+          "title": "Herod",
+          "label": "Acts 12:1–2",
+          "first": "ceb204cccceb4808ae28d55eaa104ba0",
+          "last": "4c863f8e152040caa9748de6f7bf761d"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "john-z",
+      "name": "John · Zebedee",
+      "aliases": [
+        "John son of Zebedee",
+        "John the Apostle"
+      ],
+      "paths": [
+        {
+          "title": "In the boat",
+          "label": "Matthew 4:21–22",
+          "first": "79f017a41e8d46cb9dbd701aaac68e02",
+          "last": "4dc66b3295094e78bb2ada7695132259"
+        },
+        {
+          "title": "The Twelve",
+          "label": "Mark 3:16–19",
+          "first": "3ef623b5221846daa1a4f4fb11b241f8",
+          "last": "83592c513b4c4c07b166ed860eb2d8fe"
+        },
+        {
+          "title": "A request",
+          "label": "Mark 10:35–45",
+          "first": "175343a3eb2e4975ac98e075eec013a7",
+          "last": "f12909bd96d3449fbff8991dfb292bf3"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "james-a",
+      "name": "James · Alphaeus",
+      "aliases": [
+        "James son of Alphaeus"
+      ],
+      "paths": [
+        {
+          "title": "The Twelve",
+          "label": "Matthew 10:2–4",
+          "first": "51a23dde6e7e44bc8beeb16aae5c4461",
+          "last": "b2b91d89101e4136abfd21437877d099"
+        },
+        {
+          "title": "The upper room",
+          "label": "Acts 1:12–14",
+          "first": "5b96e76d338f4b878785490d9738652f",
+          "last": "c3868ba03f2b46faba86fae307363347"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "philip",
+      "name": "Philip",
+      "aliases": [
+        "Philip the Apostle"
+      ],
+      "paths": [
+        {
+          "title": "Nathanael",
+          "label": "John 1:43–46",
+          "first": "fd2c92a5303743298bc8f77e80917253",
+          "last": "ef37575608314dd3ab0658548204de3b"
+        },
+        {
+          "title": "Bread",
+          "label": "John 6:5–7",
+          "first": "5e507835a1214085971effcb8230972e",
+          "last": "e72113b6ec724129b40a484e7c98e52e"
+        },
+        {
+          "title": "The Father",
+          "label": "John 14:8–11",
+          "first": "3fd8729ecadd4d80bab6741f118e03d8",
+          "last": "cd377f1bf77247459a0a0cd3fd0ea88a"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "bartholomew",
+      "name": "Bartholomew",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "The Twelve",
+          "label": "Matthew 10:2–4",
+          "first": "51a23dde6e7e44bc8beeb16aae5c4461",
+          "last": "b2b91d89101e4136abfd21437877d099"
+        },
+        {
+          "title": "The upper room",
+          "label": "Acts 1:12–14",
+          "first": "5b96e76d338f4b878785490d9738652f",
+          "last": "c3868ba03f2b46faba86fae307363347"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "matthew",
+      "name": "Matthew",
+      "aliases": [
+        "Matthew the Apostle"
+      ],
+      "paths": [
+        {
+          "title": "The tax collector",
+          "label": "Matthew 9:9–13",
+          "first": "7aee74d2bf99488981b4c3af52fbccda",
+          "last": "6a666bbfa6db445aa19f972a20858c57"
+        },
+        {
+          "title": "The Twelve",
+          "label": "Matthew 10:2–4",
+          "first": "51a23dde6e7e44bc8beeb16aae5c4461",
+          "last": "b2b91d89101e4136abfd21437877d099"
+        },
+        {
+          "title": "The upper room",
+          "label": "Acts 1:12–14",
+          "first": "5b96e76d338f4b878785490d9738652f",
+          "last": "c3868ba03f2b46faba86fae307363347"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "thomas",
+      "name": "Thomas",
+      "aliases": [
+        "Thomas Didymus",
+        "Didymus"
+      ],
+      "paths": [
+        {
+          "title": "Lazarus",
+          "label": "John 11:14–16",
+          "first": "ddd82626666045ea8c3c720e3bd395f5",
+          "last": "d2244d8b9dcf4404ae0cfa2d4f907c28"
+        },
+        {
+          "title": "The way",
+          "label": "John 14:1–7",
+          "first": "85585392f667473eb4614966feba0503",
+          "last": "b7e6fcdc2dc04830932eb43514f85c1f"
+        },
+        {
+          "title": "The risen Jesus",
+          "label": "John 20:24–29",
+          "first": "d03b91be4ebf4c7dae96e507c82a8747",
+          "last": "79c1408fe68f4778ab3e94066ead2005"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "zealot",
+      "name": "Simon the Zealot",
+      "aliases": [
+        "Simon Zelotes"
+      ],
+      "paths": [
+        {
+          "title": "The Twelve",
+          "label": "Luke 6:12–16",
+          "first": "43757e312d2045a187a910b28e8a3b85",
+          "last": "e615fe1449e14017812e60a5a29822c1"
+        },
+        {
+          "title": "The upper room",
+          "label": "Acts 1:12–14",
+          "first": "5b96e76d338f4b878785490d9738652f",
+          "last": "c3868ba03f2b46faba86fae307363347"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "thaddaeus",
+      "name": "Thaddaeus",
+      "aliases": [
+        "Thaddeus"
+      ],
+      "paths": [
+        {
+          "title": "The Twelve",
+          "label": "Matthew 10:2–4",
+          "first": "51a23dde6e7e44bc8beeb16aae5c4461",
+          "last": "b2b91d89101e4136abfd21437877d099"
+        },
+        {
+          "title": "The apostles",
+          "label": "Mark 3:16–19",
+          "first": "3ef623b5221846daa1a4f4fb11b241f8",
+          "last": "83592c513b4c4c07b166ed860eb2d8fe"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "magdalene",
+      "name": "Mary Magdalene",
+      "aliases": [
+        "Mary of Magdala",
+        "Mary Magdalen"
+      ],
+      "paths": [
+        {
+          "title": "In Galilee",
+          "label": "Luke 8:1–3",
+          "first": "02e6b131390e4c50bf622e1d8b6acdd4",
+          "last": "29277e8e0ba84964ac49de7294aa882e"
+        },
+        {
+          "title": "At the cross",
+          "label": "John 19:25–27",
+          "first": "d1dcdec4f7ec4a0d85c94fc7c6ae31fd",
+          "last": "b35ee922b74b414ebdb392948634aacc"
+        },
+        {
+          "title": "At the tomb",
+          "label": "John 20:1–18",
+          "first": "62c9c60865094382a13a2b0f8af368e0",
+          "last": "8f913c3403e6406ca514a98334717fd7"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "bethany",
+      "name": "Mary of Bethany",
+      "aliases": [
+        "Mary sister of Lazarus"
+      ],
+      "paths": [
+        {
+          "title": "Lazarus and his sisters",
+          "label": "John 11:1–5",
+          "first": "874b98baecee409c95933136bde12572",
+          "last": "07c02a1de3c041f2a36cbe167e0f66a8"
+        },
+        {
+          "title": "Grief",
+          "label": "John 11:28–35",
+          "first": "0a026b2452044c9d84db8dd8a4f4358e",
+          "last": "4899fe4753a54e44b2fc5d27e49fff4d"
+        },
+        {
+          "title": "Anointing",
+          "label": "John 12:1–8",
+          "first": "24ec6dc8a7e645998278510fdf096b68",
+          "last": "99e6c295665e47d78d2f39ae1dc28ba9"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "figure-abraham",
+      "name": "Abraham",
+      "aliases": [
+        "Abram"
+      ],
+      "paths": [
+        {
+          "title": "The call",
+          "label": "Genesis 12:1–9",
+          "first": "9e821192bfdb43fa87109abec2e6b1ee",
+          "last": "097142e95c2c4109b87266580c569d94"
+        },
+        {
+          "title": "The covenant",
+          "label": "Genesis 17:1–5",
+          "first": "efc30b4d80064e6a93220091dd0a18df",
+          "last": "b8add4cd14d0418b9fc8adef07913386"
+        },
+        {
+          "title": "Visitors",
+          "label": "Genesis 18:1–15",
+          "first": "d41714b5ca7d45b78dced26acd5c9eb1",
+          "last": "3d3302a8a98e41a4abb39bf252b34464"
+        },
+        {
+          "title": "Isaac",
+          "label": "Genesis 22:1–19",
+          "first": "25b069d51f0748bb964cb819d6ad213a",
+          "last": "af58e968ef5b453eb3650cb5ede65687"
+        }
+      ],
+      "themes": [],
+      "groups": [
+        "Sacred Hospitality · Fathers"
+      ]
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "aliases": [
+        "Sarai"
+      ],
+      "paths": [
+        {
+          "title": "The promise",
+          "label": "Genesis 17:15–19",
+          "first": "1ccd0a3c80f44458b8a3f1e69fcbcd93",
+          "last": "5be6e3a5ed664b5e858295cc2a28f608"
+        },
+        {
+          "title": "Laughter",
+          "label": "Genesis 18:9–15",
+          "first": "f457029489c844fe8e9beea82bb63d16",
+          "last": "3d3302a8a98e41a4abb39bf252b34464"
+        },
+        {
+          "title": "Isaac",
+          "label": "Genesis 21:1–7",
+          "first": "6f8a4f4f44f9443894a3a47385cfe8b2",
+          "last": "6ec2a765e66246b4b8b18ab0591d05b6"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "isaac",
+      "name": "Isaac",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "Birth",
+          "label": "Genesis 21:1–7",
+          "first": "6f8a4f4f44f9443894a3a47385cfe8b2",
+          "last": "6ec2a765e66246b4b8b18ab0591d05b6"
+        },
+        {
+          "title": "The mountain",
+          "label": "Genesis 22:1–19",
+          "first": "25b069d51f0748bb964cb819d6ad213a",
+          "last": "af58e968ef5b453eb3650cb5ede65687"
+        },
+        {
+          "title": "Rebekah",
+          "label": "Genesis 24:62–67",
+          "first": "d212cd56394c4e549af67f58d9ca0569",
+          "last": "707ba9665e7e45ee9bf57d8d09f0be3d"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "figure-jacob",
+      "name": "Jacob",
+      "aliases": [
+        "Jacob Israel"
+      ],
+      "paths": [
+        {
+          "title": "Birth",
+          "label": "Genesis 25:19–26",
+          "first": "d0df84735fa4486ba198e63a72f6a7bd",
+          "last": "4d7d6316c1984cc992942dc7f4c92ba9"
+        },
+        {
+          "title": "The dream",
+          "label": "Genesis 28:10–22",
+          "first": "c96b8af62de443948f9adb3e3273e7e0",
+          "last": "55f4636bafb94e8189a7adf6044e6514"
+        },
+        {
+          "title": "A new name",
+          "label": "Genesis 32:22–32",
+          "first": "e4654aa41cb14b8f921c862d628d5dbd",
+          "last": "f41ea5677544481caab257e80f185422"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "melchizedek",
+      "name": "Melchizedek",
+      "aliases": [
+        "Melchisedec",
+        "Melchisedech"
+      ],
+      "paths": [
+        {
+          "title": "Bread and wine",
+          "label": "Genesis 14:18–20",
+          "first": "eee910331c994b378135e4fa7e970792",
+          "last": "dc137951cbbf4d61ac4e96e3fa6bf997"
+        },
+        {
+          "title": "Priesthood",
+          "label": "Psalms 110:4",
+          "first": "ffd8cc746ae54646a4428ba72b6213cb",
+          "last": "ffd8cc746ae54646a4428ba72b6213cb"
+        },
+        {
+          "title": "Abraham",
+          "label": "Hebrews 7:1–10",
+          "first": "34a486bf44a4422d8e0b7a2216da8905",
+          "last": "4e23a37831bb411b84a472186aab2073"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "cleopas",
+      "name": "Cleopas",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "The road to Emmaus",
+          "label": "Luke 24:13–35",
+          "first": "161666c838ad44cdbb2061697fd1c07d",
+          "last": "04eb2b3dc95f4d479ba8299b078ffba0"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "paul",
+      "name": "Paul",
+      "aliases": [
+        "Paul the Apostle",
+        "Saul of Tarsus"
+      ],
+      "paths": [
+        {
+          "title": "Damascus",
+          "label": "Acts 9:1–19",
+          "first": "4d5416627f3544a9a8a0c86a530cc80e",
+          "last": "69b33298f5024eb38a7842ef50e279f9"
+        },
+        {
+          "title": "Saul and Paul",
+          "label": "Acts 13:9–12",
+          "first": "72cbb63370c449b18e880a2a4942e43c",
+          "last": "65a1d0ae185c486b84adeea06e67b0b2"
+        },
+        {
+          "title": "Silas",
+          "label": "Acts 15:36–41",
+          "first": "646c95365b1c41518d93935b94277a74",
+          "last": "cc115981dd624190a9ea2c86df023c43"
+        },
+        {
+          "title": "Timothy",
+          "label": "Acts 16:1–5",
+          "first": "f832521f09664f5590f4939ace263ec7",
+          "last": "4091791947e44e56b2cb6cbad4dbed01"
+        },
+        {
+          "title": "Athens",
+          "label": "Acts 17:16–34",
+          "first": "3958d2863db74840a295e6ba6ec7fa99",
+          "last": "c9a02f86bfcf494db648b1fa0cad11f8"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "barnabas",
+      "name": "Barnabas",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "A field",
+          "label": "Acts 4:36–37",
+          "first": "6517880c043e480f9eac1267f350e32e",
+          "last": "5faadbde7c554181af2bf685920d3711"
+        },
+        {
+          "title": "Antioch",
+          "label": "Acts 11:22–26",
+          "first": "6fb44f31ac7f4f41b2cf6ac5621f6f85",
+          "last": "8cd7b7900023451482ed3b6e4b454bcc"
+        },
+        {
+          "title": "Cyprus",
+          "label": "Acts 15:36–41",
+          "first": "646c95365b1c41518d93935b94277a74",
+          "last": "cc115981dd624190a9ea2c86df023c43"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "mark",
+      "name": "John Mark",
+      "aliases": [
+        "John called Mark"
+      ],
+      "paths": [
+        {
+          "title": "Peter at the house",
+          "label": "Acts 12:12",
+          "first": "c149f5b8ed594f2e8bf80a49f716822a",
+          "last": "c149f5b8ed594f2e8bf80a49f716822a"
+        },
+        {
+          "title": "Cyprus",
+          "label": "Acts 15:36–39",
+          "first": "646c95365b1c41518d93935b94277a74",
+          "last": "a8fbbbe73d734bad8d31f0f5568384b6"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "silas",
+      "name": "Silas",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "Paul",
+          "label": "Acts 15:39–41",
+          "first": "a8fbbbe73d734bad8d31f0f5568384b6",
+          "last": "cc115981dd624190a9ea2c86df023c43"
+        },
+        {
+          "title": "Prison",
+          "label": "Acts 16:19–34",
+          "first": "7d996163ab5246fdba8ef7ef9f2bb742",
+          "last": "e5acf2ec7d7848028548e41e69bdffb7"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "timothy",
+      "name": "Timothy",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "Lystra",
+          "label": "Acts 16:1–5",
+          "first": "f832521f09664f5590f4939ace263ec7",
+          "last": "4091791947e44e56b2cb6cbad4dbed01"
+        },
+        {
+          "title": "Berea",
+          "label": "Acts 17:14–15",
+          "first": "48c91c79d2334635b830af05d5821ba9",
+          "last": "f3937695ef7643068d0a9088ff9b5950"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "adam",
+      "name": "Adam",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "The garden",
+          "label": "Genesis 2:15–25",
+          "first": "63f7aa77fc294fee9da3059d938eed3d",
+          "last": "919f5452e5cc46509da172ccff8d70c4"
+        },
+        {
+          "title": "Exile",
+          "label": "Genesis 3:8–24",
+          "first": "144a95c0a59c4f33b0389d8fed2ee104",
+          "last": "af9b2fb9b6544d969e41f9b1411bb678"
+        },
+        {
+          "title": "Adam and Christ",
+          "label": "Romans 5:12–19",
+          "first": "51e1603b7f024cb897a939cd49cc0a59",
+          "last": "40df4b4a7b5b4c7489fb14907815e949"
+        }
+      ],
+      "themes": [
+        "The New Adam"
+      ],
+      "groups": [
+        "New Adam · Fathers"
+      ]
+    },
+    {
+      "id": "eve",
+      "name": "Eve",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "Creation",
+          "label": "Genesis 2:21–25",
+          "first": "15203538f96f461181adf001a5dcde5f",
+          "last": "919f5452e5cc46509da172ccff8d70c4"
+        },
+        {
+          "title": "The serpent",
+          "label": "Genesis 3:1–20",
+          "first": "71e1bb02e3d547adbd57052c70934542",
+          "last": "5dae42ef107d4a5abacb4b5b20da1830"
+        },
+        {
+          "title": "Cain and Abel",
+          "label": "Genesis 4:1–2",
+          "first": "ddb1c78fec3243e7a63ad49be65a3931",
+          "last": "2e036eb2833a4815bfd99112174feca0"
+        }
+      ],
+      "themes": [
+        "The New Eve",
+        "New Eve · companion"
+      ],
+      "groups": [
+        "The New Eve · Fathers"
+      ]
+    },
+    {
+      "id": "moses",
+      "name": "Moses",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "The basket",
+          "label": "Exodus 2:1–10",
+          "first": "8a8e47c426144b3695170a4100fe3a43",
+          "last": "ae5c5c9be95a4a6bbbc7b47389548170"
+        },
+        {
+          "title": "Burning bush",
+          "label": "Exodus 3:1–15",
+          "first": "98a6efa6212a47ba888803c7cd5cc29c",
+          "last": "7cc040aea33543019d8a12f504e3533f"
+        },
+        {
+          "title": "Crossing the sea",
+          "label": "Exodus 14:21–31",
+          "first": "56932ab1344e40e8907868d900d3eab4",
+          "last": "8553023738fe4729abfee95d9b68e843"
+        },
+        {
+          "title": "Sinai",
+          "label": "Exodus 19:1–9",
+          "first": "c7844481f1724da6858e4f51d21939ab",
+          "last": "66947775fe2f42b9805709f057bdad7e"
+        },
+        {
+          "title": "Transfiguration",
+          "label": "Matthew 17:1–9",
+          "first": "ddc6b31e69ce4c4da38c3e8bdfcefc8f",
+          "last": "af573d66fee64509b7def3239b6e9213"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "david",
+      "name": "David",
+      "aliases": [
+        "King David"
+      ],
+      "paths": [
+        {
+          "title": "Anointing",
+          "label": "1 Samuel 16:1–13",
+          "first": "35d29b4c17af4454894619f5c97e846c",
+          "last": "3d694d145a0b4f5282300ef68bb00713"
+        },
+        {
+          "title": "Goliath",
+          "label": "1 Samuel 17:41–51",
+          "first": "54586c2e186a486ebd1806404b73cb6f",
+          "last": "9731710d41d94b2c8a6cc372c11751d1"
+        },
+        {
+          "title": "The Ark",
+          "label": "2 Samuel 6:9–15",
+          "first": "5864bc8fc48f4eecbb640c18538053bc",
+          "last": "60843fbf674c4a539015b4024ddadf82"
+        },
+        {
+          "title": "The promise",
+          "label": "2 Samuel 7:8–17",
+          "first": "dfa8a5221b9f429cb79fa43c63ef172d",
+          "last": "cdb4e0ac4be2470191d6bc14f6843603"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "joseph",
+      "name": "Joseph · husband of Mary",
+      "aliases": [
+        "Joseph of Nazareth",
+        "Saint Joseph"
+      ],
+      "paths": [
+        {
+          "title": "The dream",
+          "label": "Matthew 1:18–25",
+          "first": "4978f200bfee461db74d4f9b6279e891",
+          "last": "70e5f91d67ff441db1a7472a02ea4c84"
+        },
+        {
+          "title": "Egypt and Nazareth",
+          "label": "Matthew 2:13–23",
+          "first": "db8d021e578c462dad4a7fc6d8735297",
+          "last": "14bedf78ceaf473b9ddd020e9b35e4f1"
+        },
+        {
+          "title": "Bethlehem",
+          "label": "Luke 2:1–7",
+          "first": "50e1b7c8a51a4095b7b3e2b01ecf2ebc",
+          "last": "ae6a73c0df864edabe3dd9a4a8b1de34"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "joseph-egypt",
+      "name": "Joseph · son of Jacob",
+      "aliases": [
+        "Joseph of Egypt"
+      ],
+      "paths": [
+        {
+          "title": "Dreams",
+          "label": "Genesis 37:1–11",
+          "first": "062303527e6349d5815010c1e33a7cdb",
+          "last": "125f073049a243b9a5764925d521ad6b"
+        },
+        {
+          "title": "Egypt",
+          "label": "Genesis 39:1–6",
+          "first": "674fbcd3075046389bf68d2c6fbe7fe0",
+          "last": "9c59c5e3210346f7867ab85f84c9f697"
+        },
+        {
+          "title": "Reunion",
+          "label": "Genesis 45:1–15",
+          "first": "4d2e06a7d06e43c4a842e5f6ee627e00",
+          "last": "d78b2338342149d1835a035fb28704d4"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "baptist",
+      "name": "John the Baptist",
+      "aliases": [
+        "John the Forerunner"
+      ],
+      "paths": [
+        {
+          "title": "Birth",
+          "label": "Luke 1:57–66",
+          "first": "0d242cdebc544686aae401981830bc08",
+          "last": "de24a73dc6814ef69bed2be55d619ff4"
+        },
+        {
+          "title": "At the Jordan",
+          "label": "Matthew 3:1–17",
+          "first": "91fb0db897804858b3d7ee362fd803ac",
+          "last": "319ac8a0bb064e71b19207e21122a1d5"
+        },
+        {
+          "title": "Herod",
+          "label": "Mark 6:17–29",
+          "first": "db94cedb46744ddd9342c712de661de3",
+          "last": "0f278f0d762f42e6ad425df5b3475381"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "elizabeth",
+      "name": "Elizabeth",
+      "aliases": [
+        "Elisabeth"
+      ],
+      "paths": [
+        {
+          "title": "Zechariah",
+          "label": "Luke 1:5–25",
+          "first": "a3563189e0004d3184dbfaf3c81e0158",
+          "last": "622ff227376649f09fb6b363de7c692a"
+        },
+        {
+          "title": "Visitation",
+          "label": "Luke 1:39–45",
+          "first": "929c4a3c1e6e4d17a5410bbf3b53611c",
+          "last": "3fb284bd30514296af19f4430b5249d9"
+        },
+        {
+          "title": "John",
+          "label": "Luke 1:57–66",
+          "first": "0d242cdebc544686aae401981830bc08",
+          "last": "de24a73dc6814ef69bed2be55d619ff4"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "gabriel",
+      "name": "Gabriel",
+      "aliases": [
+        "Archangel Gabriel"
+      ],
+      "paths": [
+        {
+          "title": "The vision",
+          "label": "Daniel 8:15–17",
+          "first": "3e48d8a3e58144419429a79c9a9f07f2",
+          "last": "80eae014d86749acbf4ccbf6e985b3a7"
+        },
+        {
+          "title": "Zechariah",
+          "label": "Luke 1:18–20",
+          "first": "b132f962d32940279ea8d34ddcd15e52",
+          "last": "921a5c66f01c45b59667ec3dd883c170"
+        },
+        {
+          "title": "Annunciation",
+          "label": "Luke 1:26–38",
+          "first": "7284fb1d74424c6bbba2935384282340",
+          "last": "ac9bbfef7ed14cf788fa3aa801a00624"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "ruth",
+      "name": "Ruth",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "Naomi",
+          "label": "Ruth 1:14–19",
+          "first": "b2b8d91f903142f986be872e0181baa7",
+          "last": "fcb91bdc43534e3fab12b97adabc7af5"
+        },
+        {
+          "title": "Boaz",
+          "label": "Ruth 2:1–13",
+          "first": "c9cdde9b1cbb4f6ebaae56fa82e8cb2c",
+          "last": "0c041a7f0ed147d39f84d56138ccefcd"
+        },
+        {
+          "title": "Obed",
+          "label": "Ruth 4:13–17",
+          "first": "0a354d0f9921437c8fcba1e13d852c25",
+          "last": "ddcf192abd1449478cfc19495b9e0752"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "esther",
+      "name": "Esther",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "The queen",
+          "label": "Esther 2:5–17",
+          "first": "c1764bb7c4af4634909c64308cfd1ae1",
+          "last": "9015738a6a264244a9abe7bc0e3c376f"
+        },
+        {
+          "title": "Mordecai",
+          "label": "Esther 4:10–17",
+          "first": "62fe7ce8c1d94602b98cfc8f9b8199e0",
+          "last": "dbe0022a74014aafa251b5c967d04d52"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "noah",
+      "name": "Noah",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "The ark",
+          "label": "Genesis 6:9–22",
+          "first": "0edbbd3a6d3c4760aa6cda8cdf8afd0d",
+          "last": "d4e7cb66aee442d39c4372478910ec17"
+        },
+        {
+          "title": "Leaving the ark",
+          "label": "Genesis 8:15–22",
+          "first": "225b6cc3021d4420afc0d252a6297319",
+          "last": "7b119394fd6c47d397d707ced90959ad"
+        },
+        {
+          "title": "The covenant",
+          "label": "Genesis 9:8–17",
+          "first": "216eaf00a0184335894f9d50305707eb",
+          "last": "a670489c3231416c84e06733be57f023"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "elijah",
+      "name": "Elijah",
+      "aliases": [
+        "Elias"
+      ],
+      "paths": [
+        {
+          "title": "The widow",
+          "label": "1 Kings 17:8–16",
+          "first": "f08fe59c563e482caa80340c746dd5d6",
+          "last": "3581bcdba01740bc89c1f81d6529342c"
+        },
+        {
+          "title": "Horeb",
+          "label": "1 Kings 19:9–18",
+          "first": "34e32a83bccd47259a1ca1e5dc8d82fa",
+          "last": "226b96cd5700443f823191c1296487a1"
+        },
+        {
+          "title": "Transfiguration",
+          "label": "Matthew 17:1–9",
+          "first": "ddc6b31e69ce4c4da38c3e8bdfcefc8f",
+          "last": "af573d66fee64509b7def3239b6e9213"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "isaiah",
+      "name": "Isaiah",
+      "aliases": [
+        "Isaias"
+      ],
+      "paths": [
+        {
+          "title": "The prophet",
+          "label": "Isaiah 1:1",
+          "first": "a3f084a4ede046e4bb4c9909b6881a9f",
+          "last": "a3f084a4ede046e4bb4c9909b6881a9f"
+        },
+        {
+          "title": "The vision",
+          "label": "Isaiah 6:1–8",
+          "first": "21da8a9d6cf74f5a83d9fe2add9e5272",
+          "last": "7a97375843d143caa0e8882d6a7efcb6"
+        },
+        {
+          "title": "Ahaz",
+          "label": "Isaiah 7:3–14",
+          "first": "33ab12c6f8cb4e46abd17a5d68c2e024",
+          "last": "8d74c28d7a2f4d2e95a8ee589eb445b8"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "figure-jonah",
+      "name": "Jonah",
+      "aliases": [
+        "Jonas"
+      ],
+      "paths": [
+        {
+          "title": "The storm",
+          "label": "Jonah 1:1–17",
+          "first": "20937305ee3b4ac58f7f1a80ac2cec8a",
+          "last": "dbc9acf03e9c4c81b9c51f368a71d34c"
+        },
+        {
+          "title": "Nineveh",
+          "label": "Jonah 3:1–10",
+          "first": "a08c3156f418448499fb08bf3b3e9390",
+          "last": "cbe02d880d9d47b697bdecde3d286c55"
+        },
+        {
+          "title": "The sign",
+          "label": "Matthew 12:38–41",
+          "first": "3ac119df29dc416d9d19f4bc94b354cf",
+          "last": "51118d1bb3e24fffb9409038b2c5238b"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "figure-daniel",
+      "name": "Daniel",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "In Babylon",
+          "label": "Daniel 1:6–17",
+          "first": "0ff0be5c1068449b96d34e1f60b7b39a",
+          "last": "0efb7ef5b93d4ad7acb3950fbfce2155"
+        },
+        {
+          "title": "The lions",
+          "label": "Daniel 6:16–23",
+          "first": "4a329abdbeae4a9d895be01680488e9e",
+          "last": "9433cb042ac44ea9ba8e00fced9581c6"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "martha",
+      "name": "Martha",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "Hospitality",
+          "label": "Luke 10:38–42",
+          "first": "cf4247e51dbe494ba966125de266c67b",
+          "last": "159b74662dea410d895bbf8eea8e5160"
+        },
+        {
+          "title": "At Bethany",
+          "label": "John 11:17–27",
+          "first": "230bb45945a24028bd367d022ac66ca2",
+          "last": "e6bccabf528645a0a3c83e066f07eb3b"
+        },
+        {
+          "title": "Supper",
+          "label": "John 12:1–3",
+          "first": "24ec6dc8a7e645998278510fdf096b68",
+          "last": "b53be0c144ad44f8bece38d669f5291a"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "lazarus",
+      "name": "Lazarus of Bethany",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "The sisters",
+          "label": "John 11:1–5",
+          "first": "874b98baecee409c95933136bde12572",
+          "last": "07c02a1de3c041f2a36cbe167e0f66a8"
+        },
+        {
+          "title": "The tomb",
+          "label": "John 11:38–44",
+          "first": "5311c07ee44d4f72ab15742b360c1334",
+          "last": "31a2e75456004a1994f805056bca3c43"
+        },
+        {
+          "title": "Supper",
+          "label": "John 12:1–3",
+          "first": "24ec6dc8a7e645998278510fdf096b68",
+          "last": "b53be0c144ad44f8bece38d669f5291a"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "mary-mark",
+      "name": "Mary · mother of John Mark",
+      "aliases": [
+        "Mary mother of Mark"
+      ],
+      "paths": [
+        {
+          "title": "Peter at the door",
+          "label": "Acts 12:12–17",
+          "first": "c149f5b8ed594f2e8bf80a49f716822a",
+          "last": "4cd034fa54504c97933ba354df6e9941"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "judas",
+      "name": "Judas Iscariot",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "The Twelve",
+          "label": "Matthew 10:2–4",
+          "first": "51a23dde6e7e44bc8beeb16aae5c4461",
+          "last": "b2b91d89101e4136abfd21437877d099"
+        },
+        {
+          "title": "The bargain",
+          "label": "Matthew 26:14–16",
+          "first": "4c6c883a82394410aceb0967c387e1e6",
+          "last": "c31287e0dda6443c9263a87e54f4533f"
+        },
+        {
+          "title": "The silver",
+          "label": "Matthew 27:3–5",
+          "first": "9988ed021c3d4fd3b7162fddb7a2a193",
+          "last": "5237cacb43ea4aa9b7a943c1e1e03d0d"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    },
+    {
+      "id": "matthias",
+      "name": "Matthias",
+      "aliases": [],
+      "paths": [
+        {
+          "title": "The lots",
+          "label": "Acts 1:21–26",
+          "first": "1af97de7627943b595ed88142b8311fa",
+          "last": "b14977f53097471db32a231d41ec17db"
+        }
+      ],
+      "themes": [],
+      "groups": []
+    }
+  ]
+}

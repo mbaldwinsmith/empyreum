@@ -1,5 +1,7 @@
 import { readerURL } from './site'
 import {edition as semanticEdition} from './semantic-pin.json'
+import {people,available,type Person} from './figures'
+import {pins,type FigureAccess} from './figure-view'
 import {living} from './living'
 import {parseQuery,titleRank} from './query-plan'
 import {nativeResults} from './native-results'
@@ -403,11 +405,31 @@ const historyPanel=historyReader(scripture,openGuide,(...args)=>{
 })
 if (document.querySelector('meta[name="early-release"]')) button('year').hidden=false
 bindReader(()=>reader,historyPanel.sky?.directory)
+let cosmos:ReturnType<typeof living>|undefined
+const figureAccess:FigureAccess|undefined=guide&&available(scripture)>=0?{
+  scripture,writings:historyPanel.sky,
+  selected:()=>select('layer').value==='figures'?people.get(select('stars').value):undefined,
+  map:()=>skyHome(),
+  select:p=>{
+    if(!el('welcome').hidden)skyHome()
+    if(select('layer').value!=='figures'||select('stars').value!==p.id)syncSky?.showTopic(p.id)
+  },
+  read:(hash,p,resume)=>{
+    el<HTMLDialogElement>('living').close()
+    const back=button('returnFigure')
+    back.hidden=false
+    back.textContent='← '+p.name+' · Figure'
+    back.onclick=()=>cosmos?.resume(resume)
+    openGuide(hash)
+  }
+}:undefined
 if(document.getElementById('cosmos-connections')){
   button('quickCosmos').hidden=false
   button('quickCosmos').onclick=()=>{button('quickCosmos').focus();button('livingOpen').click()}
   button('livingOpen').hidden=false
-  living(button('livingOpen'),historyPanel.sky?.directory)
+  cosmos=living(button('livingOpen'),figureAccess,historyPanel.sky?.directory)
+  button('peopleOpen').hidden=!figureAccess
+  button('peopleOpen').onclick=()=>cosmos?.directoryView()
 }
 if (historyPanel.published) button('openHistory').querySelector('span')!.textContent='History & writings'
 function showHistory(r?:Reader,writing?:string|null) {
@@ -1121,12 +1143,18 @@ function openSearch(restore?:ReturnPoint){
       if(include(7))void catenaSearch(related,plan,historyPanel.sky.directory,signal,target===7)
       if(include(8)||target===4)offerFullText(related,plan,historyPanel.sky.directory,signal)
     }
+    if(include(2)&&figureAccess&&!direct){
+      const cards=document.createElement('div')
+      cards.className='figurePins'
+      pins(cards,text,p=>{closePanel(false);skyHome();cosmos?.person(p)},q=>{closePanel(false);cosmos?.directoryView(q)})
+      if(cards.childElementCount)related.prepend(cards)
+    }
     const matches=discoveryQuery(term)
     if(include(2)){
       const found=entries.filter(t=>matches([t.label,t.connection?.category??'',t.connection?.group??'',
         t.connection?.claim??'',t.connection?.citation??''],t.connection?t.refs.map(r=>r.label):[]))
       group(related,'Cosmos').page(found.sort((a,b)=>titleRank(text,b.label)-titleRank(text,a.label)),t=>option((t.connection?.group??t.layer)+' · '+t.label,()=>{
-        closePanel(false);skyHome();syncSky?.showTopic?.(t.id)
+        closePanel(false);skyHome();const p=people.get(t.id);if(p&&figureAccess)cosmos?.person(p);else syncSky?.showTopic?.(t.id)
       }))
       if(target) state.textContent=found.length+' matching stars'
     }
@@ -1330,7 +1358,7 @@ async function start() {
       showPanel('stars',title)
       opener=trigger
       return panel
-    },sources.sky || historyPanel.sky?{...sources.sky,writings:historyPanel.sky}:undefined)
+    },sources.sky || historyPanel.sky || figureAccess?{...sources.sky,writings:historyPanel.sky,...(figureAccess?{figure:(p:Person)=>cosmos?.person(p)}:{})}:undefined)
     if (guide && scripture.listings.length)
       whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p))
     button('home').title='Return to the star map'

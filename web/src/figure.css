@@ -1,0 +1,80 @@
+#figureActions {display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .6rem}
+#dock #figureActions button {flex:1 1 auto;width:auto;margin:0;justify-content:center;color:#f5db9e;border:1px solid #636779;background:#172944;border-radius:.6rem;min-height:44px}
+#dock #figureActions #quickCosmos {color:#d5e6ff;gap:.3rem}
+#returnFigure {color:var(--gold);margin-top:.35rem;min-height:42px;white-space:normal}
+#living .figureTop {justify-content:flex-end;flex-wrap:wrap;gap:.4rem}
+#living .figureTop button:first-child {margin-right:auto;font:500 1rem system-ui}
+#living .figureTop button {font-size:.92rem}
+#living .personDirectory {padding:1rem clamp(1rem,4vw,3rem)}
+.personDirectory h2,.figureSky h2,.figureEvidence h2 {font:normal clamp(1.5rem,3vw,2.1rem)/1.16 Georgia;color:#ffda92;margin:.45rem 0 .8rem}
+#living .personDirectory input {width:100%;background:#070f20;font-size:1rem}
+.personRows {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem}
+#living .personRows button {text-align:left;min-height:3.4rem}
+#living .personRows button::before {content:'✦ ';color:#ffda92}
+.figurePins:empty {display:none}
+.figurePins {margin:.5rem 0;display:grid;gap:.4rem}
+#living .figurePin,#panel .figurePin {display:flex;align-items:center;justify-content:space-between;gap:.3rem .55rem;flex-wrap:wrap;width:100%;padding:.8rem 1rem;margin:0;border:1px solid #9e8555;background:linear-gradient(120deg,#263654,#16243e);text-align:left;color:#ffdd9a;border-radius:.7rem}
+.figurePin strong {font:1.15rem Georgia}
+.figurePin span {font:.91rem system-ui;color:#c9e6ff}
+.figureGrid {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:85%;overflow-wrap:anywhere}
+#living [hidden] {display:none!important}
+.figureSky {text-align:center;padding:2.2rem 1rem;background:radial-gradient(ellipse at 50% 38%,#233f65,#101e36 45%,#080f21 85%);border-right:1px solid #374863}
+#living .figureSky>small {color:#c0daff;text-transform:uppercase;letter-spacing:.14em}
+.figureOrbit {position:relative;max-width:26rem;margin:1.8rem auto;display:grid;grid-template-columns:1fr 1fr;gap:6.4rem .6rem;isolation:isolate}
+.figureOrbit::before {content:'';position:absolute;inset:5% 14%;border:1px solid #617da8;border-radius:50%;z-index:-1;background:linear-gradient(32deg,transparent 49.6%,#96b6df70 50%,transparent 50.4%),linear-gradient(-32deg,transparent 49.6%,#96b6df70 50%,transparent 50.4%)}
+.figureOrbit::after {content:'✦';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#ffdf99;font:3.6rem Georgia;text-shadow:0 0 10px #fda,0 0 32px #fba}
+#living .figureOrbit button {padding:.85rem .35rem;border-radius:.85rem;background:#11233e;box-shadow:0 6px 22px #0207185e}
+#living .figureOrbit button[aria-pressed=true] {color:#17253c;background:#f5d290;border-color:#ffe1a8}
+.figureOrbit strong {font:1.15rem Georgia}
+.figureOrbit span {display:block;margin-top:.2rem}
+.figureLinks,.figurePage {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem 1rem}
+.figureLinks a,.figureEvidence a {color:#a8dcff}
+.figureContent,.figureEvidence {min-width:0;padding:1.3rem 1.55rem 2rem;overflow-wrap:anywhere}
+.figureContent h3 {margin:.25rem 0;font:normal 1.6rem Georgia;color:#ffda92}
+.figureContent p,.personDirectory p {font:1rem/1.45 system-ui;color:#ccdcef;margin:.45rem 0}
+.figurePage {justify-content:space-between;margin:.65rem 0;color:#c0d9f8;font-size:.93rem}
+.figureCards {display:grid;gap:.65rem;margin-top:.75rem;grid-template-columns:minmax(0,1fr)}
+#living .figureCards button {display:flex;flex-wrap:wrap;align-items:baseline;text-align:left;gap:.32rem .7rem;padding:.9rem 1rem}
+.figureCards strong {font:1.18rem Georgia;color:#ffe0a6}
+#living .figureCards small {color:#a2e4ed;font-size:.9rem}
+.figureCards span {flex-basis:100%;font:1.04rem/1.45 Georgia;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#living .figureEvidence .hist {max-width:43rem;margin:1rem auto}
+@media(max-width:55rem){
+ .figureGrid {display:block}
+ .figureSky {padding:.85rem .7rem .65rem;border:0;border-bottom:1px solid #344964}
+ .figureSky h2 {margin:.25rem 0 .75rem}
+ .figureOrbit {gap:.45rem;margin:.5rem auto}
+ .figureOrbit::after,.figureOrbit::before {display:none}
+ #living .figureOrbit button {padding:.55rem .25rem}
+ .figureOrbit strong {font:1.02rem Georgia}
+ .figureOrbit span {display:inline;margin-left:.35rem;font-size:.85rem}
+ .figureContent,.figureEvidence {padding:.7rem .85rem 1.5rem}
+ #living .figureTop button,#living .figureTop button:first-child {font-size:.87rem;padding:.45rem}
+ #living .figureLinks button,.figureLinks a {font-size:.85rem}
+ #living .figureCards button {padding:.75rem}
+}
+@media(max-width:26rem){
+ #dock #figureActions button {font-size:.86rem;padding:.4rem}
+ #living .figureTop {justify-content:space-between;gap:.2rem}
+ #living .figureTop button:first-child {font-size:.82rem;margin-right:0}
+ .figurePage {gap:.25rem}
+ #living .figurePage button {padding:.45rem}
+}
+#living .figureContent summary {padding:.8rem 0;cursor:pointer;color:#ffdc99;min-height:44px}
+.figureContent article {display:grid;gap:.4rem;padding:.8rem;border-bottom:1px solid #536985}
+.figureContent article a {color:#acdffa}
+#living .figureLinks a {display:inline-flex;align-items:center;min-height:44px}
+#living .figureOrbit strong {font-size:1rem}
+#living .figureOrbit span {margin-left:.25rem}
+#living .figureTop {gap:.15rem;flex-wrap:wrap}
+#living .figureTop button {white-space:nowrap}
+@media(max-width:26rem){
+ #living .figureTop button,#living .figureTop button:first-child {font:.84rem/1.3 system-ui;padding:.35rem}
+ #living .figureOrbit strong {font-size:.95rem}
+ #living .figureLinks a {min-height:32px}
+}
+html.spacious #living .figureTop button {flex:1 1 100%;white-space:normal}
+html.spacious #living .figureOrbit {grid-template-columns:1fr}
+html.spacious #living .figureOrbit::before,html.spacious #living .figureOrbit::after {display:none}
+html.spacious #living .figureTop {position:static;display:grid;grid-template-columns:minmax(0,1fr)}
+html.spacious #living .figureContent {padding-inline:.4rem}

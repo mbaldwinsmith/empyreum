@@ -1,3 +1,5 @@
+import {figureView,pins,type FigureAccess} from './figure-view'
+import type {Person} from './figures'
 import {graph,layers,type Star,type Path} from './living-model'
 import {catalogue} from './connections'
 import {readings} from './concordance'
@@ -8,7 +10,7 @@ import './living.css'
 
 type State={id:string,filter:string,term:string,page:number,relation:string}
 const fresh=(id=''):State=>({id,filter:'',term:'',page:0,relation:''})
-export function living(opener:HTMLButtonElement,directory?: (signal:AbortSignal)=>Promise<Archive>){
+export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,directory?: (signal:AbortSignal)=>Promise<Archive>){
   const dialog=tag('dialog')
   dialog.id='living'
   dialog.setAttribute('aria-label','Living Cosmos')
@@ -21,15 +23,36 @@ export function living(opener:HTMLButtonElement,directory?: (signal:AbortSignal)
   let trigger:HTMLElement=opener
   dialog.onclose=()=>{
     request?.abort()
-    const back=trigger.getClientRects().length?trigger:document.getElementById('menu')
-    back?.focus()
+    if(dialog.open||document.querySelector('main')?.inert)return
+    const target=[trigger,document.getElementById('readStar'),document.getElementById('menu')].find(el=>el&&el!==document.body&&el.getClientRects().length)
+    target?.focus()
+    target?.scrollIntoView({block:'nearest'})
   }
   const close=()=>dialog.close()
   const home=()=>{trail.length=0;current=fresh();draw()}
-  opener.onclick=async()=>{
-    trigger=document.activeElement?.id==='quickCosmos'?document.activeElement as HTMLElement:opener
-    dialog.replaceChildren(tag('p','Gathering the constellations…'),action('Close',close))
+  const figures=access?figureView(dialog,access,()=>{figures?.stop();void browse()},()=>{trigger=document.getElementById('readStar')!;access.map();dialog.close()}):undefined
+  function enter(){
+    if(dialog.open)return
+    trigger=document.activeElement instanceof HTMLElement?document.activeElement:opener
     dialog.showModal()
+  }
+  function person(p:Person){
+    enter()
+    figures?.open(p)
+  }
+  function directoryView(q=''){
+    enter()
+    figures?.directory(q)
+  }
+  opener.onclick=()=>{
+    const p=access?.selected()
+    if(p)return person(p)
+    void browse()
+  }
+  async function browse(){
+    if(!dialog.open)trigger=document.activeElement?.id==='quickCosmos'?document.activeElement as HTMLElement:opener
+    dialog.replaceChildren(tag('p','Gathering the constellations…'),action('Close',close))
+    if(!dialog.open)dialog.showModal()
     if(!model||warning){
       request=new AbortController()
       const {signal}=request
@@ -100,16 +123,25 @@ export function living(opener:HTMLButtonElement,directory?: (signal:AbortSignal)
     relation.value=current.relation
     controls.append(query,layer)
     if(here)controls.append(relation)
+    const peoplePins=tag('div')
+    peoplePins.className='figurePins'
+    if(figures&&!here){
+      controls.append(action('Figures',()=>directoryView()))
+      const selected=access?.selected()
+      if(selected)controls.append(action('← '+selected.name,()=>person(selected)))
+    }
     const scene=tag('div'),foot=tag('div'),count=tag('span')
     count.role='status';foot.className='lcFoot'
     const earlier=action('Previous',()=>{current.page--;render();if(earlier.disabled)later.focus()})
     const later=action('Next',()=>{current.page++;render();if(later.disabled)earlier.focus()})
     foot.append(earlier,count,later)
-    sky.append(controls,scene,foot)
+    sky.append(controls,peoplePins,scene,foot)
     grid.append(detail,sky)
     dialog.replaceChildren(top,grid)
     const pageSize=8
     function render(){
+      if(figures&&!here&&(!current.filter||current.filter==='Figures & places'))pins(peoplePins,current.term,person,directoryView)
+      else peoplePins.replaceChildren()
       const tokens=fold(current.term).split(/\s+/)
       let results=paths.filter(({star,why})=>(!current.filter||star.layer===current.filter)&&
         (!current.relation||category(why)===current.relation)&&
@@ -168,4 +200,5 @@ export function living(opener:HTMLButtonElement,directory?: (signal:AbortSignal)
     dialog.scrollTop=0
     heading.focus({preventScroll:true})
   }
+  return {person,directoryView,resume:(fn:()=>void)=>{enter();fn()}}
 }

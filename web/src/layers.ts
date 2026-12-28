@@ -1,3 +1,4 @@
+import {people,pathHash,available,type Person} from './figures'
 import { catalogue, connectionDetail, type Connection } from './connections'
 import { writingTopics, type WritingAccess } from './writing-sky'
 import type { Archive } from './history'
@@ -13,7 +14,7 @@ type Topic={connection?:Connection,id:string,label:string,kind:keyof typeof subj
 type Reading={interpretation?:Connection,hash:string,label:string,detail:string,credit:string}
 export type SkyData={locate?:ReturnType<typeof sourceFan>,stars:Map<string,{id:string,label:string,colour?:string}>,edges:Edge[]}
 type Line=Edge & {caption:string,reading:Reading|SourceReading}
-export type SourceAccess={load?:(signal:AbortSignal)=>Promise<Reception>,map?:MapSource,writings?:WritingAccess|undefined}
+export type SourceAccess={figure?:(p:Person)=>void,load?:(signal:AbortSignal)=>Promise<Reception>,map?:MapSource,writings?:WritingAccess|undefined}
 
 // A reviewed interpretation is an evidence node. It must never be
 // counted as a literal occurrence of a name or bypass its source panel.
@@ -61,6 +62,15 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   panel:(title:string,trigger:HTMLElement)=>HTMLElement,
   draw:(data:SkyData,id:string)=>void,restore:()=>void,sources?:SourceAccess) {
   const all=topics(g,s)
+  const register=(p:Person)=>{
+    const item=all.find(t=>t.id===p.id)
+    const refs=p.paths.map(path=>({label:path.title+' · '+path.label,hash:pathHash(path),detail:'Selected passage',credit:'WEB British'}))
+    if(item){
+      // Keep existing verse matches available, separately from navigational scenes.
+      item.refs=[...refs,...item.refs.filter(r=>r.interpretation||!refs.some(x=>x.hash===r.hash))]
+    }else all.push({id:p.id,kind:'persons',layer:'figures',label:p.name,refs})
+  }
+  if(available(s)>=0)people.forEach(register)
   const layer=el('layer') as HTMLSelectElement
   const filter=el('starFilter') as HTMLInputElement
   const list=el('stars') as HTMLSelectElement
@@ -110,6 +120,9 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   function details(trigger:HTMLElement,lines?:Edge[],item=selected) {
     if (retry && !item) return switchLayer('',filter.value)
     if (!item) return
+    const person=item.layer==='figures'&&people.get(item.id)
+    if(person&&sources?.figure&&!lines)return sources.figure(person)
+    if(person&&lines?.length===1&&(lines[0] as Line).reading.detail==='Selected passage')return open(lines[0]!.to)
     const root=panel(item.label,trigger)
     const picks=lines?.map(e=>(e as Line).reading)
     if ('connection' in item && item.connection)
@@ -176,6 +189,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   }
   function search(key='',neighbour='') {
     const view=layer.value
+    if(view==='figures')for(const p of people.values())if(!all.some(t=>t.id===p.id))register(p)
     matches=view==='writings'?(archive?writingTopics(archive,filter.value):[]):view==='citations' || view==='documents' ? model?.topics(view,filter.value)??[] : matching(all,view,filter.value)
     if(view==='connections' && mode.value && mode.value!=='related')
       matches=matches.filter(t=>'connection' in t && t.connection?.category===mode.value)
@@ -192,6 +206,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     list.disabled=button.disabled=!selected
     list.value=selected?.id??''
     const item=selected
+    if(layer.value==='figures')button.textContent='Explore'
     const c=item && 'connection' in item?item.connection:undefined
     const network=c && mode.value==='related'
     back.hidden=!network || !trail.length
@@ -210,7 +225,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     next.disabled=offset+8>=count
     prev.onclick=()=>render(item?.id,offset-8)
     next.onclick=()=>render(item?.id,offset+8)
-    const description=network?'Related stars · browse by topic':item?.layer==='connections'?'Suggested readings':item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
+    const description=item?.layer==='figures'?'Passages and links':network?'Related stars · browse by topic':item?.layer==='connections'?'Suggested readings':item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
       item?.layer==='documents'?'Documents':item && 'card' in item && item.card?'Guide':item?.refs.some(r=>'interpretation' in r && r.interpretation)?'Tradition and text':'Text matches'
     const source=item && 'total' in item
     el('skyEdition').textContent=source?
@@ -318,7 +333,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   return {active,details,startConnections,showSource,christ:(trigger:HTMLElement)=>details(trigger,undefined,all.find(t=>t.id===g.layers.centre)),redraw:()=>render(selected?.id,page),
     leave:()=>{layer.value='scripture';switchLayer()},
     show:(id:string)=>{
-      layer.value=all.find(t=>t.id===id)!.layer
+      layer.value=people.has(id)?'figures':all.find(t=>t.id===id)!.layer
       switchLayer(id)
       list.focus({preventScroll:true})
     },

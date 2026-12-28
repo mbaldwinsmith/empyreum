@@ -1,3 +1,4 @@
+import {people} from './figures'
 import type { MapSource } from './reception'
 import { layers, type SourceAccess } from './layers'
 import { external, tag, type Guide } from './guide'
@@ -135,6 +136,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   function hint() {
     if (!graphics) return
     const view=(el('layer') as HTMLSelectElement).value
+    if (view==='figures'){state.textContent='Choose Explore for Scripture, typology, Tradition and worship.';return}
     if (view==='connections') {
       state.textContent='Choose a connection and open Details for evidence and suggested readings.'
       return
@@ -370,7 +372,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   if (explore && view==='empyrean') layout(true)
   else if (!location.hash && explore && guide && view==='figures') {
     const id=params.get('id')
-    if (id && guide.layers.searches.some(([key,kind])=>key===id && (kind==='persons' || kind==='revelation')))
+    if (id && (people.has(id)||guide.layers.searches.some(([key,kind])=>key===id && (kind==='persons' || kind==='revelation'))))
       explore.show(id)
     else refresh()
   }
