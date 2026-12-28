@@ -1,3 +1,4 @@
+import { concordance } from './concordance'
 import { writingLink, isOpening } from './journeys'
 import { action, external, select, tag } from './guide'
 import book from './incarnation.json'
@@ -233,6 +234,11 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
       el.scrollIntoView({block:'start'})
     }
     jump.onchange=()=>{if (jump.value) move(body.children[Number(jump.value)]!)}
+    if(load){
+      const holder=tag('div')
+      concordance(holder,u,n=>{const block=blocks[n-1];if(block)move(block)})
+      content.append(holder)
+    }
     content.append(detail,jump)
     if (matches.length) content.append(action('First matching paragraph · '+matches.length+' found',()=>move(matches[0]!)))
     content.append(body,action('Back to results',back))

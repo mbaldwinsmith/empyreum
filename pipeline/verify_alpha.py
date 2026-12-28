@@ -22,7 +22,10 @@ def test_publication():
     registry = load_registry(ROOT / "sources/editions.json")
     site = (DIST / "index.html").read_text(encoding="utf-8")
     items = attached(site, "scripture")
-    assert {p.name for p in DIST.iterdir()} == {
+    concord = json.loads((ROOT / "web/src/concordance-pin.json").read_bytes())
+    active = concord["accepted"] not in concord["withdrawn"]
+    extra = {"concordance-" + concord["index"] + ".json"} if active else set()
+    assert {p.name for p in DIST.iterdir()} == extra | {
         "assets",
         "offline",
         "index.html",
@@ -692,3 +695,22 @@ def test_approved_voices():
         assert unit["voice"]["flags"] == row["flags"]
         assert unit["voice"]["author"] == row["author"]
         assert not {"decision", "scope", "previous", "priorRevision"} & unit.keys()
+
+
+def test_accepted_parallels():
+    from empyreum import concordance
+    pin = concordance.pin("concordance-pin")
+    page = (DIST / "index.html").read_text()
+    key = pin["index"]
+    if pin["accepted"] in pin["withdrawn"]:
+        assert "concordance-release" not in page
+        assert not list(DIST.glob("concordance-*.json"))
+        return
+    assert f'name="concordance-release" content="{key}"' in page
+    data = concordance.verified(DIST / f"concordance-{key}.json", key)
+    assert set(data) == {"eds", "hits", "units", "verses"}
+    assert len(data["hits"]) == len({tuple(h[:3]) for h in data["hits"]}) == 18711
+    assert len(data["units"]) == len({u[2] for u in data["units"]}) == 1897
+    assert len(data["verses"]) == 7439
+    assert all(1 <= h[5] <= h[7] for h in data["hits"])
+    assert sum(h[5] == 1 and h[7] > 1 for h in data["hits"]) == 3750

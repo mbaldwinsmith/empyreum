@@ -1,3 +1,4 @@
+import { concordance } from './concordance'
 import { writingTarget, journeyLink, serviceMatches } from './journeys'
 import {backup} from './backup'
 import {discoveryQuery,group,witnesses} from './discover'
@@ -553,6 +554,7 @@ button('refs').onclick = () => {
     })
     panel.prepend(browse)
   }
+  if(online() && historyPanel.published)concordance(panel,reader)
 }
 button('lectio').onclick=()=>lectio(reader,evidence)
 

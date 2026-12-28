@@ -1,0 +1,106 @@
+import { action, tag } from './guide'
+import { checked } from './scripture'
+import { writingLink } from './journeys'
+import type { Reader } from './reader'
+import type { Unit } from './history'
+import pin from './concordance-pin.json'
+
+type Hit=[unit:number,paragraph:number,verse:number,length:number,verseStart:number,
+  same:number,writingStart:number,overlap:number]
+type Index={
+  units:[string,string,string,string][], verses:[number,string,string,string][],
+  eds:[string,string,string][], hits:Hit[]
+}
+let pending:Promise<Index>|undefined
+function index(){
+  return pending??=checked<Index>('./concordance-'+pin.index+'.json',pin.index,new AbortController().signal)
+    .catch(error=>{pending=undefined;throw error})
+}
+
+export function concordance(parent:HTMLElement,selection:Reader|Unit,move?:(n:number)=>void){
+  if(document.querySelector<HTMLMetaElement>('meta[name="concordance-release"]')?.content!==pin.index ||
+    (pin.withdrawn as string[]).includes(pin.accepted))return
+  const writing='digest' in selection?selection:undefined
+  const passages=new Map<string,string>()
+  let edition='',snapshot=''
+  if('chapter' in selection){
+    const {verse,end}=selection.place
+    edition=selection.edition.source.id
+    snapshot=selection.edition.source.snapshot
+    for(const v of verse===null?selection.chapter.verses:selection.chapter.verses.slice(verse,(end??verse)+1))
+      passages.set(v.id,v.text)
+  }
+  const box=tag('details')
+  box.className='hist'
+  box.append(tag('summary',writing?'Concordance · Scripture parallels':'Concordance · patristic parallels'))
+  const host=tag('div')
+  box.append(host)
+  parent.prepend(box)
+  const load=async()=>{
+    const status=tag('p','Checking shared wording…')
+    status.setAttribute('role','status')
+    host.replaceChildren(status)
+    try{
+      const data=await index()
+      if(!host.isConnected)return
+      const ed=data.eds.findIndex(e=>e[1]===edition && e[2]===snapshot)
+      const unit=data.units.findIndex(u=>u[2]===writing?.digest)
+      if(writing?unit<0:ed<0){status.textContent='Outside the indexed collection.';return}
+      const rows=data.hits.filter(([u,,v])=>writing?u===unit:
+        data.verses[v]![0]===ed && passages.has(data.verses[v]![3]))
+      if(!rows.length){
+        status.textContent='No match of ten consecutive words in this scan. Short quotations and allusions may still be present.'
+        return
+      }
+      const list=tag('div')
+      host.append(tag('p','Shared English wording can come from a translator, heading or editor. It cannot establish a quotation. Each pair retains its longest match. Overlapping targets share at least ten words in the writing, including across editions.'),list)
+      function page(start:number){
+        list.replaceChildren()
+        status.textContent=(start+1)+'–'+Math.min(start+10,rows.length)+' of '+rows.length+' wording matches'
+        const next=(i:number)=>{page(i);status.tabIndex=-1;status.focus()}
+        if(start)list.append(action('Previous matches',()=>next(start-10)))
+        for(const [u,p,v,n,j,same,i,overlap] of rows.slice(start,start+10)){
+          const [author,title,digest,kind]=data.units[u]!
+          const [e,book,ref,sid]=data.verses[v]!
+          const [name,id,snap]=data.eds[e]!
+          const article=tag('article')
+          const address=name+' · '+book+' '+ref
+          const line=writing?writing.paragraphs[p-1]!:passages.get(sid)!
+          const offset=writing?i:j
+          const tokens=[...line.matchAll(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)]
+          const first=tokens[offset],last=tokens[offset+n-1]
+          const dest=tag('p')
+          const link=tag('a',writing?address:author+' · '+title+' · ¶'+p)
+          link.href=writing?['#v1',id,snap,'v',sid].join('/'):writingLink({digest} as Unit,p)
+          article.append(tag('strong',writing?'Paragraph '+p:address+' · '+kind),dest)
+          dest.append(link)
+          if(first && last)article.append(tag('p',line.slice(first.index,last.index!+last[0].length)))
+          article.append(tag('small',n+' words · '+same+(same===1?' target':' targets')+' for this exact span'))
+          if(overlap>1){
+            const peers=tag('details')
+            peers.append(tag('summary','Other overlapping targets · '+(overlap-1)))
+            for(const [a,b,c,length,,,pos] of data.hits){
+              if(a!==u || b!==p || v===c || Math.min(i+n,pos+length)-Math.max(i,pos)<10)continue
+              const [other,title,number,segment]=data.verses[c]!
+              const [label,source,revision]=data.eds[other]!
+              const row=tag('p')
+              const related=tag('a',label+' · '+title+' '+number+' · '+length+' words')
+              related.href=['#v1',source,revision,'v',segment].join('/')
+              row.append(related)
+              peers.append(row)
+            }
+            article.append(peers)
+          }
+          if(writing && move)article.append(action('Read paragraph '+p,()=>move(p)))
+          list.append(article)
+        }
+        if(start+10<rows.length)list.append(action('Next matches',()=>next(start+10)))
+      }
+      page(0)
+    }catch{
+      status.textContent='Concordance unavailable.'
+      host.append(action('Retry concordance',load))
+    }
+  }
+  box.ontoggle=()=>{if(box.open && !host.childElementCount)void load()}
+}

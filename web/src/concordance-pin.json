@@ -1,0 +1,22 @@
+{
+  "accepted": "654aaf7c03e0646c32e498b380a009e93f3a9e65eb6886cddef5eaaeec62bcfb",
+  "withdrawn": [],
+  "index": "e93ce121fcc0ecd6b79fc5ae602fecad2c4e7833e2fb69405dc286422710446a",
+  "editions": [
+    [
+      "Douay–Rheims",
+      "edition:engDRA",
+      "snapshot:2b109e276efe831d20ffb722b73b165f7ec3300b9a9d99ae110de4a0046fdd15"
+    ],
+    [
+      "Brenton LXX",
+      "edition:eng-Brenton",
+      "snapshot:5dc532b187457ef00ecd2514ba039cdb26d419ffda1de4486915d461c5c04074"
+    ],
+    [
+      "WEB British",
+      "edition:eng-webbe",
+      "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4"
+    ]
+  ]
+}
