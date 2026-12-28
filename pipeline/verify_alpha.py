@@ -580,12 +580,13 @@ def test_reviewed_cosmos():
     page = (DIST / 'index.html').read_text(encoding='utf8')
     records = attached(page, 'cosmos-connections')
     items = records['items']
-    assert len(items) == len({r['revision'] for r in items}) == 161
-    assert sum(len(r['passages']) for r in items) == 310
+    assert len(items) == len({r['revision'] for r in items}) == 337
+    assert sum(len(r['passages']) for r in items) == 654
     paths = [r for r in items if 'collection' in r]
-    assert len(paths) == 76
+    assert len(paths) == 251
     by_id = {r['id']: r for r in items}
-    for code, count in [('E', 54), ('M', 22)]:
+    for code, count in [('E', 54), ('M', 22), ('A', 20), ('B', 20), ('T', 20),
+                        ('W', 28), ('D', 26), ('R', 20), ('L', 21), ('H', 20)]:
         subset = [r for r in paths if r['title'].startswith(code)]
         assert sorted(r['title'].split()[0] for r in subset) == [
             f'{code}{i:02}' for i in range(1, count + 1)]
@@ -595,7 +596,7 @@ def test_reviewed_cosmos():
             assert r['theme'] and r['citation'] and r['context'] and r['passages']
             assert r['source'].startswith('https://')
             assert not {'cue', 'check', 'decision', 'reviewer'} & r.keys()
-    assert len({url for r in paths for _, url, _ in r['passages']}) == 101
+    assert len({url for r in paths for _, url, _ in r['passages']}) == 324
     marian = [r for r in items if r.get('figure') == 'mary']
     assert len(marian) == 5
     assert {r['passages'][0][0] for r in marian} == {

@@ -6,7 +6,8 @@ from urllib.parse import quote
 
 def check(page, base):
     data = json.loads((Path(__file__).resolve().parents[2] / 'sources/alpha/cosmos.json').read_text())
-    for prefix, count in [('E', 54), ('M', 22)]:
+    for prefix, count in [('E', 54), ('M', 22), ('A', 20), ('B', 20), ('T', 20),
+                        ('W', 28), ('D', 26), ('R', 20), ('L', 21), ('H', 20)]:
         items = [r for r in data['items'] if r.get('collection') and r['title'].startswith(prefix)]
         assert len(items) == count
         root, = {r['collection'] for r in items}
@@ -23,7 +24,7 @@ def check(page, base):
         url = panel.get_by_text('Link to this connection').evaluate('el=>el.href')
         page.goto(url)
         panel.get_by_text(item['claim'], exact=True).wait_for()
-        panel.get_by_text(item['readings'][0][0], exact=True).click()
+        panel.get_by_text(item['readings'][0][0], exact=True).first.click()
         page.locator('#reading').wait_for()
         page.locator('#refs').click()
         panel.get_by_text(item['title'], exact=True).first.wait_for()
