@@ -109,7 +109,7 @@ export function concordance(parent:HTMLElement,selection:Reader|Unit,move?:(n:nu
   box.ontoggle=()=>{if(box.open && !host.childElementCount)void load()}
 }
 
-type Parallel=[string,number,string,string[],string]
+type Parallel=[string,number,string,string[],string,[string,string[]][]?]
 function semanticLinks(parent:HTMLElement,writing:Unit|undefined,edition:string,snapshot:string,
   passages:Map<string,string>,move?: (n:number)=>void){
   const raw=document.getElementById('semantic-links')?.textContent
@@ -119,7 +119,7 @@ function semanticLinks(parent:HTMLElement,writing:Unit|undefined,edition:string,
   box.className='hist semantic'
   void crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)).then(bytes=>{
     if(Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')!==semantic.accepted)return
-    const rows=(JSON.parse(raw) as Parallel[]).filter(([id,,,vs])=>writing?id===writing.digest:vs.some(v=>passages.has(v)))
+    const rows=(JSON.parse(raw) as Parallel[]).filter(([id,,,vs,,other])=>writing?id===writing.digest:[vs,...(other??[]).map(t=>t[1])].some(group=>group.some(v=>passages.has(v))))
     if(!rows.length)return
     box.append(tag('summary','Interpretive parallels · '+rows.length))
     parent.prepend(box)
@@ -129,12 +129,20 @@ function semanticLinks(parent:HTMLElement,writing:Unit|undefined,edition:string,
       try{
         const data=await index()
         const list=tag('div')
-        for(const [id,p,label,vs,note] of rows){
+        for(const [id,p,label,vs,note,other=[]] of rows){
           const [author,title]=data.units.find(u=>u[2]===id)!
           const item=tag('article')
-          const a=tag('a',writing?'WEB British · '+label:author+' · '+title+' · ¶'+p)
-          a.href=writing?['#v1',semantic.edition,semantic.snapshot,...(vs.length===1?['v',vs[0]]:['r',vs[0],vs.at(-1)])].join('/'):writingLink({digest:id} as Unit,p)
-          item.append(tag('strong',writing?'Paragraph '+p:label),tag('p'),a,tag('p',note))
+          const targets:[string,string[]][]=[[label,vs],...other]
+          item.append(tag('strong',writing?'Paragraph '+p:targets.filter(t=>t[1].some(v=>passages.has(v))).map(t=>t[0]).join(' · ')))
+          for(const [name,ids] of targets){
+            const a=tag('a',writing?'WEB British · '+name:author+' · '+title+' · ¶'+p)
+            a.href=writing?['#v1',semantic.edition,semantic.snapshot,...(ids.length===1?['v',ids[0]]:['r',ids[0],ids.at(-1)])].join('/'):writingLink({digest:id} as Unit,p)
+            const line=tag('p')
+            line.append(a)
+            item.append(line)
+            if(!writing)break
+          }
+          item.append(tag('p',note))
           if(writing && move)item.append(action('Read paragraph '+p,()=>move(p)))
           list.append(item)
         }

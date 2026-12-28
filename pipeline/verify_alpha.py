@@ -751,12 +751,23 @@ def test_semantic_links():
     links = attached(page, "semantic-links")
     raw = (PINS / "semantic.json").read_bytes()
     assert digest(raw) == config["accepted"] and links == json.loads(raw)
-    assert len(links) == len({(r[0], r[1]) for r in links}) == 69
+    assert len(links) == 521
     lengths = {u[2]: len(lines) for u, lines in writings(DIST)}
     path = DIST / "scripture" / config["snapshot"][9:] / "read.html"
     edition, = attached(path.read_text(), "local-readings")["editions"]
     assert edition["source"]["id"] == config["edition"]
     chapters = [[v["id"] for v in c["verses"]] for b in edition["books"] for c in b["chapters"]]
-    for unit, paragraph, label, ids, note in links:
-        assert 0 < paragraph <= lengths[unit] and label and note
-        assert any(ids[0] in c and c[c.index(ids[0]):c.index(ids[0])+len(ids)] == ids for c in chapters)
+    seen = set()
+    routes = 0
+    for unit, paragraph, label, ids, note, *other in links:
+        assert 0 < paragraph <= lengths[unit] and note
+        assert len(other) <= 1
+        for title, segments in [(label, ids), *(other[0] if other else [])]:
+            assert title and segments
+            assert any(segments[0] in c and c[c.index(segments[0]):c.index(segments[0])+len(segments)] == segments for c in chapters)
+            for segment in segments:
+                key = (unit, paragraph, segment)
+                assert key not in seen
+                seen.add(key)
+            routes += 1
+    assert routes == 523
