@@ -9,7 +9,7 @@ export type Connection={
   category:string,kind:keyof typeof subjects,citation:string,source:string,
   sources?:[string,string][],lemma?:string,credit?:string,section?:number,
   observance?:{date:string,rite:string,name:string,feast:string},
-  figure?:string,writing?:string,see:string[],words:[string,string][][],passages:[string,string,string[]][]
+  collection?:string,theme?:string,figure?:string,writing?:string,see:string[],words:[string,string][][],passages:[string,string,string[]][]
 }
 type Collection={version:number,edition:string,snapshot:string,items:Connection[]}
 
@@ -87,10 +87,28 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
         links.append(b)
       }
     }
-    if (c.see.length) {
+    const children=records.filter(item=>item.collection===c.id)
+    if(children.length){
+      content.append(tag('h3','Patristic readings · '+children.length),
+        tag('p','Choose a theme. Scripture links include editorial parallels. Open a reading to check its source and scope.'))
+      for(const theme of new Set(children.map(item=>item.theme))){
+        const group=tag('details')
+        const items=children.filter(item=>item.theme===theme)
+        group.append(tag('summary',theme+' · '+items.length))
+        for(const item of items){
+          const entry=tag('article')
+          const button=action(item.title,()=>{trail.push(c);present(item)})
+          entry.append(button,tag('p',item.claim))
+          group.append(entry)
+        }
+        content.append(group)
+      }
+    }
+    const related=c.see.filter(id=>!children.some(item=>item.id===id))
+    if (related.length) {
       content.append(tag('h3','Related connections'))
       const links=row()
-      for (const id of c.see) {
+      for (const id of related) {
         const next=records.find(r=>r.id===id)
         if (next) links.append(action(next.title,()=>{trail.push(c);present(next)}))
       }

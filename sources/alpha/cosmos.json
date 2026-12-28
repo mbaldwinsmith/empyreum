@@ -71,7 +71,61 @@
         "connection/77fe1f14c9865401",
         "connection/36cb8da811f7e300",
         "connection/cf246ccae44bf4b9",
-        "connection/525842dbb4034354"
+        "connection/525842dbb4034354",
+        "connection/ccda96bc9c53c4f9",
+        "connection/ff8bb7e01e7fbc19",
+        "connection/7097aaee0e59712e",
+        "connection/b1ed0e6b43137e03",
+        "connection/3b6d5c7f624f19f2",
+        "connection/419c47eb44ae3ce3",
+        "connection/92318df2404b0121",
+        "connection/0a2491fa1bf583d8",
+        "connection/16d5b1742de08239",
+        "connection/1f13911432bf1713",
+        "connection/4202e9103bbe23ed",
+        "connection/5dc7e176643420c9",
+        "connection/6e5a54d7c7a2bd00",
+        "connection/201287703ddc5164",
+        "connection/d7b37cf7fea9cf12",
+        "connection/f004a66616c6283b",
+        "connection/f523fb6fa8266798",
+        "connection/c967164de13e7549",
+        "connection/0d1d137f38f321ed",
+        "connection/48bcd735b53e0670",
+        "connection/70dc33ff263f95bb",
+        "connection/778ea9447a8a2970",
+        "connection/615a95c3a68a2340",
+        "connection/72af84e5edda7590",
+        "connection/60959cc9d747bbb0",
+        "connection/879fbefaf68b426b",
+        "connection/cb85f90b54085ccc",
+        "connection/be0b5f851c5d0206",
+        "connection/9a7165f8e42b4203",
+        "connection/588fad0cb10dd600",
+        "connection/9097c00e64c8fe06",
+        "connection/bed40b2262107240",
+        "connection/22bca0bcb0017fe6",
+        "connection/c3095c68bdb84968",
+        "connection/4be5ce1483dcf063",
+        "connection/68f3ebe64397a8f0",
+        "connection/e2854b2d7b25e33d",
+        "connection/90034c5e3743db24",
+        "connection/71abc5b89d866300",
+        "connection/8d497bacfbf5965b",
+        "connection/726d0ccdc7cc4e0e",
+        "connection/84bc75b3a07cbd69",
+        "connection/19bc130fd464e78e",
+        "connection/78ed3ebd8c6b2a75",
+        "connection/940f2de29970fb9f",
+        "connection/d53063791a612650",
+        "connection/6491b182b1092cfc",
+        "connection/dfd97791490667e2",
+        "connection/35d0e8bee54207b2",
+        "connection/69df54b6748f41ca",
+        "connection/6644f052d4129320",
+        "connection/5231d5862124ad9c",
+        "connection/55d9a759ee4dfea3",
+        "connection/139aaab0c32e13dc"
       ],
       "words": [],
       "writing": "51678bbcbc7954fb448173c3ee7a9faffbe071e4b36c3825aef8198f8cc290fc",
@@ -125,7 +179,29 @@
       "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Cyril%20of%20Jerusalem/CATECHETICAL%20LECTURES/Lecture%2012.html",
       "citation": "Cyril of Jerusalem · Catechetical Lectures · Lecture 12 · reader paragraph 33 · Catechetical Lecture XII §§15, 29, 32 (Luke 1:34–35)",
       "see": [
-        "connection/48d02d764f6e3bb4"
+        "connection/48d02d764f6e3bb4",
+        "connection/d4f28ddd0f91542f",
+        "connection/5a2d75a77a9244e3",
+        "connection/b558fc526afdc7c3",
+        "connection/238b6ecb3df0f689",
+        "connection/cec867ba5e394f4b",
+        "connection/0073cb6f9c04cb61",
+        "connection/fe1c3d33fd9fb8de",
+        "connection/c96f0eb358517d09",
+        "connection/9e323a208d63f991",
+        "connection/c57ff5fd5111fed6",
+        "connection/82ed4d2a2d1fe8ca",
+        "connection/ddddcfcd442478c4",
+        "connection/580307789780c832",
+        "connection/cea590fbbf50d7a8",
+        "connection/97abc81f9c4cbe4c",
+        "connection/b752e13888c0646e",
+        "connection/029a78b530e316d1",
+        "connection/1d1b0c2f9ff9fc60",
+        "connection/72cada533e3e565a",
+        "connection/9c754e0379ba57b5",
+        "connection/f240f80ce981dd3c",
+        "connection/7e10b4bfb133f490"
       ],
       "words": [],
       "writing": "589c2a964b0762a8a65d5a6f69ede45774462df978fac1c4c98803abb092cbd0",
@@ -570,7 +646,8 @@
       "source": "https://www.newadvent.org/fathers/050662.htm",
       "citation": "Cyprian of Carthage, To Caecilius, on the Sacrament of the Cup of the Lord, Epistle 62 §4 (Oxford numbering 63 §4)",
       "see": [
-        "connection/38d9c9a6fbf1775f"
+        "connection/38d9c9a6fbf1775f",
+        "connection/ccda96bc9c53c4f9"
       ],
       "words": [],
       "context": "Genesis supplies the gifts. Cyprian supplies the sacramental reading. Use the numbering of this edition, Epistle 62 §4."
@@ -698,7 +775,9 @@
       "source": "https://www.newadvent.org/fathers/0126.htm",
       "citation": "Justin Martyr, First Apology 65–67",
       "see": [
-        "connection/38d9c9a6fbf1775f"
+        "connection/38d9c9a6fbf1775f",
+        "connection/68f3ebe64397a8f0",
+        "connection/e2854b2d7b25e33d"
       ],
       "words": []
     },
@@ -722,7 +801,8 @@
       "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Didache/Didache.html",
       "citation": "Anonymous Didache 9.1–5 and 10.1–7, pinned GitHub edition",
       "see": [
-        "connection/38d9c9a6fbf1775f"
+        "connection/38d9c9a6fbf1775f",
+        "connection/bed40b2262107240"
       ],
       "words": [],
       "writing": "02a680127c5810b012f3bba0508f7fc5e0f9819497237636c074ab76b6764017",
@@ -1467,7 +1547,8 @@
       "source": "https://www.newadvent.org/fathers/0103322.htm",
       "citation": "Companion to 02 · Irenaeus, Against Heresies III.22.4 · Luke 1:38",
       "see": [
-        "connection/5a9098d7a7d1dbcc"
+        "connection/5a9098d7a7d1dbcc",
+        "connection/5a2d75a77a9244e3"
       ],
       "words": [],
       "sources": [
@@ -2934,6 +3015,2852 @@
       ],
       "see": [],
       "words": []
+    },
+    {
+      "id": "connection/d4f28ddd0f91542f",
+      "revision": "d4f28ddd0f91542fa5809905811095737882dfcd57ce8ddc62e09970883988ba",
+      "title": "M01 · Two messages · Justin Martyr",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Justin contrasts Eve receiving the serpent’s word with Mary receiving Gabriel’s announcement in faith and joy.",
+      "context": "In the dialogue Justin credits God with vanquishing the serpent through the Son born of Mary. Genesis 3:15 is a thematic reference.",
+      "source": "https://www.newadvent.org/fathers/01287.htm",
+      "citation": "Justin Martyr · Dialogue with Trypho 100 · M. Dods and G. Reith, ANF 1",
+      "readings": [
+        [
+          "Genesis 3:1–6",
+          "GEN",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ],
+        [
+          "Genesis 3:15",
+          "GEN",
+          "3",
+          "15",
+          "15"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/cec867ba5e394f4b",
+        "connection/0073cb6f9c04cb61",
+        "connection/b752e13888c0646e",
+        "connection/1d1b0c2f9ff9fc60",
+        "connection/c57ff5fd5111fed6",
+        "connection/5a2d75a77a9244e3"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Two messages"
+    },
+    {
+      "id": "connection/5a2d75a77a9244e3",
+      "revision": "5a2d75a77a9244e3e96a186b5ebad6b8365daa9f94d09841c26e5920701898e0",
+      "title": "M02 · Obedience and life · Irenaeus of Lyons",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Irenaeus describes Mary’s faithful assent as untying the knot of Eve’s disobedience.",
+      "context": "He quotes Luke 1:38 and compares two betrothed virgins within his defence of Christ’s real human descent. The knot is his metaphor.",
+      "source": "https://www.newadvent.org/fathers/0103322.htm",
+      "citation": "Irenaeus of Lyons · Against Heresies III.22.4 · A. Roberts and W. Rambaut, ANF 1",
+      "readings": [
+        [
+          "Genesis 3:1–6",
+          "GEN",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/48d02d764f6e3bb4",
+        "connection/b558fc526afdc7c3",
+        "connection/238b6ecb3df0f689",
+        "connection/fe1c3d33fd9fb8de",
+        "connection/97abc81f9c4cbe4c",
+        "connection/d4f28ddd0f91542f",
+        "connection/7e10b4bfb133f490"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Obedience and life"
+    },
+    {
+      "id": "connection/b558fc526afdc7c3",
+      "revision": "b558fc526afdc7c3238ba3a5eb2c4f55b1b1e36e228b7c65f74066c2f72733d4",
+      "title": "M03 · Obedience and life · Irenaeus of Lyons",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Irenaeus presents the obedient Mary as Eve’s advocate alongside Christ’s reversal of disobedience at a tree.",
+      "context": "The translation retains the Latin advocata. This passage does not specify a practice of invocation. The Petrine reference is an editorial cross-link.",
+      "source": "https://www.newadvent.org/fathers/0103519.htm",
+      "citation": "Irenaeus of Lyons · Against Heresies V.19.1 · A. Roberts and W. Rambaut, ANF 1",
+      "readings": [
+        [
+          "Genesis 3:1–6",
+          "GEN",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ],
+        [
+          "1 Peter 2:24",
+          "1PE",
+          "2",
+          "24",
+          "24"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/5a2d75a77a9244e3",
+        "connection/238b6ecb3df0f689",
+        "connection/fe1c3d33fd9fb8de",
+        "connection/97abc81f9c4cbe4c"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Obedience and life"
+    },
+    {
+      "id": "connection/238b6ecb3df0f689",
+      "revision": "238b6ecb3df0f6896d6492d782c0825aaa44f668c63e367840d4a2b2cd380ad6",
+      "title": "M04 · Obedience and life · Irenaeus of Lyons",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Irenaeus pairs the summing up of Eve in Mary with that of Adam in Christ.",
+      "context": "He is explaining why Christ took flesh within Adam’s family. The Pauline parallel is editorial. This is a second work by the same author.",
+      "source": "https://www.tertullian.org/fathers/irenaeus_02_proof.htm",
+      "citation": "Irenaeus of Lyons · The Proof of the Apostolic Preaching 33 · J. Armitage Robinson, 1920, from Armenian",
+      "readings": [
+        [
+          "Genesis 3:1–6",
+          "GEN",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ],
+        [
+          "1 Corinthians 15:21–22",
+          "1CO",
+          "15",
+          "21",
+          "22"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/5a2d75a77a9244e3",
+        "connection/b558fc526afdc7c3",
+        "connection/fe1c3d33fd9fb8de",
+        "connection/97abc81f9c4cbe4c",
+        "connection/cec867ba5e394f4b"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Obedience and life"
+    },
+    {
+      "id": "connection/cec867ba5e394f4b",
+      "revision": "cec867ba5e394f4b7ddce3260bb01897c833a4665502d0375b6fbce9a66ef6a5",
+      "title": "M05 · Two messages · Tertullian",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Tertullian sets Eve’s trust in the serpent against Mary’s trust in the angel, describing the ear as an entrance for a word.",
+      "context": "The comparison serves his defence of Christ’s flesh from Mary. The ear is imagery for hearing and belief.",
+      "source": "https://www.newadvent.org/fathers/0315.htm",
+      "citation": "Tertullian · On the Flesh of Christ 17 · P. Holmes, ANF 3",
+      "readings": [
+        [
+          "Genesis 3:1–6",
+          "GEN",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/d4f28ddd0f91542f",
+        "connection/0073cb6f9c04cb61",
+        "connection/b752e13888c0646e",
+        "connection/1d1b0c2f9ff9fc60",
+        "connection/238b6ecb3df0f689"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Two messages"
+    },
+    {
+      "id": "connection/0073cb6f9c04cb61",
+      "revision": "0073cb6f9c04cb6181ba99bffa58fa6186573d0d0015fa5d0a95915a9270315e",
+      "title": "M06 · Two messages · Cyril of Jerusalem",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Cyril pairs the serpent’s deceit of Eve with Gabriel’s good news to the Virgin from whom Life appears.",
+      "context": "This catechesis explains the fittingness of the Incarnation. The contrast belongs to Cyril’s theological reading of the narratives.",
+      "source": "https://www.newadvent.org/fathers/310112.htm",
+      "citation": "Cyril of Jerusalem · Catechetical Lecture XII.15 · E. H. Gifford, NPNF II.7",
+      "readings": [
+        [
+          "Genesis 3:1–6",
+          "GEN",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/d4f28ddd0f91542f",
+        "connection/cec867ba5e394f4b",
+        "connection/b752e13888c0646e",
+        "connection/1d1b0c2f9ff9fc60"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Two messages"
+    },
+    {
+      "id": "connection/fe1c3d33fd9fb8de",
+      "revision": "fe1c3d33fd9fb8def689956f5effc2bdf984283692ef73c7edbcfaca536e5667",
+      "title": "M07 · Obedience and life · Jerome",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Jerome contrasts death through Eve with life through Mary when expounding the virgin birth.",
+      "context": "He appeals to Isaiah while commending virginity to Eustochium. Luke is a related passage and the ascetic setting matters.",
+      "source": "https://www.newadvent.org/fathers/3001022.htm",
+      "citation": "Jerome · Letter 22 to Eustochium, §21 · W. H. Fremantle, G. Lewis and W. G. Martley, NPNF II.6",
+      "readings": [
+        [
+          "Genesis 3:16–20",
+          "GEN",
+          "3",
+          "16",
+          "20"
+        ],
+        [
+          "Isaiah 7:14",
+          "ISA",
+          "7",
+          "14",
+          "14"
+        ],
+        [
+          "Luke 1:31–35",
+          "LUK",
+          "1",
+          "31",
+          "35"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/5a2d75a77a9244e3",
+        "connection/b558fc526afdc7c3",
+        "connection/238b6ecb3df0f689",
+        "connection/97abc81f9c4cbe4c"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Obedience and life"
+    },
+    {
+      "id": "connection/c96f0eb358517d09",
+      "revision": "c96f0eb358517d0983ff7eb68482c4e9f474eeba0e6198414ace803082162e66",
+      "title": "M08 · Kinship and birth · Ephrem the Syrian",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ephrem imagines Mary growing from Eve as a fresh shoot on an ancient vine, with death’s conqueror dwelling in her.",
+      "context": "Mary’s descent from Eve is part of the image. The passage personifies Death, and the reference to Hebrews is thematic.",
+      "source": "https://www.newadvent.org/fathers/3706.htm",
+      "citation": "Ephrem the Syrian · Homily on Our Lord §3 · A. Edward Johnston, NPNF II.13",
+      "readings": [
+        [
+          "Genesis 3:20",
+          "GEN",
+          "3",
+          "20",
+          "20"
+        ],
+        [
+          "Luke 1:31–35",
+          "LUK",
+          "1",
+          "31",
+          "35"
+        ],
+        [
+          "Hebrews 2:14",
+          "HEB",
+          "2",
+          "14",
+          "14"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/9e323a208d63f991",
+        "connection/cea590fbbf50d7a8"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Kinship and birth"
+    },
+    {
+      "id": "connection/9e323a208d63f991",
+      "revision": "9e323a208d63f991431189d0fa863ee69d2c91e3c4a74efa072c23f7dd6751ab",
+      "title": "M09 · Kinship and birth · Ephrem the Syrian",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ephrem uses Eve’s origin from a man to illuminate Christ’s birth from a woman without a human father.",
+      "context": "His poetic argument moves on to virgin earth and the two Adams. This is a parallel of births rather than an obedience argument.",
+      "source": "https://www.newadvent.org/fathers/3703.htm",
+      "citation": "Ephrem the Syrian · Hymns on the Nativity 1, opening comparison of births · J. B. Morris, NPNF II.13",
+      "readings": [
+        [
+          "Genesis 2:21–23",
+          "GEN",
+          "2",
+          "21",
+          "23"
+        ],
+        [
+          "Luke 1:34–35",
+          "LUK",
+          "1",
+          "34",
+          "35"
+        ],
+        [
+          "1 Corinthians 15:45–47",
+          "1CO",
+          "15",
+          "45",
+          "47"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/c96f0eb358517d09",
+        "connection/cea590fbbf50d7a8"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Kinship and birth"
+    },
+    {
+      "id": "connection/c57ff5fd5111fed6",
+      "revision": "c57ff5fd5111fed6e85f401719d0d485e19e83a0aa6e65ac7b947351c98f119e",
+      "title": "M10 · Eve restored · Ephrem the Syrian",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ephrem imagines Eve rejoicing that her daughter’s Son comes to raise her and strike the serpent.",
+      "context": "The Babe strikes the serpent in this stanza. The hymn imagines Eve’s response and does not narrate a Gospel episode.",
+      "source": "https://www.newadvent.org/fathers/3703.htm",
+      "citation": "Ephrem the Syrian · Hymns on the Nativity 8, Eve’s rejoicing in Sheol · J. B. Morris, NPNF II.13",
+      "readings": [
+        [
+          "Genesis 3:15",
+          "GEN",
+          "3",
+          "15",
+          "15"
+        ],
+        [
+          "Genesis 3:20",
+          "GEN",
+          "3",
+          "20",
+          "20"
+        ],
+        [
+          "Luke 2:6–7",
+          "LUK",
+          "2",
+          "6",
+          "7"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/82ed4d2a2d1fe8ca",
+        "connection/ddddcfcd442478c4",
+        "connection/72cada533e3e565a",
+        "connection/9c754e0379ba57b5",
+        "connection/d4f28ddd0f91542f",
+        "connection/cb85f90b54085ccc",
+        "connection/580307789780c832"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Eve restored"
+    },
+    {
+      "id": "connection/82ed4d2a2d1fe8ca",
+      "revision": "82ed4d2a2d1fe8ca2d1ba5593e654a0ddbbaa5a3b5c262e2fa0d2f9d3d3952a1",
+      "title": "M11 · Eve restored · Ephrem the Syrian",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ephrem contrasts Eve’s covering of leaves with Mary’s garment of glory as she gives the Son his bodily garment.",
+      "context": "The image carries two movements, Mary receiving glory and Christ receiving flesh. John 1:14 supplies a thematic link.",
+      "source": "https://www.newadvent.org/fathers/3703.htm",
+      "citation": "Ephrem the Syrian · Hymns on the Nativity 12, the garments of Eve and Mary · J. B. Morris, NPNF II.13",
+      "readings": [
+        [
+          "Genesis 3:7",
+          "GEN",
+          "3",
+          "7",
+          "7"
+        ],
+        [
+          "Luke 1:35",
+          "LUK",
+          "1",
+          "35",
+          "35"
+        ],
+        [
+          "John 1:14",
+          "JHN",
+          "1",
+          "14",
+          "14"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/c57ff5fd5111fed6",
+        "connection/ddddcfcd442478c4",
+        "connection/72cada533e3e565a",
+        "connection/9c754e0379ba57b5"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Eve restored"
+    },
+    {
+      "id": "connection/ddddcfcd442478c4",
+      "revision": "ddddcfcd442478c49b2cfbe3c26d360c0c07910a4845c8081739f43a19bd4173",
+      "title": "M12 · Eve restored · Ephrem the Syrian",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ephrem invites women to celebrate Mary as their sister because the reproach associated with Eve gives way to honour.",
+      "context": "This is the hymn’s rhetoric of praise. The Lucan blessing is an editorial parallel. Avoid turning the image into collective blame.",
+      "source": "https://www.newadvent.org/fathers/3703.htm",
+      "citation": "Ephrem the Syrian · Hymns on the Nativity 15.23 · A. Edward Johnston, NPNF II.13",
+      "readings": [
+        [
+          "Genesis 3:16",
+          "GEN",
+          "3",
+          "16",
+          "16"
+        ],
+        [
+          "Luke 1:42–48",
+          "LUK",
+          "1",
+          "42",
+          "48"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/c57ff5fd5111fed6",
+        "connection/82ed4d2a2d1fe8ca",
+        "connection/72cada533e3e565a",
+        "connection/9c754e0379ba57b5"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Eve restored"
+    },
+    {
+      "id": "connection/580307789780c832",
+      "revision": "580307789780c8324a8984fbc1ddacedadb61a80b1af72740cf655020fd350ce",
+      "title": "M13 · The serpent · Ephrem the Syrian",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ephrem pictures Mary treading down Eve’s foe, then praises the one whose birth brought the foe low.",
+      "context": "Read the stanza with its refrain and Hymn 8. This image is evidence of reception, not a grammatical ruling on the Hebrew pronoun in Genesis.",
+      "source": "https://www.newadvent.org/fathers/3703.htm",
+      "citation": "Ephrem the Syrian · Hymns on the Nativity 15.31 and refrain · A. Edward Johnston, NPNF II.13",
+      "readings": [
+        [
+          "Genesis 3:15",
+          "GEN",
+          "3",
+          "15",
+          "15"
+        ],
+        [
+          "Luke 10:18",
+          "LUK",
+          "10",
+          "18",
+          "18"
+        ],
+        [
+          "Luke 2:6–7",
+          "LUK",
+          "2",
+          "6",
+          "7"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/029a78b530e316d1",
+        "connection/c57ff5fd5111fed6"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "The serpent"
+    },
+    {
+      "id": "connection/cea590fbbf50d7a8",
+      "revision": "cea590fbbf50d7a8428cf2af9bddda50dd2693721817e12a00ac1c40fe835506",
+      "title": "M14 · Kinship and birth · Tertullian",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Tertullian compares Paul calling Mary a woman with Genesis applying the same designation to Eve.",
+      "context": "A lexical comparison in an argument about the veiling of virgins. Galatians does not name Mary or explicitly identify her as Eve.",
+      "source": "https://www.newadvent.org/fathers/0403.htm",
+      "citation": "Tertullian · On the Veiling of Virgins 6 · S. Thelwall, ANF 4",
+      "readings": [
+        [
+          "Genesis 2:23",
+          "GEN",
+          "2",
+          "23",
+          "23"
+        ],
+        [
+          "Galatians 4:4",
+          "GAL",
+          "4",
+          "4",
+          "4"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/c96f0eb358517d09",
+        "connection/9e323a208d63f991"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Kinship and birth"
+    },
+    {
+      "id": "connection/97abc81f9c4cbe4c",
+      "revision": "97abc81f9c4cbe4c8efa81e74d9c7deefe71cf4e30690807c7b28e918c837501",
+      "title": "M15 · Obedience and life · Augustine of Hippo",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine compares the fall through a woman with Christ’s birth from a woman as an instance of divine medicine.",
+      "context": "The neighbouring serpent and virgin imagery imply the two women without naming either. Wisdom incarnate is both healer and medicine.",
+      "source": "https://www.newadvent.org/fathers/12021.htm",
+      "citation": "Augustine of Hippo · On Christian Doctrine I.14.13 · James Shaw, NPNF I.2",
+      "readings": [
+        [
+          "Genesis 3:1–6",
+          "GEN",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "Galatians 4:4",
+          "GAL",
+          "4",
+          "4",
+          "4"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/5a2d75a77a9244e3",
+        "connection/b558fc526afdc7c3",
+        "connection/238b6ecb3df0f689",
+        "connection/fe1c3d33fd9fb8de"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Obedience and life"
+    },
+    {
+      "id": "connection/b752e13888c0646e",
+      "revision": "b752e13888c0646ebc691cb1d9e20f0b981b08bfc61aba13795278792911fdc8",
+      "title": "M16 · Two messages · Gregory of Nyssa",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Gregory hears Gabriel’s greeting and reassurance to Mary as a reversal of the first woman’s sorrow in childbirth.",
+      "context": "The homilist draws out the contrast between sorrow and joy. His conclusions about childbirth are theological interpretation.",
+      "source": "https://www.imoph.org/pdfs/2011/01/11/20110111aHomilyNativityNyssa%20Folder/20110111aHomilyNativityNyssa.pdf#page=13",
+      "citation": "Gregory of Nyssa · Homily on the Nativity of Christ, p. 13, notes 50–52 · IMOPH English PDF, Greek in PG 46, 1128A–1149C",
+      "readings": [
+        [
+          "Genesis 3:16",
+          "GEN",
+          "3",
+          "16",
+          "16"
+        ],
+        [
+          "Luke 1:28–31",
+          "LUK",
+          "1",
+          "28",
+          "31"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/d4f28ddd0f91542f",
+        "connection/cec867ba5e394f4b",
+        "connection/0073cb6f9c04cb61",
+        "connection/1d1b0c2f9ff9fc60"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Two messages"
+    },
+    {
+      "id": "connection/029a78b530e316d1",
+      "revision": "029a78b530e316d1649852dd8c7ce790e5e1dda8d33faad8e79215d1dfa1cf2f",
+      "title": "M17 · The serpent · Gregory of Nyssa",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Gregory pairs the woman who obeyed the serpent with the mother of its destroyer and sets the tree of the Fall against the Cross.",
+      "context": "The following page explicitly identifies the second tree as the Cross and joins Nativity to Pascha. The Petrine text is an editorial parallel.",
+      "source": "https://www.imoph.org/pdfs/2011/01/11/20110111aHomilyNativityNyssa%20Folder/20110111aHomilyNativityNyssa.pdf#page=20",
+      "citation": "Gregory of Nyssa · Homily on the Nativity of Christ, pp. 20–21, after note 81 · IMOPH English PDF, Greek in PG 46, 1128A–1149C",
+      "readings": [
+        [
+          "Genesis 3:1–6",
+          "GEN",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "Genesis 3:15",
+          "GEN",
+          "3",
+          "15",
+          "15"
+        ],
+        [
+          "Romans 5:12–21",
+          "ROM",
+          "5",
+          "12",
+          "21"
+        ],
+        [
+          "1 Peter 2:24",
+          "1PE",
+          "2",
+          "24",
+          "24"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/580307789780c832",
+        "connection/1d1b0c2f9ff9fc60"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "The serpent"
+    },
+    {
+      "id": "connection/1d1b0c2f9ff9fc60",
+      "revision": "1d1b0c2f9ff9fc605629e15fc865ce84e4e444e8b2f3224a12ad61ab9ff049e9",
+      "title": "M18 · Two messages · John of Damascus",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "John dramatises Mary’s question to Gabriel as a prudent refusal to repeat Eve’s disobedience.",
+      "context": "John supplies the speech beyond Luke 1:34. His imagined Mary rejects being a second Eve in disobedience, so the phrase must never be quoted as an affirmative title.",
+      "source": "https://www.gutenberg.org/cache/epub/49917/pg49917-images.html",
+      "citation": "John of Damascus · On the Assumption I, the dialogue at the Annunciation · Mary H. Allies, 1898 · Project Gutenberg 49917",
+      "readings": [
+        [
+          "Genesis 3:1–6",
+          "GEN",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "Luke 1:26–38",
+          "LUK",
+          "1",
+          "26",
+          "38"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/d4f28ddd0f91542f",
+        "connection/cec867ba5e394f4b",
+        "connection/0073cb6f9c04cb61",
+        "connection/b752e13888c0646e",
+        "connection/029a78b530e316d1"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Two messages"
+    },
+    {
+      "id": "connection/72cada533e3e565a",
+      "revision": "72cada533e3e565a93fefc72e5f8550ffa59ae981ef4d5d1a7268241ebcd83d9",
+      "title": "M19 · Eve restored · John of Damascus",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "John contrasts Eve’s listening to the serpent with Mary’s humble reception of God’s word in his account of her Dormition.",
+      "context": "John speaks of Mary’s death and argues against her bodily corruption. The distinction matters for reading his rhetorical questions.",
+      "source": "https://www.gutenberg.org/cache/epub/49917/pg49917-images.html",
+      "citation": "John of Damascus · On the Assumption II, Eve’s sentence and Mary’s passing · Mary H. Allies, 1898 · Project Gutenberg 49917",
+      "readings": [
+        [
+          "Genesis 3:16–19",
+          "GEN",
+          "3",
+          "16",
+          "19"
+        ],
+        [
+          "Luke 1:35–38",
+          "LUK",
+          "1",
+          "35",
+          "38"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/c57ff5fd5111fed6",
+        "connection/82ed4d2a2d1fe8ca",
+        "connection/ddddcfcd442478c4",
+        "connection/9c754e0379ba57b5"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Eve restored"
+    },
+    {
+      "id": "connection/9c754e0379ba57b5",
+      "revision": "9c754e0379ba57b559b98d8798f6bc6677541aac9bde102300380016cf0fbac4",
+      "title": "M20 · Eve restored · John of Damascus",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "John imagines Adam and Eve welcoming Mary as their daughter who has found the entrance to the tree of life.",
+      "context": "This is imagined speech in a festal homily. The passage from Revelation is a thematic cross-link and is not identified as a quotation.",
+      "source": "https://www.gutenberg.org/cache/epub/49917/pg49917-images.html",
+      "citation": "John of Damascus · On the Assumption II, address by Adam and Eve · Mary H. Allies, 1898 · Project Gutenberg 49917",
+      "readings": [
+        [
+          "Genesis 3:22–24",
+          "GEN",
+          "3",
+          "22",
+          "24"
+        ],
+        [
+          "Revelation 22:14",
+          "REV",
+          "22",
+          "14",
+          "14"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/c57ff5fd5111fed6",
+        "connection/82ed4d2a2d1fe8ca",
+        "connection/ddddcfcd442478c4",
+        "connection/72cada533e3e565a"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "Eve restored"
+    },
+    {
+      "id": "connection/f240f80ce981dd3c",
+      "revision": "f240f80ce981dd3c792c0e87f9f48c031c430d29e44d974569d162a739ba6273",
+      "title": "M21 · The Church alongside Mary · Augustine of Hippo",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Preaching on Cana, Augustine applies Paul’s warning about Eve to Christ’s bride, the Church.",
+      "context": "An ecclesial companion reading only. The Virgin’s womb figures in Augustine’s account of the union of Word and flesh, but he does not call Mary the new Eve here.",
+      "source": "https://www.newadvent.org/fathers/1701008.htm",
+      "citation": "Augustine of Hippo · Tractates on John VIII.4 · John Gibb, NPNF I.7",
+      "readings": [
+        [
+          "John 2:1–2",
+          "JHN",
+          "2",
+          "1",
+          "2"
+        ],
+        [
+          "Genesis 3:1–6",
+          "GEN",
+          "3",
+          "1",
+          "6"
+        ],
+        [
+          "2 Corinthians 11:2–3",
+          "2CO",
+          "11",
+          "2",
+          "3"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/7e10b4bfb133f490"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "The Church alongside Mary"
+    },
+    {
+      "id": "connection/7e10b4bfb133f490",
+      "revision": "7e10b4bfb133f490160e1ec8d2b8294979d60ab99cc45eb93306960046a57023",
+      "title": "M22 · The Church alongside Mary · Augustine of Hippo",
+      "group": "The New Eve · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine says the Church imitates Mary as virgin and mother, distinguishing the birth of Christ from that of his members.",
+      "context": "A bridge to the ecclesial reading of 2 Corinthians 11. Eve is absent from this section. The link between Augustine’s two works is editorial.",
+      "source": "https://www.newadvent.org/fathers/1310.htm",
+      "citation": "Augustine of Hippo · Of Holy Virginity §2 · C. L. Cornish, NPNF I.3",
+      "readings": [
+        [
+          "2 Corinthians 11:2",
+          "2CO",
+          "11",
+          "2",
+          "2"
+        ],
+        [
+          "Luke 1:34–35",
+          "LUK",
+          "1",
+          "34",
+          "35"
+        ],
+        [
+          "Colossians 1:18",
+          "COL",
+          "1",
+          "18",
+          "18"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5a9098d7a7d1dbcc",
+        "connection/f240f80ce981dd3c",
+        "connection/5a2d75a77a9244e3"
+      ],
+      "collection": "connection/5a9098d7a7d1dbcc",
+      "theme": "The Church alongside Mary"
+    },
+    {
+      "id": "connection/ccda96bc9c53c4f9",
+      "revision": "ccda96bc9c53c4f9dd9abf8a67937e898ddeaad0bf0dd2d658d0bed37a42d966",
+      "title": "E01 · Melchizedek · Cyprian of Carthage",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Cyprian sees Melchizedek offering bread and wine as a figure of Christ offering his body and blood.",
+      "context": "Genesis says he brought them out. Cyprian supplies the sacrificial reading in an argument for using wine. Psalm 110 is Psalm 109 in Greek numbering.",
+      "source": "https://www.newadvent.org/fathers/050662.htm",
+      "citation": "Cyprian of Carthage · To Caecilius on the Lord’s Cup, Epistle 62 (also numbered 63) §4 · R. E. Wallis, ANF 5 · New Advent",
+      "readings": [
+        [
+          "Genesis 14:18–20",
+          "GEN",
+          "14",
+          "18",
+          "20"
+        ],
+        [
+          "Psalm 110:4",
+          "PSA",
+          "110",
+          "4",
+          "4"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/cb2f0c212c4711f5",
+        "connection/ff8bb7e01e7fbc19",
+        "connection/7097aaee0e59712e",
+        "connection/778ea9447a8a2970"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Melchizedek"
+    },
+    {
+      "id": "connection/ff8bb7e01e7fbc19",
+      "revision": "ff8bb7e01e7fbc1924b5748ccd775b03cb0bd3f3bba0b06c652a90d33a83b109",
+      "title": "E02 · Melchizedek · Ambrose of Milan",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ambrose tells the newly initiated that the sacrament they received comes from the one who blessed Abraham.",
+      "context": "His reading of the priest’s titles and parentage follows Hebrews. Avoid assigning a general doctrine of Melchizedek’s identity to all the Fathers.",
+      "source": "https://www.newadvent.org/fathers/3405.htm",
+      "citation": "Ambrose of Milan · On the Mysteries VIII.45–46 · H. and E. de Romestin and H. T. F. Duckworth, NPNF II.10 · New Advent",
+      "readings": [
+        [
+          "Genesis 14:18–20",
+          "GEN",
+          "14",
+          "18",
+          "20"
+        ],
+        [
+          "Hebrews 7:1–3",
+          "HEB",
+          "7",
+          "1",
+          "3"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/ccda96bc9c53c4f9",
+        "connection/7097aaee0e59712e",
+        "connection/778ea9447a8a2970"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Melchizedek"
+    },
+    {
+      "id": "connection/7097aaee0e59712e",
+      "revision": "7097aaee0e59712eca1eb897d5ec934d1cc6e17c677826e93c3a3ccda6737cba",
+      "title": "E03 · Melchizedek · Augustine of Hippo",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine locates the first appearance of the sacrifice offered worldwide by Christians in Melchizedek’s blessing of Abraham.",
+      "context": "This passage does not specify the elements. His account of the table in XVII.20 clarifies the connection.",
+      "source": "https://www.newadvent.org/fathers/120116.htm",
+      "citation": "Augustine of Hippo · City of God XVI.22 · M. Dods, NPNF I.2 · New Advent",
+      "readings": [
+        [
+          "Genesis 14:18–20",
+          "GEN",
+          "14",
+          "18",
+          "20"
+        ],
+        [
+          "Psalm 110:4",
+          "PSA",
+          "110",
+          "4",
+          "4"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/ccda96bc9c53c4f9",
+        "connection/ff8bb7e01e7fbc19",
+        "connection/778ea9447a8a2970"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Melchizedek"
+    },
+    {
+      "id": "connection/b1ed0e6b43137e03",
+      "revision": "b1ed0e6b43137e03311a4cf8f9eb494ede407e878d3c599c95e497caea83c21a",
+      "title": "E04 · Manna and the rock · Ambrose of Milan",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ambrose contrasts perishable manna with the living bread received at the altar, which he identifies as Christ’s body.",
+      "context": "He echoes John and the psalm in catechesis after baptism. The contrast concerns the gift and its effects.",
+      "source": "https://www.newadvent.org/fathers/3405.htm",
+      "citation": "Ambrose of Milan · On the Mysteries VIII.47–49 · H. and E. de Romestin and H. T. F. Duckworth, NPNF II.10 · New Advent",
+      "readings": [
+        [
+          "Exodus 16:14–21",
+          "EXO",
+          "16",
+          "14",
+          "21"
+        ],
+        [
+          "Psalm 78:24–25",
+          "PSA",
+          "78",
+          "24",
+          "25"
+        ],
+        [
+          "John 6:49–51",
+          "JHN",
+          "6",
+          "49",
+          "51"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/3b6d5c7f624f19f2",
+        "connection/f004a66616c6283b",
+        "connection/f523fb6fa8266798",
+        "connection/be0b5f851c5d0206"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Manna and the rock"
+    },
+    {
+      "id": "connection/3b6d5c7f624f19f2",
+      "revision": "3b6d5c7f624f19f22ce6c1a1b4b4a3c3eedbc44c7a9a4d6ca62f6066e647ab7c",
+      "title": "E05 · Manna and the rock · Ambrose of Milan",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ambrose sets the water from the rock beside the blood from Christ and reads the wilderness story through Paul.",
+      "context": "His immediate comparison is temporary relief and lasting satisfaction. He does not explicitly identify the water with the wine in the chalice.",
+      "source": "https://www.newadvent.org/fathers/3405.htm",
+      "citation": "Ambrose of Milan · On the Mysteries VIII.48–49 · H. and E. de Romestin and H. T. F. Duckworth, NPNF II.10 · New Advent",
+      "readings": [
+        [
+          "Exodus 17:6",
+          "EXO",
+          "17",
+          "6",
+          "6"
+        ],
+        [
+          "1 Corinthians 10:4–6",
+          "1CO",
+          "10",
+          "4",
+          "6"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/b1ed0e6b43137e03",
+        "connection/f004a66616c6283b",
+        "connection/f523fb6fa8266798",
+        "connection/be0b5f851c5d0206"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Manna and the rock"
+    },
+    {
+      "id": "connection/419c47eb44ae3ce3",
+      "revision": "419c47eb44ae3ce3b26fc6b3e8f42ea7e522873ec06d0e2f41d8f4f86bab075d",
+      "title": "E06 · Wisdom’s table · Cyprian of Carthage",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Cyprian hears in Wisdom’s mingled wine a prophecy of water and wine together in the Lord’s cup.",
+      "context": "Proverbs speaks of preparing wine. Cyprian identifies the ingredients through the practice he defends.",
+      "source": "https://www.newadvent.org/fathers/050662.htm",
+      "citation": "Cyprian of Carthage · To Caecilius on the Lord’s Cup, Epistle 62 (also numbered 63) §5 · R. E. Wallis, ANF 5 · New Advent",
+      "readings": [
+        [
+          "Proverbs 9:1–5",
+          "PRO",
+          "9",
+          "1",
+          "5"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/92318df2404b0121",
+        "connection/48bcd735b53e0670"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Wisdom’s table"
+    },
+    {
+      "id": "connection/92318df2404b0121",
+      "revision": "92318df2404b012153c456d56bf6e9158c81aed92c5b6e3dc20eff395aca4f3e",
+      "title": "E07 · Wisdom’s table · Augustine of Hippo",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine sees Wisdom as the eternal Word who takes flesh in the Virgin’s womb and provides a table in the priestly order of Melchizedek.",
+      "context": "The following discussion of Ecclesiastes makes the body and blood explicit. The Virgin figures here in the Incarnation, without an Eve comparison.",
+      "source": "https://www.newadvent.org/fathers/120117.htm",
+      "citation": "Augustine of Hippo · City of God XVII.20 · M. Dods, NPNF I.2 · New Advent",
+      "readings": [
+        [
+          "Proverbs 9:1–6",
+          "PRO",
+          "9",
+          "1",
+          "6"
+        ],
+        [
+          "Psalm 110:4",
+          "PSA",
+          "110",
+          "4",
+          "4"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/419c47eb44ae3ce3",
+        "connection/48bcd735b53e0670"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Wisdom’s table"
+    },
+    {
+      "id": "connection/0a2491fa1bf583d8",
+      "revision": "0a2491fa1bf583d80666691fcca08d1d861c79cfac52afb924a9f14bbd088ac4",
+      "title": "E08 · Priesthood and bread · Augustine of Hippo",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine reads the plea for bread in the oracle against Eli’s house through Paul’s one loaf and Christ’s gift of his flesh.",
+      "context": "He discusses differing translations of priesthood and sacrifice. The plea for a priestly post has its own narrative sense.",
+      "source": "https://www.newadvent.org/fathers/120117.htm",
+      "citation": "Augustine of Hippo · City of God XVII.5 · M. Dods, NPNF I.2 · New Advent",
+      "readings": [
+        [
+          "1 Samuel 2:36",
+          "1SA",
+          "2",
+          "36",
+          "36"
+        ],
+        [
+          "1 Corinthians 10:17",
+          "1CO",
+          "10",
+          "17",
+          "17"
+        ],
+        [
+          "John 6:51",
+          "JHN",
+          "6",
+          "51",
+          "51"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/201287703ddc5164",
+        "connection/c967164de13e7549",
+        "connection/588fad0cb10dd600"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Priesthood and bread"
+    },
+    {
+      "id": "connection/16d5b1742de08239",
+      "revision": "16d5b1742de08239d88823ef806c19770dcb2e4e5d06ab27196cea1be960e907",
+      "title": "E09 · The vine and the cup · Cyprian of Carthage",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Cyprian reads the blood of the grape in Judah’s blessing as a sign of the wine in the Lord’s cup.",
+      "context": "He moves from Judah’s lion to Christ’s Passion and resurrection. The sacramental identification belongs to his interpretation.",
+      "source": "https://www.newadvent.org/fathers/050662.htm",
+      "citation": "Cyprian of Carthage · To Caecilius on the Lord’s Cup, Epistle 62 (also numbered 63) §6 · R. E. Wallis, ANF 5 · New Advent",
+      "readings": [
+        [
+          "Genesis 49:8–11",
+          "GEN",
+          "49",
+          "8",
+          "11"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/1f13911432bf1713",
+        "connection/9097c00e64c8fe06"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "The vine and the cup"
+    },
+    {
+      "id": "connection/1f13911432bf1713",
+      "revision": "1f13911432bf17135395f9587a112f82ed9f48cd810d361c34fc50e6bac929c7",
+      "title": "E10 · The vine and the cup · Cyprian of Carthage",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Cyprian likens the suffering of Christ before his blood is drunk to grapes crushed in a winepress.",
+      "context": "Isaiah’s speaker treads the press in judgement. Cyprian shifts the emphasis to Christ himself being pressed.",
+      "source": "https://www.newadvent.org/fathers/050662.htm",
+      "citation": "Cyprian of Carthage · To Caecilius on the Lord’s Cup, Epistle 62 (also numbered 63) §7 · R. E. Wallis, ANF 5 · New Advent",
+      "readings": [
+        [
+          "Isaiah 63:2–3",
+          "ISA",
+          "63",
+          "2",
+          "3"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/16d5b1742de08239",
+        "connection/9097c00e64c8fe06"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "The vine and the cup"
+    },
+    {
+      "id": "connection/4202e9103bbe23ed",
+      "revision": "4202e9103bbe23eddfa6bd79de4570b724a2a3cfac53f67d7c2c437078d7f896",
+      "title": "E11 · Malachi’s offering · Didache (anonymous)",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "The Didache applies Malachi’s pure offering to the Lord’s Day breaking of bread and thanksgiving, requiring confession and reconciliation.",
+      "context": "The text combines prophetic language freely. It does not explain how the elements become Christ’s body and blood.",
+      "source": "https://www.newadvent.org/fathers/0714.htm",
+      "citation": "Didache (anonymous) · Teaching of the Twelve Apostles 14.1–3 · M. B. Riddle, ANF 7 · New Advent",
+      "readings": [
+        [
+          "Malachi 1:11",
+          "MAL",
+          "1",
+          "11",
+          "11"
+        ],
+        [
+          "Malachi 1:14",
+          "MAL",
+          "1",
+          "14",
+          "14"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/5dc7e176643420c9",
+        "connection/6e5a54d7c7a2bd00",
+        "connection/72af84e5edda7590",
+        "connection/e2854b2d7b25e33d"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Malachi’s offering"
+    },
+    {
+      "id": "connection/5dc7e176643420c9",
+      "revision": "5dc7e176643420c92898d282d1962ba43bbcb93137011ceffd59fe3f34e6c7a0",
+      "title": "E12 · Malachi’s offering · Justin Martyr",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Justin reads Malachi’s worldwide offering as the Eucharist of bread and cup and stresses prayer, thanksgiving and remembrance of the Passion.",
+      "context": "Justin disputes a reading about Jewish diaspora prayer. Preserve that alternative and identify the anti-Jewish polemic as his.",
+      "source": "https://www.newadvent.org/fathers/01288.htm",
+      "citation": "Justin Martyr · Dialogue with Trypho 117 · M. Dods and G. Reith, ANF 1 · New Advent",
+      "readings": [
+        [
+          "Malachi 1:10–12",
+          "MAL",
+          "1",
+          "10",
+          "12"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/4202e9103bbe23ed",
+        "connection/6e5a54d7c7a2bd00",
+        "connection/72af84e5edda7590"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Malachi’s offering"
+    },
+    {
+      "id": "connection/6e5a54d7c7a2bd00",
+      "revision": "6e5a54d7c7a2bd0065601fa783108019609256c0cec0db14fcc68b1e3e012b76",
+      "title": "E13 · Malachi’s offering · Irenaeus of Lyons",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Irenaeus connects the bread and cup at the Supper with Malachi’s pure offering, which he sees in the Church’s worldwide thanksgiving for created gifts.",
+      "context": "His argument defends the goodness of creation and includes a supersessionist reading of Israel’s offerings. He associates incense with prayer.",
+      "source": "https://www.newadvent.org/fathers/0103417.htm",
+      "citation": "Irenaeus of Lyons · Against Heresies IV.17.5–6 · A. Roberts and W. Rambaut, ANF 1 · New Advent",
+      "readings": [
+        [
+          "Malachi 1:10–11",
+          "MAL",
+          "1",
+          "10",
+          "11"
+        ],
+        [
+          "Matthew 26:26–28",
+          "MAT",
+          "26",
+          "26",
+          "28"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/4202e9103bbe23ed",
+        "connection/5dc7e176643420c9",
+        "connection/72af84e5edda7590"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Malachi’s offering"
+    },
+    {
+      "id": "connection/201287703ddc5164",
+      "revision": "201287703ddc516451662be5698866ae0cf4fa968fffce88201dccc802c97f00",
+      "title": "E14 · Priesthood and bread · Justin Martyr",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Justin interprets the flour offering after ritual cleansing as a figure of Eucharistic bread offered in remembrance of Christ’s suffering.",
+      "context": "His comparison starts with the offering for a person already cleansed. It must not suggest that illness is personal guilt.",
+      "source": "https://www.newadvent.org/fathers/01283.htm",
+      "citation": "Justin Martyr · Dialogue with Trypho 41 · M. Dods and G. Reith, ANF 1 · New Advent",
+      "readings": [
+        [
+          "Leviticus 14:10",
+          "LEV",
+          "14",
+          "10",
+          "10"
+        ],
+        [
+          "Leviticus 14:20–21",
+          "LEV",
+          "14",
+          "20",
+          "21"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/0a2491fa1bf583d8",
+        "connection/c967164de13e7549",
+        "connection/588fad0cb10dd600"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Priesthood and bread"
+    },
+    {
+      "id": "connection/d7b37cf7fea9cf12",
+      "revision": "d7b37cf7fea9cf123cb71a37d4abc4ea2a36973334a27b4bfbeb0bbf60da2d27",
+      "title": "E15 · Passover · John Chrysostom",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Chrysostom links the timing of the Supper to Passover and sets Moses’ enduring memorial beside Christ’s command to remember him.",
+      "context": "He argues for continuity of the divine lawgiver and fulfilment. This is his reading of the Synoptic chronology.",
+      "source": "https://www.newadvent.org/fathers/200182.htm",
+      "citation": "John Chrysostom · Homily 82 on Matthew §1 · G. Prevost, rev. M. B. Riddle, NPNF I.10 · New Advent",
+      "readings": [
+        [
+          "Exodus 12:14",
+          "EXO",
+          "12",
+          "14",
+          "14"
+        ],
+        [
+          "Matthew 26:26–28",
+          "MAT",
+          "26",
+          "26",
+          "28"
+        ],
+        [
+          "Luke 22:15–20",
+          "LUK",
+          "22",
+          "15",
+          "20"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Passover"
+    },
+    {
+      "id": "connection/f004a66616c6283b",
+      "revision": "f004a66616c6283b425a8d47ccdd0f10e460781d429f94b47e4e0c6f8a261d30",
+      "title": "E16 · Manna and the rock · John Chrysostom",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Chrysostom pairs manna with Christ’s body and water from the rock with his blood at the holy table.",
+      "context": "The preceding sea crossing figures baptism. His pastoral point is that sharing in the mysteries requires a corresponding life.",
+      "source": "https://www.newadvent.org/fathers/220123.htm",
+      "citation": "John Chrysostom · Homily 23 on 1 Corinthians §3 on 1 Corinthians 10:1–4 · T. W. Chambers, NPNF I.12 · New Advent",
+      "readings": [
+        [
+          "Exodus 16:14–15",
+          "EXO",
+          "16",
+          "14",
+          "15"
+        ],
+        [
+          "Exodus 17:6",
+          "EXO",
+          "17",
+          "6",
+          "6"
+        ],
+        [
+          "1 Corinthians 10:1–5",
+          "1CO",
+          "10",
+          "1",
+          "5"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/b1ed0e6b43137e03",
+        "connection/3b6d5c7f624f19f2",
+        "connection/f523fb6fa8266798",
+        "connection/be0b5f851c5d0206"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Manna and the rock"
+    },
+    {
+      "id": "connection/f523fb6fa8266798",
+      "revision": "f523fb6fa826679803769fc7e81c387e7297dee44b2908213372c8242ccbae3b",
+      "title": "E17 · Manna and the rock · Augustine of Hippo",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine distinguishes the visible foods while affirming that faithful Israelites and Christians share the same spiritual nourishment.",
+      "context": "Unlike a simple contrast between perishable and eternal food, Augustine distinguishes believing recipients from murmurers in each community.",
+      "source": "https://www.newadvent.org/fathers/1701026.htm",
+      "citation": "Augustine of Hippo · Tractate 26 on John §§11–12 · J. Gibb, NPNF I.7 · New Advent",
+      "readings": [
+        [
+          "John 6:49–50",
+          "JHN",
+          "6",
+          "49",
+          "50"
+        ],
+        [
+          "1 Corinthians 10:1–4",
+          "1CO",
+          "10",
+          "1",
+          "4"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/b1ed0e6b43137e03",
+        "connection/3b6d5c7f624f19f2",
+        "connection/f004a66616c6283b",
+        "connection/be0b5f851c5d0206"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Manna and the rock"
+    },
+    {
+      "id": "connection/c967164de13e7549",
+      "revision": "c967164de13e7549544fac36019d5cd0ff542fd460b834689976b01b593e5d81",
+      "title": "E18 · Priesthood and bread · Jerusalem catechist, traditionally Cyril",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "The Jerusalem catechist contrasts the old showbread with the heavenly bread and saving cup that sanctify body and soul.",
+      "context": "The reference to Leviticus locates the practice. The lecture gives a contrast, without an explicit quotation of the law.",
+      "source": "https://www.newadvent.org/fathers/310122.htm",
+      "citation": "Jerusalem catechist, traditionally Cyril · Mystagogical Catechesis IV (Lecture 22) §§5–6 · E. H. Gifford, NPNF II.7 · New Advent",
+      "readings": [
+        [
+          "Leviticus 24:5–9",
+          "LEV",
+          "24",
+          "5",
+          "9"
+        ],
+        [
+          "1 Corinthians 11:23–25",
+          "1CO",
+          "11",
+          "23",
+          "25"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/0a2491fa1bf583d8",
+        "connection/201287703ddc5164",
+        "connection/588fad0cb10dd600"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Priesthood and bread"
+    },
+    {
+      "id": "connection/0d1d137f38f321ed",
+      "revision": "0d1d137f38f321ed19b38ec4dbbdf436a70865d2d53665bf922b19077341e2ed",
+      "title": "E19 · The shepherd’s table · Jerusalem catechist, traditionally Cyril",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "The Jerusalem catechist interprets the psalm’s prepared table as communion with God and identifies its cup with Jesus’ cup at the Supper.",
+      "context": "The Greek psalm is numbered 22 and uses the imagery of intoxication. The same teaching associates oil with anointing.",
+      "source": "https://www.newadvent.org/fathers/310122.htm",
+      "citation": "Jerusalem catechist, traditionally Cyril · Mystagogical Catechesis IV (Lecture 22) §7 · E. H. Gifford, NPNF II.7 · New Advent",
+      "readings": [
+        [
+          "Psalm 23:5",
+          "PSA",
+          "23",
+          "5",
+          "5"
+        ],
+        [
+          "Matthew 26:28",
+          "MAT",
+          "26",
+          "28",
+          "28"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/9a7165f8e42b4203"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "The shepherd’s table"
+    },
+    {
+      "id": "connection/48bcd735b53e0670",
+      "revision": "48bcd735b53e06707d467120d8473f535682b63a50595d504d008f3aa6833173",
+      "title": "E20 · Wisdom’s table · Jerusalem catechist, traditionally Cyril",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "The Jerusalem catechist sees spiritual bread and wine in the invitation to eat joyfully and drink with a merry heart.",
+      "context": "The whole scene evokes Christian initiation, with oil and white garments. Ecclesiastes itself speaks of ordinary joy.",
+      "source": "https://www.newadvent.org/fathers/310122.htm",
+      "citation": "Jerusalem catechist, traditionally Cyril · Mystagogical Catechesis IV (Lecture 22) §8 · E. H. Gifford, NPNF II.7 · New Advent",
+      "readings": [
+        [
+          "Ecclesiastes 9:7–8",
+          "ECC",
+          "9",
+          "7",
+          "8"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/419c47eb44ae3ce3",
+        "connection/92318df2404b0121"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Wisdom’s table"
+    },
+    {
+      "id": "connection/70dc33ff263f95bb",
+      "revision": "70dc33ff263f95bba6cad07709a02d23e2e4691eade8ad78268ecdb515508956",
+      "title": "E21 · Cana · Jerusalem catechist, traditionally Cyril",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "The Jerusalem catechist appeals to Cana to argue that Christ can change wine into blood.",
+      "context": "This is an argument from Christ’s power. The guests at Cana are described as receiving wine.",
+      "source": "https://www.newadvent.org/fathers/310122.htm",
+      "citation": "Jerusalem catechist, traditionally Cyril · Mystagogical Catechesis IV (Lecture 22) §2 · E. H. Gifford, NPNF II.7 · New Advent",
+      "readings": [
+        [
+          "John 2:1–11",
+          "JHN",
+          "2",
+          "1",
+          "11"
+        ],
+        [
+          "1 Corinthians 11:23–25",
+          "1CO",
+          "11",
+          "23",
+          "25"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Cana"
+    },
+    {
+      "id": "connection/778ea9447a8a2970",
+      "revision": "778ea9447a8a297089be87e87982a497679a7fcfb83448f73889943ed6568a2c",
+      "title": "E22 · Melchizedek · John of Damascus",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "John of Damascus compares Melchizedek’s table to the Eucharistic table and the priest himself to Christ.",
+      "context": "His immediate context also names the showbread. The priestly oracle is Psalm 110, regardless of the anomalous Leviticus tag in this edition.",
+      "source": "https://www.newadvent.org/fathers/33044.htm",
+      "citation": "John of Damascus · Exposition of the Orthodox Faith IV.13, after the burning coal · E. W. Watson and L. Pullan, NPNF II.9 · New Advent",
+      "readings": [
+        [
+          "Genesis 14:18",
+          "GEN",
+          "14",
+          "18",
+          "18"
+        ],
+        [
+          "Psalm 110:4",
+          "PSA",
+          "110",
+          "4",
+          "4"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/ccda96bc9c53c4f9",
+        "connection/ff8bb7e01e7fbc19",
+        "connection/7097aaee0e59712e"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Melchizedek"
+    },
+    {
+      "id": "connection/615a95c3a68a2340",
+      "revision": "615a95c3a68a2340222ffae8980a497186afad3d738b2101a42949922785f64d",
+      "title": "E23 · The burning coal · John of Damascus",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "John of Damascus compares receiving Communion to receiving the burning coal seen by Isaiah, invoking both purification and union with divine fire.",
+      "context": "His comparison of wood and fire serves an argument about Christ’s two natures. He does not claim Isaiah received consecrated bread.",
+      "source": "https://www.newadvent.org/fathers/33044.htm",
+      "citation": "John of Damascus · Exposition of the Orthodox Faith IV.13, on receiving Communion · E. W. Watson and L. Pullan, NPNF II.9 · New Advent",
+      "readings": [
+        [
+          "Isaiah 6:6–7",
+          "ISA",
+          "6",
+          "6",
+          "7"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "The burning coal"
+    },
+    {
+      "id": "connection/72af84e5edda7590",
+      "revision": "72af84e5edda7590e5a766c3ae7951374641e162c7985a26ac682455eb212641",
+      "title": "E24 · Malachi’s offering · John of Damascus",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "John of Damascus identifies the Eucharist with Malachi’s offering from sunrise to sunset and calls it bloodless.",
+      "context": "Bloodless is John’s sacramental description. Do not add it to Malachi’s wording.",
+      "source": "https://www.newadvent.org/fathers/33044.htm",
+      "citation": "John of Damascus · Exposition of the Orthodox Faith IV.13, after Melchizedek and showbread · E. W. Watson and L. Pullan, NPNF II.9 · New Advent",
+      "readings": [
+        [
+          "Malachi 1:11",
+          "MAL",
+          "1",
+          "11",
+          "11"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/4202e9103bbe23ed",
+        "connection/5dc7e176643420c9",
+        "connection/6e5a54d7c7a2bd00"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Malachi’s offering"
+    },
+    {
+      "id": "connection/60959cc9d747bbb0",
+      "revision": "60959cc9d747bbb004e371f7e3b3791927210d00831cc8e148fd3bc2ccf22dc7",
+      "title": "E25 · Emmaus · Augustine of Hippo",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine turns the disciples’ hospitality and recognition at Emmaus into an invitation to hold Christ by faith in the sacrament of broken bread.",
+      "context": "The sermon explores figurative action. Its sacramental exhortation does not establish the exact rite used at Emmaus.",
+      "source": "https://www.newadvent.org/fathers/160339.htm",
+      "citation": "Augustine of Hippo · Sermon 89 (NPNF Sermon 39 on the New Testament) §§4, 7 · R. G. MacMullen, NPNF I.6 · New Advent",
+      "readings": [
+        [
+          "Luke 24:28–35",
+          "LUK",
+          "24",
+          "28",
+          "35"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/879fbefaf68b426b",
+        "connection/cb85f90b54085ccc",
+        "connection/139aaab0c32e13dc"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Emmaus"
+    },
+    {
+      "id": "connection/879fbefaf68b426b",
+      "revision": "879fbefaf68b426ba14ac854cb7ef4e0782fe2c65005178bee9d78f690c51f0f",
+      "title": "E26 · Emmaus · Augustine of Hippo",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine links recognition at the breaking of bread with Paul’s warning against eating and drinking judgement.",
+      "context": "He also stresses the reality of the risen flesh. The two scriptural scenes are joined by Augustine.",
+      "source": "https://www.newadvent.org/fathers/170202.htm",
+      "citation": "Augustine of Hippo · Homily 2 on 1 John §§1–2 · H. Browne, NPNF I.7 · New Advent",
+      "readings": [
+        [
+          "Luke 24:30–35",
+          "LUK",
+          "24",
+          "30",
+          "35"
+        ],
+        [
+          "1 Corinthians 11:29",
+          "1CO",
+          "11",
+          "29",
+          "29"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/60959cc9d747bbb0",
+        "connection/cb85f90b54085ccc"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Emmaus"
+    },
+    {
+      "id": "connection/cb85f90b54085ccc",
+      "revision": "cb85f90b54085ccc1db3b52b47fff7b8a8720911d6877a164d8f3fbddfc54bba",
+      "title": "E27 · Emmaus · Leo the Great",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Leo contrasts eyes opened at the breaking of bread in Emmaus with the eyes of the first parents opened after disobedience.",
+      "context": "A bridge between Eden and Emmaus. Leo’s subject is the glorification of human nature. He neither names Mary here nor specifies a Eucharistic rite.",
+      "source": "https://www.newadvent.org/fathers/360373.htm",
+      "citation": "Leo the Great · Sermon 73 §II · C. L. Feltoe, NPNF II.12 · New Advent",
+      "readings": [
+        [
+          "Genesis 3:6–7",
+          "GEN",
+          "3",
+          "6",
+          "7"
+        ],
+        [
+          "Luke 24:30–32",
+          "LUK",
+          "24",
+          "30",
+          "32"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/60959cc9d747bbb0",
+        "connection/879fbefaf68b426b",
+        "connection/c57ff5fd5111fed6"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Emmaus"
+    },
+    {
+      "id": "connection/be0b5f851c5d0206",
+      "revision": "be0b5f851c5d0206a4eecfb8b9de07594d084b35899c67708422016629053a0b",
+      "title": "E28 · Manna and the rock · Ephrem the Syrian (traditional attribution)",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "A Syriac baptismal hymn contrasts manna left to spoil with the living body offered as medicine for life.",
+      "context": "The hymn recalls Israel’s disobedience to admonish its hearers. John supplies a parallel for study. Use the hymn numbering of this edition.",
+      "source": "https://www.newadvent.org/fathers/3704.htm",
+      "citation": "Ephrem the Syrian (traditional attribution) · Hymns for the Epiphany VII.6 · A. Edward Johnston, NPNF II.13 · New Advent",
+      "readings": [
+        [
+          "Exodus 16:19–20",
+          "EXO",
+          "16",
+          "19",
+          "20"
+        ],
+        [
+          "John 6:49–51",
+          "JHN",
+          "6",
+          "49",
+          "51"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/b1ed0e6b43137e03",
+        "connection/3b6d5c7f624f19f2",
+        "connection/f004a66616c6283b",
+        "connection/f523fb6fa8266798",
+        "connection/71abc5b89d866300"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Manna and the rock"
+    },
+    {
+      "id": "connection/9a7165f8e42b4203",
+      "revision": "9a7165f8e42b4203837ac716dd176996a81565393efd7c7fba2a14337d7f11fa",
+      "title": "E29 · The shepherd’s table · Ephrem the Syrian (traditional attribution)",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "The hymn moves from Jesus feeding the shepherdless crowd to Christ himself becoming pasture for those who receive his body and blood.",
+      "context": "The hymn addresses the newly initiated. Mark is the narrative parallel that combines the shepherdless sheep and multiplied bread.",
+      "source": "https://www.newadvent.org/fathers/3704.htm",
+      "citation": "Ephrem the Syrian (traditional attribution) · Hymns for the Epiphany III.22 · A. Edward Johnston, NPNF II.13 · New Advent",
+      "readings": [
+        [
+          "Mark 6:34–44",
+          "MRK",
+          "6",
+          "34",
+          "44"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/0d1d137f38f321ed"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "The shepherd’s table"
+    },
+    {
+      "id": "connection/588fad0cb10dd600",
+      "revision": "588fad0cb10dd600ab432e5fdaa8c9b0d61eedc79a5fb60bb69a48fc1b5247b4",
+      "title": "E30 · Priesthood and bread · Tertullian",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Tertullian reads the tree and bread in his version of Jeremiah as the cross and Christ’s body, then relates the image to the Supper.",
+      "context": "English Bibles may read tree and fruit instead. Keep the wording of Tertullian’s witness distinct. His argument against Marcion requires a real body for the figure.",
+      "source": "https://www.newadvent.org/fathers/03124.htm",
+      "citation": "Tertullian · Against Marcion IV.40, on the bread · P. Holmes, ANF 3 · New Advent",
+      "readings": [
+        [
+          "Jeremiah 11:19",
+          "JER",
+          "11",
+          "19",
+          "19"
+        ],
+        [
+          "Luke 22:19",
+          "LUK",
+          "22",
+          "19",
+          "19"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/0a2491fa1bf583d8",
+        "connection/201287703ddc5164",
+        "connection/c967164de13e7549"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Priesthood and bread"
+    },
+    {
+      "id": "connection/9097c00e64c8fe06",
+      "revision": "9097c00e64c8fe06b36a05a3009c79a7a168bf9c269dd887ba0340a9a5029371",
+      "title": "E31 · The vine and the cup · Tertullian",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Tertullian interprets the stained garments of Isaiah and Judah’s blessing as wine imagery for the blood of Christ in the cup.",
+      "context": "The emphasis is the reality of Christ’s flesh and blood against a phantom body. Preserve his language of figure alongside consecration.",
+      "source": "https://www.newadvent.org/fathers/03124.htm",
+      "citation": "Tertullian · Against Marcion IV.40, on the cup · P. Holmes, ANF 3 · New Advent",
+      "readings": [
+        [
+          "Genesis 49:11",
+          "GEN",
+          "49",
+          "11",
+          "11"
+        ],
+        [
+          "Isaiah 63:1–3",
+          "ISA",
+          "63",
+          "1",
+          "3"
+        ],
+        [
+          "Luke 22:20",
+          "LUK",
+          "22",
+          "20",
+          "20"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/16d5b1742de08239",
+        "connection/1f13911432bf1713"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "The vine and the cup"
+    },
+    {
+      "id": "connection/bed40b2262107240",
+      "revision": "bed40b2262107240be04fc2bbc73ad92bfa02e901e9ac1c93831d8a1e2b9962d",
+      "title": "E32 · One body · Didache (anonymous)",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "A Eucharistic prayer asks that the Church be gathered into God’s kingdom as scattered bread became one.",
+      "context": "These verses are editorial parallels. The prayer itself supplies the image, and its precise meal setting is debated.",
+      "source": "https://www.newadvent.org/fathers/0714.htm",
+      "citation": "Didache (anonymous) · Teaching of the Twelve Apostles 9.4 · M.B. Riddle, ANF 7",
+      "readings": [
+        [
+          "1 Corinthians 10:16–17",
+          "1CO",
+          "10",
+          "16",
+          "17"
+        ],
+        [
+          "John 11:52",
+          "JHN",
+          "11",
+          "52",
+          "52"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/cf246ccae44bf4b9",
+        "connection/22bca0bcb0017fe6",
+        "connection/8d497bacfbf5965b",
+        "connection/d53063791a612650",
+        "connection/dfd97791490667e2",
+        "connection/55d9a759ee4dfea3"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "One body"
+    },
+    {
+      "id": "connection/22bca0bcb0017fe6",
+      "revision": "22bca0bcb0017fe6f9c46e6346890d9dd4b9a09c15bb1f8cab7515fbedb4ce7e",
+      "title": "E33 · One body · Ignatius of Antioch",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ignatius urges one Eucharist, one cup and one altar as expressions of unity under one bishop.",
+      "context": "A parallel with Paul, rather than a claim about Ignatius quoting him. Read within the warning against division.",
+      "source": "https://www.newadvent.org/fathers/0108.htm",
+      "citation": "Ignatius of Antioch · Philadelphians 4 · Alexander Roberts and James Donaldson, ANF 1",
+      "readings": [
+        [
+          "1 Corinthians 10:16–17",
+          "1CO",
+          "10",
+          "16",
+          "17"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/bed40b2262107240",
+        "connection/8d497bacfbf5965b",
+        "connection/d53063791a612650",
+        "connection/dfd97791490667e2",
+        "connection/55d9a759ee4dfea3"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "One body"
+    },
+    {
+      "id": "connection/c3095c68bdb84968",
+      "revision": "c3095c68bdb84968d2d428820493a40e516ee086a7a8e785589925cd7e8eb1e2",
+      "title": "E34 · Incarnation · Ignatius of Antioch",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ignatius identifies the Eucharistic flesh with the flesh of the Saviour who suffered and was raised.",
+      "context": "He is challenging a denial of real suffering. Both biblical links are thematic. The letter does not describe a mechanism of change.",
+      "source": "https://www.newadvent.org/fathers/0109.htm",
+      "citation": "Ignatius of Antioch · Smyrnaeans 6–7 · Alexander Roberts and James Donaldson, ANF 1",
+      "readings": [
+        [
+          "Luke 22:19",
+          "LUK",
+          "22",
+          "19",
+          "19"
+        ],
+        [
+          "1 Corinthians 15:3–4",
+          "1CO",
+          "15",
+          "3",
+          "4"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/68f3ebe64397a8f0",
+        "connection/69df54b6748f41ca"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Incarnation"
+    },
+    {
+      "id": "connection/4be5ce1483dcf063",
+      "revision": "4be5ce1483dcf063da4e4c57bf5fa86a6dc483a2a4c0f5a12de37eaa54c9f6ce",
+      "title": "E35 · Life and resurrection · Ignatius of Antioch",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Ignatius calls the one broken bread a medicine of immortality in the life of the united Church.",
+      "context": "John is a proposed resonance. Ignatius does not name the Gospel here.",
+      "source": "https://www.newadvent.org/fathers/0104.htm",
+      "citation": "Ignatius of Antioch · Ephesians 20.2 · Alexander Roberts and James Donaldson, ANF 1",
+      "readings": [
+        [
+          "John 6:50–51",
+          "JHN",
+          "6",
+          "50",
+          "51"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/90034c5e3743db24",
+        "connection/71abc5b89d866300",
+        "connection/6644f052d4129320"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Life and resurrection"
+    },
+    {
+      "id": "connection/68f3ebe64397a8f0",
+      "revision": "68f3ebe64397a8f00eb9c331c0261233cb04429865900fb980a65e4031b99f97",
+      "title": "E36 · Incarnation · Justin Martyr",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Justin appeals to the institution narrative and the Incarnation to explain why the blessed food is received as Christ’s flesh and blood.",
+      "context": "Justin draws together Gospel wording. His language about nourishment should not be turned into a later technical definition.",
+      "source": "https://www.newadvent.org/fathers/0126.htm",
+      "citation": "Justin Martyr · First Apology 66 · Marcus Dods and George Reith, ANF 1",
+      "readings": [
+        [
+          "Luke 22:19–20",
+          "LUK",
+          "22",
+          "19",
+          "20"
+        ],
+        [
+          "Matthew 26:26–28",
+          "MAT",
+          "26",
+          "26",
+          "28"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/36cb8da811f7e300",
+        "connection/c3095c68bdb84968",
+        "connection/69df54b6748f41ca",
+        "connection/726d0ccdc7cc4e0e"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Incarnation"
+    },
+    {
+      "id": "connection/e2854b2d7b25e33d",
+      "revision": "e2854b2d7b25e33d2c91d47b13f5d53bc95cecc65c459ed255ed6d195733db0c",
+      "title": "E37 · The shared table · Justin Martyr",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Justin places voluntary support for people in need alongside the Sunday service of readings, prayer and Eucharistic distribution.",
+      "context": "This is a description of practice. Neither biblical parallel proves that every community followed the same order.",
+      "source": "https://www.newadvent.org/fathers/0126.htm",
+      "citation": "Justin Martyr · First Apology 67 · Marcus Dods and George Reith, ANF 1",
+      "readings": [
+        [
+          "Acts 2:42–47",
+          "ACT",
+          "2",
+          "42",
+          "47"
+        ],
+        [
+          "1 Corinthians 16:1–2",
+          "1CO",
+          "16",
+          "1",
+          "2"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/36cb8da811f7e300",
+        "connection/19bc130fd464e78e",
+        "connection/139aaab0c32e13dc",
+        "connection/4202e9103bbe23ed",
+        "connection/55d9a759ee4dfea3"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "The shared table"
+    },
+    {
+      "id": "connection/90034c5e3743db24",
+      "revision": "90034c5e3743db245e2fcde94c0a7658e8aa36421595487501b1dde4ec679986",
+      "title": "E38 · Life and resurrection · Irenaeus of Lyons",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Irenaeus compares the bread that becomes Eucharist after invocation with bodies that receive it in hope of resurrection.",
+      "context": "The argument defends creation and bodily salvation. The Pauline passages are contextual links.",
+      "source": "https://www.newadvent.org/fathers/0103418.htm",
+      "citation": "Irenaeus of Lyons · Against Heresies IV.18.5 · Alexander Roberts and William Rambaut, ANF 1",
+      "readings": [
+        [
+          "1 Corinthians 10:16",
+          "1CO",
+          "10",
+          "16",
+          "16"
+        ],
+        [
+          "1 Corinthians 15:42–44",
+          "1CO",
+          "15",
+          "42",
+          "44"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/4be5ce1483dcf063",
+        "connection/71abc5b89d866300",
+        "connection/6644f052d4129320"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Life and resurrection"
+    },
+    {
+      "id": "connection/71abc5b89d866300",
+      "revision": "71abc5b89d866300ec073d1a9ce595f906bf9dcb89fa125ec88513612f1268a1",
+      "title": "E39 · Life and resurrection · Irenaeus of Lyons",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Irenaeus argues that flesh nourished by Christ’s body and blood can receive eternal life.",
+      "context": "His text of Ephesians includes the longer wording about flesh and bones. Keep the textual variant visible.",
+      "source": "https://www.newadvent.org/fathers/0103502.htm",
+      "citation": "Irenaeus of Lyons · Against Heresies V.2.2–3 · Alexander Roberts and William Rambaut, ANF 1",
+      "readings": [
+        [
+          "1 Corinthians 10:16",
+          "1CO",
+          "10",
+          "16",
+          "16"
+        ],
+        [
+          "Ephesians 5:30",
+          "EPH",
+          "5",
+          "30",
+          "30"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/4be5ce1483dcf063",
+        "connection/90034c5e3743db24",
+        "connection/6644f052d4129320",
+        "connection/be0b5f851c5d0206"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Life and resurrection"
+    },
+    {
+      "id": "connection/8d497bacfbf5965b",
+      "revision": "8d497bacfbf5965b05483ebe1361d554c98a045da58b383a9808215386148d5c",
+      "title": "E40 · One body · Cyprian of Carthage",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Cyprian interprets the mixing of water and wine as the union of the people with Christ.",
+      "context": "The water symbolism draws on the Apocalypse in §§12–13. The letter concerns a controversy about the cup. Paul is a parallel.",
+      "source": "https://www.newadvent.org/fathers/050662.htm",
+      "citation": "Cyprian of Carthage · To Caecilius, Epistle 62 (63) §13 · Robert Ernest Wallis, ANF 5",
+      "readings": [
+        [
+          "Revelation 17:15",
+          "REV",
+          "17",
+          "15",
+          "15"
+        ],
+        [
+          "1 Corinthians 10:17",
+          "1CO",
+          "10",
+          "17",
+          "17"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/bed40b2262107240",
+        "connection/22bca0bcb0017fe6",
+        "connection/d53063791a612650",
+        "connection/dfd97791490667e2",
+        "connection/55d9a759ee4dfea3"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "One body"
+    },
+    {
+      "id": "connection/726d0ccdc7cc4e0e",
+      "revision": "726d0ccdc7cc4e0e4599ca4aee3f4fbb6ce19dc3c90f52bf21712974972d49bc",
+      "title": "E41 · Bread of life · Jerusalem catechist, traditionally Cyril",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "The lecture reads the command to eat and drink within instruction about receiving Christ’s body and blood under the forms of bread and wine.",
+      "context": "Retain both the language of figure and the appeal to faith beyond sensation. This lecture belongs to the disputed Jerusalem series.",
+      "source": "https://www.newadvent.org/fathers/310122.htm",
+      "citation": "Jerusalem catechist, traditionally Cyril · Mystagogical Catechesis IV (Lecture 22) §§3–6 · Edwin Hamilton Gifford, NPNF II.7",
+      "readings": [
+        [
+          "John 6:53",
+          "JHN",
+          "6",
+          "53",
+          "53"
+        ],
+        [
+          "1 Corinthians 11:23–25",
+          "1CO",
+          "11",
+          "23",
+          "25"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/78ed3ebd8c6b2a75",
+        "connection/940f2de29970fb9f",
+        "connection/6491b182b1092cfc",
+        "connection/5231d5862124ad9c",
+        "connection/68f3ebe64397a8f0"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Bread of life"
+    },
+    {
+      "id": "connection/84bc75b3a07cbd69",
+      "revision": "84bc75b3a07cbd697c09ed39a3df8cf3ed3cbe6d62cb43e622b5db8d16382d8e",
+      "title": "E42 · Prayer over the gifts · Jerusalem catechist, traditionally Cyril",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "The catechist describes invoking the Holy Spirit over the gifts so that the bread and wine become Christ’s body and blood.",
+      "context": "A Jerusalem liturgical witness of disputed authorship. The invocation is not a quotation from Paul or evidence for every rite.",
+      "source": "https://www.newadvent.org/fathers/310123.htm",
+      "citation": "Jerusalem catechist, traditionally Cyril · Mystagogical Catechesis V (Lecture 23) §§7–8 · Edwin Hamilton Gifford, NPNF II.7",
+      "readings": [
+        [
+          "1 Corinthians 11:23–26",
+          "1CO",
+          "11",
+          "23",
+          "26"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/35d0e8bee54207b2"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Prayer over the gifts"
+    },
+    {
+      "id": "connection/19bc130fd464e78e",
+      "revision": "19bc130fd464e78ea539683888ff11ba1f835471eefb89ad74c59357ea24e719",
+      "title": "E43 · The shared table · Jerusalem catechist, traditionally Cyril",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "The invitation to taste and see introduces instruction on receiving the body and the cup reverently.",
+      "context": "Psalm 33:9 in Greek numbering. Paul is a parallel. This disputed Jerusalem series describes a local practice.",
+      "source": "https://www.newadvent.org/fathers/310123.htm",
+      "citation": "Jerusalem catechist, traditionally Cyril · Mystagogical Catechesis V (Lecture 23) §§20–22 · Edwin Hamilton Gifford, NPNF II.7",
+      "readings": [
+        [
+          "Psalm 34:8",
+          "PSA",
+          "34",
+          "8",
+          "8"
+        ],
+        [
+          "1 Corinthians 11:28",
+          "1CO",
+          "11",
+          "28",
+          "28"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/e2854b2d7b25e33d",
+        "connection/139aaab0c32e13dc"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "The shared table"
+    },
+    {
+      "id": "connection/78ed3ebd8c6b2a75",
+      "revision": "78ed3ebd8c6b2a75e86a847d8b7a13f5fde948aff5a4e9c4f327c1a47645a68e",
+      "title": "E44 · Bread of life · John Chrysostom",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Chrysostom connects the gift of Christ’s flesh with becoming members of his body through the food he gives.",
+      "context": "The sermon joins sacramental participation and love. Preserve the longer reading of Ephesians in the homily.",
+      "source": "https://www.newadvent.org/fathers/240146.htm",
+      "citation": "John Chrysostom · Homily 46 on John §3 · Charles Marriott, NPNF I.14",
+      "readings": [
+        [
+          "John 6:51",
+          "JHN",
+          "6",
+          "51",
+          "51"
+        ],
+        [
+          "Ephesians 5:30",
+          "EPH",
+          "5",
+          "30",
+          "30"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/726d0ccdc7cc4e0e",
+        "connection/940f2de29970fb9f",
+        "connection/6491b182b1092cfc",
+        "connection/5231d5862124ad9c"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Bread of life"
+    },
+    {
+      "id": "connection/940f2de29970fb9f",
+      "revision": "940f2de29970fb9f9865fcd0da423ef9ec80889c5ec176877f66b60cff290e46",
+      "title": "E45 · Bread of life · John Chrysostom",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Chrysostom understands the command to eat and drink as teaching about the Mysteries and the promise of resurrection.",
+      "context": "This records his reading of John. It does not establish a single interpretation of every verse in the discourse.",
+      "source": "https://www.newadvent.org/fathers/240147.htm",
+      "citation": "John Chrysostom · Homily 47 on John §1 · Charles Marriott, NPNF I.14",
+      "readings": [
+        [
+          "John 6:53–56",
+          "JHN",
+          "6",
+          "53",
+          "56"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/726d0ccdc7cc4e0e",
+        "connection/78ed3ebd8c6b2a75",
+        "connection/6491b182b1092cfc",
+        "connection/5231d5862124ad9c"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Bread of life"
+    },
+    {
+      "id": "connection/d53063791a612650",
+      "revision": "d53063791a6126505e316b9a0f6e2b470053211e6aa3ad268ed2dd0d1fb4d14a",
+      "title": "E46 · One body · Augustine of Hippo",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine describes the Eucharist as a sign of unity and explains eating and drinking through abiding in Christ.",
+      "context": "Distinguish receiving the sacrament from sharing its life. Avoid building a claim on the translator’s bracketed words in §18.",
+      "source": "https://www.newadvent.org/fathers/1701026.htm",
+      "citation": "Augustine of Hippo · Tractate 26 on John §§13, 17–18 · John Gibb, NPNF I.7",
+      "readings": [
+        [
+          "John 6:56",
+          "JHN",
+          "6",
+          "56",
+          "56"
+        ],
+        [
+          "1 Corinthians 10:17",
+          "1CO",
+          "10",
+          "17",
+          "17"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/bed40b2262107240",
+        "connection/22bca0bcb0017fe6",
+        "connection/8d497bacfbf5965b",
+        "connection/dfd97791490667e2",
+        "connection/55d9a759ee4dfea3",
+        "connection/5231d5862124ad9c"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "One body"
+    },
+    {
+      "id": "connection/6491b182b1092cfc",
+      "revision": "6491b182b1092cfcdd0294432e90640afea56d3da9c72f00545f9e343eb45aca",
+      "title": "E47 · Bread of life · Augustine of Hippo",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine reads the life-giving Spirit and eating Christ’s flesh together through membership in Christ’s body.",
+      "context": "A corrective to reading the saying about flesh in isolation. The tractate stresses persevering in unity.",
+      "source": "https://www.newadvent.org/fathers/1701027.htm",
+      "citation": "Augustine of Hippo · Tractate 27 on John §§1, 5–6 · John Gibb, NPNF I.7",
+      "readings": [
+        [
+          "John 6:56",
+          "JHN",
+          "6",
+          "56",
+          "56"
+        ],
+        [
+          "John 6:63",
+          "JHN",
+          "6",
+          "63",
+          "63"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/726d0ccdc7cc4e0e",
+        "connection/78ed3ebd8c6b2a75",
+        "connection/940f2de29970fb9f",
+        "connection/5231d5862124ad9c"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Bread of life"
+    },
+    {
+      "id": "connection/dfd97791490667e2",
+      "revision": "dfd97791490667e21c26549d9b778ee8202d2592986587faf660d40dbd4da6d2",
+      "title": "E48 · One body · John of Damascus",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "John understands communion both as participation in Christ and as union with one another through one bread.",
+      "context": "His following warning about division limits any inference about unrestricted admission to communion.",
+      "source": "https://www.newadvent.org/fathers/33044.htm",
+      "citation": "John of Damascus · Exposition of the Orthodox Faith IV.13, on participation · E.W. Watson and L. Pullan, NPNF II.9",
+      "readings": [
+        [
+          "1 Corinthians 10:16–17",
+          "1CO",
+          "10",
+          "16",
+          "17"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/bed40b2262107240",
+        "connection/22bca0bcb0017fe6",
+        "connection/8d497bacfbf5965b",
+        "connection/d53063791a612650",
+        "connection/55d9a759ee4dfea3"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "One body"
+    },
+    {
+      "id": "connection/35d0e8bee54207b2",
+      "revision": "35d0e8bee54207b2eaa960fb452bd1199db8ef33bef61379d24480bbabd27aca",
+      "title": "E49 · Prayer over the gifts · Clement of Alexandria",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Clement describes a mixture of water and the Word as Eucharist and speaks of sanctification of body and soul through participation in faith.",
+      "context": "Both links are editorial. His argument moves between the mixed drink, the Word and the Spirit in a discussion of temperance.",
+      "source": "https://www.newadvent.org/fathers/02092.htm",
+      "citation": "Clement of Alexandria · Paedagogus II.2, on drinking · William Wilson, ANF 2",
+      "readings": [
+        [
+          "John 6:53–56",
+          "JHN",
+          "6",
+          "53",
+          "56"
+        ],
+        [
+          "1 Corinthians 10:16",
+          "1CO",
+          "10",
+          "16",
+          "16"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/84bc75b3a07cbd69"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Prayer over the gifts"
+    },
+    {
+      "id": "connection/69df54b6748f41ca",
+      "revision": "69df54b6748f41ca17831b51d303234da373d1c187eb527f3591b37e0dbedca7",
+      "title": "E50 · Incarnation · Tertullian",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Tertullian says Christ made the bread his body, calls it a figure of his body and argues that a figure presupposes a real body.",
+      "context": "His target is a phantom incarnation. The word figure alone cannot settle a modern dispute about presence.",
+      "source": "https://www.newadvent.org/fathers/03124.htm",
+      "citation": "Tertullian · Against Marcion IV.40, words at the supper · Peter Holmes, ANF 3",
+      "readings": [
+        [
+          "Luke 22:19–20",
+          "LUK",
+          "22",
+          "19",
+          "20"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/c3095c68bdb84968",
+        "connection/68f3ebe64397a8f0"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Incarnation"
+    },
+    {
+      "id": "connection/6644f052d4129320",
+      "revision": "6644f052d4129320fd629648b8edd34c997df7c2ac6fe4a789410a55b548fe48",
+      "title": "E51 · Life and resurrection · Gregory of Nyssa",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Gregory applies the language of sanctification by word and prayer to the bread and explains communion as sharing Christ’s incorruption.",
+      "context": "The application to Eucharistic change is Gregory’s. First Timothy speaks of food more generally.",
+      "source": "https://www.newadvent.org/fathers/29083.htm",
+      "citation": "Gregory of Nyssa · Great Catechism 37 · William Moore and Henry Austin Wilson, NPNF II.5",
+      "readings": [
+        [
+          "1 Timothy 4:5",
+          "1TI",
+          "4",
+          "5",
+          "5"
+        ],
+        [
+          "Matthew 26:26",
+          "MAT",
+          "26",
+          "26",
+          "26"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/4be5ce1483dcf063",
+        "connection/90034c5e3743db24",
+        "connection/71abc5b89d866300"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Life and resurrection"
+    },
+    {
+      "id": "connection/5231d5862124ad9c",
+      "revision": "5231d5862124ad9c431f33de4822a458f042d0c091c1ccc085636bd12ef3569e",
+      "title": "E52 · Bread of life · Augustine of Hippo",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Augustine reads the command to eat flesh and drink blood figuratively as sharing Christ’s sufferings and cherishing the memory of his death.",
+      "context": "A rule for interpreting language that would otherwise command a crime. Read together with Tractate 26 before inferring a whole sacramental theology.",
+      "source": "https://www.newadvent.org/fathers/12023.htm",
+      "citation": "Augustine of Hippo · On Christian Doctrine III.16.24 · James Shaw, NPNF I.2",
+      "readings": [
+        [
+          "John 6:53",
+          "JHN",
+          "6",
+          "53",
+          "53"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/726d0ccdc7cc4e0e",
+        "connection/78ed3ebd8c6b2a75",
+        "connection/940f2de29970fb9f",
+        "connection/6491b182b1092cfc",
+        "connection/d53063791a612650"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "Bread of life"
+    },
+    {
+      "id": "connection/55d9a759ee4dfea3",
+      "revision": "55d9a759ee4dfea3acd6874cf76e1ecbde41428225dfe8dea86c242e2403d492",
+      "title": "E53 · One body · John Chrysostom",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Chrysostom compares the many communicants becoming one body to the many grains that form a single loaf.",
+      "context": "Paul supplies the one loaf and body. The preacher elaborates the image of the grains and presses its moral claim.",
+      "source": "https://www.newadvent.org/fathers/220124.htm",
+      "citation": "John Chrysostom · Homily 24 on 1 Corinthians §4 · Talbot W. Chambers, NPNF I.12",
+      "readings": [
+        [
+          "1 Corinthians 10:16–17",
+          "1CO",
+          "10",
+          "16",
+          "17"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/bed40b2262107240",
+        "connection/22bca0bcb0017fe6",
+        "connection/8d497bacfbf5965b",
+        "connection/d53063791a612650",
+        "connection/dfd97791490667e2",
+        "connection/139aaab0c32e13dc",
+        "connection/e2854b2d7b25e33d"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "One body"
+    },
+    {
+      "id": "connection/139aaab0c32e13dc",
+      "revision": "139aaab0c32e13dc8f1ef7bc5bd5c12d3bf9fd99261b489e5480464165f3784c",
+      "title": "E54 · The shared table · John Chrysostom",
+      "group": "The Eucharist · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "claim": "Chrysostom joins honour for Christ’s body at the table to feeding and clothing Christ in people in need.",
+      "context": "He gives priority to relieving hunger without prohibiting gifts to the church. Keep the two modes of encounter distinct.",
+      "source": "https://www.newadvent.org/fathers/200150.htm",
+      "citation": "John Chrysostom · Homily 50 on Matthew §§4–5 · George Prevost and revised by M.B. Riddle, NPNF I.10",
+      "readings": [
+        [
+          "Matthew 26:26",
+          "MAT",
+          "26",
+          "26",
+          "26"
+        ],
+        [
+          "Matthew 25:35–40",
+          "MAT",
+          "25",
+          "35",
+          "40"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/38d9c9a6fbf1775f",
+        "connection/e2854b2d7b25e33d",
+        "connection/19bc130fd464e78e",
+        "connection/55d9a759ee4dfea3",
+        "connection/60959cc9d747bbb0"
+      ],
+      "collection": "connection/38d9c9a6fbf1775f",
+      "theme": "The shared table"
     }
   ]
 }
