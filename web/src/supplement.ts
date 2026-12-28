@@ -1,3 +1,4 @@
+import { readerURL } from './site'
 import { serviceKey, serviceTarget } from './journeys'
 import { action, external, select, tag } from './guide'
 import { today } from './calendar'
@@ -135,7 +136,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
         }
         for (const p of s.passages) {
           detail.append(tag('strong',p.role),row(...p.links.map(l=>open?action(l.label,()=>open(l.hash,key)):
-            external(l.label,'https://mbaldwinsmith.github.io/empyreum/'+l.hash))))
+            external(l.label,readerURL+l.hash))))
         }
       }
       display()

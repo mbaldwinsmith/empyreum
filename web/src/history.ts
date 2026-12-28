@@ -1,3 +1,4 @@
+import { readerURL } from './site'
 import { concordance } from './concordance'
 import { writingLink, isOpening } from './journeys'
 import { action, external, select, tag } from './guide'
@@ -150,7 +151,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
       const hash=['#v1',data.edition,data.snapshot,'v',u.ref.sid].join('/')
       const text='WEB British · '+address(u.ref.label)
       content.append(tag('p','Opening address “'+u.ref.printed+'” · '+(u.compared?'comparison index agrees':'printed heading only')),
-        open?action(text,()=>open(hash)):external(text,'https://mbaldwinsmith.github.io/empyreum/'+hash))
+        open?action(text,()=>open(hash)):external(text,readerURL+hash))
     }
     const v=String(u.volume)
     const detail=tag('details')

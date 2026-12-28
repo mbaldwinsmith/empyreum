@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · K03 preview · web/CNAME, web/src, Vite and preview checks, pipeline/empyreum/portable.py · GitHub Pages and Namecheap already list www.empyreum.live. The Actions build reads web/CNAME for public links. Typecheck and build passed for both the domain root and /empyreum/. Offline asset matching passed for both paths. Verify DNS, TLS and a live passage after propagation. K09 and K10 remain separate.
+
 Codex · G07 / G08 / G09 · integration · sources/alpha, pipeline/verify_alpha.py, dev/connections.md and README · Publish five approved Marian readings and check figure and Cosmos navigation.
 
 Codex · G08 / G09 · integration · web/src, web/tests, dev and pipeline · Add optional reviewed figure links and a direct figure route. Seven projection tests passed. The catalogue and approval pins are unchanged. G07 human review stays separate.

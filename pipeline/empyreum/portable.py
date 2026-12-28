@@ -12,8 +12,8 @@ from .study import Study
 
 def inline(html: str, assets: Path, raw: str):
     TypeAdapter(Bundle | Study).validate_json(raw)
-    script = r'<script type="module" crossorigin src="/empyreum/assets/(index-[\w-]+\.js)"></script>'
-    style = r'<link rel="stylesheet" crossorigin href="/empyreum/assets/(index-[\w-]+\.css)">'
+    script = r'<script type="module" crossorigin src="(?:\.|/empyreum)/assets/(index-[\w-]+\.js)"></script>'
+    style = r'<link rel="stylesheet" crossorigin href="(?:\.|/empyreum)/assets/(index-[\w-]+\.css)">'
     [js] = re.findall(script, html)
     [css] = re.findall(style, html)
     code = (assets / js).read_text(encoding="utf-8")

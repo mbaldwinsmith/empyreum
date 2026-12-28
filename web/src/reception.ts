@@ -1,3 +1,4 @@
+import { readerURL } from './site'
 // Input comes only from the build-time register or a digest-checked private file.
 export type Entry=[id:number,author:number,work:number]
 export type Group=[book:string,code:string,chapter:number,verse:number,sid:string,entries:Entry[]]
@@ -100,7 +101,7 @@ export function citationCard(data:Reception,g:Group,[id,a,w]:Entry,open?:((hash:
   if (g[4]) {
     const hash=['#v1',data.edition,data.snapshot,'v','segment:'+g[4]].join('/')
     const name=data.editionName+' · '+label(g)
-    card.append(open?control(name,()=>open(hash)):link(name,'https://mbaldwinsmith.github.io/empyreum/'+hash))
+    card.append(open?control(name,()=>open(hash)):link(name,readerURL+hash))
   } else card.append(el('p','No running verse at this address in '+data.editionName+'.'))
   return card
 }

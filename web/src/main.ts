@@ -1,3 +1,4 @@
+import { readerURL } from './site'
 import {parseQuery,titleRank} from './query-plan'
 import {nativeResults} from './native-results'
 import {catenaAvailable,catenaSearch,offerFullText} from './universal'
@@ -747,7 +748,7 @@ button('saved').onclick = () => {
 }
 
 button('copy').onclick = async () => {
-  const url = new URL('https://mbaldwinsmith.github.io/empyreum/')
+  const url = new URL(readerURL)
   url.hash = fragment(reader)
   const origin=review.origin()
   if(online() && origin && url.hash===origin.hash){
