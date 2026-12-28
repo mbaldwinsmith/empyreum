@@ -1,0 +1,9 @@
+# Printed references · 28 December 2026
+
+The approved scope is 35,458 printed address occurrences in the English editions, including 30,132 in notes and 5,326 inline. This records an address as printed. It cannot establish authorship of a note, a writer’s intent or equivalent numbering. The distinct semantic study is outside this release.
+
+The build reconstructs the accepted packet from the published History, Early, Incarnation and Voices readings, three Scripture snapshots, the pinned historical source archive and the accepted English wording scan. It verifies both the original packet digest and the public projection in web/src/printed-pin.json. It reuses the cached archive. The output contains addresses, provenance, caution flags and target indices. It excludes note prose, review controls and decisions. The original credits and transcription links remain with the readings. Source notes and inline occurrences remain distinct. Do not reuse note commentary on the strength of a reference approval.
+
+The parser requires a single source marker and a unique eight-word anchor in the source and selected reading. It omits ambiguous recensions and incomplete positions. The 96 unresolved addresses are visible in writing view. Reverse lookup requires a literal target, never a guessed correction. Ranges index their first verse only. A word parallel may be close to a marker or anywhere in an inline paragraph. It is a separate line of evidence. Additional references can be absent, particularly abbreviated continuations.
+
+To withdraw, add the accepted digest to withdrawn and rebuild. Withdrawal of the parent wording scan also omits this index and its marker. Run pipeline/verify_alpha.py after packaging. Smoke-test Confessions I paragraph 2 source note 5 via Romans 10:14 in both directions, and check that Isa. xxix. 31 remains unresolved. Test the existing shared wording controls separately. No review file is required by the build.

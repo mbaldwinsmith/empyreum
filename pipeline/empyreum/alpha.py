@@ -7,6 +7,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
+from . import printed_references
 from . import patristic_parallels, cosmos_release, history_release, network, reception, shelf, voices
 from .bundle import ROOT, Bundle, Profile, build
 from .connections import project_links, publisher_network
@@ -209,6 +210,7 @@ def publish(store, dist, fetch=False):
     (dist / f"early-{pin}.json").write_bytes(early)
     script += f'<meta name="early-release" content="{pin}">'
     script += patristic_parallels.release(dist)
+    script += printed_references.release(dist, store, fetch, json.loads((PINS / "voices.json").read_bytes())["commit"])
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 

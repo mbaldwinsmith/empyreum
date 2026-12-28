@@ -25,6 +25,9 @@ def test_publication():
     concord = json.loads((ROOT / "web/src/concordance-pin.json").read_bytes())
     active = concord["accepted"] not in concord["withdrawn"]
     extra = {"concordance-" + concord["index"] + ".json"} if active else set()
+    printed = json.loads((ROOT / "web/src/printed-pin.json").read_bytes())
+    if active and printed["accepted"] not in printed["withdrawn"]:
+        extra.add("printed-" + printed["index"] + ".json")
     assert {p.name for p in DIST.iterdir()} == extra | {
         "assets",
         "offline",
@@ -714,3 +717,25 @@ def test_accepted_parallels():
     assert len(data["verses"]) == 7439
     assert all(1 <= h[5] <= h[7] for h in data["hits"])
     assert sum(h[5] == 1 and h[7] > 1 for h in data["hits"]) == 3750
+
+
+def test_printed_addresses():
+    from empyreum.patristic_parallels import pin, verified
+    printed, wording = pin("printed-pin"), pin("concordance-pin")
+    page = (DIST / "index.html").read_text()
+    if any(p["accepted"] in p["withdrawn"] for p in (printed, wording)):
+        assert "printed-release" not in page and not list(DIST.glob("printed-*.json"))
+        return
+    key = printed["index"]
+    assert f'name="printed-release" content="{key}"' in page
+    data = verified(DIST / f"printed-{key}.json", key)
+    assert set(data) == {"rows", "targets", "urls"}
+    rows = data["rows"]
+    assert len(rows) == 35458 and len(data["urls"]) == 1897
+    assert len({(r[0],r[1],r[2],r[9]) for r in rows}) == len(rows)
+    assert sum(bool(r[2]) for r in rows) == 30132
+    assert sum(not r[6] for r in rows) == 96
+    assert all(len(r) == 10 and ("No literal target" in r[5]) == (not r[6]) for r in rows)
+    assert all(url.startswith("https://github.com/HistoricalChristianFaith/Writings-Database/blob/") for url in data["urls"])
+    assert all(0 <= k < len(data["targets"]) for r in rows for k in r[6])
+    assert all(0 <= k < 7439 for r in rows for k in r[7]+r[8])

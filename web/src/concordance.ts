@@ -1,3 +1,4 @@
+import {printed} from './printed'
 import { action, tag } from './guide'
 import { checked } from './scripture'
 import { writingLink } from './journeys'
@@ -7,7 +8,7 @@ import pin from './concordance-pin.json'
 
 type Hit=[unit:number,paragraph:number,verse:number,length:number,verseStart:number,
   same:number,writingStart:number,overlap:number]
-type Index={
+export type Index={
   units:[string,string,string,string][], verses:[number,string,string,string][],
   eds:[string,string,string][], hits:Hit[]
 }
@@ -35,6 +36,7 @@ export function concordance(parent:HTMLElement,selection:Reader|Unit,move?:(n:nu
   box.append(tag('summary',writing?'Concordance · Scripture parallels':'Concordance · patristic parallels'))
   const host=tag('div')
   box.append(host)
+  printed(parent,index,writing,edition,snapshot,passages,move)
   parent.prepend(box)
   const load=async()=>{
     const status=tag('p','Checking shared wording…')
