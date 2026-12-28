@@ -16,6 +16,9 @@ function batch(data:number[], dust=false) {
   geometry.setAttribute('position',new Float32BufferAttribute(data,3))
   return new Points(geometry,new ShaderMaterial({
     transparent:true, depthWrite:false, blending:AdditiveBlending,
+    // The transparent canvas composites premultiplied light over the night sky.
+    // An opaque sprite would paint a dark disc around each star.
+    premultipliedAlpha:!dust,
     uniforms:{pixel:{value:1}},
     vertexShader:`
       uniform float pixel;
@@ -43,7 +46,8 @@ function batch(data:number[], dust=false) {
           float crossLight=exp(-min(p.x,p.y)*55.)*pow(1.-r,3.);
           vec3 halo=starColour*.82*exp(-r*3.9);
           vec3 core=vec3(.97,.96,.93)*(1.-smoothstep(.085,.16,r)+1.6*crossLight);
-          gl_FragColor=vec4(halo+core,1.);
+          vec3 light=(halo+core)*(1.-smoothstep(.7,1.,r));
+          gl_FragColor=vec4(light,min(1.,max(light.r,max(light.g,light.b))));
         `}
       }`
   }))
