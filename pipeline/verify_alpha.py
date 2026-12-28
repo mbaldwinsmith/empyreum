@@ -739,3 +739,24 @@ def test_printed_addresses():
     assert all(url.startswith("https://github.com/HistoricalChristianFaith/Writings-Database/blob/") for url in data["urls"])
     assert all(0 <= k < len(data["targets"]) for r in rows for k in r[6])
     assert all(0 <= k < 7439 for r in rows for k in r[7]+r[8])
+
+
+def test_semantic_links():
+    from empyreum.patristic_parallels import pin, writings
+    config = pin("semantic-pin")
+    page = (DIST / "index.html").read_text()
+    if config["accepted"] in config["withdrawn"] or 'name="concordance-release"' not in page:
+        assert 'id="semantic-links"' not in page
+        return
+    links = attached(page, "semantic-links")
+    raw = (PINS / "semantic.json").read_bytes()
+    assert digest(raw) == config["accepted"] and links == json.loads(raw)
+    assert len(links) == len({(r[0], r[1]) for r in links}) == 31
+    lengths = {u[2]: len(lines) for u, lines in writings(DIST)}
+    path = DIST / "scripture" / config["snapshot"][9:] / "read.html"
+    edition, = attached(path.read_text(), "local-readings")["editions"]
+    assert edition["source"]["id"] == config["edition"]
+    chapters = [[v["id"] for v in c["verses"]] for b in edition["books"] for c in b["chapters"]]
+    for unit, paragraph, label, ids, note in links:
+        assert 0 < paragraph <= lengths[unit] and label and note
+        assert any(ids[0] in c and c[c.index(ids[0]):c.index(ids[0])+len(ids)] == ids for c in chapters)

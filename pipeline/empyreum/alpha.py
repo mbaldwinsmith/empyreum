@@ -211,6 +211,13 @@ def publish(store, dist, fetch=False):
     script += f'<meta name="early-release" content="{pin}">'
     script += patristic_parallels.release(dist)
     script += printed_references.release(dist, store, fetch, json.loads((PINS / "voices.json").read_bytes())["commit"])
+    semantic = patristic_parallels.pin("semantic-pin")
+    key = semantic["accepted"]
+    if key not in semantic["withdrawn"] and 'name="concordance-release"' in script:
+        raw = (PINS / "semantic.json").read_bytes()
+        if digest(raw) != key or b"<" in raw:
+            raise ValueError("Changed semantic parallels")
+        script += '<script type="application/json" id="semantic-links">' + raw.decode() + '</script>'
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 
