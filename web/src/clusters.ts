@@ -24,7 +24,7 @@ export function facets(r:Reading|SourceReading,c?:Connection):Facet[]{
 }
 
 // A reading can belong to several clusters, but counts once in each.
-// Preserve source order and object identity for paging and evidence.
+// Preserve source order and object identity for the map, list and evidence.
 export function clusters<T>(rows:T[],tags:(r:T)=>Facet[]){
   const groups=new Map<string,Set<T>>()
   for(const row of rows)for(const [axis,label] of tags(row)){

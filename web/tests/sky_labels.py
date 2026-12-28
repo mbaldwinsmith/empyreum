@@ -14,39 +14,47 @@ def review(page, base, touch):
     expect(get('#cluster option[value^="Author · "]').first).to_be_attached(timeout=20000)
 
     def check_labels():
-        expect(get('#labels .highlight:visible')).to_have_count(1)
         active = get('#labels .current:visible')
         rows = get('#related button')
-        expect(active).to_have_count(rows.count())
-        ids = 'nodes=>nodes.map(n=>n.dataset.id||n.dataset.star).sort()'
-        assert active.evaluate_all(ids) == rows.evaluate_all(ids)
-        assert get('#labels span:visible').evaluate_all("""nodes=>{
+        ids = 'nodes=>nodes.map(n=>n.dataset.id||n.dataset.star)'
+        assert set(active.evaluate_all(ids)) <= set(rows.evaluate_all(ids))
+        assert get('#labels span:visible, .starGroup:visible').evaluate_all("""nodes=>{
           const boxes=nodes.map(n=>n.getBoundingClientRect())
           return boxes.every((a,i)=>boxes.slice(i+1).every(b=>
             a.right<=b.left||b.right<=a.left||a.top>=b.bottom||a.bottom<=b.top))
         }""")
 
-    for person in ['The Virgin Mary', 'The Son · Jesus Christ']:
+    for person, total in [('The Virgin Mary', 60), ('The Son · Jesus Christ', 124)]:
         get('#stars').select_option(label=person)
         get('#reset').click()
-        for steps in [0, -2, 4, 3]:
-            for _ in range(abs(steps)):
-                get('#closer' if steps > 0 else '#farther').click()
-            check_labels()
-        target = get('#labels .direction:visible').first
-        if touch:
-            target.tap(force=True)
-        else:
-            target.click(force=True)
-        expect(get('#skyPreview')).to_be_visible()
-        get('#skyNav [data-back]').click()
+        expect(get('#related button')).to_have_count(total)
+        expect(get('#labels .highlight:visible')).to_have_count(1)
+        assert get('.starGroup:visible').count() >= 2
         check_labels()
+        for _ in range(3):
+            get('#closer').click()
+            check_labels()
+        assert get('#labels .current:visible').count() > 0
+        get('#reset').click()
         get('#skyNav [data-focus]').click()
         check_labels()
-        get('#nextLinks').click()
-        check_labels()
-    get('#reset').click()
+        get('#reset').click()
     get('#stars').select_option(label='The Virgin Mary')
+    for axis in ['Book','Theme','Reading','Author']:
+        get('#arrange').select_option(axis)
+        expect(get('#related button')).to_have_count(60)
+        check_labels()
+        assert get('.starGroup:visible').count() >= 2, axis
+    button = get('.starGroup:visible').filter(has_text='Ephrem').first
+    if touch:
+        button.tap()
+    else:
+        button.click()
+    check_labels()
+    names = get('#labels .current:visible').all_text_contents()
+    assert any(int(name.split(' · ')[0]) > 8 and ' · ' in name for name in names), names
+    get('#skyNav [data-back]').click()
+    expect(button).to_be_visible()
     full = get('#linkCount').inner_text()
     for prefix in ['Book', 'Author', 'Theme', 'Reading']:
         option = get(f'#cluster option[value^="{prefix} · "]').first

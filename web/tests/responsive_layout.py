@@ -51,14 +51,10 @@ def check(page, base):
             assert heading.evaluate('e => e.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(e).lineHeight))')
             sky = page.locator('#space').bounding_box()
             assert sky and sky['width'] >= 188 and sky['height'] >= 90, (width, root, sky)
-            prev, nxt = (page.locator('#'+key).bounding_box() for key in ['prevLinks', 'nextLinks'])
-            assert prev and nxt and abs(prev['y'] - nxt['y']) < 1, (width, root, prev, nxt)
+            assert page.locator('#arrange').is_visible()
             assert page.locator('#dock').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
-    page.click('#nextLinks')
-    assert '9–' in page.locator('#linkCount').inner_text()
-    page.click('#prevLinks')
-    assert '1–' in page.locator('#linkCount').inner_text()
-    print('Figure heading, map and pagination passed at', len(SIZES) * 3, 'sizes')
+    assert page.locator('#related button').count() > 8
+    print('Figure heading, map and continuous list passed at', len(SIZES) * 3, 'sizes')
 
     resize(page, 1366, 850, 16)
     page.click('#openHistory')

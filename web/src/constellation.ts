@@ -98,6 +98,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   const card=preview(document.getElementById('skyPreview') as HTMLButtonElement,load,read)
   const bar=document.getElementById('skyNav')!
   const field=new Group(), dust=galaxy()
+  let islands:NonNullable<Graph['islands']>=[]
   let accent:Set<string>|undefined
   const stars=batch([])
   const rails=new LineSegments(tracks([]),new LineBasicMaterial({color:0x97bff2,transparent:true,opacity:.33}))
@@ -106,7 +107,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   field.add(dust,rails,stars)
   scene.add(field)
   const layer=document.getElementById('labels')!
-  const labels=Array.from({length:24},()=>{
+  const labels=Array.from({length:80},()=>{
     const label=document.createElement('span')
     layer.append(label)
     return label
@@ -118,9 +119,18 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   const projectedDots=new Map<string,Dot>()
   let inventory=''
   const cameras=new Map<string,CameraView>()
-  const captions=drawLabels(layer,labels)
+  const captions=drawLabels(layer,labels,group=>{
+    const members=group.ids.flatMap(id=>projectedDots.get(id)??[])
+    if(!members.length)return
+    const xs=members.map(d=>d.x),ys=members.map(d=>d.y)
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys)
+    const z=Math.min(12,Math.max(1.9,nav.view.zoom*Math.min(width*.69/Math.max(1,right-left),height*.67/Math.max(1,bottom-top))))
+    hover=''
+    canvas.focus({preventScroll:true})
+    nav.centre('',(left+right)/2,(top+bottom)/2,z)
+  })
   const rows=document.getElementById('related')!
-  let lastPage=''
+  let lastTrace='',lastLinks=''
   let shadeKey:string|undefined
   const draw=()=>{
     if (stopped || !width || !height) return
@@ -155,7 +165,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       dot.visible=Math.abs(projected.z)<1 && dot.x>0 && dot.x<width && dot.y>0 && dot.y<height
     }
     const zoom=v.zoom
-    let near:Dot|undefined,distance=Math.min(90,Math.min(width,height)*.18)**2
+    let near:Dot|undefined,distance=(islands.length?20:Math.min(90,Math.min(width,height)*.18))**2
     if(zoom>=2.9)for(const d of dots){
       if(!d.visible||v.focus&&d.id!==selected&&!(accent??neighbours).has(d.id))continue
       const delta=(d.x-width/2)**2+(d.y-height/2)**2
@@ -167,9 +177,13 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       const line=visible.find(e=>e.to===target.id||e.from===target.id) as {caption?:string}|undefined
       card(target.id,target.name,target.id===selected?'':line?.caption===target.name?'':line?.caption??'')
     }else card()
-    captions(width,height,dots,projectedDots,selected,neighbours,accent,hover,v.pin,zoom,v.focus)
-    for(const row of rows.querySelectorAll<HTMLElement>('[data-star]'))
-      row.classList.toggle('traced',row.dataset.star===(hover||v.pin))
+    captions(width,height,dots,projectedDots,selected,neighbours,accent,hover,v.pin,zoom,v.focus,islands)
+    const traced=hover||v.pin
+    if(traced!==lastTrace){
+      rows.querySelector('.traced')?.classList.remove('traced')
+      if(traced)rows.querySelector('[data-star="'+CSS.escape(traced)+'"]')?.classList.add('traced')
+      lastTrace=traced
+    }
   }
   function scaleScene() {
     const scale=Math.min(1,camera.aspect)
@@ -231,7 +245,18 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
     }
     if(Object.hasOwn(actions,e.key)){e.preventDefault();actions[e.key]!()}
   }
-  document.getElementById('closer')!.onclick=()=>nav.zoom(1.3)
+  document.getElementById('closer')!.onclick=()=>{
+    // When zooming straight towards an empty gap between groups, follow
+    // the largest group. Pinch and wheel keep their exact pointer anchors.
+    const v=nav.view
+    const hub=projectedDots.get(selected)
+    if(islands.length&&hub?.visible&&v.zoom>=1.3&&Math.hypot(hub.x-width/2,hub.y-height/2)<22){
+      const group=islands.find(g=>g.key)??islands[0]!
+      const members=group.ids.map(id=>projectedDots.get(id)!)
+      const mean=(axis:'x'|'y')=>members.reduce((sum,d)=>sum+d[axis],0)/members.length
+      nav.centre('',mean('x'),mean('y'),Math.min(12,v.zoom*1.3))
+    }else nav.zoom(1.3)
+  }
   document.getElementById('farther')!.onclick=()=>nav.zoom(1/1.3)
   document.getElementById('reset')!.onclick=()=>nav.reset()
 
@@ -248,6 +273,11 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
     // direct hit on another label. Prefer the nearest centre in shared space.
     if(e.pointerType==='touch'){
       let hit='',closest=Infinity
+      for(const d of dots){
+        const delta=Math.hypot(d.x-e.offsetX,d.y-e.offsetY)
+        if(d.visible&&delta<10&&delta<closest){hit=d.id;closest=delta}
+      }
+      if(hit)return hit
       for(const label of labels){
         if(label.hidden||!label.classList.contains('current'))continue
         const r=label.getBoundingClientRect()
@@ -337,10 +367,11 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   resize()
   return {
     update(graph:Graph, locate:typeof position, base=Array.from(graph.stars.keys()), bands?:Orbit[]) {
-      accent=graph.accent
+      islands=graph.islands??[]
+      accent=graph.accent??(islands.length>1?new Set(islands.flatMap(g=>g.ids)):undefined)
       layer.classList.toggle('figureMap',!!accent)
       edges=graph.edges
-      const key=JSON.stringify([!!bands,base])
+      const key=JSON.stringify([!!bands,base,islands.map(g=>[g.key,g.ids])])
       if (inventory===key && dots.length===graph.stars.size && dots.every(d=>graph.stars.get(d.id)?.label===d.name)) return
       nav.stop()
       hover=''
@@ -378,10 +409,10 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       visible=edges.filter(e=>e.from===id || e.to===id)
       neighbours.clear()
       visible.forEach((e,i)=>neighbours.set(e.from===id?e.to:e.from,i+1))
-      const page=JSON.stringify([...(accent??neighbours).keys()])
-      const refit=nav.view.focus&&(changed||lastPage!==page)
-      lastPage=page
-      hover=''
+      const linksKey=JSON.stringify([...(accent??neighbours).keys()])
+      const refit=nav.view.focus&&(changed||lastLinks!==linksKey)
+      lastLinks=linksKey
+      lastTrace=hover=''
       draw()
       if(refit)fit()
       else if (focus || (changed&&width && height && !dots.find(d=>d.id===id)?.visible)) {

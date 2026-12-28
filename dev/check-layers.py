@@ -32,9 +32,7 @@ def journey(browser, width):
     layer.select_option("figures")
     expect(stars).to_have_value("father")
     expect(at("#related")).to_contain_text("Matthew 28:19")
-    at("#nextLinks").click()
-    expect(at("#linkCount")).to_contain_text("9–16")
-    at("#prevLinks").click()
+    expect(at("#related button").nth(8)).to_be_attached()
     at("#related button").filter(has_text="Matthew 28:19").first.press("Enter")
     expect(at("#panelBody")).to_contain_text("the Father")
     at("#panelBody .sourceRow button").first.click()
@@ -111,10 +109,6 @@ def journey(browser, width):
     at("#home").click()
     at("#direction").select_option("in")
     expect(at("#linkCount")).to_contain_text("OpenBible")
-    for _ in range(12):
-        if at("#related button").filter(has_text="Numbers 3:1 ·").count():
-            break
-        at("#nextLinks").click()
     at("#related button").filter(has_text="Numbers 3:1 ·").click()
     expect(at(".sourceRow").filter(has_text="Lev.27.34–Num.1.1")).to_contain_text(
         "Source line 30650"

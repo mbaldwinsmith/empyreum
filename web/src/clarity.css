@@ -237,3 +237,12 @@ html.spacious #firmament {overflow:visible}
   content:'→';display:inline-block;margin-left:4px;color:#ffe4ab;
   font:16px/1 system-ui;vertical-align:-1px;transform:rotate(var(--angle))
 }
+#arrange {width:100%;min-height:44px;margin-top:.45rem}
+#firmament .starGroup {
+  position:absolute;transform:translate(-50%,-50%);border:1px solid;
+  border-radius:1rem;background:#0a1429f5;box-shadow:0 2px 12px #03081699;
+  min-height:0;min-width:0;padding:0 5px;display:block;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;font:500 14px system-ui
+}
+#firmament .starGroup:hover,#firmament .starGroup:focus-visible {background:#203452;outline:1px solid currentColor}
+@container (width < 510px) {#firmament .starGroup {font-size:12px}}

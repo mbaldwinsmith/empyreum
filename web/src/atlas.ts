@@ -1,3 +1,4 @@
+import {arrangement,groupLayout,type Island} from './star-groups'
 import {clusterPicker} from './clusters'
 import {densityControl} from './density'
 import {excerpt} from './sky-preview'
@@ -22,11 +23,8 @@ const state = el('skyState')
 const data=document.getElementById('network')?.textContent
 const net:Network|undefined=data?JSON.parse(data):undefined
 const direction=el('direction') as HTMLSelectElement
-const previous=el('prevLinks') as HTMLButtonElement
-const next=el('nextLinks') as HTMLButtonElement
-
 export function key(panel:HTMLElement) {
-  panel.append(densityControl(),tag('p','The large ring marks your selection. Small gold rings and numbers match the current references. Pale halos mark other links. Numbered arrows fly to destinations outside the view. Point to a reference or focus it to trace its thread. Use All clusters to narrow the map to readings sharing a book, theme, author or other recorded detail. Grouping implies no new interpretation.'))
+  panel.append(densityControl(),tag('p','The large ring marks your selection. Each coloured group gathers related stars. Choose its name to zoom in, then use Back to return. Group by changes the arrangement while keeping every reference. A reading shared by several groups is placed once, using its first matching value. Numbered arrows fly to destinations outside the view. Point to a reference or focus it to trace its thread. Use All clusters to narrow the map to readings sharing a book, theme, author or other recorded detail. Grouping implies no new interpretation.'))
   const intro = document.createElement('p')
   intro.textContent = 'Choose Scripture, Figures, Shared wording, Patristics, Tradition or Liturgy. Select a subject to see its readings. Choose a line to inspect the match or a passage star to read. Figures and worship searches find exact terms in a verse. Check the context for namesakes and local liturgical use. The faint dust is decorative. A ring marks the selection. WEB British notes also connect Deuterocanonical books. Choose a WEB note to open it in that edition.'
   panel.append(tag('h3','Moving around the sky'),tag('p','Double-click or double-tap a star to fly to it. Scroll or pinch over a star to zoom. Drag to rotate, or pan with two fingers, right-drag or Shift and drag. Focus fits the selection and its links. Back restores the previous camera position in this map.'),tag('p','With the sky selected, use + and − to zoom, Shift and arrows to pan, F to focus, Backspace to go back and Home to reset. Zoom in for full addresses and short readings.'),intro)
@@ -39,7 +37,7 @@ export function key(panel:HTMLElement) {
   }
   if (net) {
     const note=document.createElement('p')
-    note.textContent='Book links count OpenBible source rows, including uncertain numbering. Chapters and verses show only readable address matches in this edition. A range can connect several stars. Arrows point from source to target. ↔ means both directions. “Within” lists references inside the selection. Use the arrows to browse more connections.'
+    note.textContent='Book links count OpenBible source rows, including uncertain numbering. Chapters and verses show only readable address matches in this edition. A range can connect several stars. Arrows point from source to target. ↔ means both directions. “Within” lists references inside the selection. Scroll through the complete list of connections.'
     panel.append(note)
     credits(panel,net)
   }
@@ -77,6 +75,8 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   const cosmosHint='Drag to rotate · Right-drag to pan · Double-click to fly'
   let concentric=false
   let orbits:Orbit[]|undefined
+  let islands:Island[]=[]
+  let locate:typeof position=position
   let visibleStars=graph.stars
   let inventory:string[]=[]
   let focus=reader
@@ -140,7 +140,8 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   function hint() {
     if (!graphics) return
     const view=(el('layer') as HTMLSelectElement).value
-    if (view==='figures'){state.textContent='Gold lines mark this page · Double-tap or double-click to fly';return}
+    if(!el('arrange').hidden){state.textContent='Tap a group to zoom in · Pinch or scroll for labels';return}
+    if(view==='figures'){state.textContent='Zoom for labels · Double-tap or double-click to fly';return}
     if (view==='connections') {
       state.textContent='Choose a connection and open Details for evidence and suggested readings.'
       return
@@ -192,7 +193,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     const mode:Direction=enabled?direction.value as Direction:'both'
     const code=focus?.book.code??first!.contents[base.get(id)!.place.book]![0]
     const index=net?.books.findIndex(b=>b[1]===code)??-1
-    el('cluster').hidden=true
+    el('arrange').hidden=el('cluster').hidden=true
     el('networkTools').hidden=!enabled
     const published=net && enabled?publisherEdges(net,scripture,base,id,code,scale,mode,focus):new Map<string,Connection>()
     const bookLinks=el('bookLinks')
@@ -218,106 +219,100 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
         byStar.set(other,edge)
       }
       const ordered=[...byStar.values()].sort((a,b)=>Number(a.from===a.to)-Number(b.from===b.to))
-      const edges=clusterPicker(JSON.stringify([source.id,id,mode,scale]),ordered,e=>{
+      const tags=(e:Connection):import('./clusters').Facet[]=>{
         const star=e.group?.star??e.published?.star??base.get(e.from===id?e.to:e.from)
         const place=star?.place
         return [['Book',place?scripture.listings[place.edition]?.contents[place.book]?.[1]:undefined],
           ['Source',e.group?'OpenBible':undefined],['Source',e.published?'WEB notes':undefined],['Source',e.notes?'Publisher':undefined]]
-      },()=>draw(groups,notice))
-      const size=enabled?8:Math.max(1,edges.length)
-      function page(offset:number) {
-        const shown=edges.slice(offset,offset+size)
-        previous.hidden=next.hidden=edges.length<=size
-        previous.disabled=offset===0
-        next.disabled=offset+size>=edges.length
-        previous.onclick=()=>page(offset-size)
-        next.onclick=()=>page(offset+size)
-        const count=edges.length
-        el('linkCount').textContent=notice || (count ?
-          (groups.length?'OpenBible'+(publisher.length||published.size?' + notes':''):published.size?'WEB notes':'Publisher')+' · '+
-          (count>size?(offset+1)+'–'+Math.min(count,offset+size)+' of ':'')+count+' linked selections' :
-          !bookLinks.hidden?'No local notes':mode==='off'?'No notes here':index<0?'Outside OpenBible':'No matching links')
-        if (count) bookLinks.hidden=true
-        graph.stars=new Map(base)
-        graph.edges=shown.filter(e=>e.from!==e.to)
-        related.replaceChildren()
-        related.scrollTop=0
-        for (const edge of shown) {
-          const g=edge.group, pub=edge.published
-          if (pub) graph.stars.set(pub.star.id,pub.star)
-          if (g) graph.stars.set(g.star.id,g.star)
-          const other=graph.stars.get(edge.from===id?edge.to:edge.from)!
-          const link=document.createElement('button')
-          const out=pub?.out || g?.out || edge.notes?.some(n=>n.from===id)
-          const into=pub?.into || g?.into || edge.notes?.some(n=>n.to===id)
-          const number=other.id===id?'':(related.childElementCount+1)+' '
-          const label=other.id===id?'Within':out && into?'Both ways':out?'Refers to':'Referenced by'
-          const arrow=other.id===id?'Within':out && into?'↔':out?'→':'←'
-          const suffix=(g?' · '+(g.out+g.into).toLocaleString('en-GB'):'')+(edge.notes?' · Note':'')+(pub?' · WEB '+pub.refs.size:'')
-          edge.caption=label+' '+other.label+suffix
-          link.dataset.star=other.id
-          link.title=edge.caption
-          const marker=document.createElement('span')
-          marker.textContent=number+arrow+' '
-          const totalLabel=document.createElement('small')
-          totalLabel.textContent=suffix.replace(/^ · /,'')+(g&&!edge.notes&&!pub?' refs':'')
-          link.append(marker,other.label,totalLabel)
-          link.setAttribute('aria-label',link.textContent+' · '+label)
-          link.onclick=()=>evidence([edge],link)
-          related.append(link)
-        }
-        related.hidden=!shown.length
-        const units=['book','chapter','star'][scale]!
-        const total=graph.stars.size
-        inventory=Array.from(base.keys())
-        orbits=undefined
-        list.replaceChildren()
-        if (concentric && guide) {
-          const place=base.get(id)!.place
-          const rows=guide.catalogues[source.id.slice(8)]![profile.value]!
-          const {local,extra}=scale?{local:scope(base,place,scale),extra:[]}:bookOrder(base,source.id,rows)
-          const neighbours=graph.edges.map(e=>graph.stars.get(e.from===id?e.to:e.from)!)
-          const result=rings(local,extra,id,neighbours,scale===0)
-          orbits=result.bands
-          const localIds=new Set(local.map(star=>star.id))
-          inventory=[source.snapshot,profile.value,String(scale),String(result.page),...localIds]
-          const current=result.pages[result.page]??[]
-          for (const group of result.pages) {
-            const options=group.map(star=>new Option(star.label,star.id))
-            if (result.pages.length===1) list.append(...options)
-            else {
-              const block=tag('optgroup')
-              block.label=group[0]!.label+' – '+group.at(-1)!.label
-              block.append(...options)
-              list.append(block)
-            }
-          }
-          const others=result.outer.filter(star=>!localIds.has(star.id))
-          if (others.length) {
+      }
+      const edges=clusterPicker(JSON.stringify([source.id,id,mode,scale]),ordered,tags,()=>draw(groups,notice))
+      islands=concentric?[]:arrangement(edges.filter(e=>e.from!==e.to).map(e=>({id:e.from===id?e.to:e.from,tags:tags(e)})),()=>draw(groups,notice))
+      hint()
+      const count=edges.length
+      el('linkCount').textContent=notice || (count ?
+        (groups.length?'OpenBible'+(publisher.length||published.size?' + notes':''):published.size?'WEB notes':'Publisher')+' · '+
+        count+' linked selections' :
+        !bookLinks.hidden?'No local notes':mode==='off'?'No notes here':index<0?'Outside OpenBible':'No matching links')
+      if (count) bookLinks.hidden=true
+      graph.stars=new Map(base)
+      graph.edges=edges.filter(e=>e.from!==e.to)
+      related.replaceChildren()
+      related.scrollTop=0
+      for (const edge of edges) {
+        const g=edge.group, pub=edge.published
+        if (pub) graph.stars.set(pub.star.id,pub.star)
+        if (g) graph.stars.set(g.star.id,g.star)
+        const other=graph.stars.get(edge.from===id?edge.to:edge.from)!
+        const link=document.createElement('button')
+        const out=pub?.out || g?.out || edge.notes?.some(n=>n.from===id)
+        const into=pub?.into || g?.into || edge.notes?.some(n=>n.to===id)
+        const number=other.id===id?'':(related.childElementCount+1)+' '
+        const label=other.id===id?'Within':out && into?'Both ways':out?'Refers to':'Referenced by'
+        const arrow=other.id===id?'Within':out && into?'↔':out?'→':'←'
+        const suffix=(g?' · '+(g.out+g.into).toLocaleString('en-GB'):'')+(edge.notes?' · Note':'')+(pub?' · WEB '+pub.refs.size:'')
+        edge.caption=label+' '+other.label+suffix
+        link.dataset.star=other.id
+        link.title=edge.caption
+        const marker=document.createElement('span')
+        marker.textContent=number+arrow+' '
+        const totalLabel=document.createElement('small')
+        totalLabel.textContent=suffix.replace(/^ · /,'')+(g&&!edge.notes&&!pub?' refs':'')
+        link.append(marker,other.label,totalLabel)
+        link.setAttribute('aria-label',link.textContent+' · '+label)
+        link.onclick=()=>evidence([edge],link)
+        related.append(link)
+      }
+      related.hidden=!edges.length
+      const units=['book','chapter','star'][scale]!
+      const total=graph.stars.size
+      inventory=Array.from(base.keys())
+      orbits=undefined
+      list.replaceChildren()
+      if (concentric && guide) {
+        const place=base.get(id)!.place
+        const rows=guide.catalogues[source.id.slice(8)]![profile.value]!
+        const {local,extra}=scale?{local:scope(base,place,scale),extra:[]}:bookOrder(base,source.id,rows)
+        const neighbours=graph.edges.map(e=>graph.stars.get(e.from===id?e.to:e.from)!)
+        const result=rings(local,extra,id,neighbours,scale===0)
+        orbits=result.bands
+        const localIds=new Set(local.map(star=>star.id))
+        inventory=[source.snapshot,profile.value,String(scale),String(result.page),...localIds]
+        const current=result.pages[result.page]??[]
+        for (const group of result.pages) {
+          const options=group.map(star=>new Option(star.label,star.id))
+          if (result.pages.length===1) list.append(...options)
+          else {
             const block=tag('optgroup')
-            block.label=scale?'Linked readings':'Outside profile'
-            block.append(...others.map(star=>new Option(star.label,star.id)))
+            block.label=group[0]!.label+' – '+group.at(-1)!.label
+            block.append(...options)
             list.append(block)
           }
-          const title=edition.title.split(' · ')[0]!
-          const count=result.pages.length>1?'Group '+(result.page+1)+' of '+result.pages.length:
-            !localIds.has(id)?'Outside profile':local.length+' '+units+(local.length===1?'':'s')
-          el('skyEdition').textContent=title+' · '+count
-          visibleStars=new Map([...current,...result.outer].map(star=>[star.id,star]))
-        } else {
-          el('skyEdition').textContent=edition.title+' · '+total+' '+units+(total===1?'':'s')
-          list.append(...Array.from(graph.stars.values(),star=>new Option(star.label,star.id)))
-          visibleStars=graph.stars
         }
-        graphics?.update({stars:visibleStars,edges:graph.edges},position,inventory,orbits)
-        list.value=id
-        const title=list.selectedOptions[0]?.text??''
-        el('readStar').textContent=title.length<=20?'Read '+title:'Read selection'
-        el('readStar').setAttribute('aria-description','Open '+title+' in the reader')
-        graphics?.select(id,centre && !concentric)
-        centre=false
+        const others=result.outer.filter(star=>!localIds.has(star.id))
+        if (others.length) {
+          const block=tag('optgroup')
+          block.label=scale?'Linked readings':'Outside profile'
+          block.append(...others.map(star=>new Option(star.label,star.id)))
+          list.append(block)
+        }
+        const title=edition.title.split(' · ')[0]!
+        const count=result.pages.length>1?'Group '+(result.page+1)+' of '+result.pages.length:
+          !localIds.has(id)?'Outside profile':local.length+' '+units+(local.length===1?'':'s')
+        el('skyEdition').textContent=title+' · '+count
+        visibleStars=new Map([...current,...result.outer].map(star=>[star.id,star]))
+      } else {
+        el('skyEdition').textContent=edition.title+' · '+total+' '+units+(total===1?'':'s')
+        list.append(...Array.from(graph.stars.values(),star=>new Option(star.label,star.id)))
+        visibleStars=graph.stars
       }
-      page(0)
+      locate=islands.length>1?groupLayout(id,islands,[...visibleStars.keys()]):position
+      graphics?.update({stars:visibleStars,edges:graph.edges,islands},locate,inventory,orbits)
+      list.value=id
+      const title=list.selectedOptions[0]?.text??''
+      el('readStar').textContent=title.length<=20?'Read '+title:'Read selection'
+      el('readStar').setAttribute('aria-description','Open '+title+' in the reader')
+      graphics?.select(id,centre && !concentric)
+      centre=false
     }
     if (!net || !enabled || mode==='off' || index<0) return draw([])
     if (!focus || !scale) return draw(bookGroups(net,index,base,source.id,mode))
@@ -426,7 +421,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     },id=>read(id,true))
     if (explore?.active()) explore.redraw()
     else {
-      graphics.update({stars:visibleStars,edges:graph.edges},position,inventory,orbits)
+      graphics.update({stars:visibleStars,edges:graph.edges,islands},locate,inventory,orbits)
       graphics.select(graph.selected,false)
     }
     el('camera').hidden=false

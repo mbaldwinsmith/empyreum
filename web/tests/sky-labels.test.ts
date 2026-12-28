@@ -1,3 +1,4 @@
+import {groupLayout,partition} from '../src/star-groups'
 import {expect,it} from 'vitest'
 import {bookOf,clusters,facets} from '../src/clusters'
 import {placeLabel,titleFor} from '../src/sky-labels'
@@ -44,4 +45,30 @@ it('keeps distinct figure endpoints away from the hub for sparse and dense selec
     expect(new Set(ids.map(id=>JSON.stringify(locate(id)))).size).toBe(size)
     expect(ids.every(id=>Math.hypot(...locate(id).slice(0,2))>.5)).toBe(true)
   }
+})
+
+it('gives each reading one home while keeping unmatched references',()=>{
+  const groups=partition([
+    {id:'a',tags:[['Book','Luke'],['Book','John']]},
+    {id:'b',tags:[['Book','Luke']]},
+    {id:'c',tags:[['Book','John']]},
+    {id:'d',tags:[['Book','John']]},
+    {id:'e',tags:[]}
+  ],'Book')
+  expect(groups.map(g=>[g.name,g.ids])).toEqual([
+    ['Luke',['a','b']],['John',['c','d']],['Other links',['e']]
+  ])
+})
+
+it.each(['Author','Theme','Reading'])('places all 124 stars deterministically by %s',axis=>{
+  const records=Array.from({length:124},(_,i)=>({id:String(i),tags:[[axis,String(i%4)] as [string,string]]}))
+  const groups=partition(records,axis)
+  expect(groups).toHaveLength(4)
+  const layout=groupLayout('hub',groups,[])
+  const points=records.map(r=>layout(r.id))
+  expect(new Set(points.map(p=>p.join(','))).size).toBe(124)
+  expect(layout('hub')).toEqual([0,0,0])
+  expect(points).toEqual(records.map(r=>groupLayout('hub',groups,[])(r.id)))
+  expect(points[0]![1]).toBeGreaterThan(.35)
+  expect(points[2]![1]).toBeLessThan(-.35)
 })

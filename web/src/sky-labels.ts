@@ -1,3 +1,4 @@
+import type {Island} from './star-groups'
 import {density} from './density'
 
 type Point={x:number,y:number}
@@ -38,7 +39,8 @@ export function placeLabel(p:Point,w:number,h:number,width:number,height:number,
   }
 }
 
-export function drawLabels(layer:HTMLElement,labels:HTMLElement[]){
+export function drawLabels(layer:HTMLElement,labels:HTMLElement[],fly:(g:Island)=>void){
+  const headings:HTMLButtonElement[]=[]
   const overlay=document.createElement('canvas')
   overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%'
   layer.prepend(overlay)
@@ -48,7 +50,7 @@ export function drawLabels(layer:HTMLElement,labels:HTMLElement[]){
   const redraw=()=>window.dispatchEvent(new Event('sky-density'))
   new ResizeObserver(redraw).observe(preview)
   return (width:number,height:number,dots:Star[],lookup:Map<string,Star>,selected:string,
-    neighbours:Map<string,number>,accent:Set<string>|undefined,hover:string,pin:string,zoom:number,focus:boolean)=>{
+    neighbours:Map<string,number>,accent:Set<string>|undefined,hover:string,pin:string,zoom:number,focus:boolean,islands:Island[])=>{
     const ratio=Math.min(devicePixelRatio,2)
     if(overlay.width!==Math.round(width*ratio)||overlay.height!==Math.round(height*ratio)){
       overlay.width=Math.round(width*ratio);overlay.height=Math.round(height*ratio)
@@ -71,18 +73,84 @@ export function drawLabels(layer:HTMLElement,labels:HTMLElement[]){
     const blocked=occupied.slice()
     const trace=neighbours.has(hover)?hover:neighbours.has(pin)?pin:''
     const endpoints=[...neighbours.keys()].map(id=>lookup.get(id)!).filter(Boolean)
+    const dense=endpoints.length>12
+    const compact=width<510
+    const overview=islands.length>1&&zoom<(compact?1.5:1.35)
+    const palette=new Map<string,string>()
+    let headingCount=0
+    pen.font=(compact?16:19)+'px Georgia, serif'
+    const caption=hub?.visible&&placeLabel(hub,Math.min(width*.84,Math.ceil(pen.measureText(hub.name).width)+12),28,width,height,occupied,[],true,false,true)
+    const hubSpace:Box[]=hub?.visible?[{x:hub.x,y:hub.y,w:34,h:34}]:[]
+    if(caption)hubSpace.push(caption)
+    for(const group of islands){
+      const points=group.ids.flatMap(id=>lookup.get(id)??[])
+      if(!points.length)continue
+      for(const p of points)palette.set(p.id,group.colour)
+      const xs=points.map(d=>d.x),ys=points.map(d=>d.y)
+      const x=(Math.max(...xs)+Math.min(...xs))/2,y=(Math.max(...ys)+Math.min(...ys))/2
+      const rx=(Math.max(...xs)-Math.min(...xs))/2+14,ry=(Math.max(...ys)-Math.min(...ys))/2+14
+      if(x+rx<0||x-rx>width||y+ry<0||y-ry>height)continue
+      const colour=group.colour
+      const glow=pen.createRadialGradient(x,y,0,x,y,Math.max(rx,ry)*1.4)
+      glow.addColorStop(0,colour+(overview?'32':'17'))
+      glow.addColorStop(1,colour+'00')
+      pen.fillStyle=glow
+      pen.fillRect(x-rx*1.5,y-ry*1.5,rx*3,ry*3)
+      if(!overview)continue
+      pen.beginPath()
+      pen.ellipse(x,y,rx*1.1,ry*1.1,0,0,2*Math.PI)
+      pen.setLineDash([2,5])
+      pen.strokeStyle=colour+'73'
+      pen.lineWidth=1
+      pen.stroke()
+      pen.setLineDash([])
+      pen.font='500 '+(compact?12:14)+'px system-ui'
+      let name=group.name.split(', via ')[0]!.replace(/\s+\([^)]*\)$/, '')
+      const suffix=' · '+points.length
+      const limit=(compact?width*.36:width*.27)-15
+      if(pen.measureText(name+suffix).width>limit)name=name.split(' of ')[0]!
+      let title=name+suffix
+      while(name.length>1&&pen.measureText(title).width>limit){
+        name=name.slice(0,-1).trimEnd()
+        title=name+'…'+suffix
+      }
+      const w=Math.ceil(pen.measureText(title).width)+15
+      const h=compact?27:31
+      const choices=[y+ry+13,y-ry-13,y,y+26,y-26,y+55,y-55,y+83,y-83,y+112,y-112]
+      const free=choices.flatMap(top=>[0,22,-22,46,-46,68,-68,94,-94].map(dx=>({
+        x:Math.max(w/2+5,Math.min(width-w/2-5,x+dx)),y:top,w,h
+      }))).find(box=>box.y>=h/2+4&&box.y<=height-h/2-4&&
+        ![...occupied,...hubSpace].some(b=>overlaps(b,box)))
+      if(!free)continue
+      const {x:xx,y:yy}=free
+      if(Math.abs(yy-y)>ry+18||Math.abs(x-xx)>20)line({x,y},{x:xx,y:yy},colour+'aa',1)
+      let button=headings[headingCount++]
+      if(!button){
+        button=document.createElement('button')
+        button.className='starGroup'
+        layer.after(button)
+        headings.push(button)
+      }
+      button.hidden=false
+      button.style.cssText='left:'+xx+'px;top:'+yy+'px;width:'+w+'px;height:'+h+'px;color:'+colour+';border-color:'+colour+'99'
+      button.title=group.key||group.name
+      button.textContent=title
+      button.setAttribute('aria-label','Zoom to '+(group.key||group.name)+' · '+points.length)
+      button.onclick=()=>fly(group)
+      occupied.push({x:xx,y:yy,w,h})
+    }
+    for(let i=headingCount;i<headings.length;i++)headings[i]!.hidden=true
     if(hub)for(const d of endpoints){
       const hot=d.id===trace
-      const colour=hot?'#fff3be':trace?'#9ebbe52b':active(d.id)?'#ffd58abf':focus?'#a1c5f313':'#b3ceff45'
-      line(hub,d,colour,hot?2.4:active(d.id)?1.25:.8)
+      const colour=palette.get(d.id)??'#ffd58a'
+      line(hub,d,hot?'#fff3be':colour+(trace?'1e':dense?overview?'39':'57':'aa'),hot?2.4:dense?.85:1.25)
     }
     const ring=(d:Star,r:number,color:string,stroke:number)=>{
       pen.beginPath();pen.arc(d.x,d.y,r,0,Math.PI*2)
       pen.strokeStyle=color;pen.lineWidth=stroke;pen.stroke()
     }
     for(const d of endpoints)if(d.visible){
-      if(active(d.id))ring(d,8,'#ffdb90',1.5)
-
+      if(active(d.id))ring(d,dense?Math.min(8,3+zoom*1.1):8,palette.get(d.id)??'#ffdb90',dense?1:1.5)
     }
     if(hub?.visible){
       pen.shadowBlur=10;pen.shadowColor='#ffd189'
@@ -92,27 +160,35 @@ export function drawLabels(layer:HTMLElement,labels:HTMLElement[]){
     const target=lookup.get(hover||pin)
     if(target?.visible&&target!==hub)ring(target,11,'#fff6da',2)
     const level=(d:Star)=>d===hub?6:d===target?5:active(d.id)?4:neighbours.has(d.id)?2:1
-    const ordered=dots.filter(d=>d.visible).sort((a,b)=>level(b)-level(a))
+    const distance=(d:Star)=>(d.x-width/2)**2+(d.y-height/2)**2
+    const ordered=dots.filter(d=>d.visible).sort((a,b)=>level(b)-level(a)||distance(a)-distance(b))
     const anchors=ordered.filter(d=>d===hub||active(d.id))
-    const compact=width<510
-    const titles=anchors.map(d=>titleFor(d.name,1))
+    const titles=new Map<string,number>()
+    for(const d of anchors){
+      const text=titleFor(d.name,1)
+      titles.set(text,(titles.get(text)??0)+1)
+    }
     const extra=density==='Minimal'||focus?0:density==='Detailed'?16:density==='Balanced'?4:
       zoom<.85||compact&&accent?0:Math.min(8,Math.floor(width*height*zoom/125000))
+    const budget=Math.max(4,Math.floor(width*height/(compact?17000:24500)*(density==='Detailed'?1.6:density==='Balanced'?.85:1)*Math.min(1.6,zoom)))
     let count=0,secondary=0
     for(const d of ordered){
       const main=d===hub,current=active(d.id),primary=main||current,n=neighbours.get(d.id)
       if(!primary&&d!==target&&(secondary>=extra||accent&&!n||zoom<.85))continue
+      if(dense&&count>=budget)break
+      if(!main&&d!==target&&overview&&dense)continue
       if(count>=labels.length)break
-      const obstacles=(primary?anchors:ordered).filter(b=>b!==d&&Math.abs(b.y-d.y)<135).map(b=>({x:b.x,y:b.y,w:b===hub?30:23,h:b===hub?30:23}))
+      const obstacles=main&&overview?[]:(primary?anchors:ordered).filter(b=>b!==d&&Math.abs(b.y-d.y)<135).map(b=>({x:b.x,y:b.y,w:b===hub?30:dense?12:23,h:b===hub?30:dense?12:23}))
       const name=titleFor(d.name,zoom)
       const covered=blocked.some(b=>overlaps(b,{x:d.x,y:d.y,w:12,h:12}))
       const short=titleFor(d.name,1)
-      const duplicate=titles.indexOf(short)!==titles.lastIndexOf(short)
+      const duplicate=(titles.get(short)??0)>1
       const parts=d.name.split(' · ')
       const edition=duplicate&&parts[0]===short&&parts[1]?short+' · '+parts[1].split(/[ –-]/)[0]:name
       const code=/^[A-Z]+\d+$/.test(parts[0]!)?parts[0]:undefined
-      const choices=main?[d.name,titleFor(d.name,1)]:current&&(density==='Minimal'||zoom<.85||width<350&&anchors.length>=7&&zoom<1.15)?[]:[edition,name,short,...(code&&current?[code]:[])]
-      if(n&&current)choices.push('')
+      const concise=code&&parts[2]?parts[1]!:short.split(' · ')[0]!
+      const choices=main?[d.name,titleFor(d.name,1)]:current&&(density==='Minimal'||zoom<.85||width<350&&anchors.length>=7&&zoom<1.15)?[]:[edition,name,short,...(current?[concise]:[])]
+      if(n&&current&&(!dense||!choices.length||d===target))choices.push('')
       if(covered&&current)choices.splice(0,choices.length,'')
       if(!primary&&d===target&&n)choices.push('')
       const label=labels[count]!
@@ -126,8 +202,8 @@ export function drawLabels(layer:HTMLElement,labels:HTMLElement[]){
         if(!sizes.has(key))sizes.set(key,Math.ceil(pen.measureText(text).width))
         const max=main?width*.84:Math.min(width*(compact?.65:.45),zoom>=3?390:zoom>=1.5?265:201)
         const w=Math.max(badge?23:0,sizes.get(key)!+12)
-        if(w>max&&!main)continue
-        if(w>max&&title!==choices.at(-1))continue
+        if(w>max&&!main&&!(title===concise&&zoom>=2||title===short&&zoom>=3))continue
+        if(w>max&&main&&title!==choices.at(-1))continue
         const box=placeLabel(d,Math.min(w,max),main?28:24,width,height,occupied,obstacles,primary,badge,main)
         if(!box)continue
         const {x,y}=box
@@ -150,6 +226,7 @@ export function drawLabels(layer:HTMLElement,labels:HTMLElement[]){
         label.style.cssText='font:'+font+';width:'+box.w+'px;height:'+box.h+'px;transform:translate('+x+'px,'+y+'px) translate(-50%,-50%)'
         label.style.setProperty('--dx',d.x-x+'px')
         label.style.setProperty('--dy',d.y-y+'px')
+        if(current&&palette.has(d.id))label.style.color=badge?'#111728':palette.get(d.id)!
         if(!primary&&d.colour)label.style.color=d.colour
         occupied.push(box);count++
         if(!primary)secondary++
@@ -159,7 +236,7 @@ export function drawLabels(layer:HTMLElement,labels:HTMLElement[]){
     // A distant endpoint stays on its own ray. The arrow flies there without
     // changing the passage. Avoid the camera, preview and all visible captions.
     if(hub?.visible)for(const d of endpoints){
-      if(d.visible||!active(d.id)||count>=labels.length)continue
+      if(d.visible||!active(d.id)||count>=labels.length||endpoints.length>8&&d.id!==trace)continue
       const dx=d.x-hub.x,dy=d.y-hub.y,length=Math.hypot(dx,dy)
       const ux=dx/length,uy=dy/length
       const n=neighbours.get(d.id)!

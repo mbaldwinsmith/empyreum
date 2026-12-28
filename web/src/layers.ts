@@ -1,3 +1,4 @@
+import {arrangement,groupLayout,type Island} from './star-groups'
 import {clusterPicker,facets,bookOf} from './clusters'
 import {categories,figureGroups,figureLayout,type Reading} from './figure-sky'
 import {people,pathHash,available,type Person} from './figures'
@@ -13,7 +14,7 @@ import type { Scripture } from './scripture'
 import type { Reader } from './reader'
 
 type Topic={connection?:Connection,id:string,label:string,kind:keyof typeof subjects,layer:string,card?:Card,refs:Reading[]}
-export type SkyData={accent?:Set<string>,locate?:ReturnType<typeof sourceFan>,stars:Map<string,{id:string,label:string,colour?:string}>,edges:Edge[]}
+export type SkyData={islands?:Island[],accent?:Set<string>,locate?:ReturnType<typeof sourceFan>,stars:Map<string,{id:string,label:string,colour?:string}>,edges:Edge[]}
 type Line=Edge & {caption:string,reading:Reading|SourceReading}
 export type SourceAccess={figure?:(p:Person)=>void,load?:(signal:AbortSignal)=>Promise<Reception>,map?:MapSource,writings?:WritingAccess|undefined}
 
@@ -86,7 +87,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     status.textContent='Gathering related readings…'
     void s.index(edition,new AbortController().signal).catch(()=>{failed=true}).finally(()=>{
       pending=false
-      if(layer.value==='figures')render(selected?.id,page)
+      if(layer.value==='figures')render(selected?.id)
     })
   }
   const register=(p:Person)=>{
@@ -102,8 +103,6 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   const filter=el('starFilter') as HTMLInputElement
   const list=el('stars') as HTMLSelectElement
   const button=el('readStar') as HTMLButtonElement
-  const prev=el('prevLinks') as HTMLButtonElement
-  const next=el('nextLinks') as HTMLButtonElement
   const related=el('related')
   let selected:Topic|SourceTopic|undefined
   let archive:Archive|undefined
@@ -141,7 +140,6 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     search(id)
     list.focus()
   }
-  let page=0
   let scope='',figureId=''
   category.onchange=()=>{scope=category.value;render(selected?.id)}
   const active=()=>layer.value!=='scripture'
@@ -172,7 +170,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
         })
       }
       if (first && rows.length===1) return read(first.hash)
-      root.append(tag('p','Choose a writing from this page. Verse labels give the first printed address only.'))
+      root.append(tag('p','Choose a writing from the list. Verse labels give the first printed address only.'))
       for (const row of rows) root.append(action(row.label,()=>read(row.hash)))
       return
     }
@@ -224,9 +222,9 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     if(view==='connections' && mode.value && mode.value!=='related')
       matches=matches.filter(t=>'connection' in t && t.connection?.category===mode.value)
     list.replaceChildren(...matches.map(t=>new Option(t.label,t.id)))
-    render(key,0,neighbour)
+    render(key,neighbour)
   }
-  function render(key='',offset=0,neighbour='') {
+  function render(key='',neighbour='') {
     selected=matches.find(t=>t.id===key)??matches[0]
     const data:SkyData={stars:new Map(),edges:[]}
     for (const t of matches) {
@@ -274,35 +272,32 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       r=>facets(r,byId.get(r.hash)),()=>render(item?.id))
     const cluster=(el('cluster') as HTMLSelectElement).value
     const count=refs.length
-    if(offset>=count)offset=0
-    if (neighbour) offset=Math.floor(Math.max(0,refs.findIndex(r=>r.hash===neighbour))/8)*8
-    if(figure){
-      data.locate=figureLayout(item.id,refs.map(r=>r.hash),matches.map(t=>t.id))
-      data.accent=new Set(refs.slice(offset,offset+8).map(r=>r.hash))
+    const islands=arrangement(refs.map(r=>({id:r.hash,tags:facets(r,byId.get(r.hash))})),()=>render(item?.id))
+    if(item){
+      if(islands.length>1){
+        data.islands=islands
+        data.locate=groupLayout(item.id,islands,matches.map(t=>t.id))
+      }else if(figure||count>8){
+        data.locate=figureLayout(item.id,refs.map(r=>r.hash),matches.map(t=>t.id))
+      }else if(refs!==unfiltered||'total' in item&&matches.length===1){
+        data.locate=sourceFan(item.id,refs.map(r=>r.hash))
+      }
+      if(data.locate)data.accent=new Set(refs.map(r=>r.hash))
     }
-    page=offset
-    prev.hidden=next.hidden=count<=8
-    prev.disabled=!offset
-    next.disabled=offset+8>=count
-    prev.onclick=()=>render(item?.id,offset-8)
-    next.onclick=()=>render(item?.id,offset+8)
-    const description=item?.layer==='figures'?'Highlighted':network?'Related stars · browse by topic':item?.layer==='connections'?'Suggested readings':item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
+    const description=item?.layer==='figures'?'Connections':network?'Related stars · browse by topic':item?.layer==='connections'?'Suggested readings':item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
       item?.layer==='documents'?'Documents':item && 'card' in item && item.card?'Guide':item?.refs.some(r=>'interpretation' in r && r.interpretation)?'Tradition and text':'Text matches'
     const source=item && 'total' in item
     el('skyEdition').textContent=source?
       (item.layer==='documents'?matches.length+(matches.length===1?' collection':' collections'):
         item.total.toLocaleString('en-GB')+(item.total===1?' entry':' entries')):
       matches.length+(figure?(matches.length===1?' figure':' figures'):(matches.length===1?' star':' stars'))
-    el('linkCount').textContent=!item?'No matching stars':description+' · '+
-      (count>8?(offset+1)+'–'+Math.min(offset+8,count)+' / ':'')+count
+    el('linkCount').textContent=!item?'No matching stars':description+' · '+count
     related.replaceChildren()
     related.scrollTop=0
     related.hidden=!item
     shown=[]
     if (item) {
-      const visible=figure?refs:refs.slice(offset,offset+8)
-      if (!figure && (refs!==unfiltered || source && matches.length===1)) data.locate=sourceFan(item.id,visible.map(ref=>ref.hash))
-      for (const [index,ref] of visible.entries()) {
+      for (const [index,ref] of refs.entries()) {
         const interpreted='interpretation' in ref && ref.interpretation
         const label=interpreted?ref.label+' · '+(figure?ref.detail:interpreted.category):ref.label
         const style='kind' in ref?subjects[ref.kind]:undefined
@@ -311,7 +306,6 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
         const edge:Line={from:item.id,to:ref.hash,kind:network || interpreted?'interpretation':'citation',caption,reading:ref}
         shown.push(edge)
         data.edges.push(edge)
-        if(figure&&(index<offset||index>=offset+8))continue
         const match=byId.get(ref.hash)?.passages.find(([title])=>'Book · '+bookOf(title)===cluster)?.[0]
         const context=match&&!label.includes(match)?' · '+match:''
         const link=action((index+1)+' · '+(network?caption:label)+context,()=>network?visit(ref.hash):details(link,[edge]))
@@ -332,7 +326,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     }
   }
   function switchLayer(id='',query='',neighbour='') {
-    el('cluster').hidden=true
+    el('arrange').hidden=el('cluster').hidden=true
     loading?.abort()
     loading=undefined
     retry=false
@@ -397,7 +391,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     switchLayer(id,query,neighbour)
     if (!neighbour) (loading?layer:list).focus({preventScroll:true})
   }
-  return {active,details,startConnections,showSource,christ:(trigger:HTMLElement)=>details(trigger,undefined,all.find(t=>t.id===g.layers.centre)),redraw:()=>render(selected?.id,page),
+  return {active,details,startConnections,showSource,christ:(trigger:HTMLElement)=>details(trigger,undefined,all.find(t=>t.id===g.layers.centre)),redraw:()=>render(selected?.id),
     leave:()=>{layer.value='scripture';switchLayer()},
     show:(id:string)=>{
       layer.value=people.has(id)?'figures':all.find(t=>t.id===id)!.layer
@@ -409,8 +403,6 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       // and its evidence list intact while highlighting the passage on the sky.
       const index=shown.findIndex(edge=>edge.to===id)
       if(index>=0){
-        if(selected?.layer!=='figures')return true
-        if(Math.floor(index/8)*8!==page)render(selected.id,Math.floor(index/8)*8)
         el('skyState').textContent=(index+1)+' · '+shown[index]!.reading.label+' · Tap again to open'
         return false
       }

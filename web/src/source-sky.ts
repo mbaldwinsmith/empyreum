@@ -26,7 +26,7 @@ function reading(group:Group,rows:Entry[],hash:string,name:string,kind:Kind):Sou
   return {hash,label:name+suffix,kind,group,rows,detail:'Indexed at '+label(group)}
 }
 
-// A single filtered result has room to spread its page of neighbours around it.
+// A single filtered result has room to spread its neighbours around it.
 // Keep depth tied to the record. Page order has no interpretive significance.
 export function sourceFan(centre:string,neighbours:string[]):typeof position {
   const slots=new Map(neighbours.map((id,i)=>[id,i]))

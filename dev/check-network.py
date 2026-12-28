@@ -46,13 +46,11 @@ def journey(browser, width):
     at = page.locator
     page.goto(URL)
     expect(at("#camera")).to_be_visible()
-    expect(at("#linkCount")).to_contain_text("1–8 / 66")
+    expect(at("#linkCount")).to_contain_text("66 linked selections")
     assert not any("/network/" in url or "/scripture/" in url for url in requests)
     if width > 900:
         follow_line(page)
-    at("#nextLinks").click()
-    expect(at("#linkCount")).to_contain_text("9–16")
-    at("#prevLinks").click()
+    expect(at("#related button")).to_have_count(66)
     at("#related button").first.click()
     expect(at(".sourceRow")).to_have_count(8)
     expect(at(".sourceRow").first).to_contain_text("Ps.104.24")
@@ -99,11 +97,7 @@ def journey(browser, width):
     at("#level").select_option(index=2)
     at("#direction").select_option("out")
     expect(at("#related button").first).to_contain_text("→")
-    for _ in range(12):
-        target = at("#related button").filter(has_text="John 1:2 ·")
-        if target.count():
-            break
-        at("#nextLinks").click()
+    target = at("#related button").filter(has_text="John 1:2 ·")
     target.first.click()
     expect(at(".sourceRow").first).to_contain_text("Gen.1.1 → John.1.1–John.1.3")
     at(".sourceRow button").last.click()
@@ -112,10 +106,6 @@ def journey(browser, width):
     at("#stars").select_option(label="John 1:2")
     at("#direction").select_option("in")
     expect(at("#related button").first).to_contain_text("←")
-    for _ in range(12):
-        if at("#related button").filter(has_text="Genesis 1:1 ·").count():
-            break
-        at("#nextLinks").click()
     expect(at("#related")).to_contain_text("Genesis 1:1")
     at("#related button").filter(has_text="Genesis 1:1 ·").first.click()
     expect(at(".sourceRow").first).to_contain_text("Source line 18")

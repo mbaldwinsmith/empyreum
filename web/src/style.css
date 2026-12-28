@@ -504,13 +504,10 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
 /* Reserve a complete row when no filter is present. Keep both arrows together. */
 #networkTools h2 { flex:1 0 max-content; overflow-wrap:normal; }
 #networkTools:has(#direction[hidden]) h2 { flex-basis:100%; }
-#networkTools .linkPages { display:flex; gap:inherit; margin-left:auto; }
-#networkTools .linkPages:not(:has(button:not([hidden]))) { display:none; }
 #networkTools #direction { flex:0 1 9rem; font-size:.86rem; background:transparent; border:0; padding:0; color:#d1dff6; }
 #direction option { background:#142139; }
 #linkCount { flex:1 1 min(100%, 10rem); overflow-wrap:normal; color:var(--muted); font-size:.8rem; }
 #networkTools button { min-width:44px; padding:.3rem; }
-#prevLinks,#nextLinks { font-size:1.25rem; }
 #related { margin-top:.55rem; }
 #related button {
   width:100%; display:flex; align-items:center; gap:.65rem; border:0; border-top:1px solid var(--line);

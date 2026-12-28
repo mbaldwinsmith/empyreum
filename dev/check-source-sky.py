@@ -34,7 +34,7 @@ def journey(browser, width, fallback=False):
         assert not issues, issues
 
     count, edges, search = at("#linkCount"), at("#related button"), at("#starFilter")
-    expect(count).to_contain_text("1–8 / 35")
+    expect(count).to_contain_text("Attributions · 35")
     expect(at("#skyEdition")).to_have_text("100 entries")
     if fallback:
         expect(at("#skyState")).to_contain_text("3D is unavailable")
@@ -61,16 +61,14 @@ def journey(browser, width, fallback=False):
     expect(at("#position")).to_have_text("John 1:1")
     at("#home").click()
     expect(search).to_have_value("John 1:1")
-    at("#nextLinks").press("Enter")
-    expect(count).to_contain_text("9–16")
-    at("#prevLinks").press("Enter")
+    expect(edges).to_have_count(35)
     edges.first.click()
     at(".reception button").filter(has_text="All addresses").click()
     expect(at("#stars option")).to_have_count(349)
     expect(at("#related button:focus")).to_contain_text("John 1:1")
     at("#related button:focus").press("Enter")
     at(".reception button").filter(has_text="All at John 1:1").click()
-    expect(count).to_contain_text("1–8 / 35")
+    expect(count).to_contain_text("Attributions · 35")
     search.fill("#45943")
     edges.first.click()
     expect(at(".reception article p")).to_have_text("Work unconfirmed")
@@ -88,8 +86,8 @@ def journey(browser, width, fallback=False):
     at("#layer").select_option("documents")
     expect(at("#stars option")).to_have_count(9)
     at("#stars").select_option(label="Councils")
-    expect(count).to_contain_text("1–8 / 15")
-    at("#nextLinks").press("Enter")
+    expect(count).to_contain_text("Documents · 15")
+    expect(edges).to_have_count(15)
     edges.filter(has_text="Nicaea II · The Decree").click()
     expect(at(".reception article a")).to_have_attribute(
         "href", "https://ccel.org/ccel/schaff/npnf214/npnf214.xvi.xii.html"
