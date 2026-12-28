@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from . import concordance, cosmos_release, history_release, network, reception, shelf, voices
+from . import patristic_parallels, cosmos_release, history_release, network, reception, shelf, voices
 from .bundle import ROOT, Bundle, Profile, build
 from .connections import project_links, publisher_network
 from .guide import compile_guide
@@ -208,7 +208,7 @@ def publish(store, dist, fetch=False):
         raise ValueError("Changed H19 or I08 projection")
     (dist / f"early-{pin}.json").write_bytes(early)
     script += f'<meta name="early-release" content="{pin}">'
-    script += concordance.release(dist)
+    script += patristic_parallels.release(dist)
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 

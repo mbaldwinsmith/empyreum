@@ -698,7 +698,7 @@ def test_approved_voices():
 
 
 def test_accepted_parallels():
-    from empyreum import concordance
+    from empyreum import patristic_parallels as concordance
     pin = concordance.pin("concordance-pin")
     page = (DIST / "index.html").read_text()
     key = pin["index"]

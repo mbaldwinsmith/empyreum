@@ -1,149 +1,265 @@
-"""Project accepted English word parallels against the actual published books."""
+"""Private OpenBible index. A structural candidate is never a verified match."""
+
+import argparse
+import io
 import json
 import re
-from collections import defaultdict
+import sqlite3
+import tempfile
+import zipfile
+from collections import Counter, defaultdict
+from contextlib import closing
 from pathlib import Path
 
-from .voices import digest, encode
+from .discovery import ROOT, SCHEMA, acquire, references
+from .registry import load_registry
 
-SRC = Path(__file__).resolve().parents[2] / "web/src"
-TOKEN = re.compile(r"[^\W_]+(?:['’][^\W_]+)*")
-
-
-def pin(name):
-    return json.loads((SRC / (name + ".json")).read_bytes())
-
-
-def verified(path, key):
-    data = path.read_bytes()
-    if digest(data) != key:
-        raise ValueError("Changed concordance source")
-    return json.loads(data)
-
-
-def writings(dist):
-    key = pin("history-pin")["sha256"]
-    old = verified(dist / "history" / f"collection-{key}.json", key)
-    for u in old["units"]:
-        yield [old["periods"][u["period"]]["name"], u["title"], u["digest"], "History"], u["paragraphs"]
-    inc = pin("incarnation")
-    key = inc["sha256"]
-    yield [inc["author"], inc["title"], key, "History"], verified(dist / f"incarnation-{key}.json", key)
-    key = pin("early-pin")["sha256"]
-    for t in verified(dist / f"early-{key}.json", key)["texts"]:
-        yield [t["credit"], t["title"], t["links"][0]["digest"], "Early"], t["lines"]
-    root = dist / "voices"
-    key = pin("voices-pin")["directory"]
-    directory = verified(root / (key + ".json"), key)
-    key = directory["bulk"]
-    bulk = verified(root / (key + ".json"), key)
-    for u in directory["units"]:
-        v = u["voice"]
-        yield [v["author"], u["title"], u["digest"], v["status"]], bulk[u["body"]]
+INDEX = """
+CREATE TABLE caution(book TEXT, chapter TEXT, rule_line INTEGER,
+                     PRIMARY KEY(book,chapter,rule_line)) WITHOUT ROWID;
+CREATE TABLE native(n INTEGER PRIMARY KEY, edition TEXT, snapshot TEXT, segment TEXT,
+                    book TEXT, chapter TEXT, label TEXT, readable INTEGER,
+                    UNIQUE(snapshot, segment), UNIQUE(edition, book, chapter, label));
+CREATE TABLE resolution(edition TEXT, line INTEGER REFERENCES candidate(line),
+    state TEXT NOT NULL, origin INTEGER REFERENCES native(n),
+    first INTEGER REFERENCES native(n), last INTEGER REFERENCES native(n),
+    PRIMARY KEY(edition,line)) WITHOUT ROWID;
+CREATE TABLE inbound(member INTEGER REFERENCES native(n), line INTEGER REFERENCES candidate(line),
+                     origin INTEGER NOT NULL REFERENCES native(n),
+                     PRIMARY KEY(member,line)) WITHOUT ROWID;
+CREATE TABLE coverage(edition TEXT, book TEXT, segments INTEGER, texts INTEGER,
+    openbible TEXT, publisher_parts INTEGER, located_parts INTEGER,
+    PRIMARY KEY(edition,book)) WITHOUT ROWID;
+"""
+# Native keys are internal to this build. Durable references use snapshot + segment.
+LOOKUP = """
+CREATE INDEX outbound ON resolution(origin,line) WHERE state='candidate';
+CREATE INDEX by_origin ON inbound(origin,line);
+CREATE VIEW adjacent AS
+SELECT m.edition,i.line,i.origin,i.member AS target
+FROM inbound i JOIN native m ON m.n=i.member;
+"""
 
 
-def words(line):
-    return [w.lower().replace("’", "'") for w in TOKEN.findall(line)]
+def cautions(text, expected):
+    """Use both sides as vetoes. Never apply a conditional STEP rule untested."""
+    lines = [line.rstrip() for line in text.splitlines()]
+    start = lines.index("#DataStart(Expanded)") + 1
+    stop = lines.index("#DataEnd(Expanded)", start)
+    if not lines[start].startswith("SourceType\tSourceRef\tStandardRef\tAction"):
+        raise ValueError("Unexpected STEP numbering header")
+    flags = defaultdict(set)
+    count = 0
+    for i in range(start + 1, stop):
+        if not lines[i] or lines[i].startswith(("'==", "#")):
+            continue
+        fields = lines[i].split("\t")
+        if len(fields) < 4 or not fields[3]:
+            raise ValueError(f"Unexpected STEP row {i + 1}")
+        count += 1
+        for field in fields[1:3]:
+            match = re.match(r"^(\w+)\.(\w+):", field)
+            if not match:
+                raise ValueError(f"Unknown numbering at line {i + 1}")
+            book = match[1].upper()
+            for chapter in re.findall(r"(?:^|[.;\s-])(\w+):", field):
+                flags[book, chapter].add(i + 1)
+    if count != expected:
+        raise ValueError(f"Expected {expected} STEP rows, read {count}")
+    return flags
 
 
-def runs(tokens):
-    for i in range(len(tokens) - 9):
-        yield i, hash(tuple(tokens[i:i+10]))
+def index_edition(db, source, edition, pin, mapping, warnings, audit):
+    snap = pin["snapshot"]
+    if source.execute(
+        "SELECT snapshot_id FROM active_snapshots WHERE source_id=?", (edition,)
+    ).fetchone() != (snap,):
+        raise ValueError(f"Stale or missing snapshot for {edition}")
+    native = {}
+    count = Counter()
+    texts = Counter()
+    chapters = defaultdict(list)
+    seq = []
+    for book, ch, label, sid, readable in source.execute(
+        """SELECT book,chapter,label,id,trim(body)<>'' FROM segments
+           WHERE snapshot_id=? ORDER BY book,position""",
+        (snap,),
+    ):
+        n = db.execute(
+            "INSERT INTO native VALUES(NULL,?,?,?,?,?,?,?)",
+            (edition, snap, sid, book, ch, label, readable),
+        ).lastrowid
+        count[book] += 1
+        texts[book] += readable
+        native[book, ch, label] = (n, len(seq), readable)
+        seq.append((book, ch, label, readable))
+        chapters[book, ch].append(label)
+    if len(native) != pin["segments"] or len(count) != pin["books"]:
+        raise ValueError(f"Incomplete edition {edition}")
+    for book in sorted(count.keys() | set(audit)):
+        parts, located = source.execute(
+            """SELECT count(*),count(*) FILTER(WHERE state='located')
+            FROM note_links WHERE snapshot_id=? AND book=?""",
+            (snap, book),
+        ).fetchone()
+        scope = (
+            "absent"
+            if book not in count
+            else "in-source"
+            if book in mapping.values()
+            else "outside-source"
+        )
+        db.execute(
+            "INSERT INTO coverage VALUES(?,?,?,?,?,?,?)",
+            (edition, book, count[book], texts[book], scope, parts, located),
+        )
+
+    # Reject any chapter with split, skipped, reordered or bridged labels.
+    unsafe = {
+        k
+        for k, labels in chapters.items()
+        if any(str(i) != v for i, v in enumerate(labels, 1))
+    }
+    address = {}
+    for (addr,) in db.execute(
+        "SELECT origin FROM candidate UNION SELECT first FROM candidate UNION SELECT last FROM candidate"
+    ):
+        pieces = addr.split(".")
+        if len(pieces) != 3 or pieces[0] not in mapping:
+            address[addr] = ("unknown-code", None, None, None)
+            continue
+        book, ch, verse = mapping[pieces[0]], *pieces[1:]
+        key = book, ch
+        n, pos, readable = native.get((book, ch, verse), (None, None, False))
+        state = None
+        if book not in count:
+            state = "absent-book"
+        elif key in warnings:
+            state = "numbering-review"
+        elif key in unsafe or not ch.isdecimal():
+            state = "irregular-chapter"
+        elif not n:
+            state = "missing-label"
+        elif not readable:
+            state = "note-only"
+        address[addr] = (state, n, pos, book)
+
+    def project():
+        for line, origin, first, last, parsed in db.execute(
+            "SELECT line,origin,first,last,status FROM candidate ORDER BY line"
+        ):
+            x, o, _, _ = address[origin]
+            y, a, i, book = address[first]
+            z, b, j, end = address[last]
+            reason = x or y or z
+            if parsed != "accepted":
+                reason = "unparsed"
+            elif book != end:
+                reason = "cross-book"
+            elif not reason and i > j:
+                reason = "reversed"
+            elif not reason and i != j:
+                # Both endpoints alone cannot certify the intervening verses.
+                previous = int(seq[i][1])
+                for _, ch, _, body in seq[i : j + 1]:
+                    if (book, ch) in warnings:
+                        reason = "numbering-review"
+                    elif (
+                        (book, ch) in unsafe
+                        or not ch.isdecimal()
+                        or int(ch) not in (previous, previous + 1)
+                    ):
+                        reason = "irregular-chapter"
+                    elif not body:
+                        reason = "note-only"
+                    if reason:
+                        break
+                    previous = int(ch)
+            yield edition, line, reason or "candidate", o, a, b
+
+    db.executemany("INSERT INTO resolution VALUES(?,?,?,?,?,?)", project())
+    # A range shares its original line, votes and direction for every reverse lookup.
+    db.execute(
+        """INSERT INTO inbound
+        SELECT n.n,r.line,r.origin FROM resolution r CROSS JOIN native n NOT INDEXED ON n.n BETWEEN r.first AND r.last
+        WHERE r.edition=? AND r.state='candidate' AND n.edition=r.edition""",
+        (edition,),
+    )
+    return dict(
+        db.execute(
+            "SELECT state,count(*) FROM resolution WHERE edition=? GROUP BY state",
+            (edition,),
+        )
+    )
 
 
-def scan(texts, verses):
-    # Hashes select possible matches only. Compare all ten tokens before extending.
-    first, others, bible = {}, defaultdict(list), []
-    for v, verse in enumerate(verses):
-        tokens = words(verse[4])
-        bible.append(tokens)
-        for j, key in runs(tokens):
-            if key in first:
-                others[key].append((v, j))
-            else:
-                first[key] = (v, j)
-    rows = []
-    for u, paragraphs in enumerate(texts):
-        for p, paragraph in enumerate(paragraphs, 1):
-            line = words(paragraph)
-            best = {}
-            for i, key in runs(line):
-                if key not in first:
-                    continue
-                for v, j in (first[key], *others.get(key, ())):
-                    ref = bible[v]
-                    if i and j and line[i-1] == ref[j-1]:
-                        continue
-                    if line[i:i+10] != ref[j:j+10]:
-                        continue
-                    n = 10
-                    while i+n < len(line) and j+n < len(ref) and line[i+n] == ref[j+n]:
-                        n += 1
-                    if v not in best or n > best[v][0]:
-                        best[v] = (n, i, j)
-            for v, (n, i, j) in best.items():
-                count = sum(t[:2] == (n, i) for t in best.values())
-                rows.append([u, p, v, n, j, count])
-    return sorted(rows, key=lambda row: -row[3])
+def build(catalogue: Path, store: Path, fetch=False):
+    store = store.resolve()
+    if store.is_relative_to(ROOT) and not store.is_relative_to(ROOT / ".local"):
+        raise ValueError("Choose a private store")
+    store.mkdir(parents=True, exist_ok=True)
+    config = json.loads((ROOT / "sources/numbering.json").read_bytes())
+    pin = json.loads((ROOT / "sources/discovery.json").read_bytes())["open.zip"]
+    mapping = config["osisToUsfm"]
+    if (
+        config["version"] != 1
+        or set(config["editions"]) != set(load_registry(ROOT / "sources/editions.json"))
+        or len(set(mapping.values())) != len(mapping)
+    ):
+        raise ValueError("Check numbering register")
+    tv = config["tvTms"]
+    warnings = cautions(
+        acquire(store, "TVTMS.txt", tv, fetch).decode("utf-8-sig"), tv["expected"]
+    )
+    uri = (catalogue / "catalogue.sqlite").resolve().as_uri() + "?mode=ro"
+    with (
+        tempfile.TemporaryDirectory(dir=store) as tmp,
+        closing(sqlite3.connect(uri, uri=True)) as source,
+    ):
+        source.execute("BEGIN")
+        path = Path(tmp) / "concordance.sqlite"
+        with closing(sqlite3.connect(path)) as db, db:
+            db.executescript("PRAGMA foreign_keys=ON;" + SCHEMA + INDEX)
+            for name, metadata in [("open.zip", pin), ("numbering.json", config)]:
+                db.execute(
+                    "INSERT INTO provenance VALUES(?,?)", (name, json.dumps(metadata))
+                )
+            with zipfile.ZipFile(
+                io.BytesIO(acquire(store, "open.zip", pin, fetch))
+            ) as z:
+                with z.open("cross_references.txt") as raw:
+                    stats = references(db, io.TextIOWrapper(raw, encoding="utf8"))
+            if stats != pin["expected"]:
+                raise ValueError("Changed candidate coverage")
+            db.executemany(
+                "INSERT INTO caution VALUES(?,?,?)",
+                (
+                    (b, c, i)
+                    for (b, c), lines in warnings.items()
+                    for i in sorted(lines)
+                ),
+            )
+            report = {}
+            for edition, record in config["editions"].items():
+                counts = index_edition(
+                    db, source, edition, record, mapping, warnings, config["auditBooks"]
+                )
+                if sum(counts.values()) != stats["rows"] - stats["malformed"]:
+                    raise ValueError("Incomplete resolution")
+                report[edition] = counts
+            db.executescript(LOOKUP)
+            if db.execute(
+                "SELECT (SELECT count(*) FROM inbound) != sum(last-first+1) FROM resolution WHERE state='candidate'"
+            ).fetchone()[0]:
+                raise ValueError("Range membership mismatch")
+        path.replace(store / path.name)
+    return report
 
 
-def project(dist, source):
-    units, texts = zip(*writings(dist))
-    verses = []
-    for i, (_, edition, snapshot) in enumerate(source["editions"]):
-        path = dist / "scripture" / snapshot.removeprefix("snapshot:") / "read.html"
-        data = path.read_text().split('id="local-readings">')[1].split("</script>")[0]
-        e, = json.loads(data)["editions"]
-        if (e["source"]["id"], e["source"]["snapshot"]) != (edition, snapshot):
-            raise ValueError("Wrong edition")
-        for b in e["books"]:
-            for c in b["chapters"]:
-                for v in c["verses"]:
-                    if v["kind"] == "text":
-                        verses.append([i, b["name"], c["label"] + ":" + v["label"], v["id"], v["text"]])
-    rows = scan(texts, verses)
-    if digest(encode(dict(editions=source["editions"], rows=rows))) != source["accepted"]:
-        raise ValueError("Word scan differs from accepted results")
-    selected = sorted({h[2] for h in rows})
-    remap = {v: i for i, v in enumerate(selected)}
-    hits = []
-    by_para = defaultdict(list)
-    for u, p, v, n, j, count in rows:
-        if min(u, p-1, v, n-10, j, count-1) < 0:
-            raise ValueError("Invalid match")
-        by_para[u, p].append(len(hits))
-        hits.append([u, p, remap[v], n, j, count])
-    for (u, p), keys in by_para.items():
-        line = words(texts[u][p-1])
-        starts = defaultdict(list)
-        for i, w in enumerate(line):
-            starts[w].append(i)
-        for k in keys:
-            _, _, v, n, j, _ = hits[k]
-            target = words(verses[selected[v]][4])[j:j+n]
-            if len(target) != n:
-                raise ValueError("Invalid verse span")
-            offsets = [i for i in starts[target[0]] if line[i:i+n] == target]
-            if not offsets:
-                raise ValueError("Shared wording changed")
-            hits[k].append(offsets[0])
-        for k in keys:
-            *_, n, j, count, i = hits[k]
-            overlaps = sum(min(i+n, hits[q][6]+hits[q][3]) - max(i, hits[q][6]) >= 10 for q in keys)
-            if sum((hits[q][6], hits[q][3]) == (i, n) for q in keys) != count:
-                raise ValueError("Inconsistent span count")
-            hits[k].append(overlaps)
-    return encode(dict(units=units, verses=[verses[v][:4] for v in selected],
-                       eds=source["editions"], hits=hits))
-
-
-def release(dist):
-    record = pin("concordance-pin")
-    key = record["accepted"]
-    if key in record["withdrawn"]:
-        return ""
-    data = project(dist, record)
-    if digest(data) != record["index"]:
-        raise ValueError("Unapproved concordance projection")
-    (dist / ("concordance-" + digest(data) + ".json")).write_bytes(data)
-    return f'<meta name="concordance-release" content="{digest(data)}">'
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--catalogue", required=True, type=Path)
+    p.add_argument("--store", required=True, type=Path)
+    p.add_argument("--fetch", action="store_true")
+    args = p.parse_args()
+    print(json.dumps(build(args.catalogue, args.store, args.fetch), indent=2))
