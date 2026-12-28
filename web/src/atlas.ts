@@ -1,3 +1,4 @@
+import {excerpt} from './sky-preview'
 import {people} from './figures'
 import type { MapSource } from './reception'
 import { layers, type SourceAccess } from './layers'
@@ -25,7 +26,7 @@ const next=el('nextLinks') as HTMLButtonElement
 export function key(panel:HTMLElement) {
   const intro = document.createElement('p')
   intro.textContent = 'Choose Scripture, Figures, Shared wording, Patristics, Tradition or Liturgy. Select a subject to see its readings. Choose a line to inspect the match or a passage star to read. Figures and worship searches find exact terms in a verse. Check the context for namesakes and local liturgical use. The faint dust is decorative. A ring marks the selection. WEB British notes also connect Deuterocanonical books. Choose a WEB note to open it in that edition.'
-  panel.append(intro)
+  panel.append(tag('h3','Moving around the sky'),tag('p','Double-click or double-tap a star to fly to it. Scroll or pinch over a star to zoom. Drag to rotate, or pan with two fingers, right-drag or Shift and drag. Focus fits the selection and its links. Back restores the previous camera position in this map.'),tag('p','With the sky selected, use + and − to zoom, Shift and arrows to pan, F to focus, Backspace to go back and Home to reset. Zoom in for full addresses and short readings.'),intro)
   if (document.querySelector('#layer option[value="citations"]')) {
     panel.append(tag('p','In Citations, filter by attribution, work or passage. A verse shows the labels indexed there. × counts entries on the same line. In Reading room, lines group documents by collection. Choose a line for its source. Neither view implies agreement or endorsement.'))
   }
@@ -70,7 +71,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   const unfold=el('unfold') as HTMLButtonElement
   const taps=starTaps()
   const mobile=matchMedia('(max-width: 44rem), (pointer: coarse)')
-  const cosmosHint='Drag to rotate · Scroll to zoom · Select a star to read'
+  const cosmosHint='Drag to rotate · Right-drag to pan · Double-click to fly'
   let concentric=false
   let orbits:Orbit[]|undefined
   let visibleStars=graph.stars
@@ -136,7 +137,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   function hint() {
     if (!graphics) return
     const view=(el('layer') as HTMLSelectElement).value
-    if (view==='figures'){state.textContent='Gold lines show the current page. Zoom in for more labels.';return}
+    if (view==='figures'){state.textContent='Gold lines mark this page · Double-tap or double-click to fly';return}
     if (view==='connections') {
       state.textContent='Choose a connection and open Details for evidence and suggested readings.'
       return
@@ -150,7 +151,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       return
     }
     if (mobile.matches && !explore?.active() && (!concentric || level.selectedIndex===2)) {
-      state.textContent='Tap a star to select it. Tap again to read.'
+      state.textContent='Double-tap to fly · Two fingers to pan or zoom'
       return
     }
     state.textContent=!concentric?cosmosHint:[
@@ -385,7 +386,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   function unavailable() {
     graphics=undefined
     christ.style.cssText=''
-    el('camera').hidden=canvas.hidden=true
+    el('skyNav').hidden=el('skyPreview').hidden=el('camera').hidden=canvas.hidden=true
     el('labels').replaceChildren()
     state.textContent='3D is unavailable. Choose a reading from the list below or open the library.'
     state.className='fallback'
@@ -406,7 +407,12 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   }
   // No scene, graphics dependency or network request is required by a standalone copy.
   void import('./constellation').then(({renderSky})=>{
-    graphics=renderSky(canvas,pickStar,edges=>evidence(edges,canvas),unavailable)
+    graphics=renderSky(canvas,pickStar,edges=>evidence(edges,canvas),unavailable,(id,signal)=>{
+      if(explore?.active())return excerpt(scripture,id,signal)
+      const p=visibleStars.get(id)?.place
+      if(!p||!first)return Promise.resolve('')
+      return excerpt(scripture,id,signal,p)
+    },id=>read(id,true))
     if (explore?.active()) explore.redraw()
     else {
       graphics.update({stars:visibleStars,edges:graph.edges},position,inventory,orbits)

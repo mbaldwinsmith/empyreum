@@ -22,6 +22,8 @@ def check(page, base, study=None):
     page.fill('.lcControls input', 'living Ark')
     page.locator('.lcStar').first.click()
     page.locator('.lcStar').filter(has_text='Revelation 11:19').first.click()
+    # Allow the map to distinguish a single activation from a double-click flight.
+    page.locator('.lcStory a[href*="/v/segment:"]').first.wait_for()
     assert '/v/segment:' in page.locator('.lcStory a').first.get_attribute('href')
     page.locator('.lcTop button').nth(1).click()
     assert 'Mary, the living Ark' in page.locator('.lcStory h2').inner_text()

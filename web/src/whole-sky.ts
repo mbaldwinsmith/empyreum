@@ -1,3 +1,5 @@
+import {navigation} from './sky-navigation'
+import {preview,excerpt} from './sky-preview'
 import type {Scripture} from './scripture'
 import type {Place} from './reader'
 import {reference} from './places'
@@ -14,7 +16,7 @@ function painter(canvas:HTMLCanvasElement) {
   const ctx=canvas.getContext('2d')
   if (!ctx) return
   let image:ImageData|undefined
-  return (xy:Float32Array,ratio:number,zoom:number)=>{
+  return (xy:Float32Array,ratio:number,zoom:number,group?:number[])=>{
     const {width,height}=canvas
     if (!image || image.width!==width || image.height!==height) image=ctx.createImageData(width,height)
     const pixels=image.data
@@ -26,11 +28,13 @@ function painter(canvas:HTMLCanvasElement) {
       if (x<spread || y<spread || x>=width-spread || y>=height-spread) continue
       const i=y*stride+4*x
       const gold=j%14===0 || (j%900<300 && j%4===0)
-      const light=large?255:65+((j*73)%172)
+      const dim=group&&(j/2<group[0]!||j/2>group.at(-1)!)
+      const light=dim?28:large?255:65+((j*73)%172)
       pixels[i]=gold?255:129
       pixels[i+1]=gold?212:188
       pixels[i+2]=gold?140:255
       pixels[i+3]=pixels[i+3]!+light
+      if(dim)continue
       if (ratio>1 || large || light>190) {
         for (let k=1;k<=spread;k++) {
           const glow=large?175/k:light*.19
@@ -64,7 +68,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
   let centres:number[]=[]
   const mobile=matchMedia('(max-width:44rem), (pointer:coarse)')
   let index=-1,data:ReturnType<typeof addresses>,xyz:Float32Array,xy:Float32Array
-  let chosen=0,view=overview(),width=0,height=0,ratio=1
+  let chosen=0,width=0,height=0,ratio=1
   let request:AbortController|undefined,testing=false,animation=0,timer=0
   const active=()=>host.classList.contains('whole')
   const place=()=>data.places[chosen]!
@@ -72,7 +76,8 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
 
   // Name a few widely spaced books without covering the selected address.
   function labels(x:number,y:number) {
-    const limit=Math.min(names.length,Math.floor(width*height/46000))
+    const view=nav.view
+    const limit=Math.min(names.length,Math.max(2,Math.floor(width*height/46000*Math.min(3,view.zoom))))
     const used=[[x,y+14]]
     if (view.zoom<=4) for (let i=0;i<centres.length && used.length<=limit;i++) {
       const j=centres.length-1-i
@@ -82,19 +87,41 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
       if (cx<60 || cx>width-60 || cy<15 || cy>height-36) continue
       if (used.some(([a,b])=>Math.hypot((a!-cx)*.7,b!-cy)<Math.min(width,height)*.21)) continue
       const name=names[used.length-1]!
+      name.dataset.index=String(id)
       name.textContent=scripture.editions[index]!.books[j]!.name
       name.style.left=cx+'px'
       name.style.top=cy+'px'
       name.hidden=false
       used.push([cx,cy])
     }
+    const titles=new Set<string>()
+    if(view.zoom>4)for(let i=0;i<xy.length&&used.length<=limit;i+=2){
+      const a=xy[i]!,b=xy[i+1]!+12
+      if(a<80||a>width-80||b<18||b>height-62||i===chosen*2)continue
+      if(used.some(([u,v])=>Math.abs(u!-a)<174&&Math.abs(v!-b)<34))continue
+      const p=data.places[i/2]!
+      if(view.focus&&(p.book!==place().book||p.chapter!==place().chapter))continue
+      const name=names[used.length-1]!
+      name.dataset.index=String(i/2)
+      const title=reference(scripture.editions,view.zoom<14?{...p,verse:null}:p)
+      if(titles.has(title))continue
+      titles.add(title)
+      name.textContent=title
+      name.style.left=a+'px';name.style.top=b+'px';name.hidden=false
+      used.push([a,b])
+    }
     for(let i=used.length-1;i<names.length;i++) names[i]!.hidden=true
   }
 
   function draw() {
-    if (!xyz || index<0 || !active() || !width || !height || testing || !paint) return
-    project(xyz,xy,view,width,height)
-    paint(xy,ratio,view.zoom)
+    if (!xyz || chosen<0 || index<0 || !active() || !width || !height || testing || !paint) return
+    const view=nav.view
+    project(xyz,xy,{...view,anchor:-1},width,height)
+    paint(xy,ratio,view.zoom,view.focus?data.groups[place().book]![place().chapter]:undefined)
+    const closest=nearest(xy,width/2,height/2,Math.min(width,height)*.42)
+    const target=view.pin&&+view.pin===chosen&&Math.abs(xy[2*chosen]!-width/2)<40&&Math.abs(xy[2*chosen+1]!-height/2)<40?chosen:closest
+    if(view.zoom>=28&&target>=0)card(String(target),reference(scripture.editions,data.places[target]!))
+    else card()
     const x=xy[2*chosen]!,y=xy[2*chosen+1]!
     labels(x,y)
     mark.hidden=x<0 || y<0 || x>width || y>height
@@ -115,7 +142,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
   }
   new ResizeObserver(resize).observe(canvas)
   function status() {
-    message.textContent=paint?'Drag to rotate · Select a star, then zoom in':'Graphics unavailable. Choose a passage below.'
+    message.textContent=paint?'Double-tap or double-click to fly · Focus fits a chapter':'Graphics unavailable. Choose a passage below.'
   }
   function choose(i:number,centre=false) {
     const before=data.places[chosen]
@@ -133,73 +160,57 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
     }
     verse.value=String(chosen)
     mark.textContent=el('fieldTitle').textContent=label()
-    if (centre) view.anchor=chosen
     draw()
+    if(centre)flyTo(chosen,nav.view.zoom)
   }
-  function reset() { view=overview();taps.reset();status();draw() }
-  function zoom(factor:number) {
-    view.zoom=Math.min(200,Math.max(1,view.zoom*factor))
-    view.anchor=view.zoom===1?-1:chosen
-    draw()
+  function flyTo(i:number,zoom:number,focus=false){
+    nav.centre(String(i),xy[i*2]!,xy[i*2+1]!,zoom,focus)
   }
-  function navigate(i:number) { taps.reset();choose(i,view.zoom>1);status() }
+  function fit(){
+    let zoom=100
+    for(const i of data.groups[place().book]![place().chapter]!){
+      zoom=Math.min(zoom,nav.view.zoom*Math.min(width*.36/Math.max(1,Math.abs(xy[2*i]!-xy[2*chosen]!)),
+        height*.32/Math.max(1,Math.abs(xy[2*i+1]!-xy[2*chosen+1]!))))
+    }
+    flyTo(chosen,zoom,true)
+  }
+  function navigate(i:number){taps.reset();choose(i,nav.view.zoom>1);status()}
   book.onchange=()=>navigate(data.groups[+book.value]!.find(c=>c.length)![0]!)
   chapter.onchange=()=>navigate(data.groups[+book.value]![+chapter.value]![0]!)
   verse.onchange=()=>navigate(+verse.value)
-  el('fieldIn').onclick=()=>zoom(2)
-  el('fieldOut').onclick=()=>zoom(.5)
-  el('fieldReset').onclick=reset
-  el('fieldFocus').onclick=()=>{view.anchor=chosen;view.zoom=Math.max(8,view.zoom);draw()}
+  el('fieldIn').onclick=()=>nav.zoom(2)
+  el('fieldOut').onclick=()=>nav.zoom(.5)
+  el('fieldReset').onclick=()=>nav.reset()
+  el('fieldFocus').onclick=fit
   function read() { taps.reset();stopTest();open(place()) }
   el('fieldRead').onclick=read
 
-  const touches=new Map<number,[number,number]>()
-  let down:[number,number]|undefined
-  function span() {
-    const [a,b]=Array.from(touches.values())
-    return a && b?Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])):1
-  }
-  canvas.onpointerdown=e=>{
-    if (!xyz || testing || e.button!==0) return
-    canvas.setPointerCapture(e.pointerId)
-    touches.set(e.pointerId,[e.clientX,e.clientY])
-    down=touches.size===1?[e.clientX,e.clientY]:undefined
-  }
-  canvas.onpointermove=e=>{
-    const prior=touches.get(e.pointerId)
-    if (!prior || testing) return
-    const distance=span()
-    touches.set(e.pointerId,[e.clientX,e.clientY])
-    if (touches.size>1) return zoom(span()/distance)
-    if (down && Math.hypot(e.clientX-down[0],e.clientY-down[1])<6) return
-    down=undefined
-    view.yaw+=(e.clientX-prior[0])*.006
-    view.pitch+=(e.clientY-prior[1])*.006
-    draw()
-  }
-  const cancelPointer=(e:PointerEvent)=>{if(touches.delete(e.pointerId)) down=undefined}
-  canvas.onlostpointercapture=cancelPointer
-  canvas.onpointercancel=cancelPointer
-  canvas.onpointerup=e=>{
-    if (!touches.delete(e.pointerId) || !down || testing) return
-    const valid=Math.hypot(e.clientX-down[0],e.clientY-down[1])<6
-    down=undefined
-    if (!valid) return
-    const hit=nearest(xy,e.offsetX,e.offsetY,e.pointerType==='touch'?18:11)
-    if (hit<0) return
-    taps.pick(String(hit),mobile.matches || e.pointerType==='touch',()=>{
-      choose(hit)
-      message.textContent='Tap the same star again to read'
-    },()=>{choose(hit);read()})
-  }
-  canvas.onwheel=e=>{if(xyz && !testing){e.preventDefault();zoom(Math.exp(-e.deltaY*.002))}}
+  const card=preview(el('versePreview') as HTMLButtonElement,(id,signal)=>excerpt(scripture,'',signal,data.places[+id]),id=>{choose(+id);read()})
+  const nav=navigation(canvas,el('verseNav'),{limit:200,draw,focus:fit,enabled:()=>!!xyz&&index>=0&&!testing,
+    hit:e=>{
+      for(const node of [mark,...names]){
+        if(node.hidden)continue
+        const r=node.getBoundingClientRect()
+        if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)
+          return node===mark?String(chosen):node.dataset.index!
+      }
+      if(Math.hypot(xy[chosen*2]!-e.offsetX,xy[chosen*2+1]!-e.offsetY)<9)return String(chosen)
+      const hit=nearest(xy,e.offsetX,e.offsetY,e.pointerType==='touch'?18:11)
+      return hit<0?'':String(hit)
+    },
+    fly:id=>{taps.reset();choose(+id);flyTo(+id,Math.max(32,nav.view.zoom))},
+    tap:(id,e)=>{
+      if(!id)return
+      taps.pick(id,mobile.matches||e.pointerType==='touch',()=>{
+        choose(+id)
+        message.textContent='Double-tap to fly · Read opens the selected verse'
+      },()=>{choose(+id);read()})
+    }
+  })
   canvas.onkeydown=e=>{
-    if (!xyz || testing) return
-    if (e.key==='Home') reset()
-    else if (e.key==='Enter') read()
-    else if (e.key==='+' || e.key==='=') zoom(2)
-    else if (e.key==='-') zoom(.5)
-    else if (e.key==='ArrowLeft' || e.key==='ArrowRight') navigate(Math.max(0,Math.min(data.places.length-1,chosen+(e.key==='ArrowLeft'?-1:1))))
+    if(!xyz||testing||e.shiftKey)return
+    if(e.key==='Enter')read()
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight')navigate(Math.max(0,Math.min(data.places.length-1,chosen+(e.key==='ArrowLeft'?-1:1))))
     else return
     e.preventDefault()
   }
@@ -209,7 +220,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
     testing=false
     cancelAnimationFrame(animation)
     clearTimeout(timer)
-    el('fieldCamera').inert=false
+    el('verseNav').inert=el('fieldCamera').inert=false
     el('versePanel').removeAttribute('inert')
     test.textContent='Test performance'
     el('testStatus').textContent=reason
@@ -221,10 +232,10 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
     if (testing) return stopTest('Stopped')
     testing=true
     taps.reset()
-    down=undefined
-    touches.clear()
+    card()
+    nav.stop();nav.cancelTap()
     el('versePanel').inert=true
-    el('fieldCamera').inert=true
+    el('verseNav').inert=el('fieldCamera').inert=true
     test.textContent='Stop test'
     mark.hidden=true
     for(const name of names) name.hidden=true
@@ -302,7 +313,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
     start.setAttribute('aria-pressed',String(!concentric))
     rings.setAttribute('aria-pressed',String(concentric))
     taps.reset()
-    touches.clear()
+    nav.stop();nav.cancelTap()
   }
   async function show(i:number) {
     stopTest()
@@ -332,7 +343,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void) {
         for (const o of book.options) o.disabled=!data.groups[+o.value]!.some(c=>c.length)
         index=i
         chosen=-1
-        view=overview()
+        nav.restore()
         report.replaceChildren()
         el('testStatus').textContent=''
         el('fieldCount').textContent=fmt(data.places.length)+' stars · '+books.length+' books'

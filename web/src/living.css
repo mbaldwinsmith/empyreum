@@ -91,3 +91,12 @@
 }
 
 @container (max-width:34rem){.lcMap{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}}
+.lcWindow {position:relative;overflow:clip;touch-action:none;cursor:grab;isolation:isolate}
+.lcWindow:active {cursor:grabbing}
+.lcWindow .lcMap {user-select:none;transform-origin:center}
+.lcWindow .dim {opacity:.3}
+.lcCamera {display:flex;flex-wrap:wrap;justify-content:center;gap:.32rem;margin-top:.45rem}
+#living .lcCamera button {padding:.4rem .55rem;font-size:.82rem}
+#living .lcCamera button[aria-pressed=true] {color:#ffda92;border-color:currentColor}
+#living button.lcNote {width:100%;margin:.4rem 0;color:#ffda92;overflow-wrap:anywhere}
+@media (max-width:38rem){#living .lcCamera button{padding:.3rem .38rem}}

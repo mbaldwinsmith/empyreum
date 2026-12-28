@@ -190,3 +190,29 @@ html.spacious #closeLibrary {font-size:.92rem;padding-inline:.25rem}
 #labels.figureMap .highlight {background:#060e20e8;border-radius:.35rem;padding:.12rem .3rem}
 #labels .current.badge {display:grid;place-items:center;min-width:1.32rem;height:1.32rem;padding:0 .15rem;box-sizing:border-box;
   font:600 .75rem/1 system-ui;color:#161021;background:var(--gold);border-radius:1rem;box-shadow:0 0 0 1px #211932,0 0 9px #f4c87399;text-shadow:none}
+
+/* Keep camera actions within thumb reach without extending the sidebar. */
+.skyNav {position:absolute;left:.55rem;bottom:.4rem;display:flex;gap:.25rem;z-index:2}
+.skyNav button,.lcCamera button {background:#0c182ef5;border:1px solid #475b79;border-radius:.7rem;font-size:.83rem;min-height:44px;padding:.45rem .7rem}
+.skyNav [aria-pressed=true],.lcCamera [aria-pressed=true] {background:var(--gold);color:var(--ink)}
+#firmament {overflow:hidden}
+#space {touch-action:none}
+.skyPreview {position:absolute;top:4px;left:50%;transform:translateX(-50%);width:min(94%,29rem);background:#0c172af7;color:#ffdf9b;
+  box-shadow:0 2px 12px #050b17;border:1px solid #7c6a49;border-radius:.7rem;padding:.45rem .7rem;
+  text-align:left;font:.88rem/1.38 Georgia;overflow-wrap:anywhere;overflow:hidden;max-height:32%;z-index:2}
+.skyPreview:not([hidden]) {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+#labels .highlight {max-height:4.5em;overflow-wrap:anywhere}
+@container (max-width:25rem){
+ .skyNav button {font-size:.78rem;padding:.3rem .5rem}
+ .skyNav {left:.25rem}
+}
+#atlas .skyNav button[aria-pressed=true] {background:#f3cf8d;color:#0b1222;border-color:#ffdf9b}
+#atlas .skyPreview:hover {background:#182743}
+html.spacious #firmament {overflow:visible}
+#living .lcCamera button {min-width:44px;min-height:44px}
+#living .lcWindow .lcNote {position:absolute;top:0;left:0;z-index:1;margin:0;max-height:25%;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@container (max-width:22rem){
+  #living .lcCamera {gap:.22rem}
+  #living .lcCamera button {padding:.25rem .35rem;font-size:.78rem}
+}

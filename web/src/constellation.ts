@@ -3,7 +3,8 @@ import {
   LineSegments, PerspectiveCamera, Points, Scene, ShaderMaterial, Spherical,
   Vector3, WebGLRenderer
 } from 'three'
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import {navigation,type CameraView} from './sky-navigation'
+import {preview} from './sky-preview'
 import { orbitalPoint, ringPositions, type Orbit } from './empyrean'
 import { software } from './software'
 import { pickLines, type position, type Edge } from './cosmos'
@@ -22,17 +23,18 @@ function batch(data:number[], dust=false) {
     uniforms:{pixel:{value:1}},
     vertexShader:`
       uniform float pixel;
-      ${dust?'':'attribute vec3 hue;'}
+      ${dust?'':'attribute vec3 hue; attribute float lightness; varying float intensity;'}
       ${dust?'':'varying vec3 starColour;'}
       varying float seed;
       void main(){
-        ${dust?'':'starColour=hue.x<0.?vec3(.34,.61,1.):hue;'}
+        ${dust?'':'intensity=lightness;starColour=hue.x<0.?vec3(.34,.61,1.):hue;'}
         seed=fract(dot(position,vec3(74.17,110.2,59.3)));
         vec4 view=modelViewMatrix*vec4(position,1.);
         gl_Position=projectionMatrix*view;
         gl_PointSize=pixel*clamp(3.4/-view.z,0.55,1.45)*${dust?'(0.6+seed*2.6)':'42.'};
       }`,
     fragmentShader:`
+      ${dust?'':'varying float intensity;'}
       ${dust?'':'varying vec3 starColour;'}
       varying float seed;
       void main(){
@@ -46,7 +48,7 @@ function batch(data:number[], dust=false) {
           float crossLight=exp(-min(p.x,p.y)*55.)*pow(1.-r,3.);
           vec3 halo=starColour*.82*exp(-r*3.9);
           vec3 core=vec3(.97,.96,.93)*(1.-smoothstep(.085,.16,r)+1.6*crossLight);
-          vec3 light=(halo+core)*(1.-smoothstep(.7,1.,r));
+          vec3 light=intensity*(halo+core)*(1.-smoothstep(.7,1.,r));
           gl_FragColor=vec4(light,min(1.,max(light.r,max(light.g,light.b))));
         `}
       }`
@@ -86,16 +88,14 @@ function tracks(bands:Orbit[]) {
   return new BufferGeometry().setAttribute('position',new Float32BufferAttribute(coords,3))
 }
 
-export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:string)=>void, inspect:(edges:Edge[])=>void, unavailable:()=>void) {
+export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:string)=>void, inspect:(edges:Edge[])=>void, unavailable:()=>void,load:(id:string,signal:AbortSignal)=>Promise<string>,read:(id:string)=>void) {
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
   const renderer=context ? new WebGLRenderer({canvas,context,alpha:true,antialias:true}) : null
   const raster=renderer ? null : software(canvas)
   const scene=new Scene(), camera=new PerspectiveCamera(40,1,.05,30)
   camera.position.z=3.45
-  const controls=new OrbitControls(camera,canvas)
-  controls.enablePan=false
-  controls.minDistance=.8
-  controls.maxDistance=7
+  const card=preview(document.getElementById('skyPreview') as HTMLButtonElement,load,read)
+  const bar=document.getElementById('skyNav')!
   const field=new Group(), dust=galaxy()
   const links=new LineSegments(new BufferGeometry().setFromPoints([]),new LineBasicMaterial({color:0xc3daf7,transparent:true,opacity:.75}))
   const gold=new LineSegments(new BufferGeometry().setFromPoints([]),new LineBasicMaterial({color:0xffcd71,transparent:true,opacity:.98}))
@@ -118,18 +118,34 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   const neighbours=new Map<string,number>()
   const projectedDots=new Map<string,Dot>()
   let inventory=''
-  const cameras=new Map<string,{target:Vector3,eye:Vector3}>()
+  const cameras=new Map<string,CameraView>()
   const positions=new Map<string,Vector3>()
-  let frame=0
+  let shadeKey:string|undefined
   const draw=()=>{
     if (stopped || !width || !height) return
+    const v=nav.view
+    camera.position.setFromSpherical(new Spherical(3.45,Math.PI/2+v.pitch,v.yaw))
+    camera.lookAt(0,0,0)
+    camera.zoom=v.zoom
+    camera.setViewOffset(width,height,-v.x,-v.y,width,height)
+    const key=v.focus?selected:''
+    if(key!==shadeKey){
+      shadeKey=key
+      stars.geometry.setAttribute('lightness',new Float32BufferAttribute(dots.map(d=>
+        !v.focus||d.id===selected||neighbours.has(d.id)?1:.12),1))
+    }
     if (renderer) renderer.render(scene,camera)
     else raster!(camera,field,dust.geometry,rails.geometry,links.geometry,gold.geometry,stars.geometry,!!accent)
     const projected=new Vector3().project(camera)
     const cx=(1+projected.x)*width/2, cy=(1-projected.y)*height/2
     if (inRings) {
-      christ.style.left=Math.max(28,Math.min(width-28,cx))+'px'
-      christ.style.top=Math.max(28,Math.min(height-28,cy))+'px'
+      // The Chi-Rho belongs at the origin. Pinning it to an edge after a
+      // flight can cover another star, a camera control or the instructions.
+      const radius=christ.offsetWidth/2
+      const clipped=cx<radius||cx>width-radius||cy<radius||cy>height-radius-24
+      christ.style.visibility=clipped?'hidden':''
+      christ.style.left=cx+'px'
+      christ.style.top=cy+'px'
     }
     for (const dot of dots) {
       projected.copy(dot.p).applyMatrix4(field.matrixWorld).project(camera)
@@ -140,11 +156,25 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
     const used:{x:number,y:number,r:number}[]=[]
     const controlsBox=document.getElementById('camera')!.getBoundingClientRect()
     const viewport=canvas.getBoundingClientRect()
-    const zoom=accent?Math.max(1,3.45/controls.getDistance()):1
-    const priority=(d:Dot)=>d.id===hover?3:d.id===selected?2:accent?.has(d.id)?1.5:neighbours.has(d.id)?1:0
+    const zoom=v.zoom
+    let near:Dot|undefined,distance=Infinity
+    if(zoom>=2.9)for(const d of dots){
+      if(!d.visible)continue
+      const delta=(d.x-width/2)**2+(d.y-height/2)**2
+      if(delta<distance){distance=delta;near=d}
+    }
+    const pinned=projectedDots.get(v.pin)
+    const target=projectedDots.get(hover)??(pinned?.visible&&Math.hypot(pinned.x-width/2,pinned.y-height/2)<45?pinned:near)
+    if(target&&(zoom>=2.9||!v.focus&&v.pin&&pinned?.visible)){
+      const line=visible.find(e=>e.to===target.id||e.from===target.id) as {caption?:string}|undefined
+      card(target.id,target.name,target.id===selected?'':line?.caption===target.name?'':line?.caption??'')
+    }else card()
+    const priority=(d:Dot)=>d.id===hover||d.id===v.pin?3:d.id===selected?2:accent?.has(d.id)?1.5:neighbours.has(d.id)?1:0
+    const barWidth=bar.offsetWidth
     const ordered=dots.filter(d=>d.visible).sort((a,b)=>priority(b)-priority(a))
     for (const d of ordered) {
-      if(accent&&!priority(d)&&zoom<1.2)continue
+      if(!priority(d)&&(v.focus||accent&&zoom<1.2))continue
+      if(zoom<.85&&priority(d)<1.5)continue
       let y=d.y>height-52 || (inRings && d.y<cy && d.y>40)?d.y-25:d.y+25
       // Reserve space for the camera on long subject labels, including narrow phones.
       const room=controlsBox.width && viewport.y+y>controlsBox.top-30 &&
@@ -171,6 +201,11 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
           y=d.y+point[1]!
         }
       }
+      if(zoom>=1.9&&!badge){
+        r=Math.min(width*.42,Math.max(r,Math.min(220,d.name.length*5+24)))
+        x=Math.max(r+2,Math.min(room-r-2,d.x))
+      }
+      if(y>height-62&&x-r<barWidth+15)continue
       const behindControls=viewport.x+x+r>controlsBox.left && viewport.y+y>controlsBox.top-14 &&
         viewport.y+y<controlsBox.bottom+14
       if (priority(d)<2 && (behindControls || d.x>room || y<14 || y>height-15)) continue
@@ -186,7 +221,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       label.hidden=false
       const n=neighbours.get(d.id)
       // Long collection titles and intermediary chains remain complete in the list.
-      const name=d.colour && d.name.length>44?d.name.slice(0,43)+'…':d.name
+      const name=zoom<1.9&&d.colour && d.name.length>44?d.name.slice(0,43)+'…':d.name
       label.textContent=badge?String(n):(n?n+' · ':'')+name
       label.style.color=d.colour
       label.style.maxWidth=2*r+'px'
@@ -231,48 +266,37 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   }
   const observer=new ResizeObserver(resize)
   observer.observe(canvas)
-  controls.addEventListener('change',draw)
-  const stopFlight=()=>cancelAnimationFrame(frame)
-  controls.addEventListener('start',stopFlight)
-  function centre() {
-    stopFlight()
-    const p=positions.get(selected)
-    if (!p) return
-    const from=controls.target.clone(), to=p.clone().multiply(field.scale)
-    const offset=camera.position.clone().sub(from)
-    const start=performance.now()
-    const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:340
-    function fly(now:number) {
-      const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1
-      controls.target.lerpVectors(from,to,t*t*(3-2*t))
-      camera.position.copy(controls.target).add(offset)
-      controls.update()
-      if (t<1) frame=requestAnimationFrame(fly)
+  function centre(id=selected,zoom=nav.view.zoom){
+    const d=projectedDots.get(id)
+    if(d)nav.centre(id,d.x,d.y,zoom)
+  }
+  function fit(){
+    const d=projectedDots.get(selected)
+    if(!d)return
+    let zoom=3
+    for(const id of neighbours.keys()){
+      const other=projectedDots.get(id)
+      if(!other)continue
+      zoom=Math.min(zoom,nav.view.zoom*Math.min(Math.max(width*.28,width/2-64)/Math.max(1,Math.abs(d.x-other.x)),
+        Math.max(height*.25,height/2-62)/Math.max(1,Math.abs(d.y-other.y))))
     }
-    fly(start)
+    nav.centre(d.id,d.x,d.y,zoom,true)
   }
-  function move(azimuth:number,polar:number,zoom=1) {
-    stopFlight()
-    const s=new Spherical().setFromVector3(camera.position.clone().sub(controls.target))
-    s.theta+=azimuth
-    s.phi=Math.max(.01,Math.min(Math.PI-.01,s.phi+polar))
-    s.radius*=zoom
-    camera.position.setFromSpherical(s).add(controls.target)
-    controls.update()
-  }
-  const reset=()=>{stopFlight();controls.reset()}
-  const actions:Record<string,()=>void>={
-    ArrowLeft:()=>move(-.16,0), ArrowRight:()=>move(.16,0),
-    ArrowUp:()=>move(0,-.16), ArrowDown:()=>move(0,.16),
-    '+':()=>move(0,0,.8), '-':()=>move(0,0,1.25), Home:reset, Enter:centre
+  function move(yaw:number,pitch:number){
+    nav.save()
+    nav.set({...nav.view,yaw:nav.view.yaw+yaw,pitch:Math.min(1.55,Math.max(-1.55,nav.view.pitch+pitch))})
   }
   canvas.onkeydown=e=>{
-    const action=Object.hasOwn(actions,e.key) && actions[e.key]
-    if (action && !e.ctrlKey && !e.metaKey && !e.altKey) {e.preventDefault();action()}
+    if(e.shiftKey||e.ctrlKey||e.altKey||e.metaKey)return
+    const actions:Record<string,()=>void>={
+      ArrowLeft:()=>move(-.16,0),ArrowRight:()=>move(.16,0),
+      ArrowUp:()=>move(0,-.16),ArrowDown:()=>move(0,.16),Enter:()=>centre()
+    }
+    if(Object.hasOwn(actions,e.key)){e.preventDefault();actions[e.key]!()}
   }
-  document.getElementById('closer')!.onclick=actions['+']!
-  document.getElementById('farther')!.onclick=actions['-']!
-  document.getElementById('reset')!.onclick=reset
+  document.getElementById('closer')!.onclick=()=>nav.zoom(1.3)
+  document.getElementById('farther')!.onclick=()=>nav.zoom(1/1.3)
+  document.getElementById('reset')!.onclick=()=>nav.reset()
 
   function nearest(e:PointerEvent) {
     // In short viewports a neighbouring caption can cover the centred star.
@@ -297,17 +321,14 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   hint.id='lineHint'
   hint.hidden=true
   layer.append(hint)
-  let press:PointerEvent | undefined
   const highlight=(id:string)=>{
     if (hover===id) return
     hover=id
     canvas.style.cursor=id?'pointer':'grab'
     draw()
   }
-  canvas.onpointerdown=e=>{press=e.isPrimary && e.button===0?e:undefined}
-  canvas.onpointermove=e=>{
+  function hoverStar(e:PointerEvent){
     hint.hidden=true
-    if (press && Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)>6) press=undefined
     if (e.buttons) highlight('')
     else if (e.pointerType!=='touch') {
       const id=nearest(e)
@@ -324,24 +345,24 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
     }
   }
   canvas.onpointerleave=()=>{hint.hidden=true;highlight('')}
-  canvas.onpointercancel=()=>{press=undefined}
-  canvas.onpointerup=e=>{
-    if (press && press.pointerId===e.pointerId && Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)<=6) {
-      const id=nearest(e)
-      if (id) {highlight('');open(id,e.pointerType)}
+  const nav=navigation(canvas,bar,{limit:12,draw,focus:fit,hit:nearest,hover:hoverStar,
+    enabled:()=>!stopped,
+    fly:id=>{hover='';centre(id,Math.max(2,nav.view.zoom))},
+    tap:(id,e)=>{
+      if(id&&projectedDots.has(id)){highlight('');open(id,e.pointerType)}
       else {
         const chosen=linesAt(e)
-        if (chosen.length) inspect(chosen)
+        if(chosen.length)inspect(chosen)
       }
     }
-    press=undefined
-  }
+  })
+  canvas.addEventListener('pointerdown',()=>{hint.hidden=true;highlight('')})
 
   canvas.addEventListener('webglcontextlost',()=>{
     stopped=true
-    stopFlight()
+    nav.stop()
     observer.disconnect()
-    controls.dispose()
+    nav.cancelTap()
     renderer?.dispose()
     unavailable()
   },{once:true})
@@ -353,12 +374,13 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       edges=graph.edges
       const key=JSON.stringify([!!bands,base])
       if (inventory===key && dots.length===graph.stars.size && dots.every(d=>graph.stars.get(d.id)?.label===d.name)) return
-      stopFlight()
+      nav.stop()
       hover=''
       if (inventory) {
-        cameras.set(inventory,{target:controls.target.clone(),eye:camera.position.clone()})
+        cameras.set(inventory,nav.view)
         if (cameras.size>24) cameras.delete(cameras.keys().next().value!)
       }
+      const previousKey=inventory
       inventory=key
       inRings=!!bands
       scaleScene()
@@ -379,17 +401,14 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       const colours=dots.flatMap(d=>d.colour?[1,3,5].map(i=>parseInt(d.colour.slice(i,i+2),16)/255):[-1,0,0])
       stars.geometry.setAttribute('hue',new Float32BufferAttribute(colours,3))
       for (const dot of dots) projectedDots.set(dot.id,dot)
-      const saved=cameras.get(inventory)
-      if (!saved) reset()
-      else {
-        camera.position.copy(saved.eye)
-        controls.target.copy(saved.target)
-        controls.update()
-      }
+      shadeKey=undefined
+      if(key!==previousKey)nav.restore(cameras.get(inventory))
     },
     select(id:string, focus:boolean) {
       hint.hidden=true
+      const changed=id!==selected
       selected=id
+      shadeKey=undefined
       visible=edges.filter(e=>e.from===id || e.to===id)
       neighbours.clear()
       visible.forEach((e,i)=>neighbours.set(e.from===id?e.to:e.from,i+1))
@@ -400,8 +419,9 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
         mesh.geometry=new BufferGeometry().setFromPoints(lines.flatMap(e=>[positions.get(e.from)!,positions.get(e.to)!]))
       }
       draw()
-      if (focus || (width && height && !dots.find(d=>d.id===id)?.visible)) {
-        if (inRings) reset()
+      if(changed&&nav.view.focus)fit()
+      else if (focus || (changed&&width && height && !dots.find(d=>d.id===id)?.visible)) {
+        if (inRings) nav.reset()
         else centre()
       }
     }

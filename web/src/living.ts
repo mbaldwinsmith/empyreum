@@ -1,3 +1,4 @@
+import {livingCamera} from './living-camera'
 import {figureView,pins,type FigureAccess} from './figure-view'
 import type {Person} from './figures'
 import {graph,layers,type Star,type Path} from './living-model'
@@ -139,7 +140,9 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
     grid.append(detail,sky)
     dialog.replaceChildren(top,grid)
     const pageSize=8
+    let clearCamera:(()=>void)|undefined
     function render(){
+      clearCamera?.();clearCamera=undefined
       if(figures&&!here&&(!current.filter||current.filter==='Figures & places'))pins(peoplePins,current.term,person,directoryView)
       else peoplePins.replaceChildren()
       const tokens=fold(current.term).split(/\s+/)
@@ -191,6 +194,7 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
         }
         scene.append(b)
       })
+      if(!list)clearCamera=livingCamera(scene,shown,access?.scripture,i=>move(shown[i]!.star))
     }
     query.oninput=layer.onchange=relation.onchange=()=>{
       current={...current,term:query.value,filter:layer.value,relation:relation.value,page:0}

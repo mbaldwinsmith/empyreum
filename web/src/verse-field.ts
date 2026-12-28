@@ -53,20 +53,21 @@ export function synthetic(count:number) {
   return positions(groups,count)
 }
 
-export type View={yaw:number,pitch:number,zoom:number,anchor:number}
+export type View={yaw:number,pitch:number,zoom:number,anchor:number,x?:number,y?:number}
 export const overview=():View=>({yaw:0,pitch:0,zoom:1,anchor:-1})
 
 // One flat pass per redraw, shared by picking and both rasterisers.
 // No per-verse objects, DOM nodes or sorting on the animation path.
 export function project(xyz:Float32Array,xy:Float32Array,view:View,width:number,height:number) {
   const {yaw,pitch,zoom,anchor}=view
+  const cx=width/2+(view.x??0),cy=height/2+(view.y??0)
   const k=.48*Math.min(width,height)*zoom
   const a=Math.cos(yaw)*k,b=Math.sin(yaw)*k,c=Math.cos(pitch)*k,d=Math.sin(pitch)
   const u=anchor<0?0:xyz[3*anchor]!,v=anchor<0?0:xyz[3*anchor+1]!,w=anchor<0?0:xyz[3*anchor+2]!
   for(let i=0,j=0;i<xyz.length;i+=3,j+=2) {
     const x=xyz[i]!-u,y=xyz[i+1]!-v,z=xyz[i+2]!-w
-    xy[j]=width/2+x*a+z*b
-    xy[j+1]=height/2+y*c+d*(x*b-z*a)
+    xy[j]=cx+x*a+z*b
+    xy[j+1]=cy+y*c+d*(x*b-z*a)
   }
 }
 

@@ -53,8 +53,13 @@
         </div>
         <div id="verseView">
           <div id="verseStage">
-            <canvas id="verseCanvas" tabindex="0" aria-label="Whole Scripture. Drag to rotate, pinch or use plus and minus to zoom around the selected verse. Left and right choose a verse. Enter reads it. Home resets the view."></canvas>
+            <canvas id="verseCanvas" tabindex="0" aria-label="Whole Scripture. Drag to rotate, pinch or scroll to zoom. Right-drag or use two fingers to pan. Double-tap a star to centre it. Left and right choose a verse. Enter reads it. Home resets the view."></canvas>
             <span id="fieldMark" hidden aria-hidden="true"></span>
+            <div class="skyNav" id="verseNav">
+              <button data-back disabled title="Previous camera position (Backspace)">← Back</button>
+              <button data-focus aria-pressed="false" title="Fit selection and dim unrelated stars (F)">Focus</button>
+            </div>
+            <button hidden class="skyPreview" id="versePreview"></button>
             <div id="fieldCamera">
               <button id="fieldIn" aria-label="Zoom in on verse">+</button>
               <button id="fieldOut" aria-label="Zoom out from verse">−</button>
@@ -64,7 +69,7 @@
           <p id="fieldMessage" role="status"></p>
         </div>
       <div id="firmament">
-        <canvas id="space" tabindex="0" aria-label="3D Scripture constellation. Rotate with arrow keys, zoom with plus and minus, centre with Enter and reset with Home. All stars are available in the list below."></canvas>
+        <canvas id="space" tabindex="0" aria-label="3D Scripture constellation. Rotate with arrow keys, zoom with plus and minus, centre with Enter and reset with Home. Shift plus arrows pans. F focuses and Backspace restores the view. All stars are available in the list below."></canvas>
         <div id="labels" aria-hidden="true"></div>
         <button id="christ" hidden aria-label="Christ · explore readings about the Son" title="Readings about Christ">
           <svg viewBox="-60 -60 120 120" aria-hidden="true" fill="none" stroke="currentColor">
@@ -75,7 +80,12 @@
           </svg>
           <span>Christ</span>
         </button>
-        <div id="camera" hidden>
+        <div class="skyNav" id="skyNav">
+              <button data-back disabled title="Previous camera position (Backspace)">← Back</button>
+              <button data-focus aria-pressed="false" title="Fit selection and dim unrelated stars (F)">Focus</button>
+            </div>
+            <button hidden class="skyPreview" id="skyPreview"></button>
+            <div id="camera" hidden>
           <button id="closer" title="Zoom in" aria-label="Zoom in">+</button>
           <button id="farther" title="Zoom out" aria-label="Zoom out">−</button>
           <button id="reset" title="Reset view" aria-label="Reset view">⟲</button>

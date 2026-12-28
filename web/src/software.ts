@@ -26,6 +26,7 @@ export function software(canvas:HTMLCanvasElement) {
     view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(field.matrixWorld)
     const {width,height}=canvas
     const pixel=width/canvas.clientWidth
+    ctx.globalAlpha=1
     ctx.clearRect(0,0,width,height)
     ctx.globalCompositeOperation='lighter'
     function project(geometry:BufferGeometry,i:number) {
@@ -56,6 +57,7 @@ export function software(canvas:HTMLCanvasElement) {
     const scale=rails.getAttribute('position').count?
       Math.max(.48,Math.min(1,canvas.clientWidth/510,canvas.clientHeight/390)):canvas.clientWidth<500?.78:1
     for (let i=0;i<stars.getAttribute('position').count;i++) {
+      ctx.globalAlpha=stars.getAttribute("lightness")?.getX(i)??1
       if (!project(stars,i)) continue
       const depth=2*camera.near*camera.far/
         (camera.far+camera.near-point.z*(camera.far-camera.near))
