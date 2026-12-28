@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · E05 / E06 / G08 · cosmos-legibility branch, pending integration · web/src, web/tests, README · Kept caption leaders clear, separated portrait groups and added zoom context. Three independent critics assessed typography, grouping and interaction in Chromium at 320×680, 393×851 and 1366×820. All 27 scores reached 9–9.5/10 after revisions at overview, two + presses and group zoom. Narrow views abbreviate long titles and thin labels when crowded. Typecheck, build, 98 unit tests, responsive checks at 39 configurations, desktop and touch navigation, and 49 figures with 789 references passed. E07 physical device verification remains open. No editorial changes.
+
 Codex · E05 / E06 / G08 · cosmos-constellations branch, pending integration · web/src, web/tests, web/index.html, dev checks, README · Spatial reference groups and continuous links. Typecheck, build and 96 unit tests passed. Staged Playwright checks passed for all 49 figures and 789 references, desktop and touch navigation, and label placement and group zoom at 320, 393 and 1366 px. Physical device review remains open for E07. No editorial changes.
 
 Codex · E05 / E06 / G08 · cosmos-labels branch, pending integration · web/src, web/index.html, web/tests, README · Active thread tracing, adaptive labels, focus and reference clusters. Typecheck, build and 92 unit tests passed. Playwright sky_navigation.py passed desktop and touch, sky_labels.py passed 320, 393 and 1366 px against the staged app with public data. Physical device review remains open for E07. No editorial changes.

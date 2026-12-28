@@ -82,3 +82,28 @@ export function arrangement(records:RecordTags[],refresh:()=>void){
   menu.onchange=refresh
   return layouts.get(menu.value)??best
 }
+
+// On a narrow sky, spread the groups around the hub in staggered rows.
+// Leave a gap between rows for their names, including at 320 CSS pixels.
+export function portraitGroups(groups:Island[]){
+  const slots=new Map<string,ReturnType<typeof position>>()
+  const many=groups.length>8
+  const seats=many?[
+    [-1,1],[1,1],[0,-1],[-1,-1],[1,-1],[-1,0],[1,0],
+    [0,2],[0,-2],[-1,2],[1,2],[-1,-2],[1,-2],[0,1]
+  ]:[
+    [0,1],[-1,1],[1,1],[0,-1],[-1,0],[1,0],[-1,-1],[1,-1]
+  ]
+  groups.forEach((g,i)=>{
+    const [x,y]=seats[i]!
+    const spread=Math.min(1,.45+.11*Math.sqrt(g.ids.length))
+    // Alternate star rows and caption rows, keeping the centre free.
+    const cy=many?[-1.105,-.63,.105,.415,.865][y!+2]!:y!*.82
+    g.ids.forEach((id,j)=>{
+      const a=j*Math.PI*(3-Math.sqrt(5))+i
+      const r=g.ids.length===1?0:spread*Math.sqrt((j+.5)/g.ids.length)
+      slots.set(id,[x!*.83+r*.245*Math.cos(a),cy+r*(many?.106:.216)*Math.sin(a),position(id)[2]*.04])
+    })
+  })
+  return slots
+}

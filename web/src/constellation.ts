@@ -1,3 +1,4 @@
+import {portraitGroups} from './star-groups'
 import {drawLabels} from './sky-labels'
 import {
   AdditiveBlending, BufferGeometry, Float32BufferAttribute, Group, LineBasicMaterial,
@@ -119,12 +120,14 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   const projectedDots=new Map<string,Dot>()
   let inventory=''
   const cameras=new Map<string,CameraView>()
+  const status=document.getElementById('skyState')!
+  let lastView:CameraView|undefined
   const captions=drawLabels(layer,labels,group=>{
     const members=group.ids.flatMap(id=>projectedDots.get(id)??[])
     if(!members.length)return
     const xs=members.map(d=>d.x),ys=members.map(d=>d.y)
     const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys)
-    const z=Math.min(12,Math.max(1.9,nav.view.zoom*Math.min(width*.69/Math.max(1,right-left),height*.67/Math.max(1,bottom-top))))
+    const z=Math.min(12,Math.max(1.9,nav.view.zoom*Math.min(width*(width<510?.74:.69)/Math.max(1,right-left),height*.67/Math.max(1,bottom-top))))
     hover=''
     canvas.focus({preventScroll:true})
     nav.centre('',(left+right)/2,(top+bottom)/2,z)
@@ -145,8 +148,9 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       stars.geometry.setAttribute('lightness',new Float32BufferAttribute(dots.map(d=>
         d.id===selected||(accent??neighbours).has(d.id)?1:v.focus?.09:accent?neighbours.has(d.id)?.66:.43:1),1))
     }
+    const glow=scaleStars(Math.min(devicePixelRatio,2))
     if (renderer) renderer.render(scene,camera)
-    else raster!(camera,field,dust.geometry,rails.geometry,stars.geometry)
+    else raster!(camera,field,dust.geometry,rails.geometry,stars.geometry,glow)
     const projected=new Vector3().project(camera)
     const cx=(1+projected.x)*width/2, cy=(1-projected.y)*height/2
     if (inRings) {
@@ -165,8 +169,25 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       dot.visible=Math.abs(projected.z)<1 && dot.x>0 && dot.x<width && dot.y>0 && dot.y<height
     }
     const zoom=v.zoom
+    if(islands.length&&v!==lastView){
+      lastView=v
+      const overview=zoom<(width<510?1.5:1.35)
+      let nearest:typeof islands[number]|undefined,dist=Infinity
+      for(const g of islands)for(const id of g.ids){
+        const d=projectedDots.get(id)
+        if(!d?.visible)continue
+        const delta=Math.hypot(d.x-width/2,d.y-height/2)
+        if(delta<dist){nearest=g;dist=delta}
+      }
+      const hub=projectedDots.get(selected)
+      const lead=hub?.visible&&Math.hypot(hub.x-width/2,hub.y-height/2)<22&&islands.find(g=>g.key)
+      const message=overview&&zoom>=1.3&&lead?'Next + zooms into '+lead.name+' · Tap any group':overview?'Tap a group to zoom in · Pinch or scroll for labels':
+        !nearest||dist>Math.min(width,height)*.42?'Pan to find stars · Back for groups':
+        nearest.name+' · '+nearest.ids.length+' · '+(width<510?'Tap a star':'Select a star')+' · Back for groups'
+      if(status.textContent!==message)status.textContent=message
+    }
     let near:Dot|undefined,distance=(islands.length?20:Math.min(90,Math.min(width,height)*.18))**2
-    if(zoom>=2.9)for(const d of dots){
+    if(!islands.length&&zoom>=2.9)for(const d of dots){
       if(!d.visible||v.focus&&d.id!==selected&&!(accent??neighbours).has(d.id))continue
       const delta=(d.x-width/2)**2+(d.y-height/2)**2
       if(delta<distance){distance=delta;near=d}
@@ -185,15 +206,32 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       lastTrace=traced
     }
   }
+  let original=new Map<string,Vector3>()
+  function adaptGroups(){
+    if(!islands.length)return
+    const portrait=width<510&&islands.length>=6&&islands.length<=14
+    const slots=portrait?portraitGroups(islands):undefined
+    for(const dot of dots){
+      const point=slots?.get(dot.id)
+      if(point)dot.p.set(...point)
+      else dot.p.copy(original.get(dot.id)!)
+    }
+    stars.geometry.setFromPoints(dots.map(d=>d.p))
+    stars.geometry.computeBoundingSphere()
+  }
   function scaleScene() {
     const scale=Math.min(1,camera.aspect)
-    if(accent) field.scale.set(Math.min(2,camera.aspect),Math.min(1,scale*1.45),.85)
+    if(islands.length&&width<510)field.scale.set(camera.aspect,1,.85)
+    else if(accent) field.scale.set(Math.min(2,camera.aspect),Math.min(1,scale*1.45),.85)
     else if (inRings) field.scale.set(Math.min(2,camera.aspect)*.95,Math.max(.8,scale)*.9,.85)
     else field.scale.set(Math.min(2,camera.aspect),Math.max(.85,scale),Math.min(1,scale+.2))
   }
   function scaleStars(pixel:number) {
     const factor=inRings?Math.max(.48,Math.min(1,width/510,height/390)):width<500?.78:1
-    stars.material.uniforms.pixel!.value=pixel*factor
+    const reduced=!!islands.length&&nav.view.zoom<1.5
+    const glow=reduced?(width<510&&islands.length>8?.43:.59):1
+    stars.material.uniforms.pixel!.value=pixel*factor*glow
+    return glow
   }
   function resize() {
     width=canvas.clientWidth
@@ -202,6 +240,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
     camera.aspect=width/height
     camera.updateProjectionMatrix()
     scaleScene()
+    adaptGroups()
     const pixel=Math.min(devicePixelRatio,2)
     if (renderer) {
       renderer.setPixelRatio(pixel)
@@ -210,7 +249,6 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       canvas.width=Math.round(width*pixel)
       canvas.height=Math.round(height*pixel)
     }
-    scaleStars(pixel)
     dust.material.uniforms.pixel!.value=pixel*(width<500?.73:1)
     draw()
   }
@@ -254,7 +292,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       const group=islands.find(g=>g.key)??islands[0]!
       const members=group.ids.map(id=>projectedDots.get(id)!)
       const mean=(axis:'x'|'y')=>members.reduce((sum,d)=>sum+d[axis],0)/members.length
-      nav.centre('',mean('x'),mean('y'),Math.min(12,v.zoom*1.3))
+      nav.centre('',mean('x'),mean('y'),Math.min(12,v.zoom*1.55))
     }else nav.zoom(1.3)
   }
   document.getElementById('farther')!.onclick=()=>nav.zoom(1/1.3)
@@ -368,6 +406,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   return {
     update(graph:Graph, locate:typeof position, base=Array.from(graph.stars.keys()), bands?:Orbit[]) {
       islands=graph.islands??[]
+      canvas.parentElement!.classList.toggle('grouped',islands.length>0)
       accent=graph.accent??(islands.length>1?new Set(islands.flatMap(g=>g.ids)):undefined)
       layer.classList.toggle('figureMap',!!accent)
       edges=graph.edges
@@ -383,8 +422,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       inventory=key
       inRings=!!bands
       scaleScene()
-      scaleStars(Math.min(devicePixelRatio,2))
-      dust.geometry.setDrawRange(0,bands?12000:34000)
+      dust.geometry.setDrawRange(0,bands||islands.length?12000:34000)
       rails.geometry.dispose()
       rails.geometry=tracks(bands??[])
       const points=bands && ringPositions(bands)
@@ -395,6 +433,9 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
       })
       stars.geometry.dispose()
       stars.geometry=new BufferGeometry().setFromPoints(dots.map(d=>d.p))
+      original=new Map(dots.map(d=>[d.id,d.p.clone()]))
+      adaptGroups()
+      lastView=undefined
       const colours=dots.flatMap(d=>d.colour?[1,3,5].map(i=>parseInt(d.colour.slice(i,i+2),16)/255):[-1,0,0])
       stars.geometry.setAttribute('hue',new Float32BufferAttribute(colours,3))
       for (const dot of dots) projectedDots.set(dot.id,dot)

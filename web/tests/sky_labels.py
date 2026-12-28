@@ -29,10 +29,15 @@ def review(page, base, touch):
         get('#reset').click()
         expect(get('#related button')).to_have_count(total)
         expect(get('#labels .highlight:visible')).to_have_count(1)
-        assert get('.starGroup:visible').count() >= 2
+        groups = get('.starGroup:visible')
+        expect(groups).to_have_count(7 if total == 60 else 13)
+        assert groups.evaluate_all('nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)')
+        assert sum(int(t.split(' · ')[-1]) for t in groups.all_text_contents()) == total
         check_labels()
-        for _ in range(3):
+        for step in range(3):
             get('#closer').click()
+            if step == 1:
+                expect(get('#skyState')).to_contain_text('Back for groups')
             check_labels()
         assert get('#labels .current:visible').count() > 0
         get('#reset').click()
@@ -44,6 +49,8 @@ def review(page, base, touch):
         get('#arrange').select_option(axis)
         expect(get('#related button')).to_have_count(60)
         check_labels()
+        if axis == 'Theme':
+            expect(get('.starGroup:visible')).to_have_count(9)
         assert get('.starGroup:visible').count() >= 2, axis
     button = get('.starGroup:visible').filter(has_text='Ephrem').first
     if touch:
@@ -51,6 +58,7 @@ def review(page, base, touch):
     else:
         button.click()
     check_labels()
+    expect(get('#skyState')).to_contain_text('Ephrem')
     names = get('#labels .current:visible').all_text_contents()
     assert any(int(name.split(' · ')[0]) > 8 and ' · ' in name for name in names), names
     get('#skyNav [data-back]').click()

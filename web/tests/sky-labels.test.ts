@@ -1,7 +1,7 @@
-import {groupLayout,partition} from '../src/star-groups'
+import {groupLayout,partition,portraitGroups} from '../src/star-groups'
 import {expect,it} from 'vitest'
 import {bookOf,clusters,facets} from '../src/clusters'
-import {placeLabel,titleFor} from '../src/sky-labels'
+import {crosses,placeLabel,titleFor} from '../src/sky-labels'
 import {figureLayout} from '../src/figure-sky'
 import type {Connection} from '../src/connections'
 
@@ -71,4 +71,20 @@ it.each(['Author','Theme','Reading'])('places all 124 stars deterministically by
   expect(points).toEqual(records.map(r=>groupLayout('hub',groups,[])(r.id)))
   expect(points[0]![1]).toBeGreaterThan(.35)
   expect(points[2]![1]).toBeLessThan(-.35)
+})
+
+it('keeps fourteen mobile group centres distinct',()=>{
+  const groups=Array.from({length:14},(_,i)=>({key:String(i),name:String(i),ids:[String(i)],colour:''}))
+  const seats=portraitGroups(groups)
+  expect(new Set([...seats.values()].map(([x,y])=>x+','+y)).size).toBe(14)
+})
+
+it('leaves the route between a star and its label clear',()=>{
+  const p={x:150,y:100}
+  const caption={x:150,y:128,w:100,h:24}
+  expect(crosses(p,{x:150,y:170},caption)).toBe(true)
+  expect(crosses(p,{x:150,y:75},caption)).toBe(false)
+  const leader={start:{x:25,y:128},end:{x:280,y:128}}
+  const box=placeLabel(p,100,24,320,260,[],[],true,false,false,[leader])!
+  expect(box.y).toBeLessThan(p.y)
 })

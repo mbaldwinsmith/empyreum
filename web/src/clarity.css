@@ -246,3 +246,18 @@ html.spacious #firmament {overflow:visible}
 }
 #firmament .starGroup:hover,#firmament .starGroup:focus-visible {background:#203452;outline:1px solid currentColor}
 @container (width < 510px) {#firmament .starGroup {font-size:12px}}
+
+/* Give clustered skies an uninterrupted touch surface. */
+@container (width < 510px) {
+  html:not(.spacious) #firmament.grouped {margin-bottom:51px;overflow:visible}
+  #firmament.grouped #camera {display:flex;bottom:-49px;right:5px}
+  #firmament.grouped #camera button+button {border:0;border-left:1px solid var(--line)}
+  #firmament.grouped #skyNav {bottom:-48px}
+  #firmament.grouped #labels {overflow:hidden}
+  #firmament.grouped .starGroup {font-size:13px}
+}
+@media (max-width:44rem) and (min-height:580px) {
+  html:not(.stackSky) #atlas:not(.whole):has(#firmament.grouped) {
+    grid-template-rows:var(--bar) minmax(0,1fr) clamp(9rem,23dvh,15rem)
+  }
+}

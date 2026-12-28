@@ -20,7 +20,7 @@ export function software(canvas:HTMLCanvasElement) {
   pen.fill(new Path2D('M48 12 L50 46 L84 48 L50 50 L48 84 L46 50 L12 48 L46 46Z'))
 
   const view=new Matrix4(), point=new Vector3()
-  return (camera:PerspectiveCamera,field:Group,dust:BufferGeometry,rails:BufferGeometry,stars:BufferGeometry)=>{
+  return (camera:PerspectiveCamera,field:Group,dust:BufferGeometry,rails:BufferGeometry,stars:BufferGeometry,glowScale:number)=>{
     camera.updateMatrixWorld()
     field.updateMatrixWorld()
     view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(field.matrixWorld)
@@ -62,7 +62,7 @@ export function software(canvas:HTMLCanvasElement) {
       if (!project(stars,i)) continue
       const depth=2*camera.near*camera.far/
         (camera.far+camera.near-point.z*(camera.far-camera.near))
-      const size=pixel*40*scale*Math.max(.65,Math.min(1.4,3.45/depth))
+      const size=pixel*40*scale*glowScale*Math.max(.65,Math.min(1.4,3.45/depth))
       ctx.drawImage(sprite,point.x-size/2,point.y-size/2,size,size)
       const hue=stars.getAttribute('hue')
       if (hue && hue.getX(i)>=0) {
