@@ -59,13 +59,15 @@ export function branches(p:Person,s:Scripture,records:Connection[]){
     for(const v of ch.verses.slice(place.verse,(place.end??place.verse)+1))ids.set(v.id,path.label)
   }
   const overlap=(c:Connection)=>c.passages.flatMap(([,hash,segments])=>s.match(hash)===available(s)?segments:[]).find(id=>ids.has(id))
-  const typed=records.filter(c=>c.figure===p.id||p.themes.includes(c.title.replace(/^\d+\s+/,'')))
-  const groups=records.filter(c=>c.kind==='fathers'&&p.groups.some(group=>c.group===group||c.theme===group))
+  const groups=records.filter(c=>c.kind==='fathers'&&
+    (c.figure===p.id||p.groups.some(group=>c.group===group||c.theme===group)))
+  const typed=records.filter(c=>!groups.includes(c)&&(c.figure===p.id||p.themes.includes(c.title.replace(/^\d+\s+/,''))))
   const shared=records.filter(c=>!typed.includes(c)&&!groups.includes(c)&&overlap(c))
   const priority=(c:Connection)=>c.figure===p.id?0:overlap(c)?1:2
   const order=(a:Connection,b:Connection)=>priority(a)-priority(b)
   const reason=(c:Connection)=>{
     const v=overlap(c)
+    if(c.figure===p.id&&c.kind==='fathers')return c.citation.split(' · ')[0]+' · '+c.passages[0]?.[0]
     if(typed.includes(c))return c.figure===p.id?'Typology · '+c.passages[0]?.[0]:c.category+' · Related theme'
     if(groups.includes(c))return v?c.group+' · '+ids.get(v):'Related theme only · '+c.group
     return v?'Shared passage only · '+ids.get(v):c.category

@@ -12581,6 +12581,216 @@
       ],
       "collection": "connection/1151ce27ee546d28",
       "theme": "Homes opened"
+    },
+    {
+      "id": "connection/373d703e194e7f38",
+      "revision": "373d703e194e7f38e3c832188fd28cb015c316057c76fc53131a9b584b386de5",
+      "title": "The Joy of the Unborn John",
+      "group": "Mary and the Ark · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "figure": "mary",
+      "claim": "Jacob of Serugh sees David’s dance before the Ark echoed in John’s leap. Mary brings the Lord whom John rejoices to meet.",
+      "context": "Luke narrates the leap in verse 41. In verse 44 Elizabeth tells Mary that the child leapt for joy. Jacob compares these gestures. The questions and three-month stays in the two accounts are separate editorial parallels.",
+      "source": "https://www.degruyterbrill.com/document/doi/10.31826/hug-2020-230111/pdf#page=9",
+      "citation": "Jacob of Serugh · On the Mother of God III, On the Visitation, trans. Mary Hansbury, p. 74 via Puthuparampil · Syriac locator in R.-Y. Akhrass, Mary in the Šḥimo and the Early Syriac Fathers, p. 331, homily 198",
+      "sources": [
+        [
+          "James Puthuparampil · Mariological Thought of Mar Jacob of Serugh, pp. 103–104, notes 59–60",
+          "https://malankaralibrary.com/ImageUpload/449098ffa2dd3e8d0510097fb2848810.pdf#page=106"
+        ],
+        [
+          "Hansbury excerpt via Brant Pitre · Homily III",
+          "https://catenafidei.com/passages/jacob-of-serug-homily-iii-on-the-mother-of-god-671"
+        ]
+      ],
+      "readings": [
+        [
+          "2 Samuel 6:14–16",
+          "2SA",
+          "6",
+          "14",
+          "16"
+        ],
+        [
+          "Luke 1:39–45",
+          "LUK",
+          "1",
+          "39",
+          "45"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/35887d74f7cea290"
+      ],
+      "collection": "connection/35887d74f7cea290",
+      "theme": "Mary and the Ark"
+    },
+    {
+      "id": "connection/44f0c286d4b40ded",
+      "revision": "44f0c286d4b40dedc5bc5a843516af1e5ed71ddce3460167f07a60f81cd8ef0d",
+      "title": "The Heir of the Covenant",
+      "group": "Mary and the Ark · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "figure": "mary",
+      "claim": "For Maximus of Turin, the Ark held the tablets of the covenant. Mary carried the heir, the living Word of God.",
+      "context": "Preaching about Christ and the Church, Maximus moves from David’s dance to the gold within and without the Ark. He pairs the Law with the Gospel and the voice with the Word. John 1:14 is a companion reading. The sermon formerly printed under Ambrose is the same witness.",
+      "source": "https://www.testimariani.net/Tradizione/Padri/Enchiridion/Mariologia-patristica/patres/latini/MAXIMUS%20TAURINENSIS.pdf#page=5",
+      "citation": "Maximus of Turin · Sermo CIV, Latin text in the Marian Enchiridion, p. 555 · also transmitted as Sermo XLII among sermons attributed to Ambrose",
+      "sources": [
+        [
+          "Gillian Mackie · Theodulf of Orléans and the Ark of the Covenant, notes 60–62",
+          "https://doi.org/10.7202/1069593ar"
+        ]
+      ],
+      "readings": [
+        [
+          "Exodus 25:16",
+          "EXO",
+          "25",
+          "16",
+          "16"
+        ],
+        [
+          "Exodus 25:10–11",
+          "EXO",
+          "25",
+          "10",
+          "11"
+        ],
+        [
+          "1 Kings 8:9",
+          "1KI",
+          "8",
+          "9",
+          "9"
+        ],
+        [
+          "2 Samuel 6:14",
+          "2SA",
+          "6",
+          "14",
+          "14"
+        ],
+        [
+          "John 1:14",
+          "JHN",
+          "1",
+          "14",
+          "14"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/35887d74f7cea290"
+      ],
+      "collection": "connection/35887d74f7cea290",
+      "theme": "Mary and the Ark"
+    },
+    {
+      "id": "connection/c5cf5964725460a7",
+      "revision": "c5cf5964725460a7f4c67cec0e83b12fa8b481bf9efaf794ac73508185bd6100",
+      "title": "A Resting Place in Bethlehem",
+      "group": "Mary and the Ark · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "figure": "mary",
+      "claim": "Hesychius of Jerusalem hears the Psalm’s invitation to rest at the manger. He identifies the Ark beside the Lord as Mary.",
+      "context": "Psalm 132:8 is Psalm 131:8 in the Septuagint and Douay–Rheims. The Psalm speaks of Zion. Hesychius reads the Lord’s rest in light of Bethlehem and calls the Virgin the Theotokos, the Mother of God. He then turns to Isaiah.",
+      "source": "https://catholiclibrary.org/library/view?chunk.id=00000005&docId=%2FFathers-Synchronized-EN%2FHesychius__Homilia_i_de_sancta_Maria_deipara.en.html",
+      "citation": "Hesychius of Jerusalem · Homily I on Saint Mary the Mother of God §§3–4 · second citation of the Psalm, followed by Isaiah",
+      "sources": [
+        [
+          "Parallel text · Sermo V, PG 93, cols. 1465–66",
+          "https://www.testimariani.net/Tradizione/Padri/Enchiridion/Mariologia-patristica/patres/greci/HESYCHIUS%20Hierosolymitanus.pdf#page=10"
+        ]
+      ],
+      "readings": [
+        [
+          "Psalm 132:8",
+          "PSA",
+          "132",
+          "8",
+          "8"
+        ],
+        [
+          "Psalm 132:13–14",
+          "PSA",
+          "132",
+          "13",
+          "14"
+        ],
+        [
+          "Luke 2:7",
+          "LUK",
+          "2",
+          "7",
+          "7"
+        ],
+        [
+          "Isaiah 7:14",
+          "ISA",
+          "7",
+          "14",
+          "14"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/35887d74f7cea290"
+      ],
+      "collection": "connection/35887d74f7cea290",
+      "theme": "Mary and the Ark"
+    },
+    {
+      "id": "connection/5dcb7522a0e3f6bf",
+      "revision": "5dcb7522a0e3f6bf829c3c68e9c1cc2191fb7f0954b72600cd32e85b8d4e095a",
+      "title": "The New Solomon",
+      "group": "Mary and the Ark · Fathers",
+      "category": "Patristic reading",
+      "kind": "fathers",
+      "figure": "mary",
+      "claim": "John of Damascus sees Solomon’s procession echoed at the Dormition. The apostles bear Mary’s body and Christ receives her soul into the heavenly sanctuary.",
+      "context": "The priests carry the Ark beneath the wings of the cherubim. John calls Christ the new Solomon and Mary the living Ark. His first sermon compares the tomb to the Jordan. These are images from his preaching on the Dormition.",
+      "source": "https://sourcebooks.web.fordham.edu/basis/johndamascus-komesis.asp",
+      "citation": "John of Damascus · Second Sermon on the Dormition §§2, 12 · First Sermon, the crossing of the Jordan · trans. Mary H. Allies",
+      "sources": [
+        [
+          "Mary H. Allies · Three Sermons on the Dormition, search for “King Solomon”",
+          "https://www.gutenberg.org/files/49917/49917-h/49917-h.htm"
+        ]
+      ],
+      "readings": [
+        [
+          "1 Kings 8:1–6",
+          "1KI",
+          "8",
+          "1",
+          "6"
+        ],
+        [
+          "2 Chronicles 5:2–7",
+          "2CH",
+          "5",
+          "2",
+          "7"
+        ],
+        [
+          "Joshua 3:14–17",
+          "JOS",
+          "3",
+          "14",
+          "17"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/35887d74f7cea290"
+      ],
+      "collection": "connection/35887d74f7cea290",
+      "theme": "Mary and the Ark"
     }
   ]
 }

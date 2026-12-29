@@ -16,7 +16,7 @@ export function facets(r:Reading|SourceReading,c?:Connection):Facet[]{
   }
   if(c){
     for(const [label] of c.passages)pairs.push(['Book',bookOf(label)])
-    const author=c.title.split(' · ')[2]
+    const author=c.figure?c.citation.split(' · ')[0]:c.title.split(' · ')[2]
     if(c.kind==='fathers'&&author&&c.citation.startsWith(author+' · '))pairs.push(['Author',author])
     pairs.push(['Theme',c.theme],['Reading',c.category],['Collection',c.group],['Feast',c.observance?.feast],['Rite',c.observance?.rite],['Word',c.lemma])
   }

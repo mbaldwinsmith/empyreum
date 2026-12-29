@@ -49,7 +49,8 @@ export function topics(g:Guide,s:Scripture,records=catalogue()) {
 
 export function matching(items:Topic[],layer:string,query:string) {
   const term=query.trim().toLowerCase()
-  return items.filter(t=>(t.layer===layer || (layer==='tradition' && t.card)) &&
+  return items.filter(t=>(t.layer===layer || (layer==='tradition' && t.card) ||
+    ((layer==='tradition'||layer==='fathers') && t.connection?.figure && t.kind==='fathers')) &&
     [t.label,t.connection?.claim??'',t.connection?.group??'',t.connection?.citation??'',...t.refs.flatMap(r=>[r.label,r.detail,r.credit])].some(text=>text.toLowerCase().includes(term)))
 }
 
@@ -239,7 +240,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     const item=selected
     if(layer.value==='figures')button.textContent='Explore'
     const c=item && 'connection' in item?item.connection:undefined
-    const network=c && mode.value==='related'
+    const network=c && layer.value==='connections' && mode.value==='related'
     back.hidden=!network || !trail.length
     let refs:(Reading|SourceReading)[]=network?c.see.flatMap(id=>{
       const t=all.find(t=>t.id===id)

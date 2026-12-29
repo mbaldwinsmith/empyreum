@@ -18,7 +18,14 @@ export function catalogue():Connection[] {
   const node=document.getElementById('cosmos-connections')
   if (!node) return []
   const data:Collection=JSON.parse(node.textContent!)
-  return data.version===1?data.items:[]
+  if(data.version!==1)return []
+  // Derive the return journey without revising an already approved parent.
+  const byId=new Map(data.items.map(c=>[c.id,c]))
+  for(const child of data.items){
+    const parent=child.collection&&byId.get(child.collection)
+    if(parent&&!parent.see.includes(child.id))parent.see.push(child.id)
+  }
+  return data.items
 }
 
 export function connectionsFor(reader:Reader) {

@@ -6,7 +6,13 @@ G08, H10 and I09 · 27 December 2026 · web/src/connections.ts, layers.ts, atlas
 
 Each star names one editorial claim. Its separate suggested readings are an invitation to compare passages. A link alone makes no claim of quotation, transmission or consensus. Related connections are navigation aids. A reciprocal link does not reverse a family relationship. The study passages use WEB British printed addresses and cannot be joined across editions by verse number.
 
-The online projection has 337 records and 654 ranges. An optional figure ID attaches the first range to that figure’s readings in Tradition. The same connection supplies the evidence in both views. The source list uses a version, edition, snapshot and items. Each item has a stable handle, full editorial revision, group, subject kind, category, title, claim, source locator, optional context, related handles and reading tuples (label, book code, chapter, start and end). The builder resolves endpoints to the exact edition. The reader receives a route plus the entire sequence of segment IDs so that an interior verse can find the connection. Optional writing digests point to the approved archive. Each optional word span contains labelled routes to one named source revision.
+The online projection has 341 records and 668 ranges. An optional figure ID attaches the first range to that figure’s map. The same connection supplies the evidence in both views. The source list uses a version, edition, snapshot and items. Each item has a stable handle, full editorial revision, group, subject kind, category, title, claim, source locator, optional context, related handles and reading tuples (label, book code, chapter, start and end). The builder resolves endpoints to the exact edition. The reader receives a route plus the entire sequence of segment IDs so that an interior verse can find the connection. Optional writing digests point to the approved archive. Each optional word span contains labelled routes to one named source revision.
+
+## Mary and the Ark
+
+The four patristic readings belong to Mary’s Tradition branch. Each identifies its author in the citation and links to the existing typology entry **Mary, the living Ark**. The catalogue derives the return links from collection membership. A reading appears once on Mary’s map even when it shares a passage with her Scripture tab. The Fathers and Tradition layers use the same records.
+
+Jacob compares the two gestures. Maximus supplies one witness even where transmitted under Ambrose. Hesychius reads Psalm 132:8 (131:8 in the Septuagint and Douay–Rheims) in light of Bethlehem. John of Damascus preaches on the Dormition. Keep biblical settings, patristic readings and editorial parallels distinct. Use [the Ark journey test](../web/tests/marian_ark.py) against staged Pages to check all fourteen ranges and their return routes.
 
 ## Sources and permitted scope
 

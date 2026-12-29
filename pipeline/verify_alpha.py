@@ -583,13 +583,10 @@ def test_offline_library():
         assert "snapshot:" + item["snapshot"] == pin["batch"]["snapshot"]
 
 
-def test_reviewed_cosmos():
-    page = (DIST / 'index.html').read_text(encoding='utf8')
-    records = attached(page, 'cosmos-connections')
-    items = records['items']
-    assert len(items) == len({r['revision'] for r in items}) == 337
-    assert sum(len(r['passages']) for r in items) == 654
-    paths = [r for r in items if 'collection' in r]
+def check_collections(items):
+    assert len(items) == len({r['revision'] for r in items}) == 341
+    assert sum(len(r['passages']) for r in items) == 668
+    paths = [r for r in items if 'collection' in r and not r.get('figure')]
     assert len(paths) == 251
     by_id = {r['id']: r for r in items}
     for code, count in [('E', 54), ('M', 22), ('A', 20), ('B', 20), ('T', 20),
@@ -605,11 +602,31 @@ def test_reviewed_cosmos():
             assert not {'cue', 'check', 'decision', 'reviewer'} & r.keys()
     assert len({url for r in paths for _, url, _ in r['passages']}) == 324
     marian = [r for r in items if r.get('figure') == 'mary']
-    assert len(marian) == 5
-    assert {r['passages'][0][0] for r in marian} == {
+    assert len(marian) == 9
+    ark, = [r for r in marian if r['title'] == 'Mary, the living Ark']
+    children = [r for r in items if r.get('collection') == ark['id']]
+    assert len(children) == 4
+    assert {r['citation'].split(' · ')[0]: [p[0] for p in r['passages']] for r in children} == {
+        'Jacob of Serugh': ['2 Samuel 6:14–16', 'Luke 1:39–45'],
+        'Maximus of Turin': ['Exodus 25:16', 'Exodus 25:10–11', '1 Kings 8:9', '2 Samuel 6:14', 'John 1:14'],
+        'Hesychius of Jerusalem': ['Psalm 132:8', 'Psalm 132:13–14', 'Luke 2:7', 'Isaiah 7:14'],
+        'John of Damascus': ['1 Kings 8:1–6', '2 Chronicles 5:2–7', 'Joshua 3:14–17'],
+    }
+    for child in children:
+        assert child in marian and child['kind'] == 'fathers' and child['see'] == [ark['id']]
+        assert child['theme'] == 'Mary and the Ark' and child['context']
+        assert all(url.startswith('https://') for _, url in child['sources'])
+    assert {r['passages'][0][0] for r in marian if r not in children} == {
         'Revelation 11:19', 'Revelation 12:1–6', 'Isaiah 7:14', 'Genesis 3:15', 'Micah 5:2–4'
     }
     assert all(r['citation'] and r['source'] and r['sources'] for r in marian)
+
+
+def test_reviewed_cosmos():
+    page = (DIST / 'index.html').read_text(encoding='utf8')
+    records = attached(page, 'cosmos-connections')
+    items = records['items']
+    check_collections(items)
     path = DIST / 'scripture' / records['snapshot'].split(':')[1]
     index = json.loads((path / 'index.json').read_bytes())
     ids = {'segment:' + v[0] for b in index for c in b[3] for v in c[1] if not v[2]}

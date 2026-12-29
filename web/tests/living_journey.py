@@ -18,7 +18,7 @@ def check(page, base, study=None):
 
     menu('#livingOpen')
     page.wait_for_selector('.lcStar')
-    assert '2287' in page.locator('.lcFoot').inner_text()
+    assert '2301' in page.locator('.lcFoot').inner_text()
     page.fill('.lcControls input', 'living Ark')
     first = page.locator('.lcStar').first
     first.click()
