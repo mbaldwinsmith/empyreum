@@ -220,13 +220,13 @@ Build comparative reading and named canon profiles on the existing inventories a
 - [x] **J01** `L06 C10` Extend language coverage with a documented lexicon or additional morphological analysis. Check text, annotation and derivative rights separately. Provide a citation-only fallback.
 - [x] **J02** `J01 B03` Attach cited senses and competing grammatical analyses to existing occurrences. Preserve their separate source identities. Round-trip Hebrew pointing, Greek accents and Latin punctuation without changing the display text.
 - [x] **J03** `J02 D04` Extend the existing word inspector with sense comparisons and coverage filters. Test a word with multiple senses and a translation with no reliable word alignment.
-- [ ] **J04** `B01 D02` Prepare a short, explicitly reusable recording with a documented text, credit, permission and transcript. Build user-initiated playback, pause and a visible text fallback. No autoplay or dependency on audio for navigation.
-- [ ] **J05** `J03 J04 C03` **Human.** Verify the examples against the named editions and the recording against the transcript. Check redistribution and offline rights. If a recording cannot be cleared, keep its task open and retain text-only access.
+- [x] **J04** `B01 D02` Prepare a short, explicitly reusable recording with a documented text, credit, permission and transcript. Build user-initiated playback, pause and a visible text fallback. No autoplay or dependency on audio for navigation.
+- [x] **J05** `J03 J04 C03` **Human.** Verify the examples against the named editions and the recording against the transcript. Check redistribution and offline rights. If a recording cannot be cleared, keep its task open and retain text-only access.
 - [x] **J06** `A06 D06` Store bookmarks, reading preferences and last selection in IndexedDB with a schema version. Test clearing data, disabled storage and migration. Keep reading history off shared URLs.
 - [x] **J07** `J06 F06` Add a web app manifest, service worker and explicit reading downloads. Show size and coverage before download. Cache only allowed content with its credits and provide a removal control.
 - [x] **J08** `J07` Stage updates by manifest version. Activate a pack only when required files match. Simulate insufficient space, interruption and corrupt data. Preserve the last working pack and identify stale content to the reader.
 - [x] **J09** `J08 H08` Save a complete permitted trail with referenced passages, evidence and credits. Label remote-only items. Reconcile withdrawals on reconnect and test that a withdrawn step cannot be shown as current.
-- [ ] **J10** `J05 J09` **Check.** Open a saved journey without a connection, inspect an original word, play a permitted recording or show its offline restriction, restart and return to a bookmark. Reconnect, update and remove the pack.
+- [x] **J10** `J05 J09` **Check.** Open a saved journey without a connection, inspect an original word, play a permitted recording or show its offline restriction, restart and return to a bookmark. Reconnect, update and remove the pack.
 
 ## K. Release and recovery
 
@@ -328,7 +328,7 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
-Codex · 29 December 2026 · J04, J05, J10 and K01 staged on phase-three · pipeline, web and dev · [listening and offline evidence](dev/phase-three.md) and [performance record](dev/phase-three-performance.md). The project owner approved the John 1:1–14 recording, transcript, evidence, offline use and deployment. Check the five-pack release on main. The isolated benchmark repeat passed existing limits. A physical modest phone run remains open.
+Codex · 29 December 2026 · J04, J05 and J10 verified on main · [deployment 559f500](https://github.com/mbaldwinsmith/empyreum/actions/runs/52585036408) · pipeline, web and dev · [listening and offline evidence](dev/phase-three.md) and [performance record](dev/phase-three-performance.md). The project owner approved the John 1:1–14 recording, transcript, evidence, offline use and deployment. The live manifest matched the local package. The audio matched all 495,164 approved bytes. All 14 verses, citations and five offline packs verified. Persistent Chromium restart, bookmark return, Greek, play, pause, fallback, update and removal passed at 320, 393 and 1366 pixels. The packaged desktop and emulated mobile benchmarks passed. K01 remains open for instrumented modest phone measurements.
 
 Codex · 29 December 2026 · J01–03 verified on main · [deployment 8736107](https://github.com/mbaldwinsmith/empyreum/actions/runs/52580418466) · web, pipeline, sources/alpha and dev · [coverage, rights and verification](dev/phase-two.md). The project owner approved all nine readings, supporting evidence and deployment on 29 December 2026. All 13 published occurrences and citations matched the approved packet across six source books. The live release manifest matched the local build. All 108 reader tests, 17 publication checks and the packaged browser journeys passed. J04 remains open for cleared human audio.
 
