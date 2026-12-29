@@ -59,7 +59,7 @@ export function key(panel:HTMLElement) {
 }
 
 export function atlas(scripture:Scripture, sample:Reader, inspectStar:(target:Place|string,switchTo?:boolean)=>void, open:(p:Place)=>void, inspect:(r:Reader|undefined,edges:Connection[],opener:HTMLElement,p:Place,network?:Network)=>void,
-  guide:Guide|null,openHash:(hash:string)=>void,show:(title:string,trigger:HTMLElement)=>HTMLElement,sources?:SourceAccess, changed?:(r:Reader)=>void) {
+  guide:Guide|null,openHash:(hash:string)=>void,show:(title:string,trigger:HTMLElement)=>HTMLElement,sources?:SourceAccess, changed?:(r:Reader)=>void,endPreview?:()=>void) {
   if (net) attachPublisher(net,scripture)
   const first=scripture.listings[0]
   let reader:Reader | undefined = first ? undefined : sample
@@ -419,6 +419,7 @@ export function atlas(scripture:Scripture, sample:Reader, inspectStar:(target:Pl
         else explore.inspect(id)
       }else read(id,true)
     },()=>{
+      endPreview?.()
       if(explore?.active()){
         if(id.startsWith('#v1/'))return inspectStar(id,true)
         explore.switchStar(id)
@@ -462,7 +463,18 @@ export function atlas(scripture:Scripture, sample:Reader, inspectStar:(target:Pl
     else if (next.place.chapter>0 && level.selectedIndex===0) refresh(1)
     else refresh()
   }
-  return Object.assign(sync,{filters:(cluster:string,axis:string)=>{restoreFilters={cluster,axis}},selection:()=>explore?.active()?undefined:focus,layout,showSource,showTopic:(id:string)=>{
+  const snapshot=()=>graphics?.snapshot()
+  function restoreHub(id:string,rings:boolean,figure:boolean,camera:ReturnType<typeof snapshot>){
+    layout(rings)
+    if(figure)explore?.show(id)
+    else {
+      if(explore?.active())explore.leave()
+      refresh(0)
+      if(graph.stars.has(id))choose(id)
+    }
+    if(camera)graphics?.resume(camera)
+  }
+  return Object.assign(sync,{snapshot,restoreHub,filters:(cluster:string,axis:string)=>{restoreFilters={cluster,axis}},selection:()=>explore?.active()?undefined:focus,layout,showSource,showTopic:(id:string)=>{
     if (concentric) layout(false)
     explore?.show(id)
   }})

@@ -268,7 +268,7 @@ html.spacious #firmament {overflow:visible}
   padding:0 3px;pointer-events:auto;background:#060c1dee;border:1px solid #7784ac55;
   font:16px Georgia,serif;line-height:1;cursor:pointer;z-index:1}
 #verseStage .regionName {border-radius:1rem;border-color:currentColor;background:#090e20f5;box-shadow:0 3px 12px #03071788}
-#verseStage .fieldName:hover,#verseStage .fieldName:focus-visible {background:#273958;outline:1px solid currentColor}
+#verseStage .fieldName:focus-visible {background:#273958;outline:1px solid currentColor}
 #fieldMark {z-index:1;background:#0a1125f5;border:1px solid #c49452}
 #fieldCamera {z-index:2}
 #fieldEdition {margin-top:.3rem}
@@ -329,4 +329,41 @@ html.spacious #firmament {overflow:visible}
 @media (max-height:420px) {
   #panel:has(.hist,.thread,.year-wheel)>.row {position:static}
   #panel:has(.hist,.thread,.year-wheel) {scroll-padding-top:.5rem}
+}
+
+/* A star preview occupies exactly the same track as the explorer. */
+#atlas:has(> #workspace.docked, > #loading) > :is(#dock,#fieldDock),
+#atlas:has(> #loading) > #workspace.docked {display:none}
+#atlas > #loading, #atlas > #workspace.docked {
+  position:relative;inset:auto;min-width:0;min-height:0;order:2;
+  border-left:1px solid var(--line);border-top:1px solid var(--line);
+  background:var(--ink);container-type:inline-size;
+}
+#atlas > #workspace.docked {display:flex;flex-direction:column;overflow:hidden;padding:0 .7rem}
+#workspace.docked #readerBody {
+  overflow:auto;overscroll-behavior:contain;scroll-padding-top:.35rem;
+  padding-bottom:max(1rem,env(safe-area-inset-bottom));scrollbar-width:thin;
+}
+#atlas #workspace.docked .mast :is(.tools,#appearance,#returnSearch,#returnYear,#returnFigure),
+#workspace.docked :is(#controls,#byline) {display:none}
+#workspace.docked #heading {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;margin:0}
+#workspace.docked .mast header {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.25rem}
+#workspace.docked .mast header button {min-height:44px;padding:.25rem}
+#workspace.docked .mast #position {order:0;font-size:1.08rem;color:inherit}
+#workspace.docked .mast :is(#expandReader,#home) {font:500 .9rem system-ui;color:var(--gold)}
+#workspace #expandReader {color:var(--gold)}
+#workspace.docked #passages p {padding-right:.2rem;padding-left:2.8rem}
+html.stackSky #atlas > #workspace.docked {flex:none;height:max(16rem,45dvh)}
+@media (hover:hover) {
+  #verseStage .fieldName:hover {background:#273958;outline:1px solid currentColor}
+}
+@container (max-width:18rem) {
+  #workspace.docked #passages p {padding-left:.25rem}
+}
+/* In short landscape windows keep the return controls above the text. */
+@media (max-height:31rem) {
+  #atlas:not([hidden]) ~ #workspace:has(#expandReader:not([hidden])) {
+    display:flex;overflow:hidden;
+  }
+  #workspace:has(#expandReader:not([hidden])) .mast {max-height:50%;overflow:auto}
 }

@@ -57,10 +57,59 @@ let whole:ReturnType<typeof wholeSky>|undefined
 // A reading opened from a star owns a separate cursor. Keep the live map,
 // including its camera, selected range and filters, mounted behind it.
 let inspection:{url:URL,previous:Reader,resume?:()=>void}|undefined
+// Borrow the explorer's grid cell, including its responsive sizing. The
+// canvas never moves and the original controls retain their scroll state.
+const workspace=el('workspace'),expandReader=button('expandReader')
+const readerSlot=document.createComment('reader')
+workspace.before(readerSlot)
+function dockReader(dock:boolean){
+  const preview=!!inspection && !inspection.resume
+  expandReader.hidden=!preview
+  expandReader.textContent=dock?'Expand':'Split'
+  expandReader.setAttribute('aria-expanded',String(!dock))
+  workspace.classList.toggle('docked',dock)
+  if(dock)el('atlas').append(workspace)
+  else if(workspace.parentElement===el('atlas'))readerSlot.after(workspace)
+  if(syncSky)button('home').textContent=preview?'Close':'← Map'
+}
+function clearInspection(){
+  inspection=undefined
+  readingAnchor=undefined
+  dockReader(false)
+}
+const readingBody=el('readerBody')
+function firstLine(){
+  // Ignore the previous paragraph's padding and partial trailing line.
+  const top=Math.max(readingBody.getBoundingClientRect().top,workspace.getBoundingClientRect().top)
+  return Array.from(passages.querySelectorAll('bdi')).find(text=>text.getBoundingClientRect().bottom>top+12)?.parentElement??undefined
+}
+let readingAnchor:Element|undefined
+readingBody.addEventListener('scroll',()=>{
+  if(inspection)readingAnchor=firstLine()
+})
+let lastWidth=0
+new ResizeObserver(()=>{
+  if(!inspection||!readingBody.clientWidth)return
+  if(lastWidth && lastWidth!==readingBody.clientWidth && readingAnchor?.isConnected)
+    readingAnchor.scrollIntoView({block:'start'})
+  lastWidth=readingBody.clientWidth
+}).observe(readingBody)
+expandReader.onclick=()=>{
+  readingAnchor=firstLine()
+  dockReader(!workspace.classList.contains('docked'))
+  lastWidth=readingBody.clientWidth
+  readingAnchor?.scrollIntoView({block:'start'})
+  expandReader.focus({preventScroll:true})
+}
+function endPreview(){
+  if(el('loading').parentElement===el('atlas'))idle()
+  if(inspection && !inspection.resume)returnToSky()
+}
+el('layouts').addEventListener('click',endPreview,true)
 function returnToSky(){
   if(!inspection)return
   const {url,previous,resume}=inspection
-  inspection=undefined
+  clearInspection()
   reader=previous
   el('workspace').hidden=true
   libraryVisible(false)
@@ -79,9 +128,17 @@ function inspectStar(target:Place|string,switchTo=false,resume?:()=>void){
       refreshMapAddress()
       return
     }
-    inspection={url:new URL(location.href),previous:reader,...(resume?{resume}:{})}
+    const replacing=!!inspection
+    // Landing maps and figure hubs have no passage fragment to restore.
+    if(!replacing&&!resume&&!location.hash&&!whole?.active()&&['scripture','figures'].includes(select('layer').value)){
+      const hub={id:select('stars').value,camera:syncSky?.snapshot(),rings:el('atlas').classList.contains('empyrean'),figure:select('layer').value==='figures'}
+      try{history.replaceState({hub},'')}catch{/* History may be disabled. */}
+    }
+    inspection??={url:new URL(location.href),previous:reader,...(resume?{resume}:{})}
     reader=cursor
-    enter(null,false)
+    dockReader(!resume)
+    el<HTMLDetailsElement>('controls').open=false
+    enter(null,replacing)
   }
   if(typeof target!=='string' && editions!==scripture.editions)return show(target)
   const index=typeof target==='string'?scripture.match(target):target.edition
@@ -92,11 +149,11 @@ function inspectStar(target:Place|string,switchTo=false,resume?:()=>void){
     if(!p)throw Error('Missing passage')
     await scripture.read(p,signal)
     return p
-  },show)
+  },show,!resume)
 }
 function skyHome(verses=false,returnToField=false) {
   if(inspection && !verses)return returnToSky()
-  inspection=undefined
+  clearInspection()
   if(location.hash)writeURL(new URL(location.pathname,location.href),false)
   el('workspace').hidden=true
   libraryVisible(false)
@@ -132,6 +189,7 @@ destinations.addEventListener('click',e=>{
 },true)
 button('skyHome').onclick=()=>skyHome()
 button('readBible').onclick=()=>{
+  if(workspace.classList.contains('docked'))return expandReader.click()
   const r=skySelection()
   if(el('workspace').hidden && r?.editions===scripture.editions && (!online()||fragment(r)!==fragment(reader)))
     return openEdition(r.place.edition,'',false,r.place)
@@ -178,6 +236,7 @@ function idle() {
   pending?.abort()
   pending = undefined
   el('loading').hidden = true
+  if(el('loading').parentElement===el('atlas'))document.querySelector('main')!.before(el('loading'))
   document.querySelector('main')!.inert = false
 }
 
@@ -193,13 +252,14 @@ button('cancel').onclick = () => {
 }
 
 async function loading<T>(message: string, prepare: (signal: AbortSignal) => Promise<T>,
-                          done: (value: T) => void) {
+                          done: (value: T) => void, dock=false) {
   idle()
   const task = new AbortController()
   pending = task
   el('loading').querySelector('span')!.textContent = message
   el('loading').hidden = false
-  document.querySelector('main')!.inert = true
+  if(dock)el('atlas').append(el('loading'))
+  else document.querySelector('main')!.inert = true
   button('cancel').focus({ preventScroll: true })
   let value: T
   try {
@@ -209,7 +269,8 @@ async function loading<T>(message: string, prepare: (signal: AbortSignal) => Pro
     idle()
     resetChoices()
     const error = 'Unable to load or verify this reading. Check your connection and try again.'
-    if (el('workspace').hidden) { welcome(true); status.textContent = error }
+    if(dock){showPanel('skyHome','Reading unavailable');panel.textContent=error}
+    else if (el('workspace').hidden) { welcome(true); status.textContent = error }
     else feedback(error)
     return
   }
@@ -230,6 +291,7 @@ function focus(target: HTMLElement, block: ScrollLogicalPosition = 'start') {
 }
 
 function controls() {
+  if(workspace.classList.contains('docked'))dockReader(false)
   el<HTMLDetailsElement>('controls').open=true
   select('edition').focus({ preventScroll: true })
   el('readerBody').scrollTop = 0
@@ -366,7 +428,14 @@ function display() {
 
 function locate() {
   const index = reader.place.verse
-  if (index === null) focus(el('heading'))
+  if(workspace.classList.contains('docked')){
+    const target=index===null?el('heading'):passages.children[index] as HTMLElement
+    target.focus({preventScroll:true})
+    if(index===null)el('readerBody').scrollTop=0
+    else target.scrollIntoView({block:'start'})
+    readingAnchor=firstLine()
+  }
+  else if (index === null) focus(el('heading'))
   else focus(passages.children[index] as HTMLElement, 'center')
 }
 
@@ -378,7 +447,7 @@ function jump(place: Place, control?: string) {
     if (control && !reader.selected) select(control).focus({ preventScroll: true })
     else locate()
   }
-  if (online()) void loading('Opening chapter…', signal => scripture.read(place, signal), show)
+  if (online()) void loading('Opening chapter…', signal => scripture.read(place, signal), show,workspace.classList.contains('docked'))
   else show()
 }
 
@@ -969,6 +1038,7 @@ function address(hash: string, replace = false) {
 
 function remember(replace = false) {
   const key = fragment(reader)
+  if(inspection && workspace.classList.contains('docked') && !workspace.hidden)replace=true
   if(online()){
     if(!replace || location.hash!==key)writeURL(readingURL(reader),replace)
   }else address(key,replace)
@@ -976,6 +1046,7 @@ function remember(replace = false) {
 }
 
 function welcome(show=false) {
+  clearInspection()
   el('workspace').hidden = true
   libraryVisible(show || !syncSky || !!location.hash)
   button('resume').hidden = !reader
@@ -998,7 +1069,7 @@ function enter(place: Place | null, replace: boolean) {
 
 function open(raw: string, explicitSample = false, attachedCopy = false) {
   const next = new Reader(openLibrary(raw))
-  inspection=undefined
+  clearInspection()
   if (attachedCopy) offlineReader = next
   const pending = explicitSample ? '' : location.hash
   const place = resolve(next.editions, pending || shelf.last)
@@ -1028,7 +1099,7 @@ function openEdition(index: number, hash = '', fromHistory = false, target?: Pla
       status.textContent = 'This passage link is unavailable in the published edition. Choose a Bible or open the original file.'
       return
     }
-    inspection=undefined
+    clearInspection()
     reader = active ?? new Reader(scripture.editions, place)
     if(!fromHistory)return enter(place,false)
     const params=new URLSearchParams(location.search)
@@ -1115,7 +1186,16 @@ function restore() {
   idle()
   if (dialog.open) closePanel(false)
   if(inspection?.url.href===location.href)return returnToSky()
-  inspection=undefined
+  clearInspection()
+  if(whole?.restorePreview())return
+  const hub=history.state?.hub
+  if(hub&&!location.hash&&syncSky){
+    workspace.hidden=true
+    libraryVisible(false)
+    whole?.exit()
+    syncSky.restoreHub(hub.id,hub.rings,hub.figure,hub.camera)
+    return
+  }
   if(location.hash.startsWith('#w1/')){
     const target=writingTarget(location.hash)
     el('workspace').hidden=true
@@ -1557,12 +1637,12 @@ async function start() {
       showPanel('stars',title)
       opener=trigger
       return panel
-    },sources.sky || historyPanel.sky || figureAccess?{...sources.sky,writings:historyPanel.sky,...(figureAccess?{figure:(p:Person,preview=false)=>cosmos?.person(p,preview)}:{})}:undefined,mapAddress)
+    },sources.sky || historyPanel.sky || figureAccess?{...sources.sky,writings:historyPanel.sky,...(figureAccess?{figure:(p:Person,preview=false)=>cosmos?.person(p,preview)}:{})}:undefined,mapAddress,endPreview)
     if (guide && scripture.listings.length)
       whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p),inspectStar,net,()=>{
         const r=syncSky?.selection()
         return r?.editions===scripture.editions?r.place:undefined
-      },(p,links)=>mapAddress(new Reader(scripture.editions,p),links))
+      },(p,links)=>mapAddress(new Reader(scripture.editions,p),links),endPreview)
     for(const id of ['freeSky','rings']){
       button(id).addEventListener('click',()=>{
         const p=whole?.selection()

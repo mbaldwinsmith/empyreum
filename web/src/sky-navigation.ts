@@ -48,11 +48,40 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
     stop();cancelTap();trail.length=0;back.disabled=true;wheelTime=0
     set(next)
   }
+  // Pan offsets are in projected pixels, including those stored for Back.
+  function rescale(x:number,y:number){
+    stop()
+    for(const v of trail){v.x*=x;v.y*=y}
+    view={...view,x:view.x*x,y:view.y*y}
+  }
   function undo(){
     stop();cancelTap();wheelTime=0
     const previous=trail.pop()
     if(previous){const {recall,...camera}=previous;recall?.();set(camera)}
     back.disabled=!trail.length
+  }
+  // The 3D map stores only camera coordinates in browser history.
+  function snapshot(){
+    return {view,previous:trail.map(({recall,...camera})=>camera),width:surface.clientWidth,height:surface.clientHeight}
+  }
+  function resume(saved:ReturnType<typeof snapshot>){
+    restore(saved.view)
+    trail.push(...saved.previous)
+    back.disabled=!trail.length
+    if(saved.width&&saved.height&&surface.clientWidth&&surface.clientHeight){
+      rescale(surface.clientWidth/saved.width,surface.clientHeight/saved.height)
+      options.draw()
+    }
+  }
+  function bookmark(){
+    const entry=trail.at(-1)
+    return ()=>{
+      const index=entry?trail.indexOf(entry):-1
+      if(index<0)return false
+      trail.length=index+1
+      undo()
+      return true
+    }
   }
   function fly(next:CameraView){
     save()
@@ -159,5 +188,5 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
     }else return
     e.preventDefault()
   })
-  return {get view(){return view},pick,save,set,restore,undo,fly,centre,zoom,reset,stop,cancelTap}
+  return {get view(){return view},pick,save,set,restore,rescale,undo,bookmark,snapshot,resume,fly,centre,zoom,reset,stop,cancelTap}
 }

@@ -63,7 +63,7 @@ function painter(canvas:HTMLCanvasElement) {
 }
 
 export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p:Place)=>void,net:Network|undefined, current:()=>Place|undefined,
-  changed:(p:Place,links:boolean)=>void) {
+  changed:(p:Place,links:boolean)=>void,endPreview:()=>void) {
   const host=el('atlas'),canvas=el('verseCanvas') as HTMLCanvasElement
   const edition=select('fieldEdition'),book=select('fieldBook'),chapter=select('fieldChapter'),verse=select('fieldVerse')
   const message=el('fieldMessage'),mark=el('fieldMark'),test=el('runFieldTest'),report=el('fieldReport')
@@ -327,9 +327,14 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
     labels(ctx,x,y)
   }
   function resize() {
-    width=canvas.clientWidth
-    height=canvas.clientHeight
-    if (!width || !height) return
+    const w=canvas.clientWidth,h=canvas.clientHeight
+    if(!w||!h)return
+    if(width&&height&&(w!==width||h!==height)){
+      const k=Math.min(w,h)/Math.min(width,height)
+      nav.rescale(k,k)
+    }
+    width=w
+    height=h
     ratio=Math.min(2,devicePixelRatio,Math.sqrt(1400000/(width*height)))
     background(width,height,ratio)
     canvas.width=Math.round(width*ratio)
@@ -392,11 +397,23 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
   el('fieldRead').onclick=read
 
   const card=preview(el('versePreview') as HTMLButtonElement,(id,signal)=>excerpt(scripture,'',signal,data.places[+id]),id=>pickStar(id,false))
+  // Browser Back after committing a preview can reuse the camera Back
+  // entry, preserving the chapter zoom as well as the original range.
+  let previewReturn:{url:string,undo:()=>boolean}|undefined
+  function restorePreview(){
+    if(!active()||location.href!==previewReturn?.url)return false
+    const restored=previewReturn.undo()
+    previewReturn=undefined
+    return restored
+  }
   function pickStar(id:string,double:boolean){
     if(!id)return
     const i=Number(id)
     taps.pick(id,double,()=>inspectStar(i===chosen?selection():data.places[i]!),()=>{
+      const preview=el('workspace').classList.contains('docked')
+      endPreview()
       flyTo(i,Math.max(32,nav.view.zoom))
+      if(preview)previewReturn={url:location.href,undo:nav.bookmark()}
       showLinks=true
       choose(i)
     })
@@ -526,6 +543,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTest('Interrupted. Run again.')})
 
   function exit() {
+    previewReturn=undefined
     if (!active()) return
     taps.reset()
     stopTest()
@@ -540,6 +558,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
     nav.stop();nav.cancelTap()
   }
   async function show(i:number,target?:Place,links=false) {
+    previewReturn=undefined
     stopTest()
     pending?.abort()
     request?.abort()
@@ -614,5 +633,5 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
     const p=current()
     void show(p?.edition??Math.max(0,index),p)
   }
-  return {active,exit,show,selection:()=>active()&&!el('versePanel').hidden?selection():undefined,back:()=>{stopTest();status();canvas.focus({preventScroll:true});draw()}}
+  return {active,exit,show,restorePreview,selection:()=>active()&&!el('versePanel').hidden?selection():undefined,back:()=>{stopTest();status();canvas.focus({preventScroll:true});draw()}}
 }

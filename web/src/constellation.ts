@@ -120,6 +120,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
   const projectedDots=new Map<string,Dot>()
   let inventory=''
   const cameras=new Map<string,CameraView>()
+  let returningToGroup=false
   const status=document.getElementById('skyState')!
   let lastView:CameraView|undefined
   const captions=drawLabels(layer,labels,group=>{
@@ -234,9 +235,23 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
     return glow
   }
   function resize() {
-    width=canvas.clientWidth
-    height=canvas.clientHeight
-    if (!width || !height || stopped) return
+    const w=canvas.clientWidth,h=canvas.clientHeight
+    if(!w||!h||stopped)return
+    // Portrait groups can change their 3D arrangement on rotation. Keep
+    // the nearest visible star at its relative position through reflow.
+    let anchor:Dot|undefined,dx=0,dy=0
+    if(width&&height&&(width!==w||height!==h)){
+      let best=Infinity
+      if(nav.view.x||nav.view.y)for(const dot of dots){
+        if(!dot.visible)continue
+        const distance=Math.hypot(dot.x-width/2,dot.y-height/2)
+        if(distance<best){anchor=dot;best=distance}
+      }
+      if(anchor){dx=anchor.x*w/width;dy=anchor.y*h/height}
+      nav.rescale(w/width,h/height)
+    }
+    width=w
+    height=h
     camera.aspect=width/height
     camera.updateProjectionMatrix()
     scaleScene()
@@ -251,6 +266,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
     }
     dust.material.uniforms.pixel!.value=pixel*(width<500?.73:1)
     draw()
+    if(anchor)nav.set({...nav.view,x:nav.view.x+dx-anchor.x,y:nav.view.y+dy-anchor.y})
   }
   const observer=new ResizeObserver(resize)
   observer.observe(canvas)
@@ -404,6 +420,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
   },{once:true})
   resize()
   return {
+    snapshot:nav.snapshot,resume:nav.resume,
     fly(id:string){centre(id,Math.max(2,nav.view.zoom))},
     update(graph:Graph, locate:typeof position, base=Array.from(graph.stars.keys()), bands?:Orbit[]) {
       islands=graph.islands??[]
@@ -441,6 +458,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
       stars.geometry.setAttribute('hue',new Float32BufferAttribute(colours,3))
       for (const dot of dots) projectedDots.set(dot.id,dot)
       shadeKey=undefined
+      returningToGroup=key!==previousKey && islands.length>0 && cameras.has(inventory)
       if(key!==previousKey)nav.restore(cameras.get(inventory))
     },
     select(id:string, focus:boolean) {
@@ -456,6 +474,10 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
       lastLinks=linksKey
       lastTrace=hover=''
       draw()
+      // A restored group may deliberately have its hub outside the frame.
+      const restored=returningToGroup
+      returningToGroup=false
+      if(restored && islands.some(g=>g.ids.some(id=>projectedDots.get(id)?.visible)))return
       if(refit)fit()
       else if (focus || (changed&&width && height && !dots.find(d=>d.id===id)?.visible)) {
         if (inRings) nav.reset()
