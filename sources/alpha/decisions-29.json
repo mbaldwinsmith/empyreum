@@ -62,6 +62,34 @@
         "JN-03",
         "JN-04"
       ]
+    },
+    "John-21-Chapters": {
+      "packet": "1a244649f9f3611f",
+      "sha256": "a069afcdd2e366f99235c07eca99d35164885a6a91ba2e7faee3a9b820188329",
+      "accepted": [
+        "JN21-01",
+        "JN21-02",
+        "JN21-03",
+        "JN21-04",
+        "JN21-05",
+        "JN21-06",
+        "JN21-07",
+        "JN21-08",
+        "JN21-09",
+        "JN21-10",
+        "JN21-11",
+        "JN21-12",
+        "JN21-13",
+        "JN21-14",
+        "JN21-15",
+        "JN21-16",
+        "JN21-17",
+        "JN21-18",
+        "JN21-19",
+        "JN21-20",
+        "JN21-21"
+      ],
+      "basis": "Owner approved the 21 chapter readings and their qualifications after independent source checks and criticism. Other readings and deployment are outside this decision."
     }
   },
   "accepted": {
@@ -71,7 +99,7 @@
     "../profiles.json": "a91503c1c6bc924f9b580ffe95a05110d192d191436908ae34c13a777cd98543",
     "../proposals.json": "b6fd4332d89eb3303afbe0f221ef6e404d7dfe89adc7b261a89bf521a1359515",
     "history-release.json": "7348c5a09779de042582cbbde0e2c1dbe53c579358571ceb5d148f079369db66",
-    "witnesses-29.json": "382b25fa8c53a7ca68fcee83c9d04162df828267f21f8b98de75edd94a20d18d"
+    "witnesses-29.json": "4f904acc200b60019c0ad9c7e5a2972a820126097d096943aba1316e66781c44"
   },
   "withdrawn": []
 }

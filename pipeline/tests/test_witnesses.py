@@ -38,3 +38,25 @@ def test_reopen_changed_evidence(tmp_path, name):
         out.write(b" ")
     with pytest.raises(ValueError, match="Review expired"):
         supplement(home, data)
+
+
+def test_john_chapters_and_paragraphs(tmp_path):
+    import gzip
+
+    home, decision, data = inputs(tmp_path)
+    packet = decision["packets"]["John-21-Chapters"]
+    rows = [r for r in supplement(home, data) if r["code"] in packet["accepted"]]
+    assert [r["code"] for r in rows] == packet["accepted"]
+    assert len(rows) == 21
+    with gzip.open(PINS / "history.json.gz") as stream:
+        archive = {u["digest"]: u for u in json.load(stream)["units"]}
+    for i, row in enumerate(rows):
+        reading, = row["readings"]
+        assert reading[1:3] == ["JHN", str(i + 1)]
+        unit = archive[row["writing"]]
+        assert row["source"] == unit["url"]
+        assert 1 <= row["paragraph"] <= len(unit["paragraphs"])
+        if i:
+            assert rows[i - 1]["id"] in row["see"]
+            assert row["id"] in rows[i - 1]["see"]
+        assert "packetRevision" not in row

@@ -308,7 +308,8 @@
       "see": [
         "connection/7fd09b92845a5a6d",
         "connection/a6e61f66ed97a982",
-        "connection/334c2f78f133460a"
+        "connection/334c2f78f133460a",
+        "connection/c71b59b79ebac35f"
       ],
       "context": "He has just discussed Acts 10:47. He then brings in Romans 6:4–6 to explain immersion. The burial image is his synthesis with St Paul, not wording in John.",
       "writing": "b89ba0a59e348731669d0f4e8950ab8884f1f782d6728fc5c6036113d7acb631",
@@ -339,7 +340,8 @@
       "see": [
         "connection/a88bee99632de261",
         "connection/a6e61f66ed97a982",
-        "connection/334c2f78f133460a"
+        "connection/334c2f78f133460a",
+        "connection/098c7bc25e369632"
       ],
       "context": "Jesus asks for water and offers a gift. Augustine also explains the ordinary meaning of running spring water. The identification belongs to the preacher. Cosmos already cites §25 on worship at John 4:20–24.",
       "writing": "c12e3cf53becaf9e363b5e627486fff02a2f14e32367764ea3d8ee51378f420e",
@@ -370,7 +372,8 @@
       "see": [
         "connection/a88bee99632de261",
         "connection/7fd09b92845a5a6d",
-        "connection/334c2f78f133460a"
+        "connection/334c2f78f133460a",
+        "connection/f5d95614365326bd"
       ],
       "context": "The paragraph first describes touch as though it happened, then explicitly allows sight alone. Preserve both moves. The Gospel records an invitation, and Augustine does not rule out touch.",
       "writing": "268883db71698aa960799d61ded0d38aa325b4073386fe6662c28289166ac095",
@@ -401,7 +404,8 @@
       "see": [
         "connection/a88bee99632de261",
         "connection/7fd09b92845a5a6d",
-        "connection/a6e61f66ed97a982"
+        "connection/a6e61f66ed97a982",
+        "connection/82e4d7ac8c645b6c"
       ],
       "context": "Section 4 quotes the exchange. Section 5 turns to the care of Christ’s flock and warns against treating it as personal property. The correspondence is Augustine’s interpretation.",
       "writing": "850599ac86fe043a81b082f9f673d0d6050e303081c8ef74a023a162c8aa3c99",
@@ -540,6 +544,644 @@
       "sources": [],
       "revision": "4fc7a20b527a54befe2dab4ba739f612eab23d2866df5691180798c71ffabeab",
       "id": "connection/4fc7a20b527a54be"
+    },
+    {
+      "code": "JN21-01",
+      "title": "John 1:51 · The angels and Nathanael",
+      "claim": "St John Chrysostom reads the angels’ ministry as a way of leading Nathanael beyond seeing Jesus as merely human.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St John Chrysostom · Homilies on John · Homily 21 · §1 · iv.xxiii · NPNF I.14 · Oxford translation edited by Philip Schaff · reader paragraph 6",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/John%20Chrysostom/Homilies/On%20John/Homily%2021.html",
+      "readings": [
+        [
+          "John 1:51",
+          "JHN",
+          "1",
+          "51",
+          "51"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/6b15e0ea0fcb8810"
+      ],
+      "context": "He imagines how Jesus might address Nathanael. The imagined speech is the preacher’s own.",
+      "writing": "2eaa00a5660c02e0de2b3f8d49025b3a303e385f83b9ed6c1e6d0013dfd60203",
+      "paragraph": 6,
+      "packetRevision": "7b8db5e73f15a30af49be7e4577d320b5c7ac18667d7380296efb46b446d68da",
+      "revision": "1bb46aff46cff3cce81026c0e99fa0991fe7b773b6647cef3e6bd9ed609b1cde",
+      "id": "connection/1bb46aff46cff3cc"
+    },
+    {
+      "code": "JN21-02",
+      "title": "John 2:2 · The wedding at Cana",
+      "claim": "St John Chrysostom reads Jesus’ acceptance of the wedding invitation at Cana in the light of his taking the form of a servant.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St John Chrysostom · Homilies on John · Homily 21 · §1 · iv.xxiii · NPNF I.14 · Oxford translation edited by Philip Schaff · reader paragraph 10",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/John%20Chrysostom/Homilies/On%20John/Homily%2021.html",
+      "readings": [
+        [
+          "John 2:2",
+          "JHN",
+          "2",
+          "2",
+          "2"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/1bb46aff46cff3cc",
+        "connection/c71b59b79ebac35f"
+      ],
+      "context": "The comparison with Philippians 2:7 belongs to the homily. The verse records the invitation.",
+      "writing": "2eaa00a5660c02e0de2b3f8d49025b3a303e385f83b9ed6c1e6d0013dfd60203",
+      "paragraph": 10,
+      "packetRevision": "e31fb751480d42075dca6fe7bc4a9c7754ce81ea477ba6b9aff60bef4c9b4cae",
+      "revision": "6b15e0ea0fcb8810362a161175087c0cedee7fab8b280175b4d7e784781d3ede",
+      "id": "connection/6b15e0ea0fcb8810"
+    },
+    {
+      "code": "JN21-03",
+      "title": "John 3:14 · The lifted serpent",
+      "claim": "St John Chrysostom sees in the lifted serpent a sign that Christ freely embraces his Passion.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St John Chrysostom · Homilies on John · Homily 27 · §2 · iv.xxix · NPNF I.14 · Oxford translation edited by Philip Schaff · reader paragraph 9",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/John%20Chrysostom/Homilies/On%20John/Homily%2027.html",
+      "readings": [
+        [
+          "John 3:14",
+          "JHN",
+          "3",
+          "14",
+          "14"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/6b15e0ea0fcb8810",
+        "connection/098c7bc25e369632",
+        "connection/a88bee99632de261"
+      ],
+      "context": "The preacher offers several reasons for this image. The voluntariness of the Passion is one of them.",
+      "writing": "16c79fa0b43f8ccbd379ef7ca4415794a1e26dc7db85727bfb03cdd55d3accf7",
+      "paragraph": 9,
+      "packetRevision": "7135b98c1694b5405515091a807747b5584835dc78ad6b014cad782cf8342ce4",
+      "revision": "c71b59b79ebac35fbc01881124a219de57d0442b65948dffdb97d123866e0903",
+      "id": "connection/c71b59b79ebac35f"
+    },
+    {
+      "code": "JN21-04",
+      "title": "John 4:14 · Living water",
+      "claim": "St John Chrysostom reads the promised water as an image of how the Spirit works.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St John Chrysostom · Homilies on John · Homily 32 · §1 · iv.xxxiv · NPNF I.14 · Oxford translation edited by Philip Schaff · reader paragraph 2",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/John%20Chrysostom/Homilies/On%20John/Homily%2032.html",
+      "readings": [
+        [
+          "John 4:14",
+          "JHN",
+          "4",
+          "14",
+          "14"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/c71b59b79ebac35f",
+        "connection/06b9703ec8b39a60",
+        "connection/7fd09b92845a5a6d"
+      ],
+      "context": "He compares the imagery of fire and water, drawing also on John 7:38–39. The image cannot define the Spirit’s substance.",
+      "writing": "1c542574489c91e9867bea85131147192f18e996a833dcf053c8b9da0dcb8cbf",
+      "paragraph": 2,
+      "packetRevision": "8a45a16ec64a8afb2dfa830956c5c29899a430cba29de85a3d26929a0056ceca",
+      "revision": "098c7bc25e369632d08e2a825c2d5c1da969cd307fc9cb2e0a55deb5caf89be4",
+      "id": "connection/098c7bc25e369632"
+    },
+    {
+      "code": "JN21-05",
+      "title": "John 5:8 · Carrying the bed",
+      "claim": "St John Chrysostom understands the command to carry the bed as visible confirmation that the man’s strength has returned.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St John Chrysostom · Homilies on John · Homily 37 · §1 · iv.xxxix · NPNF I.14 · Oxford translation edited by Philip Schaff · reader paragraph 5",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/John%20Chrysostom/Homilies/On%20John/Homily%2037.html",
+      "readings": [
+        [
+          "John 5:8",
+          "JHN",
+          "5",
+          "8",
+          "8"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/098c7bc25e369632",
+        "connection/0bb436523f12094e"
+      ],
+      "context": "The preacher reasons from the man’s ability to carry the bed. Jesus gives no explicit explanation in the command.",
+      "writing": "c017851230de4d5d8226f63510776388529791af09dc5b30e53fb86c5655b730",
+      "paragraph": 5,
+      "packetRevision": "0893210b79f0d4b910896c069622bba4e2d80ce2692076585012947cb6723732",
+      "revision": "06b9703ec8b39a603935cedfec0c199620af79e513d5df8663f47a4410e9007b",
+      "id": "connection/06b9703ec8b39a60"
+    },
+    {
+      "code": "JN21-06",
+      "title": "John 6:5–6 · The question to St Philip",
+      "claim": "St John Chrysostom sees Jesus’ question as teaching St Philip to recognise the scale of the need before the crowd is fed.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St John Chrysostom · Homilies on John · Homily 42 · §1 · iv.xliv · NPNF I.14 · Oxford translation edited by Philip Schaff · reader paragraph 9",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/John%20Chrysostom/Homilies/On%20John/Homily%2042.html",
+      "readings": [
+        [
+          "John 6:5–6",
+          "JHN",
+          "6",
+          "5",
+          "6"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/06b9703ec8b39a60",
+        "connection/91584fe8e66ed9cd"
+      ],
+      "context": "John says Jesus was testing Philip. Chrysostom explains what he thinks the test was meant to teach.",
+      "writing": "51175467af33bf2ec203f2a072d2f25b338febcc25ad7e0ddd5a902a1014a01e",
+      "paragraph": 9,
+      "packetRevision": "74322d95eeddf9eafde6ab30e67c9b647d74a6bddada439c96ef82b98aa0a5ee",
+      "revision": "0bb436523f12094eac67204e8ebeaddeadb4650c4d47370b3dea8e7c51341966",
+      "id": "connection/0bb436523f12094e"
+    },
+    {
+      "code": "JN21-07",
+      "title": "John 7:16 · The Son and his teaching",
+      "claim": "St Augustine understands Jesus’ words about the origin of his teaching in terms of the Son’s origin from the Father.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 29 · §5 · iii.xxx · NPNF I.7 · John Gibb and James Innes · reader paragraph 6",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%2029.html",
+      "readings": [
+        [
+          "John 7:16",
+          "JHN",
+          "7",
+          "16",
+          "16"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/0bb436523f12094e",
+        "connection/00550dc6f6bd0643"
+      ],
+      "context": "This is Augustine’s paraphrase. He also affirms equality of nature and denies any interval of time between Father and Son.",
+      "writing": "ccf3781977cabdef89a5e4c5fbd1374920dbb7e991dcfcb0f5c18c68421e5d7a",
+      "paragraph": 6,
+      "packetRevision": "4a6c37b7bd700269aa824d7f5649b55a1d43f05b590ecd98b8b09dc33f149cf4",
+      "revision": "91584fe8e66ed9cdcc084295b35925f80bf4c16e47f6fa5b286064076d1d9c07",
+      "id": "connection/91584fe8e66ed9cd"
+    },
+    {
+      "code": "JN21-08",
+      "title": "John 8:34 · Freedom from sin",
+      "claim": "St Augustine reads slavery to sin as a captivity carried within the conscience and urges his hearers to seek freedom in Christ.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 41 · §4 · iii.xlii · NPNF I.7 · John Gibb and James Innes · reader paragraph 5",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%2041.html",
+      "readings": [
+        [
+          "John 8:34",
+          "JHN",
+          "8",
+          "34",
+          "34"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/91584fe8e66ed9cd",
+        "connection/fce1689d0ac2c7df"
+      ],
+      "context": "He draws an analogy with flight from an oppressive master. His spiritual application is distinct from the reality of enslavement.",
+      "writing": "1b5aaf679d48fdd9be36073ae01d80ea90a80ab9fb8971771c62fa4a16edf5de",
+      "paragraph": 5,
+      "packetRevision": "0a0822cee6aba9ccc2e36b02e142e2096e00d268a9a4e9961ed590621ed21f34",
+      "revision": "00550dc6f6bd06434a3d0e5d6c47aaad963bff337c623b552544b3dd4c1dbde9",
+      "id": "connection/00550dc6f6bd0643"
+    },
+    {
+      "code": "JN21-09",
+      "title": "John 9:6–7 · Washing at Siloam",
+      "claim": "St Augustine sees the blind man’s washing at Siloam as an image of baptism in Christ, the one sent by the Father.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 44 · §2 · iii.xlv · NPNF I.7 · John Gibb and James Innes · reader paragraph 3",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%2044.html",
+      "readings": [
+        [
+          "John 9:6–7",
+          "JHN",
+          "9",
+          "6",
+          "7"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/00550dc6f6bd0643",
+        "connection/0155deec71b26196"
+      ],
+      "context": "His reading turns on the name Siloam, translated as Sent. The Gospel describes a healing. The baptismal interpretation belongs to Augustine.",
+      "writing": "efa300fa96b9b42ae3e2982b85c16bd831bd8c1e50ebcf0111c476c7a20d3e65",
+      "paragraph": 3,
+      "packetRevision": "fe015acd1b5f3bc540e0d7306460024401968703b9852253c7d714ccb75b1984",
+      "revision": "fce1689d0ac2c7dffb9fbac03b765e763b9c7b39cda63967e339d4f928821f06",
+      "id": "connection/fce1689d0ac2c7df"
+    },
+    {
+      "code": "JN21-10",
+      "title": "John 10:3 · The doorkeeper",
+      "claim": "St Augustine suggests that the doorkeeper can signify the Holy Spirit guiding believers into truth.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 46 · §4 · iii.xlvii · NPNF I.7 · John Gibb and James Innes · reader paragraph 5",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%2046.html",
+      "readings": [
+        [
+          "John 10:3",
+          "JHN",
+          "10",
+          "3",
+          "3"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/fce1689d0ac2c7df",
+        "connection/b325e9e8da292c24"
+      ],
+      "context": "He first allows Christ himself to be the doorkeeper. This paragraph returns to verse 3 although the tractate opens at verse 11.",
+      "writing": "38024a88a65611f0d35e05e75d5f53fbac7b0b604a7b76116dad69e5cd1e30d2",
+      "paragraph": 5,
+      "packetRevision": "bc98f62fa70ea39a9b596a8959d22152f2d91384f929b49da7fe2185687d9d28",
+      "revision": "0155deec71b26196a368889f6a946972da6b47d8542dbf04ab4975eaf47da34a",
+      "id": "connection/0155deec71b26196"
+    },
+    {
+      "code": "JN21-11",
+      "title": "John 11:43–44 · The raising of Lazarus",
+      "claim": "St Augustine reads the raising of Lazarus as a sign of the passage from spiritual death to life through faith.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 49 · §2 · iii.l · NPNF I.7 · John Gibb and James Innes · reader paragraph 3",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%2049.html",
+      "readings": [
+        [
+          "John 11:43–44",
+          "JHN",
+          "11",
+          "43",
+          "44"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/0155deec71b26196",
+        "connection/5605a0aeb17da51e"
+      ],
+      "context": "He compares three raisings in the Gospels. The address locates the event he is interpreting, rather than a quotation of its wording.",
+      "writing": "b93c463613750344369e31462cca0ef53e1dbe51be3d74a6344d6480b0c79bcd",
+      "paragraph": 3,
+      "packetRevision": "07ac725d3c9dbb787915043bfd6d7bb491ae166be031f229b21554b7b97d0a9e",
+      "revision": "b325e9e8da292c24f1fc53c0395f0729f03ac3f3405e4932a9b722a52d513d00",
+      "id": "connection/b325e9e8da292c24"
+    },
+    {
+      "code": "JN21-12",
+      "title": "John 12:27–28 · A troubled prayer",
+      "claim": "St Augustine presents Christ’s troubled prayer as guidance for disciples torn between doing wrong and enduring suffering.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 52 · §3 · iii.liii · NPNF I.7 · John Gibb and James Innes · reader paragraph 4",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%2052.html",
+      "readings": [
+        [
+          "John 12:27–28",
+          "JHN",
+          "12",
+          "27",
+          "28"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/b325e9e8da292c24",
+        "connection/b7d1307a232ec60c"
+      ],
+      "context": "This is counsel for a particular moral choice. It gives no general command to seek suffering.",
+      "writing": "b9011385b2793b4870806399688230e91400e5d43c590e58adc1ac8173e0a593",
+      "paragraph": 4,
+      "packetRevision": "ac9c1f31bd79dca6e923416446c78269ec20f5ee137ff3b7b69707c59e307d15",
+      "revision": "5605a0aeb17da51ecee53c90d6b9e189dec7b43efd62f18dda8a7dd2596aab55",
+      "id": "connection/5605a0aeb17da51e"
+    },
+    {
+      "code": "JN21-13",
+      "title": "John 13:34 · The new commandment",
+      "claim": "St Augustine connects the newness of the commandment with the renewal of those who love one another as Christ loved them.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 65 · §1 · iii.lxvi · NPNF I.7 · John Gibb and James Innes · reader paragraph 2",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%2065.html",
+      "readings": [
+        [
+          "John 13:34",
+          "JHN",
+          "13",
+          "34",
+          "34"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/5605a0aeb17da51e",
+        "connection/62c42921fd5c1f51"
+      ],
+      "context": "He explicitly acknowledges the older command to love one’s neighbour. The emphasis falls on the pattern of Christ’s love.",
+      "writing": "b51140ca5b9b49a36454cf4fab0387681d17a3f994b744887674907b8c7b7823",
+      "paragraph": 2,
+      "packetRevision": "c0b32ba14dfdfbaf3a9e5e1f73e944b573e35a2de7aa3881cd2062cb5a80331a",
+      "revision": "b7d1307a232ec60cff90b4111e71c72e03929b4d09ee37e16b1f778d80d2d92e",
+      "id": "connection/b7d1307a232ec60c"
+    },
+    {
+      "code": "JN21-14",
+      "title": "John 14:6 · The way and the destination",
+      "claim": "St Augustine reads Christ as both the way believers travel and the destination they seek.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 69 · §2 · iii.lxx · NPNF I.7 · John Gibb and James Innes · reader paragraph 3",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%2069.html",
+      "readings": [
+        [
+          "John 14:6",
+          "JHN",
+          "14",
+          "6",
+          "6"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/b7d1307a232ec60c",
+        "connection/fc6b4c5d54f7b310"
+      ],
+      "context": "His reflection responds to St Thomas’ question in verse 5. St Augustine asks his hearers how they can travel by the very way they seek to reach.",
+      "writing": "2c24e32e5c16c94fd680f34ba7d23ec3de4b55e6285ad5bc609f65ea4d39e429",
+      "paragraph": 3,
+      "packetRevision": "e3bd7b82ef06163998fc9199663f22f2463ea9f62e4fbb23491bd0ea960aa151",
+      "revision": "62c42921fd5c1f5176f8514715b26142b1aeb2fd7b2e936686843961f6abfff9",
+      "id": "connection/62c42921fd5c1f51"
+    },
+    {
+      "code": "JN21-15",
+      "title": "John 15:3 · The cleansing word",
+      "claim": "St Augustine draws on Christ’s cleansing word to explain how the word and water belong together in baptism.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 80 · §3 · iii.lxxxi · NPNF I.7 · John Gibb and James Innes · reader paragraph 4",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%2080.html",
+      "readings": [
+        [
+          "John 15:3",
+          "JHN",
+          "15",
+          "3",
+          "3"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/62c42921fd5c1f51",
+        "connection/41bb2efe1a608cae"
+      ],
+      "context": "The saying occurs in the discourse on the vine. Augustine supplies the baptismal application and also stresses faith.",
+      "writing": "4636e534cfedd2475bca272dca3d81c50cd0fd182ae4c6ab92abc7ff54865b8e",
+      "paragraph": 4,
+      "packetRevision": "6316cc132359b15387bbeddd4a4b844862f85e766d70b1ca87a7e308de44d011",
+      "revision": "fc6b4c5d54f7b3104afdb0f89cf7c5b5bb577e1ff3163831cf92a9a8ccf83407",
+      "id": "connection/fc6b4c5d54f7b310"
+    },
+    {
+      "code": "JN21-16",
+      "title": "John 16:23 · Asking in Christ’s name",
+      "claim": "St Augustine understands asking in the Saviour’s name to exclude requests that run counter to salvation.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 102 · §1 · iii.ciii · NPNF I.7 · John Gibb and James Innes · reader paragraph 2",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%20102.html",
+      "readings": [
+        [
+          "John 16:23",
+          "JHN",
+          "16",
+          "23",
+          "23"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/fc6b4c5d54f7b310",
+        "connection/371be3442a14d31a"
+      ],
+      "context": "He distinguishes the meaning of the name from its mere pronunciation. He offers no test for diagnosing an individual unanswered prayer.",
+      "writing": "ad3ee06ee98c0dfcad56ae9f019aec659cda16ef91f009128c8ead701b9270da",
+      "paragraph": 2,
+      "packetRevision": "3d94bfa8a18fc22ac32523fb1cf49542fa72bbaae83a0b33ff2a1f78ee655d08",
+      "revision": "41bb2efe1a608caeee19b051f910052ed64bd4d2f1a8ea51cc298cdc182e592d",
+      "id": "connection/41bb2efe1a608cae"
+    },
+    {
+      "code": "JN21-17",
+      "title": "John 17:20 · Those who will believe",
+      "claim": "St Augustine understands Christ’s prayer for those who will believe to embrace future generations of believers.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 109 · §1 · iii.cx · NPNF I.7 · John Gibb and James Innes · reader paragraph 2",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%20109.html",
+      "readings": [
+        [
+          "John 17:20",
+          "JHN",
+          "17",
+          "20",
+          "20"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/41bb2efe1a608cae",
+        "connection/03bc86411c84985a"
+      ],
+      "context": "The next paragraphs ask how the prayer also includes people already living. Future believers are one part of the discussion.",
+      "writing": "9a293d8787fdb6cb6ae38f869291e9db8abea4d44ed55765c09121b60ec829e4",
+      "paragraph": 2,
+      "packetRevision": "5051c01d3cb2bbd17cb3f68b3f882bdb7f1eecfdf95468d6ff2b71950606dc8b",
+      "revision": "371be3442a14d31a6750ff12db46adcc88f56abce400621b8a10b382a0661e1d",
+      "id": "connection/371be3442a14d31a"
+    },
+    {
+      "code": "JN21-18",
+      "title": "John 18:36 · The origin of the kingdom",
+      "claim": "St Augustine distinguishes the heavenly origin of Christ’s kingdom from its present existence among believers in this world.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 115 · §2 · iii.cxvi · NPNF I.7 · John Gibb and James Innes · reader paragraph 3",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%20115.html",
+      "readings": [
+        [
+          "John 18:36",
+          "JHN",
+          "18",
+          "36",
+          "36"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/371be3442a14d31a",
+        "connection/da1fe38334050b3c"
+      ],
+      "context": "He reads Christ’s answer to Pilate alongside the prayer for the disciples in John 17. This distinction alone does not decide questions of government.",
+      "writing": "2f3d46d0025e459c6adf2cf2b4bbdb929631cf75f4682af7ed7403e291035f03",
+      "paragraph": 3,
+      "packetRevision": "2630d6a18d6aaff98c8ca1964c35ff466997d983f99afd4d6c2ee9e11f2c9364",
+      "revision": "03bc86411c84985ab5c81a2b0ff9096bb201185f198dff7fb5a5b822f26eae11",
+      "id": "connection/03bc86411c84985a"
+    },
+    {
+      "code": "JN21-19",
+      "title": "John 19:34 · Christ’s opened side",
+      "claim": "St Augustine sees Christ’s opened side as a gateway of life from which the Church’s sacraments flow.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 120 · §2 · iii.cxxi · NPNF I.7 · John Gibb and James Innes · reader paragraph 3",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%20120.html",
+      "readings": [
+        [
+          "John 19:34",
+          "JHN",
+          "19",
+          "34",
+          "34"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/03bc86411c84985a",
+        "connection/f5d95614365326bd"
+      ],
+      "context": "St Augustine’s exposition depends on “opened”. Douay–Rheims reads “opened his side” where WEB British reads “pierced his side”.",
+      "writing": "a1003e8e5f7f6f0c6dc1257e86803a19c26ee7dcd1fbce28ff60daef6e2bc0dd",
+      "paragraph": 3,
+      "packetRevision": "e2e6f60a9fb0ca67b5c0e4064e91505260f5dca54112141813aadc004199442c",
+      "sources": [
+        [
+          "Douay–Rheims · John 19:34",
+          "https://ebible.org/engDRA/JHN19.htm"
+        ]
+      ],
+      "revision": "da1fe38334050b3cd8f1cf3267f06008e53d803b347ee1ca7aa0f4c34fa0a165",
+      "id": "connection/da1fe38334050b3c"
+    },
+    {
+      "code": "JN21-20",
+      "title": "John 20:8–9 · What the disciple believed",
+      "claim": "St Augustine takes the other disciple’s belief at the empty tomb to concern St Mary Magdalene’s report that the body had been taken away.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 120 · §9 · iii.cxxi · NPNF I.7 · John Gibb and James Innes · reader paragraph 10",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%20120.html",
+      "readings": [
+        [
+          "John 20:8–9",
+          "JHN",
+          "20",
+          "8",
+          "9"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/da1fe38334050b3c",
+        "connection/82e4d7ac8c645b6c",
+        "connection/a6e61f66ed97a982"
+      ],
+      "context": "Did the disciple already believe in the Resurrection? St Augustine explicitly rejects that reading here, appealing to verse 9. The interpretation is disputed.",
+      "writing": "a1003e8e5f7f6f0c6dc1257e86803a19c26ee7dcd1fbce28ff60daef6e2bc0dd",
+      "paragraph": 10,
+      "packetRevision": "c33a26907a4249328dab2c71564f81f54e50deb40575eadc2b895f3bd2ed3e35",
+      "revision": "f5d95614365326bd479475599b57bb3b92771cc41ce1f268b310ec76e520e6b5",
+      "id": "connection/f5d95614365326bd"
+    },
+    {
+      "code": "JN21-21",
+      "title": "John 21:3 · A return to fishing",
+      "claim": "St Augustine defends the disciples’ return to fishing as compatible with their apostolic calling when they need a livelihood.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "St John · chapter by chapter",
+      "citation": "St Augustine of Hippo · Tractates on John · Tractate 122 · §3 · iii.cxxiii · NPNF I.7 · John Gibb and James Innes · reader paragraph 4",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%20122.html",
+      "readings": [
+        [
+          "John 21:3",
+          "JHN",
+          "21",
+          "3",
+          "3"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/f5d95614365326bd",
+        "connection/334c2f78f133460a"
+      ],
+      "context": "He compares St Paul’s manual labour and qualifies the permission. The Gospel does not specify their financial circumstances.",
+      "writing": "6f3fee74d748f2138a089beee4d98e6cd29c0db64678272113e42f68f646f1c7",
+      "paragraph": 4,
+      "packetRevision": "e917883df57fe4382ebf25218f993549ad23d08ac3e95a3433fc2edab8cb76bb",
+      "revision": "82e4d7ac8c645b6c02355d1ce5d5ffb9897bc24154e8dcb5fe02bc1de33fa84c",
+      "id": "connection/82e4d7ac8c645b6c"
     }
   ]
 }

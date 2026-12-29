@@ -376,6 +376,10 @@ In Liturgical Year, open a service and choose a reading. Open **References → H
 
 Switch to **All verses** to explore the same passage in the Scripture Galaxy. A range has one leading star. The reader opens the whole range, while threads in this layout describe the leading star. Selecting another star starts a new passage. In **Golden Thread**, inspect the source at each step. A selection without an endpoint offers an example that you can trace deliberately. **Quiet reading** opens Lectio Divina. Its reading link leaves your personal trail behind.
 
+### Read St John with the Fathers
+
+In Cosmos choose **Reviewed connections**, then **Only · St John · chapter by chapter**. Begin with any of the 21 chapters. **Read in Empyreum** opens the cited paragraph of St John Chrysostom or St Augustine of Hippo. Return to the connection to read the Gospel or follow an adjacent chapter. From Scripture, **References** takes you back to the interpretation.
+
 ### Next checks
 
 - Verify the six-view journey and the return to a writing group on the integration branch. Use both text and graphical navigation.

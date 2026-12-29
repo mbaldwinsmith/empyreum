@@ -14,7 +14,7 @@ def supplement(pins, data):
     batch = json.loads((pins / 'witnesses-29.json').read_bytes())
     if any(batch[k] != data[k] for k in ('version', 'edition', 'snapshot')):
         raise ValueError('Reading edition changed')
-    codes = {code for packet in ('G07', 'St-John')
+    codes = {code for packet in ('G07', 'St-John', 'John-21-Chapters')
              for code in decision['packets'][packet]['accepted']}
     codes.update(set(decision['packets']['C09']['accepted']) & {'R1', 'B7', 'B8', 'A1'})
     if {row['code'] for row in batch['items']} != codes:
