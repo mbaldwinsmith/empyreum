@@ -51,6 +51,7 @@ def build(dist, catalogue, pins):
         items.append(dict(key=key, title=entry["title"], snapshot=snapshot,
                           credit=pin["notice"], books=entry["count"], size=len(page),
                           chapters=pin["batch"]["chapters"],
+                          addresses=pin["batch"]["addresses"], text=pin["batch"]["text"],
                           sha=hashlib.sha256(page).hexdigest()))
     if len({p["key"] for p in items}) != len(pins) or len(items) != len(pins):
         raise ValueError("Missing or repeated edition")

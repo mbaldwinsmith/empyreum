@@ -17,18 +17,19 @@ export function writingTopics(data:Archive,text:string) {
   const groups=new Map<string,SourceTopic>()
   for (const u of data.units) {
     const name=data.periods[u.period]!.name
-    const address=u.ref?.label.replace(/^\S+/,code=>data.books[code]??code)??''
+    const ref=u.conflict?null:u.ref
+    const address=ref?.label.replace(/^\S+/,code=>data.books[code]??code)??''
     if (verse) {
       if (u.conflict) continue
-      if (![address,u.ref?.label].some(v=>v?.toLowerCase()===query)) continue
-    } else if (![name+' '+u.title+' '+u.credit,address,u.ref?.label].some(v=>v?.toLowerCase().includes(query))) continue
-    const id=verse?'opening/'+u.ref!.sid:seriesId(data,u)
+      if (![address,ref?.label].some(v=>v?.toLowerCase()===query)) continue
+    } else if (![name+' '+u.title+' '+u.credit,address,ref?.label].some(v=>v?.toLowerCase().includes(query))) continue
+    const id=verse?'opening/'+ref!.sid:seriesId(data,u)
     const group=groups.get(id)??{
       id,layer:'writings',label:verse?address:name,kind:verse?'scripture':'collection',total:0,refs:[]
     } satisfies SourceTopic
     const label=verse?name+' · '+u.title:u.title+(address?' · '+address:'')
     group.total++
-    group.refs.push({...(u.voice?.author?{author:u.voice.author}:{}),...(u.ref&&address?{book:address.replace(/ \d+:.*/,'')}:{}),kind:'fathers',label,hash:writingId(u),detail:verse?'Opening address':'In this collection'})
+    group.refs.push({...(u.voice?.author?{author:u.voice.author}:{}),...(ref&&address?{book:address.replace(/ \d+:.*/,'')}:{}),kind:'fathers',label,hash:writingId(u),detail:verse?'Opening address':'In this collection'})
     groups.set(id,group)
   }
   return [...groups.values()]

@@ -11,7 +11,7 @@ type Period={name:string,key?:string,kind:'event'|'reception'|'edition'|'manuscr
 type Voice={author:string,folder:string,group:string,status:string,flags:string[],related:string,reference:string,witness:string}
 export type Unit={voice?:Voice,anf?:{path:string,url:string}[],body?:string,number:number,title:string,period:number,volume:number,credit:string,section:string,
   digest:string,url:string,conflict:string|null,compared:boolean,paragraphs:string[],ref:null|{label:string,printed:string,sid:string}}
-export type Archive={voiceBulk?:string,voicesMissing?:boolean,version:number,edition:string,snapshot:string,periods:Period[],units:Unit[],books:Record<string,string>,
+export type Archive={earlyMissing?:boolean,voiceBulk?:string,voicesMissing?:boolean,version:number,edition:string,snapshot:string,periods:Period[],units:Unit[],books:Record<string,string>,
   exceptions:{reason:string,path:string,url:string}[]}
 export type ReceptionFilters={collection:string,kind:string,century:string,chronology:boolean}
 export type ReceptionLink={

@@ -67,6 +67,7 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
       } catch {
         signal.throwIfAborted()
         // Preserve access to H16 and retry missing directories on the next request.
+        data.earlyMissing=true
         partial=true
         return archive=presentHistory(data)
       }

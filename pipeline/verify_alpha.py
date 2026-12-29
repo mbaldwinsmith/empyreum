@@ -580,6 +580,8 @@ def test_offline_library():
         assert item["size"] == len(page)
         assert item["books"] == pin["batch"]["books"]
         assert item["chapters"] == pin["batch"]["chapters"]
+        assert item["addresses"] == pin["batch"]["addresses"]
+        assert item["text"] == pin["batch"]["text"]
         assert "snapshot:" + item["snapshot"] == pin["batch"]["snapshot"]
 
 

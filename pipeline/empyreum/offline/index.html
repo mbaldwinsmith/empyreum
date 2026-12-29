@@ -27,6 +27,22 @@ button:disabled {opacity:.6;cursor:default}
 <h1>Offline library</h1>
 <p>Save an edition here, then bookmark this page or add it to your home screen. Reopen it in the same browser. Each copy includes the complete text of that edition, search and credits.</p>
 <p>Parallel editions, the online sky, language tools and commentary need a connection. Your browser may reclaim storage. Keep a separate HTML file for long trips.</p>
+<button hidden id="install">Install offline library</button>
+<details><summary>How to install</summary>
+<p>Open your browser menu or Share menu and choose Install app or Add to Home Screen. If neither appears, bookmark this page. Open the installed library and save the editions you want there. Installing alone does not download Scripture.</p></details>
+<script>
+const installButton=document.querySelector('#install')
+window.addEventListener('beforeinstallprompt', event=>{
+  event.preventDefault()
+  installButton.hidden=false
+  installButton.onclick=async()=>{
+    installButton.hidden=true
+    try { await event.prompt() }
+    catch { document.querySelector('details').open=true }
+  }
+})
+window.addEventListener('appinstalled',()=>{installButton.hidden=true})
+</script>
 <p id="status" role="status">Checking browser storage…</p>
 <section aria-label="Scripture editions"></section>
 <noscript>Enable JavaScript to manage saved editions.</noscript>

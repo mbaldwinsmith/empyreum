@@ -24,6 +24,26 @@ def check(page, base):
 
     page.goto(urljoin(base, "?view=writings"))
     page.locator("#related button").first.wait_for()
+    groups = page.locator("#stars")
+    total = page.evaluate("""() => {
+        const picker = document.querySelector('#stars')
+        const ids = []
+        for (const opt of picker.options) {
+            picker.value = opt.value
+            picker.dispatchEvent(new Event('change'))
+            ids.push(...Array.from(document.querySelectorAll('#related button'), b => b.dataset.star))
+        }
+        if (new Set(ids).size !== ids.length) throw Error('Repeated reading')
+        return ids.length
+    }""")
+    voices = page.locator('meta[name="voices-release"]').count()
+    assert total == (1897 if voices else 1046)
+    assert f"{total:,} writings" in page.locator("#skyEdition").inner_text()
+    assert groups.locator("option").count() == (75 if voices else 31)
+    page.locator("#starFilter").fill("On John Homily 66")
+    page.locator("#related button").first.click()
+    page.get_by_text("Verse link withheld", exact=False).first.wait_for()
+    page.locator("#dismiss").click()
     page.locator("#starFilter").fill("John 1:1")
     rows = page.locator("#related button")
     assert rows.count() == 4

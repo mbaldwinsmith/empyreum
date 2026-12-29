@@ -40,9 +40,13 @@ export async function start(packs) {
     const row=append(root,'article','')
     append(row,'h2',pack.title)
     append(row,'p',pack.books+' books · '+pack.chapters.toLocaleString('en-GB')+' chapters · '+(pack.size/1e6).toFixed(1)+' MB')
+    const notes=pack.addresses-pack.text
+    append(row,'p',pack.text.toLocaleString('en-GB')+' text entries'+
+      (notes?' · '+notes+(notes===1?' address has':' addresses have')+' no running text.':''))
     const credit=append(row,'details','')
     append(credit,'summary','Source and reading rights')
     append(credit,'p',pack.credit)
+    append(credit,'p','Source revision · '+pack.snapshot)
     const controls=append(row,'div','')
     const feedback=append(row,'p','')
     feedback.setAttribute('role','status')

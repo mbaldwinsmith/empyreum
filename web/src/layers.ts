@@ -297,6 +297,12 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
         item.total.toLocaleString('en-GB')+(item.total===1?' entry':' entries')):
       matches.length+(figure?(matches.length===1?' figure':' figures'):(matches.length===1?' star':' stars'))
     el('linkCount').textContent=!item?'No matching stars':description+' · '+count
+    if(layer.value==='writings' && archive){
+      const n=matches.reduce((sum,group)=>sum+group.refs.length,0)
+      el('skyEdition').textContent=n.toLocaleString('en-GB')+(n===1?' writing':' writings')+' in '+matches.length+(matches.length===1?' group':' groups')
+      if(archive.voicesMissing || archive.earlyMissing)
+        el('linkCount').textContent+=' · Some collections could not be verified. Reload to retry.'
+    }
     related.replaceChildren()
     related.scrollTop=0
     related.hidden=!item
@@ -342,7 +348,7 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     filter.value=query
     const writings=layer.value==='writings'
     const source=writings || layer.value==='citations' || layer.value==='documents'
-    filter.placeholder=source?'Search':'Filter'
+    filter.placeholder=writings?'Collection or opening verse':source?'Search':'Filter'
     filter.setAttribute('aria-label',writings?'Filter by author, title or opening verse':layer.value==='citations'?'Filter by attribution, work, verse or row':
       source?'Filter by collection, title or edition':'Filter stars')
     filter.disabled=false
