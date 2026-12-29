@@ -217,9 +217,9 @@ Build comparative reading and named canon profiles on the existing inventories a
 
 ## J. Languages, audio and offline reading
 
-- [ ] **J01** `L06 C10` Extend language coverage with a documented lexicon or additional morphological analysis. Check text, annotation and derivative rights separately. Provide a citation-only fallback.
-- [ ] **J02** `J01 B03` Attach cited senses and competing grammatical analyses to existing occurrences. Preserve their separate source identities. Round-trip Hebrew pointing, Greek accents and Latin punctuation without changing the display text.
-- [ ] **J03** `J02 D04` Extend the existing word inspector with sense comparisons and coverage filters. Test a word with multiple senses and a translation with no reliable word alignment.
+- [x] **J01** `L06 C10` Extend language coverage with a documented lexicon or additional morphological analysis. Check text, annotation and derivative rights separately. Provide a citation-only fallback.
+- [x] **J02** `J01 B03` Attach cited senses and competing grammatical analyses to existing occurrences. Preserve their separate source identities. Round-trip Hebrew pointing, Greek accents and Latin punctuation without changing the display text.
+- [x] **J03** `J02 D04` Extend the existing word inspector with sense comparisons and coverage filters. Test a word with multiple senses and a translation with no reliable word alignment.
 - [ ] **J04** `B01 D02` Prepare a short, explicitly reusable recording with a documented text, credit, permission and transcript. Build user-initiated playback, pause and a visible text fallback. No autoplay or dependency on audio for navigation.
 - [ ] **J05** `J03 J04 C03` **Human.** Verify the examples against the named editions and the recording against the transcript. Check redistribution and offline rights. If a recording cannot be cleared, keep its task open and retain text-only access.
 - [x] **J06** `A06 D06` Store bookmarks, reading preferences and last selection in IndexedDB with a schema version. Test clearing data, disabled storage and migration. Keep reading history off shared URLs.
@@ -328,7 +328,7 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
-Codex · 29 December 2026 · J01–03 staged on phase-two · web/src, web/tests and dev · [coverage, rights and verification](dev/phase-two.md). The project owner approved all nine readings, supporting evidence and deployment on 29 December 2026. The approved packet covers 13 individual occurrences. Await verification on main before closing. J04 remains open for cleared human audio.
+Codex · 29 December 2026 · J01–03 verified on main · [deployment 8736107](https://github.com/mbaldwinsmith/empyreum/actions/runs/52580418466) · web, pipeline, sources/alpha and dev · [coverage, rights and verification](dev/phase-two.md). The project owner approved all nine readings, supporting evidence and deployment on 29 December 2026. All 13 published occurrences and citations matched the approved packet across six source books. The live release manifest matched the local build. All 108 reader tests, 17 publication checks and the packaged browser journeys passed. J04 remains open for cleared human audio.
 
 Codex · 29 December 2026 · J07–09 and K02–04 verified on main · [Phase 1 deployment 306e706](https://github.com/mbaldwinsmith/empyreum/actions/runs/52575772790) · pipeline/empyreum/offline, web/tests, dev/release.py and Pages workflow. [Evidence and commands](dev/phase-one.md). Physical installation was confirmed on the prior release. The live release manifest matched the local build exactly and 20 live files matched their hashes, including the maskable icon, offline packs and 2,307 credit records. The isolated rollback rehearsal timed out once at reconnection, then passed on repeat and with the offline event explicitly observed. K01 still needs timed measurements on a modest physical phone. The new launcher crop awaits on-device confirmation.
 
