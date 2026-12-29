@@ -2,10 +2,10 @@ import {topics} from '../src/layers'
 import type {Guide} from '../src/guide'
 import type {Scripture} from '../src/scripture'
 import type {Connection} from '../src/connections'
-import {expect,it} from 'vitest'
+import {describe,expect,it} from 'vitest'
 import {fold} from '../src/discover'
 import {validate} from '../src/backup'
-import {parseGreek} from '../src/morphology'
+import {parseGreek,parseHebrew} from '../src/morphology'
 
 it('matches complementary spellings in discovery without changing source labels',()=>{
   expect(fold(' Λόγος ')).toBe(fold('λογοσ'))
@@ -73,4 +73,18 @@ it('keeps interpretations separate from literal matches and namesakes',()=>{
   expect(rows[0]!.refs[0]!.interpretation).toBe(link)
   expect(rows[1]!.refs).toEqual([])
   expect(topics(guide,scripture,[])[0]!.refs).toHaveLength(1)
+})
+
+describe('OSHB source labels',()=>{
+  it('distinguishes languages, states and attached parts',()=>{
+    expect(parseHebrew('HR/Ncfsa')).toBe('Hebrew · preposition + common noun · feminine · singular · absolute')
+    expect(parseHebrew('HC/Ncbsc')).toContain('both genders · singular · construct')
+    expect(parseHebrew('HVqp3ms')).toContain('qal perfect · third person')
+    expect(parseHebrew('AVqp3ms')).toContain('peal perfect · third person')
+    expect(parseHebrew('ANxxxa')).toBe('Aramaic · noun · absolute')
+    expect(parseHebrew('AT')).toBe('Aramaic · particle')
+  })
+  it('rejects unknown components and truncated finite verbs',()=>{
+    for(const code of ['HVqp','HQ','HC/X','HR/','ZNcfsa','HNcfzq'])expect(parseHebrew(code)).toBe('')
+  })
 })

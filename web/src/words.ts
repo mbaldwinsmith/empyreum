@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import {catalogue} from './connections'
-import {parseGreek} from './morphology'
+import {wordNotes,citation,dictionary} from './wordNotes'
+import {parseGreek,parseHebrew} from './morphology'
 import Lookup from './lookup.worker?worker&inline'
 import { distribution, load, unpack, type Manifest, type Token, type TextBook } from './wordIndex'
 
@@ -34,6 +35,7 @@ export async function openWords(pin:string) {
 }
 
 function initialise({editions,links}:Manifest) {
+  const notes=wordNotes(restore)
   const entries=catalogue().filter(c=>c.lemma)
   function gloss(parent:HTMLElement,lemma:string){
     if(pack().source.id!=='morphgnt-sblgnt')return
@@ -48,6 +50,8 @@ function initialise({editions,links}:Manifest) {
   const source=select('witness'), book=select('nativeBook'), chapter=select('nativeChapter')
   const input=el<HTMLInputElement>('term'), mode=select('spelling')
   const results=el('matches'), body=el('nativeText'), info=el('wordInfo')
+  info.tabIndex=0
+  info.setAttribute('aria-label','Selected word details')
   const compare=node('section','')
   compare.className='word-compare'
   body.before(compare)
@@ -86,6 +90,7 @@ function initialise({editions,links}:Manifest) {
     clear()
     source.selectedIndex=i
     const p=pack(), s=p.source
+    notes.setup(p)
     choices(book,p.books.map(b=>b.name))
     mode.replaceChildren(...p.modes.map(v=>new Option(modes[v]!,v)))
     input.value=p.example
@@ -117,8 +122,18 @@ function initialise({editions,links}:Manifest) {
     const [id,raw,form,upstream,analyses,variant]=t
     const heading=node('bdi',raw)
     heading.lang=pack().source.language
-    info.scrollTop=0
-    info.replaceChildren(heading,' · '+volume().name+' '+label+' · word '+(pos+1))
+    info.classList.remove('expanded')
+    const expand=action('Show all ↓',()=>{
+      const open=info.classList.toggle('expanded')
+      expand.textContent=open?'Collapse ↑':'Show all ↓'
+      expand.setAttribute('aria-expanded',String(open))
+      if(open)info.scrollIntoView({block:'start'})
+      else button.scrollIntoView({block:'center'})
+    })
+    expand.className='wordExpand'
+    expand.setAttribute('aria-expanded','false')
+    info.replaceChildren(expand,heading,' · '+volume().name+' '+label+' · word '+(pos+1))
+    notes.show(info,t,volume().name,label,pos)
     if (analyses.length>1) info.append(node('p','Multiple analyses supplied. Choose a lemma to explore its occurrences.'))
     if (upstream) info.append(' · '+upstream)
     if (variant) info.append(' · '+variant)
@@ -129,6 +144,11 @@ function initialise({editions,links}:Manifest) {
         const expanded=parseGreek(grammar)
         if(expanded)info.append(node('small',expanded+' · MorphGNT analysis, labels expanded · CC BY-SA 3.0'))
       }
+      if(grammar && pack().source.id==='oshb'){
+        const expanded=parseHebrew(grammar)
+        if(expanded)info.append(node('div',expanded),citation('OSHB · expanded codes · CC BY 4.0','https://hb.openscriptures.org/parsing/HebrewMorphologyCodes.html'))
+      }
+      if(lemma)dictionary(info,pack().source.id,lemma)
       if (normal) info.append(node('div','Normal form · '+normal))
       if(lemma)gloss(info,lemma)
       if (lemma) info.append(action('Lemma · '+lemma,()=>search(lemma,'lemma')))
@@ -139,6 +159,7 @@ function initialise({editions,links}:Manifest) {
     const a=node('a','Word link')
     a.href=selected
     info.append(a)
+    if(!links.some(l=>l.ends.some(side=>side.some(x=>x.id===id))))info.append(node('small','No reviewed word alignment.'))
     for (const link of links) {
       const side=link.ends.findIndex(end=>end.some(v=>v.id===id))
       if (side<0) continue
@@ -154,7 +175,17 @@ function initialise({editions,links}:Manifest) {
       }
       info.append(notes)
     }
+    info.onkeydown=e=>{
+      if(e.key==='Escape'){
+        info.classList.remove('expanded')
+        expand.setAttribute('aria-expanded','false')
+        expand.textContent='Show all ↓'
+        button.focus({preventScroll:true})
+        button.scrollIntoView({block:'center'})
+      }
+    }
     info.hidden=false
+    info.scrollTop=0
   }
   async function read(target?:string|readonly [number,number], push=true) {
     const active=++request, p=pack(), b=volume(), index=book.selectedIndex, ch=chapter.value
@@ -180,10 +211,12 @@ function initialise({editions,links}:Manifest) {
         for (const t of lines[i]!) {
           if (typeof t==='string') { line.append(t); continue }
           const n=pos++
-          const word=action(t[1].replaceAll('/',''),()=>{
+          const word=node('button',t[1].replaceAll('/',''))
+          word.onclick=e=>{
             point(t,label,n,word)
             word.scrollIntoView({block:'center'})
-          })
+            if(e.detail===0)info.focus({preventScroll:true})
+          }
           word.setAttribute('aria-label',t[1]+' · '+label+' · '+(n+1))
           if (t[5]) { word.className='variant'; word.title=t[5] }
           if (target===t[0] || (Array.isArray(target) && target[0]===i && target[1]===n)) {
@@ -237,7 +270,11 @@ function initialise({editions,links}:Manifest) {
         if (data.error) return message(missing)
         const hits:number[]=data.hits
         message(modes[kind]+' · '+hits.length.toLocaleString('en-GB')+' matches')
-        if(kind==='lemma')gloss(results,value.trim())
+        const context=node('details','')
+        context.append(node('summary','Passage and possible senses'))
+        if(kind==='lemma')gloss(context,value.trim())
+        const extra=node('div','')
+        if(context.childElementCount>1)extra.append(context)
         const counts=distribution(hits)
         if (counts.size) {
           const chart=node('details','')
@@ -252,7 +289,7 @@ function initialise({editions,links}:Manifest) {
             line.append(bar,' '+p.books[b]!.name+' · '+n)
             chart.append(line)
           }
-          results.append(chart)
+          extra.append(chart)
         }
         const restrict=node('select','')
         restrict.setAttribute('aria-label','Limit matches to a book')
@@ -260,13 +297,37 @@ function initialise({editions,links}:Manifest) {
         for(const [b,n] of counts) restrict.add(new Option(p.books[b]!.name+' · '+n,String(b)))
         const list=node('div','')
         if(counts.size>1)results.append(restrict)
-        results.append(list)
+        const coverage=node('select','')
+        coverage.setAttribute('aria-label','Filter by coverage')
+        const positions=(rows:[string,string,number][])=>new Set(rows.map(([name,label,n])=>{
+          const b=p.books.findIndex(book=>book.name===name)
+          return b*10000000+(p.books[b]?.labels.indexOf(label)??-1)*1000+n
+        }))
+        const aligned=positions(links.flatMap(l=>l.ends.flat()).filter(e=>e.where[0]===p.source.id)
+          .map(({where:[,b,v,o]})=>[b,v,o]))
+        const annotated=positions(notes.entries().map(n=>[n.book,n.verse,n.word-1]))
+        coverage.add(new Option('All coverage',''))
+        if(annotated.size){
+          coverage.add(new Option('With sense note','note'))
+          coverage.add(new Option('Without sense note','bare'))
+        }
+        coverage.add(new Option('With reviewed alignment','aligned'))
+        coverage.add(new Option('Without reviewed alignment','unlinked'))
+        const count=node('span','')
+        count.setAttribute('role','status')
+        if(hits.length)results.append(coverage,count)
+        list.className='wordHits'
+        results.append(list,extra)
         let filtered=hits
         let i=0
-        restrict.onchange=()=>{
+        restrict.onchange=coverage.onchange=()=>{
           filtered=restrict.value?hits.filter(h=>unpack(h)[0]===Number(restrict.value)):hits
+          const filter=coverage.value
+          if(filter)filtered=filtered.filter(h=>filter==='note'?annotated.has(h):filter==='bare'?!annotated.has(h):aligned.has(h)===(filter==='aligned'))
+          count.textContent=filtered.length?filtered.length+(filtered.length===1?' result':' results'):'No matches with these filters.'
           i=0
           list.replaceChildren()
+          list.scrollTop=0
           more()
         }
         function more() {

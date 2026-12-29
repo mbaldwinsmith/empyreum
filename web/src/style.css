@@ -190,7 +190,12 @@ main:has(#atlas[hidden]):has(#online:not([hidden])):has(#workspace[hidden]) { pa
 #study label { display:grid; gap:.3rem; min-width:0; }
 #term { width:100%; min-width:0; background:#142442; font:1.22rem Georgia,serif; height:2.85rem; }
 #lookup button { background:var(--gold); color:var(--ink); }
-#matches { display:flex; flex-wrap:wrap; gap:.4rem; max-height:13rem; overflow:auto; }
+#matches { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; }
+#matches > div { flex-basis:100%; min-width:0; }
+#matches .wordHits { display:flex; flex-wrap:wrap; gap:.4rem; max-height:13rem; overflow:auto; }
+#matches details { padding:.3rem 0; }
+#wordInfo .wordExpand { float:right; font-size:.86rem; margin:0 0 .3rem .4rem; padding:.4rem .6rem; }
+#wordInfo.expanded { position:static; max-height:none; scroll-margin-top:4rem; }
 #matches button { font-size:.9rem; }
 #wordStatus { font-weight:600; }
 #wordInfo { background:#162744; padding:.8rem 1rem; border-left:3px solid var(--gold); border-radius:.35rem;
@@ -634,3 +639,12 @@ main:has(#workspace:not([hidden])) #readBible,#library[aria-expanded=true] { col
   background:#071127a8; border-radius:.35rem; padding:.12rem .3rem;
   max-width:8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
+
+#study .senseExamples { margin:1rem 0; padding:.7rem 1rem; border:1px solid var(--line); border-radius:.8rem; }
+#study .senseExamples a, #study .senseNote a { display:inline-flex; align-items:center; min-height:44px; gap:.35rem; margin:0 .8rem 0 0; flex-wrap:wrap; max-width:100%; }
+#study .senseExamples bdi, #study .senseNote bdi { font:1.25rem Georgia,serif; }
+#study .senseNote { border-block:1px solid var(--line); margin-block:.6rem; padding-block:.5rem; }
+#study .senseNote strong { color:var(--gold); }
+#study .senseNote p { margin:.3rem 0; }
+#wordInfo { overflow-wrap:anywhere; }
+#matches select { max-width:100%; }
