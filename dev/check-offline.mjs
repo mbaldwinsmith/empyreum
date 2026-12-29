@@ -100,3 +100,15 @@ test('a retired saved link has an offline route back to the library',async()=>{
   assert.equal(response.status,404)
   assert.match(await response.text(),/Open offline library/)
 })
+
+test('a listening journey uses its own file and never the song trail',async()=>{
+  const store=cache()
+  const request=async path=>{
+    assert.equal(path,'./listening-sample.html')
+    return new Response(raw)
+  }
+  const journey={...pack,key:'listening-sample',listening:true,trail:true}
+  await save(journey,store,'key',new AbortController().signal,request)
+  assert.equal(state(journey,store.active),'saved')
+  await assert.rejects(save({...journey,key:'../other'},store,'key',new AbortController().signal,request),/Invalid journey/)
+})

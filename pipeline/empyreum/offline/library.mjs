@@ -2,7 +2,8 @@
 // entry atomically after verification, so an interrupted update has no pointer
 // or partial body to clean up.
 export async function save(pack, cache, url, signal, request=fetch) {
-  const response=await request(pack.trail?'./song.pack':'../scripture/'+pack.snapshot+'/read.html',{
+  if(pack.listening && !/^[a-z][a-z0-9-]*$/.test(pack.key))throw Error('Invalid journey')
+  const response=await request(pack.listening?'./'+pack.key+'.html':pack.trail?'./song.pack':'../scripture/'+pack.snapshot+'/read.html',{
     signal,redirect:'error',cache:'no-store',referrerPolicy:'no-referrer'
   })
   if (!response.ok) throw Error('Unavailable')
@@ -47,9 +48,10 @@ export async function start(packs) {
       if(packs.some(p=>current.packs[p.key]!==p.sha) || Object.keys(current.packs).length!==packs.length){
         status.textContent='The catalogue has changed. Refresh to see available copies.'
         const cache=await caches.open('empyreum:offline:v1:'+new URL('./',location.href).href)
-        for(const {pack,controls,feedback} of rows){
+        for(const {pack,controls,feedback,updateLink} of rows){
           if(pack.trail && current.packs[pack.key]!==pack.sha){
             withdrawn.add(pack.key)
+            updateLink?.()
             controls.replaceChildren()
             const saved=await cache.match(url(pack.key))
             if(saved?.headers.get('X-Empyreum-Revision')===pack.sha)await cache.delete(url(pack.key))
@@ -63,7 +65,8 @@ export async function start(packs) {
   const rows=packs.map(pack=>{
     const row=append(root,'article','')
     append(row,'h2',pack.title)
-    if(pack.trail)append(row,'p',pack.count+' passages · evidence and credits · '+Math.ceil(pack.size/1024)+' KB')
+    if(pack.listening)append(row,'p',pack.description+' · '+Math.ceil(pack.size/1024)+' KB')
+    else if(pack.trail)append(row,'p',pack.count+' passages · evidence and credits · '+Math.ceil(pack.size/1024)+' KB')
     else append(row,'p',pack.books+' books · '+pack.chapters.toLocaleString('en-GB')+' chapters · '+(pack.size/1e6).toFixed(1)+' MB')
     const notes=pack.addresses-pack.text
     if(!pack.trail)append(row,'p',pack.text.toLocaleString('en-GB')+' text entries'+
@@ -73,9 +76,18 @@ export async function start(packs) {
     append(credit,'p',pack.credit)
     append(credit,'p','Source revision · '+pack.snapshot)
     const controls=append(row,'div','')
+    let updateLink
+    if(pack.listening){
+      const link=append(row,'a','Open online')
+      link.href='./'+pack.key+'.html'
+      updateLink=()=>{link.hidden=!navigator.onLine || withdrawn.has(pack.key) || controls.dataset.saved==='yes'}
+      updateLink()
+      addEventListener('online',updateLink)
+      addEventListener('offline',updateLink)
+    }
     const feedback=append(row,'p','')
     feedback.setAttribute('role','status')
-    if(pack.trail)return {pack,controls,feedback}
+    if(pack.trail)return {pack,controls,feedback,updateLink}
     const file=append(row,'a','Download a separate HTML file')
     file.href='../scripture/'+pack.snapshot+'/read.html'
     file.download='Empyreum-'+pack.key+'.html'
@@ -93,7 +105,7 @@ export async function start(packs) {
     describe()
     addEventListener('online',describe)
     addEventListener('offline',describe)
-    for (const {pack,controls,feedback} of rows) {
+    for (const {pack,controls,feedback,updateLink} of rows) {
       const key=url(pack.key)
       async function draw(message='',focus=false) {
         const current=state(pack,await cache.match(key))
@@ -107,7 +119,11 @@ export async function start(packs) {
           a.className='read'
           a.href=key
         }
-        const labels={saved:'Saved · matches this catalogue.',older:'A newer reader is available. Your saved reader still works.',
+        if(pack.listening){
+          controls.dataset.saved=current==='saved'?'yes':'no'
+          updateLink()
+        }
+        const labels={saved:'Saved · matches this catalogue.',older:pack.trail?'Update this trail before reading it.':'A newer reader is available. Your saved reader still works.',
           superseded:'The source has changed. Replace or remove this copy.',absent:'No copy saved here.'}
         feedback.textContent=message+' '+labels[current]
         if (current!=='saved') {

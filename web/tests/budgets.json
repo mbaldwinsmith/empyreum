@@ -1,4 +1,5 @@
 {
   "desktop": {"width": 1366, "slowdown": 1, "limits": {"first_ms": 3500, "bytes": 8000000, "search_ms": 1500, "frame_p95_ms": 120, "peak_js_mib": 160}},
-  "mobile-simulation": {"width": 393, "slowdown": 4, "limits": {"first_ms": 8500, "bytes": 8000000, "search_ms": 3000, "frame_p95_ms": 200, "peak_js_mib": 180}}
+  "mobile-simulation": {"width": 393, "slowdown": 4, "limits": {"first_ms": 8500, "bytes": 8000000, "search_ms": 3000, "frame_p95_ms": 200, "peak_js_mib": 180}},
+  "android": {"slowdown": 1, "limits": {"first_ms": 8500, "bytes": 8000000, "search_ms": 3000, "frame_p95_ms": 200, "peak_js_mib": 180}}
 }
