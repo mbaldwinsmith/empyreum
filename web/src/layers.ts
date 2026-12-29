@@ -227,7 +227,10 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   function render(key='',neighbour='') {
     selected=matches.find(t=>t.id===key)??matches[0]
     const data:SkyData={stars:new Map(),edges:[]}
-    for (const t of matches) {
+    // Keep all search matches in the picker. A figure's sky contains
+    // just its centre and the linked readings added below.
+    const directory=selected?.layer==='figures'?[selected]:matches
+    for (const t of directory) {
       const [,colour,shape]=subjects[t.kind]
       data.stars.set(t.id,{id:t.id,label:shape+' '+t.label,colour})
     }
@@ -276,9 +279,9 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     if(item){
       if(islands.length>1){
         data.islands=islands
-        data.locate=groupLayout(item.id,islands,matches.map(t=>t.id))
+        data.locate=groupLayout(item.id,islands,directory.map(t=>t.id))
       }else if(figure||count>8){
-        data.locate=figureLayout(item.id,refs.map(r=>r.hash),matches.map(t=>t.id))
+        data.locate=figureLayout(item.id,refs.map(r=>r.hash),directory.map(t=>t.id))
       }else if(refs!==unfiltered||'total' in item&&matches.length===1){
         data.locate=sourceFan(item.id,refs.map(r=>r.hash))
       }

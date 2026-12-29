@@ -10,8 +10,14 @@ def check(page, base):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.add_init_script("""(() => {
       const proto = CanvasRenderingContext2D.prototype
-      const {clearRect,lineTo} = proto
+      const {clearRect,lineTo,drawImage} = proto
+      // The software renderer draws one sprite per navigable star.
+      proto.drawImage = function(...args) {
+        if(this.canvas.id==='space') window.starCount++
+        return drawImage.apply(this,args)
+      }
       proto.clearRect = function(...args) {
+        if(this.canvas.id==='space') window.starCount=0
         if(this.canvas.parentElement?.id==='labels') window.skyLines={all:[]}
         return clearRect.apply(this,args)
       }
@@ -51,12 +57,13 @@ def check(page, base):
         const ids=new Set([...list.children].map(b=>b.dataset.star))
         if(ids.size!==counts[0]||list.children.length!==counts[0]||
            new Set(skyLines.all).size<counts[0])throw Error(person.value+' missing reference')
+        if(window.starCount!==ids.size+1)throw Error(person.value+' unexpected star count '+window.starCount)
         total+=ids.size
         if(person.value==='mary'){
           for(const [i,count] of counts.slice(1).entries()){
             if(!count)continue
             select(filter,String(i))
-            if(new Set(skyLines.all).size<count||list.children.length!==count)
+            if(new Set(skyLines.all).size<count||list.children.length!==count||window.starCount!==count+1)
               throw Error('Filter '+i)
           }
           select(filter,'')
@@ -71,5 +78,8 @@ def check(page, base):
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'), args=['--disable-webgl'])
-        check(browser.new_page(), sys.argv[1])
+        for width in (1366, 393):
+            page = browser.new_page(viewport={'width': width, 'height': 850}, has_touch=width < 600, reduced_motion='reduce')
+            check(page, sys.argv[1])
+            page.close()
         browser.close()
