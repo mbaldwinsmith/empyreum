@@ -6,7 +6,7 @@ import time
 
 from playwright.sync_api import expect, sync_playwright
 
-URL = "http://127.0.0.1:4392/empyreum/"
+URL = os.getenv("EMPYREUM_PREVIEW", "http://127.0.0.1:4392/empyreum/")
 
 
 def check(browser, width, words_only=False):
@@ -38,6 +38,10 @@ def check(browser, width, words_only=False):
     p.reload()
     expect(at("#wordInfo")).to_contain_text("Gen 1:1")
     assert at("#nativeText [aria-current]").count() == 1
+    assert at("#nativeText button").evaluate_all(
+        """buttons => buttons.length > 0 && buttons.every(b =>
+            b.getAttribute('aria-label').startsWith(b.textContent + ' · '))"""
+    )
     at("#witness").select_option(index=1)
     query("ἀρχή", "relaxed")
     at("#matches button").first.click()

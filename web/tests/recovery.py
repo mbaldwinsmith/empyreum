@@ -57,7 +57,7 @@ def rollback(old, current, out):
         .split(")\n</script>", 1)[0]
     )
     (folder / "song.pack").unlink()
-    write_library(folder, [p for p in items if not p.get("trail")])
+    write_library(folder, [p for p in items if p["key"] != "song"])
     return removed["title"]
 
 
@@ -101,8 +101,12 @@ def check(pw, old, current, root, base):
     expect(page.locator("#save")).to_have_attribute("aria-pressed", "true")
     shelf = base + "offline/"
     page.goto(shelf)
-    page.get_by_text("Save on this device").first.click()
-    page.get_by_text("Read saved copy").first.wait_for()
+
+    def edition(page):
+        return page.locator('article:has(a[download="Empyreum-engDRA.html"])')
+
+    edition(page).get_by_text("Save on this device").click()
+    edition(page).get_by_text("Read saved copy").wait_for()
     ctx.close()
     ctx = launch()
     ctx.set_offline(True)
@@ -114,7 +118,7 @@ def check(pw, old, current, root, base):
     switch(current)
     book(page)
     page.goto(shelf)
-    first = page.locator("article").first
+    first = edition(page)
     first.get_by_text("A newer reader is available.", exact=False).wait_for()
     page.route("**/scripture/*/read.html", lambda r: r.fulfill(body="broken"))
     first.get_by_text("Update saved copy").click()
@@ -139,11 +143,12 @@ def check(pw, old, current, root, base):
     expect(page.locator("blockquote")).to_have_count(3)
     saved = page.url
     ctx.set_offline(True)
+    page.wait_for_function("!navigator.onLine")
     switch(recovery)
     ctx.set_offline(False)
     page.get_by_text("Saved edition unavailable.", exact=False).wait_for()
     page.goto(shelf)
-    expect(page.locator("article")).to_have_count(3)
+    expect(page.locator("article")).to_have_count(4)
     page.evaluate(await_update)
     book(page)
     find(page, "Benedicite", "Daniel 3:57–90")

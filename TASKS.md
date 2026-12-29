@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · 29 December 2026 · [Phase 4 rehearsal](dev/release-review.md) on phase-four · K05–K08 and K10 preflight. Reader storage, word names and edition guidance corrected in web/src. Staged data checks, independent retests and rollback passed. See web/tests and dev for regression coverage and limits. Next K01 physical measurements and K07 independent readers. Recording, integration, release decision and live verification remain open.
+
 Codex · 29 December 2026 · J04, J05 and J10 reopened at the owner’s request following withdrawal of the John recording. The [text-only journey](dev/phase-three.md) keeps the Scripture, Greek word study and bookmarks. The earlier recording approval below is superseded. No replacement audio or change of translation is authorised.
 
 Codex · 29 December 2026 · J04, J05 and J10 verified on main · [deployment 559f500](https://github.com/mbaldwinsmith/empyreum/actions/runs/52585036408) · pipeline, web and dev · [listening and offline evidence](dev/phase-three.md) and [performance record](dev/phase-three-performance.md). The project owner approved the John 1:1–14 recording, transcript, evidence, offline use and deployment. The live manifest matched the local package. The audio matched all 495,164 approved bytes. All 14 verses, citations and five offline packs verified. Persistent Chromium restart, bookmark return, Greek, play, pause, fallback, update and removal passed at 320, 393 and 1366 pixels. The packaged desktop and emulated mobile benchmarks passed. K01 remains open for instrumented modest phone measurements.

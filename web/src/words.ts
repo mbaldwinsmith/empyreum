@@ -217,7 +217,7 @@ function initialise({editions,links}:Manifest) {
             word.scrollIntoView({block:'center'})
             if(e.detail===0)info.focus({preventScroll:true})
           }
-          word.setAttribute('aria-label',t[1]+' · '+label+' · '+(n+1))
+          word.setAttribute('aria-label',word.textContent+' · '+label+' · '+(n+1))
           if (t[5]) { word.className='variant'; word.title=t[5] }
           if (target===t[0] || (Array.isArray(target) && target[0]===i && target[1]===n)) {
             point(t,label,n,word,push)

@@ -54,9 +54,11 @@ jobs:
             /LICENSE
             /dev/release.py
             /dev/release-policy.json
+            /dev/release-review.md
             /dev/test_release.py
             /dev/restore.md
             /dev/check-offline.mjs
+            /dev/check-words.py
             /pipeline/
             /sources/alpha/
             /sources/languages.json
@@ -112,7 +114,7 @@ jobs:
           python dev/test_release.py
           python dev/release.py web/dist --version "$GITHUB_SHA" --out candidate
       - name: Check the packaged site under the repository path
-        timeout-minutes: 6
+        timeout-minutes: 10
         run: |
           python -m pip install playwright==1.56.0
           export CHROMIUM="$(command -v google-chrome)"
@@ -123,6 +125,9 @@ jobs:
           trap 'kill "$pid"' EXIT
           url=http://127.0.0.1:4392/empyreum/
           curl --fail --retry 5 --retry-connrefused -s "$url" -o /dev/null
+          python dev/check-words.py --words-only
+          python web/tests/concurrent_study.py "$url"
+          python web/tests/release_smoke.py "$url" candidate/empyreum/release/manifest.json
           python web/tests/offline_library.py --site candidate
           python web/tests/performance.py "$url" | tee performance.log
           cd candidate

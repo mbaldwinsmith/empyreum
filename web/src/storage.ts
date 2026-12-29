@@ -57,9 +57,26 @@ export class Shelf {
     try {
       const tx = this.db.transaction(stores, 'readwrite')
       change(tx)
-      tx.commit?.()
       await finished(tx)
     } catch { this.disconnect() }
+  }
+
+  // Read and edit a single collection inside one serialised transaction.
+  // Other tabs may have written or cleared it since this reader opened.
+  private edit(tx:IDBTransaction, key:string, update:(current:unknown)=>unknown) {
+    const store=tx.objectStore('settings')
+    const req=store.get(key)
+    req.onsuccess=()=>store.put(update(req.result),key)
+  }
+
+  async snapshot() {
+    if(!this.db)return {marks:[...this.marks],notes:[...this.notes],paths:[...this.paths]}
+    const tx=this.db.transaction(['marks','settings'])
+    const marks=tx.objectStore('marks').getAllKeys()
+    const notes=tx.objectStore('settings').get('notes')
+    const paths=tx.objectStore('settings').get('paths')
+    await finished(tx)
+    return {marks:marks.result,notes:[...(notes.result??[])],paths:paths.result??[]}
   }
 
   toggle(key: string) {
@@ -76,18 +93,24 @@ export class Shelf {
   remember(key: string) {
     if (key === this.last) return Promise.resolve()
     this.last = key
-    this.recent=[key,...this.recent.filter(k=>k!==key)].slice(0,30)
+    const visit=(items:string[])=>[key,...items.filter(k=>k!==key)].slice(0,30)
+    this.recent=visit(this.recent)
     return this.write(['settings'], tx => {
       tx.objectStore('settings').put(key,'last')
-      tx.objectStore('settings').put(this.recent,'recent')
+      this.edit(tx,'recent',items=>visit(Array.isArray(items)?items:[]))
     })
   }
 
   annotate(key:string,value:string) {
     if (!parseRoute(key)) throw Error('Unknown note location')
-    if (value.trim()) this.notes.set(key,value)
-    else this.notes.delete(key)
-    return this.write(['settings'],tx=>tx.objectStore('settings').put(this.notes,'notes'))
+    const apply=(notes:Map<string,string>)=>{
+      if(value.trim())notes.set(key,value)
+      else notes.delete(key)
+      return notes
+    }
+    apply(this.notes)
+    return this.write(['settings'],tx=>this.edit(tx,'notes',current=>
+      apply(current instanceof Map?current:new Map())))
   }
 
   resize(large: boolean) {
@@ -95,8 +118,15 @@ export class Shelf {
     return this.write(['settings'], tx => tx.objectStore('settings').put(large, 'large'))
   }
 
-  savePaths(){
-    return this.write(['settings'],tx=>tx.objectStore('settings').put([...this.paths],'paths'))
+  savePath(revision:string,checked:boolean){
+    const apply=(paths:Set<string>)=>{
+      if(checked)paths.add(revision)
+      else paths.delete(revision)
+      return paths
+    }
+    apply(this.paths)
+    return this.write(['settings'],tx=>this.edit(tx,'paths',current=>
+      [...apply(new Set(Array.isArray(current)?current:[]))]))
   }
   async mergeStudy(data:{marks:string[],notes:[string,string][],paths:string[]}){
     const tx=this.db?.transaction(['settings','marks'],'readwrite')
@@ -105,8 +135,8 @@ export class Shelf {
     const notes=settings?.get('notes'), paths=settings?.get('paths')
     const marks=tx?.objectStore('marks').getAllKeys()
     const apply=()=>{
-      const next=new Map<string,string>(notes?.result instanceof Map?notes.result:this.notes)
-      const saved=new Set<string>(Array.isArray(paths?.result)?paths.result:this.paths)
+      const next=new Map<string,string>(notes?.result instanceof Map?notes.result:notes?[]:this.notes)
+      const saved=new Set<string>(Array.isArray(paths?.result)?paths.result:paths?[]:this.paths)
       const keys=new Set<string>(marks?marks.result.filter((k):k is string=>typeof k==='string'):this.marks)
       for(const [k,v] of data.notes)if(!next.has(k))next.set(k,v)
       for(const k of data.paths)saved.add(k)

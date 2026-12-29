@@ -25,9 +25,7 @@ export function backup(root:HTMLElement,shelf:Shelf,refresh:()=>void){
       check.type='checkbox'
       check.checked=shelf.paths.has(item.revision)
       check.onchange=async()=>{
-        if(check.checked)shelf.paths.add(item.revision)
-        else shelf.paths.delete(item.revision)
-        await shelf.savePaths()
+        await shelf.savePath(item.revision,check.checked)
         status.textContent=shelf.persistent?'Saved on this device.':'Session only.'
       }
       const link=tag('a','Open')
@@ -41,8 +39,11 @@ export function backup(root:HTMLElement,shelf:Shelf,refresh:()=>void){
   }
   const status=tag('p')
   status.setAttribute('role','status')
-  const save=action('Export study backup',()=>{
-    const text=JSON.stringify({format:'empyreum-study-1',marks:[...shelf.marks],notes:[...shelf.notes],paths:[...shelf.paths]})
+  const save=action('Export study backup',async()=>{
+    let text:string
+    try{
+      text=JSON.stringify({format:'empyreum-study-1',...await shelf.snapshot()})
+    }catch{status.textContent='Could not read saved study data. Please try again.';return}
     const blob=new Blob([text],{type:'application/json'})
     try{validate(text);if(blob.size>8000000)throw Error()}catch{status.textContent='Too much data for one backup.';return}
     const a=tag('a')

@@ -312,8 +312,35 @@ def package(source, out, version):
     for name, raw in generated.items():
         (meta / name).write_bytes(raw)
     shutil.copy(ROOT / "dev/restore.md", meta / "RESTORE.md")
+    # Never carry a past review onto a different publication policy.
+    review = ROOT / "dev/release-review.md"
+    if f"Policy SHA-256 `{digest(POLICY.read_bytes())}`" in review.read_text():
+        shutil.copy(review, meta / "REVIEW.md")
     (meta / "NOTES.md").write_text(
-        f"# Empyreum · {version}\n\nOffline reading library and reviewed Scripture journeys. See ATTRIBUTIONS.md for credits. Only the packs listed in the manifest are offered offline. The full Cosmos requires a connection.\n"
+        f"""# Empyreum · {version}
+
+## Coverage
+
+The offline library contains the three registered English editions, the
+Benedicite trail and the text of John 1:1–14. The full Cosmos requires a
+connection. Consult ATTRIBUTIONS.md, licences.json (source register) and
+credits.json (per-record evidence) for provenance and limits.
+
+## Verification
+
+The package builder checked the publication policy, required notices and
+offline inventory. The manifest identifies the files covered by those checks.
+Compare its digest with SHA256SUMS from the trusted build. Consult the
+matching workflow run for browser checks and performance.log for measurements.
+Physical device and reader acceptance are separate from automated checks.
+
+## Updating
+
+No conversion of bookmarks, notes or saved connections is required for
+reader database v2. Close older tabs before editing. Update saved editions
+in the offline library while connected. The John reading is text only.
+See RESTORE.md before attempting recovery.
+"""
     )
     raw = dump(
         {"schema": 1, "commit": version, "files": inventory(target), "offline": allowed}

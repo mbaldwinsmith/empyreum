@@ -168,7 +168,9 @@ async function reviewed(r:Reader,directory:Directory,host:HTMLElement,signal:Abo
   status.role='status'
   host.replaceChildren(status)
   if(!supported(r)){
-    status.textContent='Reviewed readings are unavailable for this edition or release. Check the other evidence below.'
+    status.textContent=r.edition.source.id===pin.edition
+      ? 'Reviewed readings do not match this release. Check the other evidence below.'
+      : 'For reviewed readings, open the passage title, choose “WEB British · comparison” and find the passage there. Verse numbers may differ.'
     return
   }
   try{

@@ -20,7 +20,7 @@ def check(page, base):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(base + '?view=figures&id=mary')
     get = page.locator
-    expect(get('#related button')).to_have_count(64, timeout=15000)
+    expect(get('#related button')).to_have_count(65, timeout=15000)
     get('#figureCategory').select_option('2')
     for child in children:
         expect(get(f'#related button[data-star="{child["id"]}"]')).to_have_count(1)

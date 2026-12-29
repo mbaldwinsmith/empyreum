@@ -24,7 +24,7 @@ def check(page, base, touch):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(base+'?view=figures&id=mary')
     page.wait_for_selector('.starGroup:visible')
-    page.wait_for_function("document.querySelectorAll('#related button').length===64")
+    page.wait_for_function("document.querySelectorAll('#related button').length===65")
     back = page.locator('#skyNav [data-back]')
     focus = page.locator('#skyNav [data-focus]')
     x, y = position(page)

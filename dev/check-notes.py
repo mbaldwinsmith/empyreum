@@ -14,14 +14,14 @@ validate = runpy.run_path(str(Path(__file__).with_name("preview-notes.py")))["va
 
 def check(page, packet):
     at = page.locator
-    page.goto("http://127.0.0.1:4392/empyreum/?words")
+    page.goto(os.getenv("EMPYREUM_PREVIEW", "http://127.0.0.1:4392/empyreum/") + "?words")
     expect(at("#nativeText button").first).to_be_visible()
     for note in packet["notes"]:
         path = f"#w1/{note['stamp']}/{note['book']}/{note['verse'].split(':')[0]}/{note['id']}"
         page.goto(page.url.split("#")[0] + path)
         current = at("#nativeText [aria-current]")
         expect(current).to_have_attribute(
-            "aria-label", f"{note['raw']} · {note['verse']} · {note['word']}"
+            "aria-label", f"{note['raw'].replace('/', '')} · {note['verse']} · {note['word']}"
         )
         expect(current).to_have_text(note["raw"].replace("/", ""))
         expect(at(".senseNote")).to_contain_text(note["note"])
