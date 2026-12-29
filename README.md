@@ -379,8 +379,8 @@ Switch to **All verses** to explore the same passage in the Scripture Galaxy. A 
 ### Next checks
 
 - Verify the six-view journey and the return to a writing group on the integration branch. Use both text and graphical navigation.
-- Review C09, F09 and G07 independently. Keep disputed comparisons out of published links while preserving approved text. Recheck the Benedicite, the two offices and an unrelated journey when the approved catalogue is ready.
-- Prepare a permitted recording and installable reading downloads. Keep the full offline journey, named-device measurements, independent reader trials and release approval as separate checks.
+- The [29 December decisions](sources/alpha/decisions-29.json) cover the named C09, F09, G07 and St John revisions. Recheck the two offices, both reading trails and the offline library with the full distribution.
+- Use the Offline library for the three English editions and The brothers and the song. Any future recording must be a permitted human reading. Keep the full offline journey, named-device measurements, independent reader trials and release approval as separate checks.
 
 ### Ongoing — Care for the collection
 

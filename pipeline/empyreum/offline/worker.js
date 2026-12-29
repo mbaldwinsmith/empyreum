@@ -27,7 +27,19 @@ self.addEventListener('fetch',event=>{
     try {
       const cache=await caches.open('empyreum:offline:v1:'+base)
       const page=await cache.match(target.href)
-      if (page && page.headers.get('X-Empyreum-Snapshot')===pack.snapshot) return page
+      if (page && page.headers.get('X-Empyreum-Snapshot')===pack.snapshot) {
+        if (!pack.trail) return page
+        // A stale open library must not resurrect a withdrawn interpretation.
+        let response
+        try {response=await fetch(base+'versions.json',{cache:'no-store',redirect:'error'})}
+        catch {return page}
+        if(response.ok){
+          const current=await response.json()
+          if(current.version===1 && current.packs[pack.key]===pack.sha &&
+             page.headers.get('X-Empyreum-Revision')===pack.sha)return page
+          await cache.delete(target.href)
+        }
+      }
     } catch {}
     return new Response('<meta charset="utf-8"><p>Saved edition unavailable. <a href="./">Open offline library</a></p>',
       {status:404,headers:{'Content-Type':'text/html; charset=utf-8'}})

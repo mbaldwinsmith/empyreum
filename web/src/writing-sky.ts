@@ -4,7 +4,7 @@ import type { SourceTopic } from './source-sky'
 
 export type WritingAccess={
   directory:(signal:AbortSignal)=>Promise<Archive>
-  read:(root:HTMLElement,id:string,back?:()=>void)=>void
+  read:(root:HTMLElement,id:string,back?:()=>void,line?:number)=>void
 }
 
 // Local handles inside one pinned projection, never durable catalogue IDs.

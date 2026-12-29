@@ -2,7 +2,7 @@
 // entry atomically after verification, so an interrupted update has no pointer
 // or partial body to clean up.
 export async function save(pack, cache, url, signal, request=fetch) {
-  const response=await request('../scripture/'+pack.snapshot+'/read.html',{
+  const response=await request(pack.trail?'./song.pack':'../scripture/'+pack.snapshot+'/read.html',{
     signal,redirect:'error',cache:'no-store',referrerPolicy:'no-referrer'
   })
   if (!response.ok) throw Error('Unavailable')
@@ -36,12 +36,32 @@ export async function start(packs) {
     return el
   }
   const url=key=>new URL('./read-'+key+'.html',location.href).href
+  async function reconcile() {
+    if (!navigator.onLine) return
+    try {
+      const response=await fetch('./versions.json',{cache:'no-store',redirect:'error'})
+      if(!response.ok)throw Error()
+      const current=await response.json()
+      if(current.version!==1 || !current.packs)throw Error()
+      if(packs.some(p=>current.packs[p.key]!==p.sha) || Object.keys(current.packs).length!==packs.length){
+        status.textContent='The catalogue has changed. Refresh to see available copies.'
+        await navigator.serviceWorker.getRegistration().then(r=>r?.update())
+        for(const {pack,controls,feedback} of rows){
+          if(pack.trail && current.packs[pack.key]!==pack.sha){
+            controls.replaceChildren()
+            feedback.textContent='This trail has changed or been withdrawn.'
+          }
+        }
+      }
+    } catch {status.textContent='Could not check for changes. Saved copies may be out of date.'}
+  }
   const rows=packs.map(pack=>{
     const row=append(root,'article','')
     append(row,'h2',pack.title)
-    append(row,'p',pack.books+' books · '+pack.chapters.toLocaleString('en-GB')+' chapters · '+(pack.size/1e6).toFixed(1)+' MB')
+    if(pack.trail)append(row,'p',pack.count+' passages · evidence and credits · '+Math.ceil(pack.size/1024)+' KB')
+    else append(row,'p',pack.books+' books · '+pack.chapters.toLocaleString('en-GB')+' chapters · '+(pack.size/1e6).toFixed(1)+' MB')
     const notes=pack.addresses-pack.text
-    append(row,'p',pack.text.toLocaleString('en-GB')+' text entries'+
+    if(!pack.trail)append(row,'p',pack.text.toLocaleString('en-GB')+' text entries'+
       (notes?' · '+notes+(notes===1?' address has':' addresses have')+' no running text.':''))
     const credit=append(row,'details','')
     append(credit,'summary','Source and reading rights')
@@ -50,6 +70,7 @@ export async function start(packs) {
     const controls=append(row,'div','')
     const feedback=append(row,'p','')
     feedback.setAttribute('role','status')
+    if(pack.trail)return {pack,controls,feedback}
     const file=append(row,'a','Download a separate HTML file')
     file.href='../scripture/'+pack.snapshot+'/read.html'
     file.download='Empyreum-'+pack.key+'.html'
@@ -78,7 +99,7 @@ export async function start(packs) {
           a.href=key
         }
         const labels={saved:'Saved · matches this catalogue.',older:'A newer reader is available. Your saved reader still works.',
-          superseded:'The source edition has changed. Replace or remove this copy.',absent:'No copy saved here.'}
+          superseded:'The source has changed. Replace or remove this copy.',absent:'No copy saved here.'}
         feedback.textContent=message+' '+labels[current]
         if (current!=='saved') {
           const button=append(controls,'button',current==='absent'?'Save on this device':'Update saved copy')
@@ -88,7 +109,7 @@ export async function start(packs) {
             const stop=append(controls,'button','Cancel download')
             stop.onclick=()=>abort.abort()
             stop.focus()
-            feedback.textContent='Downloading and checking the complete edition…'
+            feedback.textContent='Downloading and checking the complete copy…'
             let result=''
             try {await save(pack,cache,key,abort.signal)}
             catch(e) {
@@ -109,6 +130,9 @@ export async function start(packs) {
       }
       await draw()
     }
+    addEventListener('online',reconcile)
+    addEventListener('pageshow',reconcile)
+    await reconcile()
     const obsolete=(await cache.keys()).filter(r=>!packs.some(p=>url(p.key)===r.url))
     if (obsolete.length) append(root,'button','Remove copies outside this catalogue').onclick=async()=>{
       if (!confirm('Delete the '+obsolete.length+' unlisted copies from this device?')) return

@@ -9,6 +9,7 @@ on:
       - 'sources/alpha/**'
       - 'sources/languages.json'
       - 'sources/proposals.json'
+      - 'sources/profiles.json'
       - 'sources/editions.json'
       - 'sources/reading-editions.json'
       - 'sources/comparison.json'
@@ -48,6 +49,7 @@ jobs:
             /sources/alpha/
             /sources/languages.json
             /sources/proposals.json
+            /sources/profiles.json
             /sources/editions.json
             /sources/reading-editions.json
             /sources/comparison.json

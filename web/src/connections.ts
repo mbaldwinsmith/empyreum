@@ -6,7 +6,7 @@ import {correction} from './correction'
 import type {WritingAccess} from './writing-sky'
 
 export type Connection={
-  id:string,revision:string,title:string,group:string,claim:string,context?:string,
+  code?:string,paragraph?:number,id:string,revision:string,title:string,group:string,claim:string,context?:string,
   category:string,kind:keyof typeof subjects,citation:string,source:string,
   sources?:[string,string][],lemma?:string,credit?:string,section?:number,
   observance?:{date:string,rite:string,name:string,feast:string},
@@ -75,7 +75,7 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
       row().append(action('Read in Empyreum',()=>{
         const body=tag('div')
         content.replaceChildren(action('Back to '+c.title,()=>present(c,selected)),body)
-        writing.read(body,'writing/'+digest+(c.section?'#'+c.section:''))
+        writing.read(body,'writing/'+digest+(c.section?'#'+c.section:''),undefined,c.paragraph)
       }))
     }
     if (c.words.length) {

@@ -4,6 +4,29 @@ import json
 import re
 
 
+def supplement(pins, data):
+    decision = json.loads((pins / 'decisions-29.json').read_bytes())
+    if decision['version'] != 1:
+        raise ValueError('Unknown editorial register')
+    for path, expected in decision['accepted'].items():
+        if hashlib.sha256((pins / path).read_bytes()).hexdigest() != expected:
+            raise ValueError('Review expired for ' + path)
+    batch = json.loads((pins / 'witnesses-29.json').read_bytes())
+    if any(batch[k] != data[k] for k in ('version', 'edition', 'snapshot')):
+        raise ValueError('Reading edition changed')
+    codes = {code for packet in ('G07', 'St-John')
+             for code in decision['packets'][packet]['accepted']}
+    codes.update(set(decision['packets']['C09']['accepted']) & {'R1', 'B7', 'B8', 'A1'})
+    if {row['code'] for row in batch['items']} != codes:
+        raise ValueError('Witness decisions do not match')
+    active = [row for row in batch['items'] if row['revision'] not in decision['withdrawn']]
+    allowed = {row['id'] for row in active}
+    for row in active:
+        row['see'] = [link for link in row['see'] if link in allowed]
+        row.pop('packetRevision', None)
+    return active
+
+
 def release(pins, readings):
     raw = (pins / 'cosmos.json').read_bytes()
     decision = json.loads((pins / 'cosmos-release.json').read_bytes())
@@ -15,6 +38,7 @@ def release(pins, readings):
     edition, = [e for e in readings.editions if e.source.id == data['edition']
                 and e.source.snapshot == data['snapshot']]
     rows = data['items']
+    rows.extend(supplement(pins, data))
     ids = {row['id'] for row in rows}
     if len(ids) != len(rows) or not ids:
         raise ValueError('Ambiguous connection')

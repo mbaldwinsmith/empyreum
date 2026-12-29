@@ -14,8 +14,8 @@ def check(browser, base, width):
     page.goto(url)
     page.get_by_text("Storage available.", exact=False).wait_for()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    assert page.locator("article").count() == 3
-    assert "29 addresses" in page.locator("article").last.inner_text()
+    assert page.locator("article").count() == 4
+    assert "29 addresses" in page.locator("article").nth(2).inner_text()
     assert page.evaluate("caches.keys().then(async k=>(await (await caches.open(k[0])).keys()).length)") == 0
     for row in page.locator("article").all():
         row.get_by_text("Save on this device").click()
@@ -39,6 +39,23 @@ def check(browser, base, width):
         page.goto(saved)
         page.get_by_text("Saved edition unavailable.", exact=False).wait_for()
         page.goto(url)
+    row = page.locator("article").last
+    row.get_by_text("Read saved copy").click()
+    assert page.locator("blockquote").count() == 3
+    assert "compassion" in page.locator("main").inner_text()
+    assert "online only" in page.locator("main").inner_text()
+    assert "eBible.org" in page.locator("footer").inner_text()
+    saved = page.url
+    # Simulate a release without the trail while it is still open.
+    def withdraw(route):
+        route.fulfill(json={"version": 1, "packs": {}})
+    ctx.route("**/versions.json", withdraw)
+    ctx.set_offline(False)
+    page.get_by_text("Saved edition unavailable.", exact=False).wait_for()
+    assert not page.locator("blockquote").count()
+    ctx.set_offline(True)
+    page.goto(saved)
+    page.get_by_text("Saved edition unavailable.", exact=False).wait_for()
     ctx.close()
 
 

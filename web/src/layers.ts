@@ -50,9 +50,9 @@ export function topics(g:Guide,s:Scripture,records=catalogue()) {
 
 export function matching(items:Topic[],layer:string,query:string) {
   const term=nameQuery(query).toLowerCase()
-  return items.filter(t=>(t.layer===layer || (layer==='tradition' && t.card) ||
-    ((layer==='tradition'||layer==='fathers') && t.connection?.figure && t.kind==='fathers')) &&
-    [t.label,t.connection?.claim??'',t.connection?.group??'',t.connection?.citation??'',...t.refs.flatMap(r=>[r.label,r.detail,r.credit])].some(text=>text.toLowerCase().includes(term)))
+  return items.filter(t=>(t.layer===layer || (layer==='worship' && t.connection?.category==='Liturgical use') || (layer==='tradition' && t.card) ||
+    ((layer==='tradition'||layer==='fathers') && (t.connection?.figure || t.connection?.paragraph) && t.kind==='fathers')) &&
+    [t.label,t.connection?.claim??'',t.connection?.category??'',t.connection?.context??'',t.connection?.group??'',t.connection?.citation??'',...t.refs.flatMap(r=>[r.label,r.detail,r.credit])].some(text=>text.toLowerCase().includes(term)))
 }
 
 export function reverseTopics(g:Guide,r:Reader) {

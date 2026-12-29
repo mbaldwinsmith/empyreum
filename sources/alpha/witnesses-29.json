@@ -1,0 +1,545 @@
+{
+  "version": 1,
+  "edition": "edition:eng-webbe",
+  "snapshot": "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4",
+  "items": [
+    {
+      "code": "P1",
+      "title": "St James, son of Zebedee",
+      "claim": "Matthew names St James as the son of Zebedee in the list of the Twelve.",
+      "group": "People, places and references",
+      "kind": "persons",
+      "category": "People",
+      "citation": "Matthew 10:2 · G2385G · STEPBible.org · Tyndale House Cambridge · CC BY 4.0 · selected identifiers and references only",
+      "source": "https://ebible.org/eng-webbe/MAT10.htm",
+      "readings": [
+        [
+          "Matthew 10:2",
+          "MAT",
+          "10",
+          "2",
+          "2"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/326d1bca1802589e"
+      ],
+      "sources": [
+        [
+          "STEP · G2385G",
+          "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      ],
+      "context": "Matthew lists two apostles named James. Their fathers distinguish them here.",
+      "revision": "fdcb57ce1de2bd7e9c01f7e7755e1ef71c7a92636a9eccfd6cd17528cb64f5a6",
+      "id": "connection/fdcb57ce1de2bd7e"
+    },
+    {
+      "code": "P2",
+      "title": "St James, son of Alphaeus",
+      "claim": "Matthew names St James as the son of Alphaeus in the list of the Twelve.",
+      "group": "People, places and references",
+      "kind": "persons",
+      "category": "People",
+      "citation": "Matthew 10:3 · G2385H · STEPBible.org · Tyndale House Cambridge · CC BY 4.0 · selected identifiers and references only",
+      "source": "https://ebible.org/eng-webbe/MAT10.htm",
+      "readings": [
+        [
+          "Matthew 10:3",
+          "MAT",
+          "10",
+          "3",
+          "3"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/fdcb57ce1de2bd7e"
+      ],
+      "sources": [
+        [
+          "STEP · G2385H",
+          "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      ],
+      "context": "Matthew lists two apostles named James. Their fathers distinguish them here.",
+      "revision": "326d1bca1802589e8ef0df9c0ec05499e9c6a845f668c6c327c383a8c54a73a1",
+      "id": "connection/326d1bca1802589e"
+    },
+    {
+      "code": "E1",
+      "title": "Emmaus · the village in St Luke",
+      "claim": "St Luke names Emmaus as the village towards which two disciples were walking.",
+      "group": "People, places and references",
+      "kind": "creation",
+      "category": "Places",
+      "citation": "Luke 24:13 · G1695 · STEPBible.org · Tyndale House Cambridge · CC BY 4.0 · selected identifiers and references only",
+      "source": "https://ebible.org/eng-webbe/LUK24.htm",
+      "readings": [
+        [
+          "Luke 24:13",
+          "LUK",
+          "24",
+          "13",
+          "13"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/eba81d97adda51c0",
+        "connection/d419749c2a924805"
+      ],
+      "sources": [
+        [
+          "STEP · G1695",
+          "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      ],
+      "context": "The precise site is disputed. Compare both proposals below.",
+      "revision": "0a14209d30ed9c3e3761e783ba5b5d08aa046c9c46417facf998fa923e58d544",
+      "id": "connection/0a14209d30ed9c3e"
+    },
+    {
+      "code": "E2",
+      "title": "Emmaus-Nicopolis",
+      "claim": "Emmaus-Nicopolis is one proposed site. Its ancient name alone cannot establish the location of the Gospel encounter.",
+      "group": "People, places and references",
+      "kind": "creation",
+      "category": "Places",
+      "citation": "Creighton University · Virtual World Project · Emmaus overview",
+      "source": "https://moses.creighton.edu/vr/Emmaus/txt/intro.html",
+      "readings": [
+        [
+          "Luke 24:13",
+          "LUK",
+          "24",
+          "13",
+          "13"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/0a14209d30ed9c3e",
+        "connection/d419749c2a924805"
+      ],
+      "context": "Proposed location · Luke 24:13 names the village. No modern site is confirmed.",
+      "revision": "eba81d97adda51c0601fa0295737112968ec141060afd22810411e2c2e3543db",
+      "id": "connection/eba81d97adda51c0"
+    },
+    {
+      "code": "E3",
+      "title": "Emmaus · El-Qubeibeh",
+      "claim": "A pilgrimage tradition commemorates the encounter at El-Qubeibeh. The tradition is evidence of devotion at the site. The precise location remains disputed.",
+      "group": "People, places and references",
+      "kind": "creation",
+      "category": "Places",
+      "citation": "Custody of the Holy Land · Emmaus commemoration",
+      "source": "https://www.custodia.org/en/news/emmaus-the-broken-bread-that-continues-to-open-the-eyes-of-the-faithful-all-over-the-world/",
+      "readings": [
+        [
+          "Luke 24:13",
+          "LUK",
+          "24",
+          "13",
+          "13"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/0a14209d30ed9c3e",
+        "connection/eba81d97adda51c0"
+      ],
+      "context": "Proposed location · Luke 24:13 names the village. No modern site is confirmed.",
+      "revision": "d419749c2a9248059209dcb871b29a55d9b8c101aa30ff4936dc79cc639e4f41",
+      "id": "connection/d419749c2a924805"
+    },
+    {
+      "code": "M1",
+      "title": "The brothers and the song · Deuteronomy 31:21",
+      "claim": "The publisher points to Deuteronomy 31:21, where the song bears witness against the people in adversity.",
+      "group": "People, places and references",
+      "kind": "scripture",
+      "category": "Publisher references",
+      "citation": "WEB British · 2 Maccabees 7:6 · publisher’s note 31",
+      "source": "https://ebible.org/eng-webbe/2MA07.htm",
+      "readings": [
+        [
+          "2 Maccabees 7:6",
+          "2MA",
+          "7",
+          "6",
+          "6"
+        ],
+        [
+          "Deuteronomy 31:21",
+          "DEU",
+          "31",
+          "21",
+          "21"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/f0ab8052457ece6e",
+        "connection/79be603be2604cbc"
+      ],
+      "sources": [
+        [
+          "Deuteronomy 31:21",
+          "https://ebible.org/eng-webbe/DEU31.htm"
+        ]
+      ],
+      "context": "The reference concerns the role of the song.",
+      "revision": "820af9ade78bbdda088dfa331486df4d00edfa1dc1d245b38dff8ae801ea6922",
+      "id": "connection/820af9ade78bbdda"
+    },
+    {
+      "code": "M2",
+      "title": "The brothers and the song · Deuteronomy 32:36",
+      "claim": "The publisher also points to Deuteronomy 32:36. The second address inherits the book name from the first.",
+      "group": "People, places and references",
+      "kind": "scripture",
+      "category": "Publisher references",
+      "citation": "WEB British · 2 Maccabees 7:6 · publisher’s note 31",
+      "source": "https://ebible.org/eng-webbe/2MA07.htm",
+      "readings": [
+        [
+          "2 Maccabees 7:6",
+          "2MA",
+          "7",
+          "6",
+          "6"
+        ],
+        [
+          "Deuteronomy 32:36",
+          "DEU",
+          "32",
+          "36",
+          "36"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/820af9ade78bbdda",
+        "connection/79be603be2604cbc"
+      ],
+      "sources": [
+        [
+          "Deuteronomy 32:36",
+          "https://ebible.org/eng-webbe/DEU32.htm"
+        ]
+      ],
+      "context": "The editor supplies the verse numbers.",
+      "revision": "f0ab8052457ece6eef773a33b7e5096109656aea03b669a6f1b0389ff6f8878e",
+      "id": "connection/f0ab8052457ece6e"
+    },
+    {
+      "code": "M3",
+      "title": "The brothers and the song · compassion",
+      "claim": "2 Maccabees 7:6 echoes the promise of compassion in Deuteronomy 32:36.",
+      "group": "People, places and references",
+      "kind": "scripture",
+      "category": "Verbal echo",
+      "citation": "WEB British · 2 Maccabees 7:6 · brothers’ speech",
+      "source": "https://ebible.org/eng-webbe/2MA07.htm",
+      "readings": [
+        [
+          "2 Maccabees 7:6",
+          "2MA",
+          "7",
+          "6",
+          "6"
+        ],
+        [
+          "Deuteronomy 32:36",
+          "DEU",
+          "32",
+          "36",
+          "36"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/820af9ade78bbdda",
+        "connection/f0ab8052457ece6e"
+      ],
+      "sources": [
+        [
+          "Deuteronomy 32:36",
+          "https://ebible.org/eng-webbe/DEU32.htm"
+        ]
+      ],
+      "context": "The brothers invoke Moses. The shared English wording does not establish verbatim quotation of a particular ancient edition.",
+      "revision": "79be603be2604cbca1f4e86a234a801d43883da268bfdbaa82fb6bdd64966aa3",
+      "id": "connection/79be603be2604cbc"
+    },
+    {
+      "code": "JN-01",
+      "title": "John 3:5 · Burial and rising",
+      "claim": "St John Chrysostom interprets the water in Christ’s reply to Nicodemus in terms of baptismal burial and rising.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "Patristic interpretation",
+      "citation": "St John Chrysostom, Homilies on John, NPNF I.14 · Homily 25 §2 · Oxford translation edited by Philip Schaff · reader paragraph 10 · section key iv.xxvii.",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/John%20Chrysostom/Homilies/On%20John/Homily%2025.html",
+      "readings": [
+        [
+          "John 3:5",
+          "JHN",
+          "3",
+          "5",
+          "5"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/7fd09b92845a5a6d",
+        "connection/a6e61f66ed97a982",
+        "connection/334c2f78f133460a"
+      ],
+      "context": "He has just discussed Acts 10:47. He then brings in Romans 6:4–6 to explain immersion. The burial image is his synthesis with St Paul, not wording in John.",
+      "writing": "b89ba0a59e348731669d0f4e8950ab8884f1f782d6728fc5c6036113d7acb631",
+      "paragraph": 10,
+      "packetRevision": "3b57fe2fe36e80fa",
+      "revision": "a88bee99632de2619c2173f686f9744cc32800f157cce5679137889986d990c0",
+      "id": "connection/a88bee99632de261"
+    },
+    {
+      "code": "JN-02",
+      "title": "John 4:10 · The gift of God",
+      "claim": "St Augustine identifies the gift offered to the Samaritan woman with the Holy Spirit.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "Patristic interpretation",
+      "citation": "St Augustine of Hippo, Tractates on John, NPNF I.7 · Tractate 15 §12 · John Gibb and James Innes · reader paragraph 13 · section key iii.xvi.",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%2015.html",
+      "readings": [
+        [
+          "John 4:10",
+          "JHN",
+          "4",
+          "10",
+          "10"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/a88bee99632de261",
+        "connection/a6e61f66ed97a982",
+        "connection/334c2f78f133460a"
+      ],
+      "context": "Jesus asks for water and offers a gift. Augustine also explains the ordinary meaning of running spring water. The identification belongs to the preacher. Cosmos already cites §25 on worship at John 4:20–24.",
+      "writing": "c12e3cf53becaf9e363b5e627486fff02a2f14e32367764ea3d8ee51378f420e",
+      "paragraph": 13,
+      "packetRevision": "6139843a811bf1f2",
+      "revision": "7fd09b92845a5a6def0a6dc1b738947018c92262b999def619248ae3c762effa",
+      "id": "connection/7fd09b92845a5a6d"
+    },
+    {
+      "code": "JN-03",
+      "title": "John 20:27–29 · Did St Thomas touch Christ?",
+      "claim": "St Augustine leaves open whether St Thomas touched the risen Christ before confessing him as Lord and God.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "Patristic interpretation",
+      "citation": "St Augustine of Hippo, Tractates on John, NPNF I.7 · Tractate 121 §5 · John Gibb and James Innes · reader paragraph 6 · section key iii.cxxii.",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%20121.html",
+      "readings": [
+        [
+          "John 20:27–29",
+          "JHN",
+          "20",
+          "27",
+          "29"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/a88bee99632de261",
+        "connection/7fd09b92845a5a6d",
+        "connection/334c2f78f133460a"
+      ],
+      "context": "The paragraph first describes touch as though it happened, then explicitly allows sight alone. Preserve both moves. The Gospel records an invitation, and Augustine does not rule out touch.",
+      "writing": "268883db71698aa960799d61ded0d38aa325b4073386fe6662c28289166ac095",
+      "paragraph": 6,
+      "packetRevision": "79d7989908dad33b",
+      "revision": "a6e61f66ed97a982005d184694be2cd6d6f617eef05d3ec0689330786529dbc6",
+      "id": "connection/a6e61f66ed97a982"
+    },
+    {
+      "code": "JN-04",
+      "title": "John 21:15–17 · Three professions of love",
+      "claim": "St Augustine reads St Peter’s three professions of love as answering his three denials.",
+      "group": "The Church Fathers’ Bible",
+      "kind": "fathers",
+      "category": "Patristic interpretation",
+      "citation": "St Augustine of Hippo, Tractates on John, NPNF I.7 · Tractate 123 §5 · John Gibb and James Innes · reader paragraph 6 · section key iii.cxxiv.",
+      "source": "https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/Augustine%20of%20Hippo/TRACTATES%20ON%20JOHN/Tractate%20123.html",
+      "readings": [
+        [
+          "John 21:15–17",
+          "JHN",
+          "21",
+          "15",
+          "17"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/a88bee99632de261",
+        "connection/7fd09b92845a5a6d",
+        "connection/a6e61f66ed97a982"
+      ],
+      "context": "Section 4 quotes the exchange. Section 5 turns to the care of Christ’s flock and warns against treating it as personal property. The correspondence is Augustine’s interpretation.",
+      "writing": "850599ac86fe043a81b082f9f673d0d6050e303081c8ef74a023a162c8aa3c99",
+      "paragraph": 6,
+      "packetRevision": "cf2733f4d6c52d62",
+      "revision": "334c2f78f133460a1e7eb7e1ceb5699a54738da1eeaea1a315eacc136891f9a4",
+      "id": "connection/334c2f78f133460a"
+    },
+    {
+      "code": "R1",
+      "title": "Benedicite · Roman Sunday Lauds",
+      "claim": "In weeks I and III of the Roman Psalter, Sunday Lauds uses Daniel 3:57–88 followed by 3:56.",
+      "group": "The song of the three in worship",
+      "kind": "worship",
+      "category": "Liturgical use",
+      "citation": "St John Paul II · General Audience, 2 May 2001, §§1–2 · USCCB-hosted guide, p. 40",
+      "source": "https://www.vatican.va/content/john-paul-ii/en/audiences/2001/documents/hf_jp-ii_aud_20010502.html",
+      "readings": [
+        [
+          "Daniel (Greek) 3:58–60",
+          "DAG",
+          "3",
+          "58",
+          "60"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/9af02c0ab8bacb88",
+        "connection/46aa3ceba95ba2b9",
+        "connection/4fc7a20b527a54be"
+      ],
+      "context": "The Trinitarian acclamation is a liturgical addition. The link opens the invocation of creation in WEB British numbering. The final 56 belongs to the cited office sequence.",
+      "sources": [
+        [
+          "Sequence in the guide",
+          "https://www.usccb.org/resources/Ecumenical-Guidebook-Care-for-Our-Common-Home_0.pdf#page=40"
+        ]
+      ],
+      "revision": "8943c128f275628f6226dfc7fc9ec6a067549ca268965bf0c6335ecffba1ec4c",
+      "id": "connection/8943c128f275628f"
+    },
+    {
+      "code": "B7",
+      "title": "Byzantine Matins · Ode VII",
+      "claim": "The praise in the furnace supplies the end of biblical Ode VII. The broader prayer is listed as Daniel 3:26–56.",
+      "group": "The song of the three in worship",
+      "kind": "worship",
+      "category": "Liturgical use",
+      "citation": "Metropolitan Tikhon · Orthodox Church in America, 17 December 2023 · Orthodox Liturgical English Bible, Odes 7–8",
+      "source": "https://www.oca.org/reflections/metropolitan-tikhon/reflection-commemoration-daniel-three-holy-children",
+      "readings": [
+        [
+          "Daniel (Greek) 3:51–57",
+          "DAG",
+          "3",
+          "51",
+          "57"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/8943c128f275628f",
+        "connection/46aa3ceba95ba2b9",
+        "connection/4fc7a20b527a54be"
+      ],
+      "context": "The WEB British passage gives the narrative context. The invitation to all works belongs to Ode VIII. These odes underlie the Canon. A particular service may use composed hymns.",
+      "sources": [
+        [
+          "Biblical Odes · OLEB",
+          "https://oleb.bible/read/odes"
+        ]
+      ],
+      "revision": "9af02c0ab8bacb883e71e4e8f4b6998147277953671bfd43c446e801e79d00ac",
+      "id": "connection/9af02c0ab8bacb88"
+    },
+    {
+      "code": "B8",
+      "title": "Byzantine Matins · Ode VIII",
+      "claim": "The invitation to all works opens biblical Ode VIII, listed as Daniel 3:57–88.",
+      "group": "The song of the three in worship",
+      "kind": "worship",
+      "category": "Liturgical use",
+      "citation": "Metropolitan Tikhon · Orthodox Church in America, 17 December 2023 · Orthodox Liturgical English Bible, Odes 7–8",
+      "source": "https://www.oca.org/reflections/metropolitan-tikhon/reflection-commemoration-daniel-three-holy-children",
+      "readings": [
+        [
+          "Daniel (Greek) 3:58–60",
+          "DAG",
+          "3",
+          "58",
+          "60"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/8943c128f275628f",
+        "connection/9af02c0ab8bacb88",
+        "connection/4fc7a20b527a54be"
+      ],
+      "context": "The Scripture link opens the first invocations in WEB British order. These odes underlie the Canon. A particular service may use composed hymns.",
+      "sources": [
+        [
+          "Biblical Odes · OLEB",
+          "https://oleb.bible/read/odes"
+        ]
+      ],
+      "revision": "46aa3ceba95ba2b9c153c9b0f924c8c3de60e22dedae48cd78aa3ca181609b6c",
+      "id": "connection/46aa3ceba95ba2b9"
+    },
+    {
+      "code": "A1",
+      "title": "Benedicite · Anglican comparison",
+      "claim": "Common Worship offers a shorter Benedicite as one option at Sunday Morning Prayer in Ordinary Time.",
+      "group": "The song of the three in worship",
+      "kind": "worship",
+      "category": "Liturgical use",
+      "citation": "Church of England · Common Worship · Preparation",
+      "source": "https://www.churchofengland.org/liturgy/common-worship/daily-prayer/morning-and-evening-prayer-daily-prayer",
+      "readings": [
+        [
+          "Daniel (Greek) 3:58–60",
+          "DAG",
+          "3",
+          "58",
+          "60"
+        ]
+      ],
+      "words": [],
+      "see": [
+        "connection/8943c128f275628f",
+        "connection/9af02c0ab8bacb88",
+        "connection/46aa3ceba95ba2b9"
+      ],
+      "context": "Song of the Three 35–37 and 60–65, omitting 38–59. Works, heavens and angels begin the sequence. The final response is Trinitarian. The linked verses are for comparison.",
+      "sources": [],
+      "revision": "4fc7a20b527a54befe2dab4ba739f612eab23d2866df5691180798c71ffabeab",
+      "id": "connection/4fc7a20b527a54be"
+    }
+  ]
+}

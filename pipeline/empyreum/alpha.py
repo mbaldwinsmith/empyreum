@@ -87,7 +87,7 @@ def authorised(store):
     return Bundle.model_validate(readings.model_dump()), registry
 
 
-def publish(store, dist, fetch=False):
+def reading_collections(store, dist):
     readings, registry = authorised(store)
     html = (dist / "index.html").read_text(encoding="utf-8")
     marker = "<!-- scripture-alpha -->"
@@ -158,7 +158,6 @@ def publish(store, dist, fetch=False):
             len(page),
             "offline bytes",
         )
-    shelf.build(dist, catalogue, json.loads((PINS / "release.json").read_bytes()))
     paths = project_links(store, readings, ROOT / "sources/proposals.json")
     approved = json.loads((PINS / "connections.json").read_bytes())
     if digest(encode(paths)) != approved["sha256"]:
@@ -184,7 +183,9 @@ def publish(store, dist, fetch=False):
         ]
     data = encode(catalogue).decode().replace("<", r"\u003c")
     script = f'<script type="application/json" id="scripture">{data}</script>'
-    connections = encode(cosmos_release.release(PINS, readings)).decode().replace("<", r"\u003c")
+    records = cosmos_release.release(PINS, readings)
+    shelf.build(dist, catalogue, json.loads((PINS / "release.json").read_bytes()), records, readings)
+    connections = encode(records).decode().replace("<", r"\u003c")
     script += f'<script type="application/json" id="cosmos-connections">{connections}</script>'
     graph = thread_data(PINS, set(addresses(readings).values()), catalogue)
     payload = encode(graph).decode().replace("<", r"\u003c")
@@ -193,6 +194,11 @@ def publish(store, dist, fetch=False):
         encode(compile_guide(PINS, readings, paths)).decode().replace("<", r"\u003c")
     )
     script += f'<script type="application/json" id="guide">{guide}</script>'
+    return html, marker, script, catalogue, readings
+
+
+def publish(store, dist, fetch=False):
+    html, marker, script, catalogue, readings = reading_collections(store, dist)
     info = network.publish(store, dist / "network", fetch, encode, digest, readings)
     info["publisher"] = publisher_network(
         store, readings, catalogue, PINS, {b for _, b in info["books"]}

@@ -559,7 +559,7 @@ def test_private_supplement_excluded():
 
 def test_offline_library():
     home = DIST / "offline"
-    assert {f.name for f in home.iterdir()} == {
+    assert {f.name for f in home.iterdir()} - {"song.pack", "versions.json"} == {
         "index.html", "worker.js", "app.webmanifest", "star-192.png", "star-512.png"
     }
     manifest = json.loads((home / "app.webmanifest").read_bytes())
@@ -571,6 +571,16 @@ def test_offline_library():
     worker = (home / "worker.js").read_text(encoding="utf-8")
     assert json.loads(worker.split("const shell=", 1)[1].split("\nconst base=", 1)[0]) == html
     pins = json.loads((PINS / "release.json").read_bytes())
+    versions = json.loads((home / "versions.json").read_bytes())
+    assert versions == {"version": 1, "packs": {p["key"]:p["sha"] for p in items}}
+    trails = [p for p in items if p.get("trail")]
+    if trails:
+        trail, = trails
+        assert trail["sha"] == digest((home / "song.pack").read_bytes())
+        assert trail["count"] == 3
+    else:
+        assert not (home / "song.pack").exists()
+    items = [p for p in items if not p.get("trail")]
     assert [p["key"] for p in items] == list(pins)
     for item in items:
         pin = pins[item["key"]]
@@ -586,6 +596,11 @@ def test_offline_library():
 
 
 def check_collections(items):
+    witnesses = json.loads((PINS / 'witnesses-29.json').read_bytes())['items']
+    held = json.loads((PINS / 'decisions-29.json').read_bytes())['withdrawn']
+    assert {r['revision'] for r in items if 'code' in r} == {
+        r['revision'] for r in witnesses if r['revision'] not in held}
+    items = [r for r in items if 'code' not in r]
     assert len(items) == len({r['revision'] for r in items}) == 341
     assert sum(len(r['passages']) for r in items) == 668
     paths = [r for r in items if 'collection' in r and not r.get('figure')]

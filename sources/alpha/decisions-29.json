@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "date": "2026-12-29",
+  "authority": "Project owner",
+  "basis": "Owner accepted all remaining packet recommendations with the stated evidence and qualifications, excluding synthetic speech. Keep JN-05 and JN-06 as existing records. No approval of future research or deployment.",
+  "packets": {
+    "C09": {
+      "packet": "82c3315b4ba891e6",
+      "sha256": "1fcc7d0a0b7300a061e1fa9a1d98a5af665f6390d32ae058df1fdcb0094a2bab",
+      "accepted": [
+        "T1",
+        "T2",
+        "D1",
+        "D2",
+        "D3",
+        "B1",
+        "B2",
+        "B3",
+        "W1",
+        "W2",
+        "W3",
+        "R1",
+        "B7",
+        "B8",
+        "A1",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "J1"
+      ]
+    },
+    "F09": {
+      "packet": "ea8e90691b60c31b",
+      "sha256": "686d946fce0d4a1d74eea3cdfefae5bd9f7465672c939b0149347ed6866a7f2c",
+      "accepted": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    "G07": {
+      "packet": "8891996c6723fef0",
+      "sha256": "b28c7b703e0ec7760b0f1f06624331080ba7c75abefe476dbb4ec12fda278963",
+      "accepted": [
+        "P1",
+        "P2",
+        "E1",
+        "E2",
+        "E3",
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    "St-John": {
+      "packet": "21c8385dc15414f4",
+      "sha256": "029f6859584e8a006b14bca8a5ca28e5fd30bf4d653d6e9052fa66954bbb75b6",
+      "accepted": [
+        "JN-01",
+        "JN-02",
+        "JN-03",
+        "JN-04"
+      ]
+    }
+  },
+  "accepted": {
+    "release.json": "a55e621d84677490d602131f8d4ad33e3d294d6c45d351c62479793cea4d3d7e",
+    "words.json": "c76cdc0fffc613725f8f3584ecdca7c3a26accac52964f1221e316477a300e96",
+    "../languages.json": "7a1bfb55899b83f6a4e5423c9a5de422d6df8af0c93ee176811885e75853e5f8",
+    "../profiles.json": "a91503c1c6bc924f9b580ffe95a05110d192d191436908ae34c13a777cd98543",
+    "../proposals.json": "b6fd4332d89eb3303afbe0f221ef6e404d7dfe89adc7b261a89bf521a1359515",
+    "history-release.json": "7348c5a09779de042582cbbde0e2c1dbe53c579358571ceb5d148f079369db66",
+    "witnesses-29.json": "382b25fa8c53a7ca68fcee83c9d04162df828267f21f8b98de75edd94a20d18d"
+  },
+  "withdrawn": []
+}

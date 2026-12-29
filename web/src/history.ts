@@ -1,3 +1,4 @@
+import {catalogue} from './connections'
 import {nameQuery} from './saints'
 import { readerURL } from './site'
 import { concordance } from './concordance'
@@ -200,6 +201,12 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
       external('Compare section '+u.section,'https://ccel.org/ccel/s/schaff/'+(u.anf?'anf0':'npnf')+v+'.xml#'+u.section),
       tag('p','Historical translation. Editorial summaries may be present. Footnotes omitted.'))
     for (const link of u.anf??[]) detail.append(group(external(link.path,link.url)))
+    if (locate) for(const c of catalogue()){
+      if(c.writing!==u.digest || !c.paragraph)continue
+      const witness=tag('a',c.title+' · paragraph '+c.paragraph)
+      witness.href='?view=connections&id='+encodeURIComponent(c.id)
+      content.append(group(witness))
+    }
     const body=tag('div')
     body.className='hist-text'
     const jump=select('Jump to a paragraph or chapter')

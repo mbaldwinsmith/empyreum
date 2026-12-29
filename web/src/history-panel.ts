@@ -161,6 +161,6 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
       }
     }
   }
-  const sky=published?{directory,read:(root:HTMLElement,id:string,back?:()=>void)=>show(root,undefined,id,0,back)}:undefined
+  const sky=published?{directory,read:(root:HTMLElement,id:string,back?:()=>void,line=0)=>show(root,undefined,id,line,back)}:undefined
   return {show,cancel,published,sky,available:()=>published || !!archive}
 }
