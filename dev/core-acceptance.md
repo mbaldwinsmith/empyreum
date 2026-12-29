@@ -1,10 +1,10 @@
 # Core journey checks · 29 December 2026
 
-The six requested areas have 72 of 74 checks verified. E09 needs an unaided reader. E10 depends on E09. No decision about public deployment is implied.
+All 74 checks across the six requested areas passed, including E09 and E10. Publication of this anonymised report and deployment of core-acceptance to main were authorised on 29 December 2026.
 
 ## Evidence and limits
 
-The baseline was the complete [Pages build](https://github.com/mbaldwinsmith/empyreum/actions/runs/52514671238) from main at 49bc9d39. The local candidate used the same published data and the rebuilt JavaScript and CSS with updated asset paths. Both passed all 16 package checks. The web suite passed 106 tests and type checking. The pipeline passed 81 tests. Chromium ran in Linux with emulated viewport widths. No physical phone, printer or human assessment is claimed.
+The baseline was the complete [Pages build](https://github.com/mbaldwinsmith/empyreum/actions/runs/52514671238) from main at 49bc9d39. The local candidate used the same published data and the rebuilt JavaScript and CSS with updated asset paths. Both passed all 16 package checks. The web suite passed 106 tests and type checking. The pipeline passed 81 tests. Chromium ran in Linux with emulated viewport widths. Automated print checks used PDFs. The separate reader report below covers a physical phone.
 
 | Check | What passed |
 | --- | --- |
@@ -33,9 +33,13 @@ The original release required a reader starting in Douay or Brenton to switch to
 
 On one local run with WebGL disabled, navigation through the first visible reading took 1,277 ms at 390 px and 1,338 ms at 1,200 px. Finding the Benedicite then took 380 and 386 ms respectively. These single observations include automation and local server overhead. They cannot establish device or network performance budgets. The same controls also took the reader from 2 Maccabees 7:6 through the compassion connection to Deuteronomy 32:36. Both journeys printed the reviewed title and reopened the same text in fresh contexts.
 
-### Remaining human check
+### E09 and E10 · Reader report and acceptance
 
-Ask a reader to find the Benedicite, explain a use in worship and return to the text. Give no control names or hints. Record the build, any hesitation, the connection understood and the return outcome anonymously. Reproduce any blocker and repeat the affected step before closing E09 and then E10.
+On 29 December 2026, one reader using the live site on a Pixel 8 reported finding the Benedicite through the liturgy dropdown without guidance. They identified Daniel (Greek) 3:58–60 as the passage linked to both Roman and Anglican use. They reported no difficulty discovering the connection or navigating back. No blocker required a retest.
+
+The reader described Cosmos loading and updates as nearly instantaneous. This was a personal observation. K01 still requires timed measurements.
+
+E10 passed on the strength of that report and the full collection, Daniel, Maccabees, fallback and performance checks above. The reader tried the deployed site. The updated worship links and printed citations were tested separately in the candidate build.
 
 ## Repeat locally
 
