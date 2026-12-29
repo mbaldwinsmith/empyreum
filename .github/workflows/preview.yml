@@ -9,6 +9,7 @@ on:
       - 'pipeline/**'
       - 'sources/alpha/**'
       - 'sources/languages.json'
+      - 'sources/history.json'
       - 'sources/proposals.json'
       - 'sources/profiles.json'
       - 'sources/editions.json'
@@ -59,6 +60,7 @@ jobs:
             /pipeline/
             /sources/alpha/
             /sources/languages.json
+            /sources/history.json
             /sources/proposals.json
             /sources/profiles.json
             /sources/editions.json
@@ -78,8 +80,10 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false
       - name: Check reader
+        # Verify sparse checkout inputs before the full ingestion.
         working-directory: web
         run: |
+          test -s ../sources/history.json
           npm ci --no-fund --no-audit
           npm run typecheck
           npm test
