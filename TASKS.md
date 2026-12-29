@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · 29 December 2026 · [Phase 4 deployment record](dev/phase-four.md) · Published de9305f on main with owner approval. K09 and K10 evidence for this update includes the live manifest, offline checks and rollback target. The complete local connection rerun passed. Retain the separate first-edition gates including K01 measurements, K05 matrix and K07 independent readers. J04, J05 and J10 remain open.
+
 Codex · 29 December 2026 · [Phase 4 rehearsal](dev/release-review.md) on phase-four · K05–K08 and K10 preflight. Reader storage, word names and edition guidance corrected in web/src. Staged data checks, independent retests and rollback passed. See web/tests and dev for regression coverage and limits. Next K01 physical measurements and K07 independent readers. Recording, integration, release decision and live verification remain open.
 
 Codex · 29 December 2026 · J04, J05 and J10 reopened at the owner’s request following withdrawal of the John recording. The [text-only journey](dev/phase-three.md) keeps the Scripture, Greek word study and bookmarks. The earlier recording approval below is superseded. No replacement audio or change of translation is authorised.
