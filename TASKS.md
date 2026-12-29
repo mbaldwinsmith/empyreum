@@ -116,7 +116,7 @@ Build the approval boundary before inviting agents to suggest large numbers of c
 - [x] **C07** `A05 C03` Generate the public catalogue, chapter files, permitted word indexes, search partitions and graph only from approved, rights-cleared revisions. Use the same partition builder for any edition. Exclude drafts, private notes and withdrawn endpoints. A passage needs no approved commentary to be readable.
 - [x] **C08** `B07 C06` Prepare the [Roman, Byzantine and optional Anglican witnesses](README.md#5-how-to-keep-connections-trustworthy). Identify exact extracts, omissions, office and source. Produce a private review packet for the nine matches and liturgical uses.
 - [x] **C09** `C03 C08 B14 L06` **Human.** Review the language sources, permitted search indexes and at least one cited cross-language word alignment. Review the two reading editions as reproducible text batches using the inventory, exceptions and credits. Decide the nine matches and liturgical claims separately. Record exact revision decisions. Withhold disputed links without suppressing approved text. Require supported Roman and Byzantine journeys for release.
-- [ ] **C10** `B14 C07 C09` **Check.** Export the approved collections twice and compare outputs. In a test copy withdraw a link, change another source using B13 and add a private marker. Confirm stale approvals expire. None may survive in public files, indexes or credits. Reconcile searchable IDs with approved text independently of link coverage.
+- [x] **C10** `B14 C07 C09` **Check.** Export the approved collections twice and compare outputs. In a test copy withdraw a link, change another source using B13 and add a private marker. Confirm stale approvals expire. None may survive in public files, indexes or credits. Reconcile searchable IDs with approved text independently of link coverage.
 
 ## D. The text reader
 
@@ -130,8 +130,8 @@ Make the first complete interaction work in ordinary HTML. The 3D view will reus
 - [x] **D06** `D01` Encode the selection and route in a versioned URL fragment. Browser Back, Forward, reload and copied links restore the same state under the repository subpath. Unknown IDs give a recovery choice.
 - [x] **D07** `D05 D06` Add a quiet Lectio Divina view. Hide motion and prompts, reveal connections only on request and restore the prior selection on exit. Print the passage, selected trail, references and credits without interface controls.
 - [x] **D08** `D04 D05 D06` Add Playwright coverage for the whole journey with local fixtures. Test keyboard-only navigation, touch-sized controls, visible focus and recovery from a missing file. Include automated accessibility checks.
-- [ ] **D09** `D08 C10` Use the full approved catalogue. Find a Psalm, a Gospel, a deuterocanonical passage and a passage with no links. Open local text, change chapter, share and return. Search all three languages, inspect a reviewed word link and return to the precise occurrence. Check Daniel 3:58 in Douay–Rheims and 3:59 in Brenton against the private WEB British 3:60 comparison.
-- [ ] **D10** `D07 D09` **Check.** Start from the canticle title, inspect both offices, follow a source, change edition, enter quiet reading, print the references and reopen the link in a fresh browser. Record the result with 3D unavailable.
+- [x] **D09** `D08 C10` Use the full approved catalogue. Find a Psalm, a Gospel, a deuterocanonical passage and a passage with no links. Open local text, change chapter, share and return. Search all three languages, inspect a reviewed word link and return to the precise occurrence. Check Daniel 3:58 in Douay–Rheims and 3:59 in Brenton against the private WEB British 3:60 comparison.
+- [x] **D10** `D07 D09` **Check.** Start from the canticle title, inspect both offices, follow a source, change edition, enter quiet reading, print the references and reopen the link in a fresh browser. Record the result with 3D unavailable.
 
 ## E. Cosmos and the first working journey
 
@@ -145,7 +145,7 @@ Make the first complete interaction work in ordinary HTML. The 3D view will reus
 - [x] **E11** `G10 E05` Display the source network at book, chapter and verse scales. Verify line/list agreement, direction, ranges, publisher overlap, no-graphics fallback and failed downloads.
 - [x] **E12** `G11 E11` Trace the printed Deuterocanonical references from book to chapter to verse. Verify extra locators against both exports, attribute the source edition and test reverse navigation.
 - [x] **E13** `E12` Make searchable figure names and shared wording selectable in the sky and list. Check exact textual anchors, namesakes, both Maccabean books outside the publisher index and return to selection.
-- [ ] **E08** `D10 E07 A08` Run the same built app against two local catalogues. In the second, omit Daniel and load another book and trail through data files alone. Exercise search, map, list, evidence, share and print in both. Check the production package for private or test-only records. Keep the preview local until publication is authorised.
+- [x] **E08** `D10 E07 A08` Run the same built app against two local catalogues. In the second, omit Daniel and load another book and trail through data files alone. Exercise search, map, list, evidence, share and print in both. Check the production package for private or test-only records. Keep the preview local until publication is authorised.
 - [ ] **E09** `E08` **Human.** Ask a reader to try the journey unaided. Observe where they hesitate, whether they can explain a liturgical connection and whether they find their way back. Retest blockers and retain anonymised findings.
 - [ ] **E10** `E09` **Check.** Require searchable approved collections, the Daniel journey and an unrelated route through the same controls. Save full-build instructions, performance observations, a tested fallback and coverage limits. A curated demonstration alone cannot pass.
 
@@ -162,7 +162,7 @@ Build comparative reading and named canon profiles on the existing inventories a
 - [x] **F07** `F02 D04 D06` Build book and chapter navigation, profile selection, dual Psalm labels and side-by-side comparison. Distinguish outside the profile, missing in the edition, awaiting alignment, not indexed and unavailable offline.
 - [x] **F08** `F05 F06 F07` Load only requested chapters and search partitions. Verify that the Miserere opens from either numbering scheme and that a missing match cannot substitute a nearby verse.
 - [x] **F09** `F03 F08 C03` **Human.** Inspect source credits, book inventories, exceptional alignments and representative passages from each collection. Record decisions on exact import revisions. Attach a coverage report flagging any omissions.
-- [ ] **F10** `F09 D10` **Check.** Verify complete accounted-for Douay–Rheims and Brenton inventories, correct local labels and working navigation at book boundaries. Run Daniel, Esther, both Miserere references and Psalm 151 against the release dataset.
+- [x] **F10** `F09 D10` **Check.** Verify complete accounted-for Douay–Rheims and Brenton inventories, correct local labels and working navigation at book boundaries. Run Daniel, Esther, both Miserere references and Psalm 151 against the release dataset.
 
 ## G. People, places and references
 
@@ -176,8 +176,8 @@ Build comparative reading and named canon profiles on the existing inventories a
 - [x] **G11** `G10` Recheck chapter cautions against actual labels and complete ranges. Preserve source addresses, test Psalm headings and shifts, and offer an alternate edition for missing matches.
 - [x] **G12** `G11` Preserve each cross-book range as one citation. Test both parts, reverse links and all members against the archived source and native labels.
 - [x] **G07** `G04 G06 C03` **Human.** Review a first set of people, places and links, including the two Maccabees claims. Record the narrowest supported verb. Exclude unsupported cases and explain disagreements in the private log.
-- [ ] **G08** `G07 D05 E05 F06` Add entity search, disambiguation, layer filters and reciprocal browsing. Keep the original direction and source visible. Show identical filtered results in the list and starfield.
-- [ ] **G09** `G08` **Check.** Find a namesake without merging identities, inspect a disputed location and follow a reviewed deuterocanonical link. Verify that rejected links cannot surface through reverse lookup or search.
+- [x] **G08** `G07 D05 E05 F06` Add entity search, disambiguation, layer filters and reciprocal browsing. Keep the original direction and source visible. Show identical filtered results in the list and starfield.
+- [x] **G09** `G08` **Check.** Find a namesake without merging identities, inspect a disputed location and follow a reviewed deuterocanonical link. Verify that rejected links cannot surface through reverse lookup or search.
 
 ## H. The Fathers and Golden Thread
 
@@ -190,7 +190,7 @@ Build comparative reading and named canon profiles on the existing inventories a
 - [x] **H07** `H06 D06 E05` Build Golden Thread with two endpoints, a step list, source buttons and a shareable route. Test cycles, identical endpoints, parallel witnesses, hidden intermediaries and no path. Never silently relax filters.
 - [x] **H08** `H05 H07 F06` Add author, work and tradition filters. Explain the role of each witness along both trails. If a link disappears, tell the reader which step is unavailable instead of silently changing the argument.
 - [x] **H09** `D05 C03` Add a correction action that prepares a short report with public record ID, version and disputed claim. Let the reader inspect and choose whether to send. Test that private notes and reading history are omitted.
-- [ ] **H10** `H08 H09 G09` **Check.** Complete both journeys from Scripture and in reverse from a witness. A reviewer can distinguish quotation, transmitted attribution, interpretation and doctrine, then identify the exact step to challenge.
+- [x] **H10** `H08 H09 G09` **Check.** Complete both journeys from Scripture and in reverse from a witness. A reviewer can distinguish quotation, transmitted attribution, interpretation and doctrine, then identify the exact step to challenge.
 - [x] **H11** `H02 C07` Import pinned patristic citation metadata and a conciliar contents register into private SQLite. Reconcile every source key, preserve attribution labels and report exceptions.
 - [x] **H12** `H11 H08` Browse the indexed witnesses and councils in both directions where a source gives a reference. Check exact keys, numbering exceptions, keyboard navigation and empty results. Keep the index separate from editorial trails.
 - [x] **H13** `H12` **Human.** Review exact metadata batches, coverage, rights and exceptions before distribution. Keep interpretive claims and extracts separate.
@@ -198,7 +198,7 @@ Build comparative reading and named canon profiles on the existing inventories a
 - [x] **H15** `H14 H02` Prepare a private, reproducible full-text collection. Separate complete source units, excerpts and editorial matter. Check attribution, rights, chapter navigation and the original source for every work.
 - [x] **H16** `H15 I04` **Human.** Review exact editions, text boundaries, rights and historical evidence before public distribution. Record what can be read, indexed and downloaded.
 
-- [ ] **H17** `H16 H14` Browse all released full texts in Cosmos, filter by collection or printed opening address, read the selected text and return to the group. Test withheld links and non-graphics access.
+- [x] **H17** `H16 H14` Browse all released full texts in Cosmos, filter by collection or printed opening address, read the selected text and return to the group. Test withheld links and non-graphics access.
 - [x] **H18** `H15` Screen an Apostolic Fathers supplement against named print witnesses. Preserve alternate versions and uncertainty. Produce a private reading and exceptions packet.
 - [x] **H19** `H18` **Human.** Decide exact supplement scope, editions, attribution, rights, omissions and permitted uses before release.
 
@@ -327,6 +327,8 @@ for key, (checked, needs, label) in tasks.items():
 </details>
 
 ## Handoff log
+
+Codex · 29 December 2026 · C10 D09–10 E08 F10 G08–09 H10 H17 · verified on main 49bc9d39 · [commands, evidence and limits](dev/core-acceptance.md). The complete release passed collection reconciliation, reading, comparison, catalogue substitution and reciprocal journeys. The core-acceptance branch adds regression tests in web/tests and dev, plus easier access to worship evidence and printable connection citations in web/src. These enhancements have passed locally and await integration. E09 is waiting for an unaided reader report. E10 engineering checks passed locally and remain open pending E09. No new editorial decisions or deployment.
 
 Codex · dev/reading-packs · JN21-01 through JN21-21 · 29 December 2026 · sources/alpha, pipeline and web/tests · owner approved packet 1a244649f9f3611f. Integrated all 21 chapter readings alongside the earlier four. Verified the exact evidence paragraphs and revisions. Type checking, 106 web tests, 81 pipeline tests including withdrawal, six staged checks and 42 Chromium round trips passed. Run web/tests/john_chapters.py with the preview URL and width 393 or 1366. The staged build omitted optional external datasets. Full integration and physical device checks remain open before release.
 

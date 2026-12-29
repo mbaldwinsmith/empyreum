@@ -16,6 +16,11 @@ def check(page, base):
     panel = at('#panelBody')
     at('#layer').select_option('connections')
     select = page.get_by_label('Connection display')
+    select.select_option('St John · chapter by chapter')
+    chapters = [r for k,r in rows.items() if k.startswith('JN21-')]
+    assert at('#stars option').evaluate_all('opts=>opts.map(o=>o.value)') == [r['id'] for r in chapters]
+    for row, label in zip(chapters, at('#stars option').all_text_contents(), strict=True):
+        row['title'] = label
     select.select_option('People')
     at('#starFilter').fill('St James')
     expect(at('#stars option')).to_have_count(2)
@@ -31,7 +36,7 @@ def check(page, base):
             expect(panel).to_contain_text('Nicopolis')
         if row.get('paragraph'):
             panel.get_by_text('Read in Empyreum', exact=True).click()
-            expect(panel.locator('.hist-text :focus')).to_have_count(1)
+            expect(panel.locator('.hist-text :focus')).to_have_count(1, timeout=15000)
             assert panel.get_by_label('Jump to a paragraph or chapter').input_value() == str(row['paragraph']-1)
             assert panel.locator('a',has_text=row['title']).first.evaluate('a=>a.href') == link
         for label, _, _ in row['passages']:

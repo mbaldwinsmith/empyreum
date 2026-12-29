@@ -30,11 +30,11 @@ export function catalogue():Connection[] {
   return data.items
 }
 
-export function connectionsFor(reader:Reader) {
+export function connectionsFor(reader:Reader,records=catalogue()) {
   const {verse,end}=reader.place
   const ids=new Set(reader.chapter.verses.slice(verse??0,verse===null?undefined:(end??verse)+1).map(v=>v.id))
   const prefix=['#v1',reader.edition.source.id,reader.edition.source.snapshot,''].join('/')
-  return catalogue().filter(item=>item.passages.some(([,hash,segments])=>
+  return records.filter(item=>item.passages.some(([,hash,segments])=>
     hash.startsWith(prefix) && segments.some(id=>ids.has(id))))
 }
 

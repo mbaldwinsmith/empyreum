@@ -281,6 +281,7 @@ body:has(#atlas:not([hidden])) { background:#050a19; }
 #quietCredit, #trail { font-size:.87rem; color:#b8c5dc; }
 #quiet summary { cursor:pointer; padding:.85rem 0; }
 #quietNotes { margin-top:1rem; border-top:1px solid var(--line); }
+@media screen { .printedConnection { display:none; } }
 @media print {
   html:has(#quiet[open]),body:has(#quiet[open]),body main:has(#quiet[open]),#quiet[open] {
     position:static; overflow:visible; display:block; width:auto; height:auto; max-height:none;

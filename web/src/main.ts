@@ -801,19 +801,41 @@ function evidence(panel:HTMLElement) {
       claim:group.map(row=>row[0]+' '+row[2]).join(' ↔ ')}))
   }
   if (online() && guide) {
-    const linked=connectionsFor(reader)
-    if (linked.length) {
+    const searches=guide.layers.searches
+    const records=catalogue()
+    const linked=connectionsFor(reader,records)
+    // Only follow explicit same-invocation alignments into the pinned edition.
+    // Keep liturgical context distinct from a direct link to the current text.
+    for(const item of scripture.listings) {
+      if(item.source.id===reader.edition.source.id)continue
+      const ids=new Set(related.flat().filter(([source])=>source===item.source.id).map(row=>row[1]))
+      if(!ids.size)continue
+      const prefix=['#v1',item.source.id,item.source.snapshot,''].join('/')
+      const offices=records.filter(c=>c.kind==='worship' && !linked.includes(c) &&
+        c.passages.some(([,hash,segments])=>hash.startsWith(prefix) && segments.some(id=>ids.has(id))))
+      if(offices.length)showConnections(offices,'In worship via '+item.title)
+    }
+    if(linked.length)showConnections(linked,'Reviewed connections')
+    function showConnections(items:typeof linked,heading:string) {
       const section=document.createElement('div')
       section.className='sourceRow'
-      section.textContent='Reviewed connections · '
-      for (const item of linked) section.append(option(item.title,()=>{
-        if (quiet.open) quiet.close()
-        if (dialog.open) closePanel(false)
-        skyHome()
-        syncSky?.showTopic?.(item.id)
-      }))
-      const figures=new Set(linked.map(c=>c.figure).filter(Boolean))
-      for (const [id,,name] of guide.layers.searches) {
+      section.textContent=heading+' · '
+      for (const item of items) {
+        if(panel.id==='quietRefs'){
+          const line=document.createElement('p')
+          line.className='printedConnection'
+          line.textContent=item.title+' — '+item.citation
+          section.append(line)
+        }
+        section.append(option(item.title,()=>{
+          if (quiet.open) quiet.close()
+          if (dialog.open) closePanel(false)
+          skyHome()
+          syncSky?.showTopic?.(item.id)
+        }))
+      }
+      const figures=new Set(items.map(c=>c.figure).filter(Boolean))
+      for (const [id,,name] of searches) {
         if (figures.has(id)) section.append(option('Figure · '+name,()=>{
           if (quiet.open) quiet.close()
           if (dialog.open) closePanel(false)

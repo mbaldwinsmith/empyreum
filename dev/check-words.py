@@ -1,6 +1,7 @@
 """Test the actual language packages, connections and constellation on Pages preview."""
 
 import argparse
+import os
 import time
 
 from playwright.sync_api import expect, sync_playwright
@@ -8,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 URL = "http://127.0.0.1:4392/empyreum/"
 
 
-def check(browser, width):
+def check(browser, width, words_only=False):
     p = browser.new_page(
         viewport={"width": width, "height": 820}, reduced_motion="reduce"
     )
@@ -16,8 +17,7 @@ def check(browser, width):
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
     at = p.locator
-    p.goto(URL)
-    at("#atlas .wordLink").click()
+    p.goto(URL+"?words")
     expect(at("#nativeTitle")).to_have_text("Gen 1")
     expect(at("#nativeText p").first).to_have_attribute("dir", "rtl")
 
@@ -65,6 +65,11 @@ def check(browser, width):
     at("#matches button").first.click()
     expect(at("#wordInfo")).to_be_visible()
     assert p.evaluate("document.body.scrollWidth <= innerWidth")
+    if words_only:
+        assert not errors, errors
+        print(width, "word searches and exact return passed", cold, warm)
+        p.close()
+        return
     p.route("**/words/*/s*.json", lambda r: r.abort())
     p.reload()
     expect(at("#wordControls")).to_be_visible()
@@ -111,9 +116,11 @@ def check(browser, width):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--chromium")
+    parser.add_argument("--chromium", default=os.getenv("CHROMIUM"))
+    parser.add_argument("--words-only", action="store_true")
+    args = parser.parse_args()
     with sync_playwright() as driver:
-        browser = driver.chromium.launch(executable_path=parser.parse_args().chromium)
+        browser = driver.chromium.launch(executable_path=args.chromium)
         for width in (375, 1200, 320):
-            check(browser, width)
+            check(browser, width, args.words_only)
         browser.close()

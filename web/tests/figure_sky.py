@@ -59,15 +59,13 @@ def check(page, base):
            new Set(skyLines.all).size<counts[0])throw Error(person.value+' missing reference')
         if(window.starCount!==ids.size+1)throw Error(person.value+' unexpected star count '+window.starCount)
         total+=ids.size
-        if(person.value==='mary'){
-          for(const [i,count] of counts.slice(1).entries()){
-            if(!count)continue
-            select(filter,String(i))
-            if(new Set(skyLines.all).size<count||list.children.length!==count||window.starCount!==count+1)
-              throw Error('Filter '+i)
-          }
-          select(filter,'')
+        for(const [i,count] of counts.slice(1).entries()){
+          if(!count)continue
+          select(filter,String(i))
+          if(new Set(skyLines.all).size<count||list.children.length!==count||window.starCount!==count+1)
+            throw Error('Filter '+i)
         }
+        select(filter,'')
       }
       return [stars.length,total]
     }""")
