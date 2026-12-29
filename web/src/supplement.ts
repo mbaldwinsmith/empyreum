@@ -1,3 +1,4 @@
+import {presentFathers} from './saints'
 import {feastComparison} from './feast-comparison'
 import { readerURL } from './site'
 import { serviceKey, serviceTarget } from './journeys'
@@ -19,7 +20,7 @@ export async function verifyReview(raw:string):Promise<Packet> {
   const sum=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))
   if (Array.from(new Uint8Array(sum),x=>x.toString(16).padStart(2,'0')).join('')!==pin.sha256)
     throw Error('Changed review')
-  return JSON.parse(raw)
+  return presentFathers(JSON.parse(raw))
 }
 function row(...items:HTMLElement[]) {
   const r=tag('div')
@@ -216,7 +217,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
     render()
   }
   function notes() {
-    content.append(tag('h3','Apostolic Fathers · H19'),tag('p','The selection includes seven letters of Ignatius in the shorter form printed in Ante-Nicene Fathers. Longer and Syriac forms are outside this selection. The martyrdoms are accounts about their subjects. Papias survives here in fragments. The Shepherd is one work in three books. Historical editions can have gaps, disputed endings and editorial headings.'),
+    content.append(tag('h3','Apostolic Fathers · H19'),tag('p','The selection includes seven letters of St Ignatius in the shorter form printed in Ante-Nicene Fathers. Longer and Syriac forms are outside this selection. The martyrdoms are accounts about their subjects. St Papias survives here in fragments. The Shepherd is one work in three books. Historical editions can have gaps, disputed endings and editorial headings.'),
       tag('p','Historical Christian Faith describes its Writings Database texts as public domain. These English witnesses were screened against Ante-Nicene Fathers, edited by Alexander Roberts and James Donaldson, American edition revised by A. Cleveland Coxe. Volumes I, II and VII are represented. CCEL XML serves for comparison. Notes, introductory material and modern date claims are omitted. Matching vocabulary does not establish authorship or completeness.'),
       external('Source repository','https://github.com/HistoricalChristianFaith/Writings-Database'),
       tag('h3','Liturgical Year · I08'),tag('p','Review the published dates, services and references for each local use. Compare the two dates for Easter and the alternatives for Christmas. The short Roman Gospel skips verses 6–8. This selection links to WEB British for study and includes no copied lectionary prose or calendar calculations.'),

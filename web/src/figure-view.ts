@@ -49,7 +49,7 @@ export function figureView(dialog:HTMLDialogElement,access:FigureAccess,all:()=>
     const area=tag('section'),input=tag('input'),rows=tag('div'),status=tag('p')
     area.className='personDirectory'
     rows.className='personRows'
-    input.type='search';input.placeholder='Mary, Peter, Moses…';input.value=lastQuery=initial
+    input.type='search';input.placeholder='Our Lady, St Peter, St Moses…';input.value=lastQuery=initial
     input.setAttribute('aria-label','Find a biblical figure')
     status.role='status'
     area.append(tag('h2','Biblical figures'),input,status,rows)
@@ -65,7 +65,7 @@ export function figureView(dialog:HTMLDialogElement,access:FigureAccess,all:()=>
         if(literal(p))b.append(tag('small',' · name matches'))
         rows.append(b)
       }
-      if(canTrace(q)&&(!matches.length||!matches.some(p=>p.name.toLowerCase()===q.toLowerCase()))){
+      if(canTrace(q)&&(!matches.length||!matches.some(p=>[p.name,...p.aliases].some(n=>n.toLowerCase()===q.toLowerCase())))){
         const search=action('Find “'+q+'” in WEB British',async()=>{
           stop()
           const turn=ticket

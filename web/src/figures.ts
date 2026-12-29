@@ -1,3 +1,4 @@
+import {figureName,editorial,nameQuery} from './saints'
 import routes from './figure-routes.json'
 import {fold} from './discover'
 import {checked,directory,type Scripture} from './scripture'
@@ -6,7 +7,11 @@ import type {Connection} from './connections'
 
 export type Person=typeof routes.people[number]
 export type Scene=Person['paths'][number]
-export const people=new Map(routes.people.map(p=>[p.id,p]))
+export const people=new Map<string,Person>(routes.people.map(p=>[p.id,{
+  ...p,name:figureName(p.id,p.name),aliases:[p.name,...p.aliases],
+  groups:p.groups.map(editorial),themes:p.themes.map(editorial),
+  paths:p.paths.map(path=>({...path,title:editorial(path.title)}))
+}]))
 export const available=(s:Scripture)=>s.listings.findIndex(l=>l.source.id===routes.edition&&l.source.snapshot===routes.snapshot)
 export function pathHash(path:Scene){
   const suffix=path.first===path.last?'v/segment:'+path.first:'r/segment:'+path.first+'/segment:'+path.last
@@ -14,9 +19,9 @@ export function pathHash(path:Scene){
 }
 export const literal=(p:Person)=>p.id.startsWith('name/')
 export function findPeople(query:string){
-  const term=fold(query).replace(/^(?:saint|st\.?)\s+/,'')
+  const term=fold(nameQuery(query))
   function rank(p:Person){
-    const name=fold(p.name)
+    const name=fold(nameQuery(p.name))
     if(name===term)return 5
     if(p.aliases.some(a=>fold(a)===term))return 4
     if(name.startsWith(term))return 3

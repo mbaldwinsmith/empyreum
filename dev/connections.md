@@ -8,6 +8,14 @@ Each star names one editorial claim. Its separate suggested readings are an invi
 
 The online projection has 341 records and 668 ranges. An optional figure ID attaches the first range to that figure’s map. The same connection supplies the evidence in both views. The source list uses a version, edition, snapshot and items. Each item has a stable handle, full editorial revision, group, subject kind, category, title, claim, source locator, optional context, related handles and reading tuples (label, book code, chapter, start and end). The builder resolves endpoints to the exact edition. The reader receives a route plus the entire sequence of segment IDs so that an interior verse can find the connection. Optional writing digests point to the approved archive. Each optional word span contains labelled routes to one named source revision.
 
+## Devotional titles
+
+The [name list](../web/src/saints.v1.json) is a display convention for the current catalogue. Use **St** for an identified saint honoured in an Eastern or Western tradition, including saints whose veneration predates formal canonisation. Use **The Blessed Virgin Mary** for her profile. A title describes the person. It makes no additional claim about authorship or agreement between churches.
+
+Check biblical names against the [Orthodox commemoration of the ancestors of Christ](https://www.oca.org/saints/lives/2005/12/18/81-sunday-before-the-nativity). Examples of particular witnesses include [St Jacob of Serugh](https://syriacpatriarchate.org/2021/02/patriarchal-encyclical-1500-years-of-mor-jacob-of-serugh/), [St Hesychius of Jerusalem](https://www.oca.org/saints/lives/2018/03/28/100935-saint-hesychios-the-presbyter-of-jerusalem), [St Isaac of Nineveh](https://www.vatican.va/content/francesco/en/speeches/2024/november/documents/20241109-patriarca-chiesa-assira.html) and [St John of Dalyatha](https://copticarch.ca/who-is-the-spiritual-elder/).
+
+Keep titles out of biblical addresses, literal name matches, source transcriptions, historical work titles and machine identifiers. Keep Pseudo- names, disputed attributions and anonymous works distinct. Before extending the list, check the author, namesakes and short forms in the affected copy. Test bare and titled queries, the verse return journey and the original collection key. The list is selective and requires review when new material is added.
+
 ## Mary and the Ark
 
 The four patristic readings belong to Mary’s Tradition branch. Each identifies its author in the citation and links to the existing typology entry **Mary, the living Ark**. The catalogue derives the return links from collection membership. A reading appears once on Mary’s map even when it shares a passage with her Scripture tab. The Fathers and Tradition layers use the same records.

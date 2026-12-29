@@ -1,3 +1,4 @@
+import {nameQuery} from './saints'
 import { readerURL } from './site'
 // Input comes only from the build-time register or a digest-checked private file.
 export type Entry=[id:number,author:number,work:number]
@@ -25,7 +26,7 @@ export function catalogue(data:Reception) {
   function search({text,author,limit}:Filter) {
     const query=norm(text)
     const exact=parse(query)
-    const match=authors.map(a=>a.includes(query))
+    const match=authors.map(a=>a.includes(nameQuery(query)))
     const source=works.map(w=>w.includes(query))
     const found:{group:Group,entry:Entry}[]=[]
     data.groups.forEach((g,i)=>{

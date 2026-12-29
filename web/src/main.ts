@@ -1,3 +1,4 @@
+import {presentGuide,nameQuery} from './saints'
 import { readerURL } from './site'
 import {edition as semanticEdition} from './semantic-pin.json'
 import {people,available,type Person} from './figures'
@@ -229,6 +230,7 @@ const scripture = new Scripture(JSON.parse(document.getElementById('scripture')?
 let offlineReader: Reader | undefined
 const offlineCopy = () => !!reader && reader === offlineReader
 const guide:Guide|null=JSON.parse(document.getElementById('guide')?.textContent||'null')
+if(guide)presentGuide(guide)
 const online = () => reader?.editions === scripture.editions
 let pending: AbortController | undefined
 
@@ -1368,8 +1370,8 @@ function openSearch(restore?:ReturnPoint){
   filters.append(summaryLabel,area,match,help)
   const examples=document.createElement('div')
   examples.className='sampleQueries'
-  for (const term of ['John 1:1','Psalm 23','Mary','Augustine']){
-    examples.append(option(term,()=>{input.value=term;form.requestSubmit()}))
+  for (const term of ['John 1:1','Psalm 23','St Mary','St Augustine']){
+    examples.append(option(term,()=>{input.value=nameQuery(term);form.requestSubmit()}))
   }
   panel.append(form,hints,choose,filters,examples,status,state,rows,related)
   choose.onchange=()=>{
@@ -1428,7 +1430,7 @@ function openSearch(restore?:ReturnPoint){
       pins(cards,text,p=>{closePanel(false);skyHome();cosmos?.person(p)},q=>{closePanel(false);cosmos?.directoryView(q)})
       if(cards.childElementCount)related.prepend(cards)
     }
-    const matches=discoveryQuery(term)
+    const matches=discoveryQuery(nameQuery(term))
     if(include(2)){
       const found=entries.filter(t=>matches([t.label,t.connection?.category??'',t.connection?.group??'',
         t.connection?.claim??'',t.connection?.citation??''],t.connection?t.refs.map(r=>r.label):[]))

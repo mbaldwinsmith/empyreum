@@ -17,17 +17,22 @@ def check(page, base):
         assert panel.locator('details article button').count() == count
         item = items[0]
         panel.locator('details summary').first.click()
-        panel.get_by_text(item['title'], exact=True).click()
-        panel.get_by_text(item['claim'], exact=True).wait_for()
-        assert item['context'] in panel.inner_text()
+        button = panel.locator('details article button').first
+        title = button.inner_text()
+        assert title.replace('St ', '') == item['title']
+        button.click()
+        claim = panel.locator('.hist p').first.inner_text()
+        assert claim.replace('St ', '') == item['claim']
+        assert item['context'] in panel.inner_text().replace('St ', '')
         assert item['source'] in panel.locator('a').evaluate_all('aa=>aa.map(a=>a.href)')
         url = panel.get_by_text('Link to this connection').evaluate('el=>el.href')
         page.goto(url)
-        panel.get_by_text(item['claim'], exact=True).wait_for()
+        claim = panel.locator('.hist p').first.inner_text()
+        assert claim.replace('St ', '') == item['claim']
         panel.get_by_text(item['readings'][0][0], exact=True).first.click()
         page.locator('#reading').wait_for()
         page.locator('#refs').click()
-        panel.get_by_text(item['title'], exact=True).first.wait_for()
+        panel.get_by_text(title, exact=True).first.wait_for()
         page.locator('#dismiss').click()
         print(prefix, count, 'readings, source, link and reverse route passed', flush=True)
 

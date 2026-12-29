@@ -10,7 +10,7 @@ def review(page, base, touch):
     page.goto(base)
     get = page.locator
     get('#layer').select_option('figures')
-    get('#stars').select_option(label='The Virgin Mary')
+    get('#stars').select_option(label='The Blessed Virgin Mary')
     expect(get('#cluster option[value^="Author · "]').first).to_be_attached(timeout=20000)
 
     def check_labels():
@@ -24,7 +24,7 @@ def review(page, base, touch):
             a.right<=b.left||b.right<=a.left||a.top>=b.bottom||a.bottom<=b.top))
         }""")
 
-    for person, total in [('The Virgin Mary', 64), ('The Son · Jesus Christ', 125)]:
+    for person, total in [('The Blessed Virgin Mary', 64), ('The Son · Jesus Christ', 125)]:
         get('#stars').select_option(label=person)
         get('#reset').click()
         expect(get('#related button')).to_have_count(total)
@@ -44,7 +44,7 @@ def review(page, base, touch):
         get('#skyNav [data-focus]').click()
         check_labels()
         get('#reset').click()
-    get('#stars').select_option(label='The Virgin Mary')
+    get('#stars').select_option(label='The Blessed Virgin Mary')
     for axis in ['Book','Theme','Reading','Author']:
         get('#arrange').select_option(axis)
         expect(get('#related button')).to_have_count(64)

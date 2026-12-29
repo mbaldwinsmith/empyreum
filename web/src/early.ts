@@ -1,3 +1,4 @@
+import {presentFathers} from './saints'
 import {catalogue} from './connections'
 import pin from './early-pin.json'
 import type { Packet } from './supplement'
@@ -25,7 +26,7 @@ export function early() {
         use.services.sort((a,b)=>a.date.localeCompare(b.date))
         data.calendar.push(use)
       }
-      return data
+      return presentFathers(data)
     })
     .catch(error=>{pending=undefined;throw error})
 }

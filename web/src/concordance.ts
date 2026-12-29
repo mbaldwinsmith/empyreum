@@ -1,3 +1,4 @@
+import {writer,editorial} from './saints'
 import semantic from './semantic-pin.json'
 import {printed} from './printed'
 import { action, tag } from './guide'
@@ -16,6 +17,7 @@ export type Index={
 let pending:Promise<Index>|undefined
 export function index(){
   return pending??=checked<Index>('./concordance-'+pin.index+'.json',pin.index,new AbortController().signal)
+    .then(data=>{for(const unit of data.units)unit[0]=writer(unit[0]);return data})
     .catch(error=>{pending=undefined;throw error})
 }
 
@@ -119,7 +121,9 @@ export function readings(){
   return verified??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)).then(bytes=>{
     if(Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')!==semantic.accepted)
       throw Error('Reading verification failed')
-    return JSON.parse(raw) as Parallel[]
+    const rows=JSON.parse(raw) as Parallel[]
+    for(const row of rows)row[4]=editorial(row[4])
+    return rows
   })
 }
 export function hasIndex(){

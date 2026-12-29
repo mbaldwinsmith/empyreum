@@ -1,3 +1,4 @@
+import {presentConnection} from './saints'
 import type {subjects} from './cosmos'
 import type {Reader} from './reader'
 import {tag,action,external} from './guide'
@@ -20,6 +21,7 @@ export function catalogue():Connection[] {
   const data:Collection=JSON.parse(node.textContent!)
   if(data.version!==1)return []
   // Derive the return journey without revising an already approved parent.
+  data.items.forEach(presentConnection)
   const byId=new Map(data.items.map(c=>[c.id,c]))
   for(const child of data.items){
     const parent=child.collection&&byId.get(child.collection)

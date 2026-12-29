@@ -22,7 +22,7 @@ def check(page, base, complete=False):
     search.fill('Jesus')
     assert 'Jesus Christ' in rows.first.inner_text()
     search.fill('Mary')
-    assert rows.first.inner_text() == 'The Virgin Mary'
+    assert rows.first.inner_text() == 'The Blessed Virgin Mary'
     rows.first.click()
     orbit = page.locator('.figureOrbit button')
     cards = page.locator('.figureCards button')
@@ -48,7 +48,7 @@ def check(page, base, complete=False):
     page.locator('.universalSearch input').fill('Virgin Mary')
     page.keyboard.press('Enter')
     page.locator('.figurePin').first.click()
-    expect(page.locator('.figureSky h2')).to_have_text('The Virgin Mary')
+    expect(page.locator('.figureSky h2')).to_have_text('The Blessed Virgin Mary')
     page.keyboard.press('Escape')
     if complete:
         # Every address must resolve against this release, including the end of each span.
@@ -70,7 +70,7 @@ def check(page, base, complete=False):
             stars.select_option(person['id'])
             assert stars.input_value() == person['id']
             page.locator('#readStar').click()
-            expect(page.locator('.figureSky h2')).to_have_text(person['name'])
+            expect(page.locator('.figureSky h2')).to_have_text(stars.locator('option:checked').inner_text())
             expect(orbit).to_have_count(4)
             for i in range(4):
                 orbit.nth(i).click()

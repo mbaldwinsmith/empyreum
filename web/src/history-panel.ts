@@ -1,3 +1,4 @@
+import {presentHistory} from './saints'
 import { findWriting, isOpening } from './journeys'
 import { action, tag } from './guide'
 import { readHistory, historyView, type Archive, type Unit, type ReceptionLink } from './history'
@@ -67,11 +68,11 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
         signal.throwIfAborted()
         // Preserve access to H16 and retry missing directories on the next request.
         partial=true
-        return archive=data
+        return archive=presentHistory(data)
       }
     }
     partial=!!data.voicesMissing
-    return archive=data
+    return archive=presentHistory(data)
   }
   function show(root:HTMLElement,r?:Reader,id?:string,line=0,returnGroup?:()=>void,journey?:ReceptionLink) {
     cancel()
@@ -150,7 +151,7 @@ export function historyReader(scripture:Scripture,open:(hash:string)=>void,map:M
         if (i<0 || j<0) throw Error()
         const verified=await readHistory(text.slice(i+marker.length,j))
         if (signal.aborted || !host.isConnected || !host.closest('dialog[open]')) return
-        archive=verified
+        archive=presentHistory(verified)
         show(root,r)
       } catch {
         field.value=''

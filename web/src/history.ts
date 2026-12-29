@@ -1,3 +1,4 @@
+import {nameQuery} from './saints'
 import { readerURL } from './site'
 import { concordance } from './concordance'
 import { writingLink, isOpening } from './journeys'
@@ -6,7 +7,7 @@ import book from './incarnation.json'
 import pin from './history-pin.json'
 
 type Dating={start:number,end:number,approx:boolean,credit:string,url:string}
-type Period={name:string,kind:'event'|'reception'|'edition'|'manuscript',dates:Dating[]}
+type Period={name:string,key?:string,kind:'event'|'reception'|'edition'|'manuscript',dates:Dating[]}
 type Voice={author:string,folder:string,group:string,status:string,flags:string[],related:string,reference:string,witness:string}
 export type Unit={voice?:Voice,anf?:{path:string,url:string}[],body?:string,number:number,title:string,period:number,volume:number,credit:string,section:string,
   digest:string,url:string,conflict:string|null,compared:boolean,paragraphs:string[],ref:null|{label:string,printed:string,sid:string}}
@@ -68,14 +69,15 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
   root.replaceChildren(group(action('Timeline',()=>{reset();timeline()}),
     action('Writings',()=>{reset();list()}),action('Sources & exceptions',review)),content)
   if(data.voicesMissing)root.prepend(tag('p','The additional writings could not be verified. The original collection remains available. Reload to retry.'))
-  const series=Array.from(new Set(units.map(u=>period(u).name)))
+  const key=(p:Period)=>p.key??p.name
+  const series=new Map(units.map(u=>[key(period(u)),period(u).name]))
   const dated=periods.filter(p=>p.dates.length)
   const years=dated.flatMap(p=>p.dates.flatMap(d=>[d.start,d.end]))
   const start=Math.min(...years),finish=Math.max(...years)
   // Only published menu values travel with a passage. Free-text searches stay local.
   if(journey && same){
     const f=journey.filters
-    if(f.collection && series.includes(f.collection))collection=f.collection
+    if(f.collection && series.has(f.collection))collection=f.collection
     if(f.kind && units.some(u=>u.voice?.status===f.kind))writingType=f.kind
     if(f.century==='unknown' || (f.century && units.some(u=>period(u).dates.some(d=>
       d.start<=100*Number(f.century) && d.end>100*(Number(f.century)-1))) &&
@@ -86,7 +88,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
   publishFilters()
   function timeline() {
     const heading=tag('h2','History')
-    content.replaceChildren(heading,tag('p',units.length.toLocaleString('en-GB')+' texts · '+series.length+' collections'),
+    content.replaceChildren(heading,tag('p',units.length.toLocaleString('en-GB')+' texts · '+series.size+' collections'),
       tag('p','Council dates give context. A series date describes the preaching or writing, never the biblical event, manuscript or translation. Each bar spans a proposed date range.'),
       tag('small','Timeline from '+start+' to '+finish+' AD'))
     for (const p of dated.sort((a,b)=>a.dates[0]!.start-b.dates[0]!.start)) {
@@ -104,7 +106,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
       }
       const id=periods.indexOf(p)
       const count=units.filter(u=>u.period===id).length
-      if (count) card.append(action('Browse '+count+' texts',()=>{era=id;collection=p.name;list()}))
+      if (count) card.append(action('Browse '+count+' texts',()=>{era=id;collection=key(p);list()}))
       content.append(card)
     }
     const count=units.filter(u=>!period(u).dates.length).length
@@ -297,7 +299,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     search.value=query
     const choose=select('Collection')
     choose.add(new Option('All collections',''))
-    for (const s of series) choose.add(new Option(s,s))
+    for (const [value,label] of series) choose.add(new Option(label,value))
     choose.value=collection
     const form=tag('form')
     const submit=tag('button','Search')
@@ -361,11 +363,11 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
         if (era!==undefined && (era===-1?p.dates.length>0:u.period!==era)) return false
         if(century && (century==='unknown'?p.dates.length>0:!p.dates.some(d=>d.start<=100*Number(century) && d.end>100*(Number(century)-1))))return false
         if (writingType && u.voice?.status!==writingType) return false
-        if (collection && p.name!==collection) return false
+        if (collection && key(p)!==collection) return false
         if (!query) return true
         const label=u.ref?address(u.ref.label):''
         if (/^.+ \d+:\d+$/.test(query)) return [label,u.ref?.label].some(t=>t?.toLowerCase()===query)
-        return [p.name,u.title,u.credit,u.voice?.folder,u.voice?.status,...(u.voice?.flags??[])].join(' ').toLowerCase().includes(query) || (fullText && u.paragraphs.some(t=>t.toLowerCase().includes(query)))
+        return [p.name,u.title,u.credit,u.voice?.folder,u.voice?.status,...(u.voice?.flags??[])].join(' ').toLowerCase().includes(nameQuery(query)) || (fullText && u.paragraphs.some(t=>t.toLowerCase().includes(query)))
       })
       if(chronology){
         const first=(u:Unit)=>Math.min(99999,...period(u).dates.map(d=>d.start))
@@ -400,7 +402,7 @@ export function historyView(root:HTMLElement,data:Archive,open?:(hash:string)=>v
     returnTo=undefined
   }
   if (initial) {
-    if(!limit)collection=period(initial).name
+    if(!limit)collection=key(period(initial))
     read(initial)
   }
   else if (selection) list()

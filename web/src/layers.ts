@@ -1,3 +1,4 @@
+import {nameQuery} from './saints'
 import {arrangement,groupLayout,type Island} from './star-groups'
 import {clusterPicker,facets,bookOf} from './clusters'
 import {categories,figureGroups,figureLayout,type Reading} from './figure-sky'
@@ -48,7 +49,7 @@ export function topics(g:Guide,s:Scripture,records=catalogue()) {
 }
 
 export function matching(items:Topic[],layer:string,query:string) {
-  const term=query.trim().toLowerCase()
+  const term=nameQuery(query).toLowerCase()
   return items.filter(t=>(t.layer===layer || (layer==='tradition' && t.card) ||
     ((layer==='tradition'||layer==='fathers') && t.connection?.figure && t.kind==='fathers')) &&
     [t.label,t.connection?.claim??'',t.connection?.group??'',t.connection?.citation??'',...t.refs.flatMap(r=>[r.label,r.detail,r.credit])].some(text=>text.toLowerCase().includes(term)))

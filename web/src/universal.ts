@@ -1,3 +1,4 @@
+import {nameQuery} from './saints'
 import {inPeriod,titleRank,type Plan} from './query-plan'
 import {localSource,removeIndex,storeRequest} from './device-index'
 import TextWorker from './patristic.worker?worker&inline'
@@ -24,7 +25,7 @@ function within(a:Archive,u:Unit,plan:Plan){
   const [name,...series]=period.name.split(' · ')
   const writer=u.voice?.author??(u.anf?(/^(Account about|Indirect witnesses)/.test(u.credit)?'':u.credit.split(' · ')[0]!):name!)
   const work=u.voice?u.title:[...series,u.title].join(' ')
-  return fold(writer).includes(fold(plan.author)) && fold(work).includes(fold(plan.work)) && inPeriod(plan,period.dates)
+  return fold(writer).includes(fold(nameQuery(plan.author))) && fold(work).includes(fold(plan.work)) && inPeriod(plan,period.dates)
 }
 
 function source(a:Archive,u:Unit,n:number){

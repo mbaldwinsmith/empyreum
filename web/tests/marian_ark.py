@@ -13,6 +13,9 @@ def check(page, base):
     root, = [c for c in records if c['title'] == 'Mary, the living Ark']
     children = [c for c in records if c.get('collection') == root['id']]
     assert len(children) == 4
+    def title(child):
+        return child['title'].replace('the Unborn John', 'St John in the Womb')
+
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(base + '?view=figures&id=mary')
@@ -27,7 +30,7 @@ def check(page, base):
         card = get(f'.figureCards button[data-ref="{child["id"]}"]')
         expect(card).to_contain_text(child['citation'].split(' · ')[0])
         card.click()
-        expect(get('.figureEvidence .hist h2')).to_have_text(child['title'])
+        expect(get('.figureEvidence .hist h2')).to_have_text(title(child))
         get('.figureEvidence button').first.click()
         expect(card).to_be_focused()
     page.keyboard.press('Escape')
@@ -40,8 +43,10 @@ def check(page, base):
     for child in children:
         page.goto(base + '?view=connections&id=' + quote(root['id'], safe=''))
         panel.locator('details summary').first.click()
-        panel.get_by_text(child['title'], exact=True).click()
-        expect(panel.locator('.hist')).to_contain_text(child['claim'])
+        panel.get_by_text(title(child), exact=True).click()
+        claim = panel.locator('.hist p').first.inner_text()
+        assert claim.replace('St ', '') == child['claim']
+        assert 'St ' + child['citation'].split(' · ')[0] in claim
         assert child['source'] in panel.locator('a').evaluate_all('aa=>aa.map(a=>a.href)')
         assert panel.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
         link = panel.get_by_text('Link to this connection').evaluate('el=>el.href')
@@ -50,8 +55,8 @@ def check(page, base):
             panel.get_by_text(label, exact=True).first.click()
             get('#reading').wait_for()
             get('#refs').click()
-            panel.get_by_text('Figure · The Virgin Mary', exact=True).first.wait_for()
-            panel.get_by_text(child['title'], exact=True).first.click()
+            panel.get_by_text('Figure · The Blessed Virgin Mary', exact=True).first.wait_for()
+            panel.get_by_text(title(child), exact=True).first.click()
             expect(get('#stars')).to_have_value(child['id'])
         print(child['title'], len(child['readings']), 'return journeys passed')
     assert not errors, errors

@@ -1,3 +1,4 @@
+import {writer} from './saints'
 import { action, tag } from './guide'
 import { browseSources, type Reception, type MapSource } from './reception'
 import { reference } from './places'
@@ -20,6 +21,7 @@ export async function verifyPacket(text:string,scripture:Scripture) {
   const data:Reception=JSON.parse(json)
   if (data.version!==packet.version || !scripture.listings.some(e=>e.source.id===data.edition && e.source.snapshot===data.snapshot))
     throw Error('Unknown edition')
+  data.authors=data.authors.map(writer)
   return data
 }
 
@@ -38,6 +40,7 @@ export function sourcePanel(scripture:Scripture,open:(hash:string)=>void,map:Map
     const pack=await checked<Reception>('./reception-'+release+'.json',release!,signal)
     if (pack.version!==packet.version || !scripture.listings.some(e=>e.source.id===pack.edition && e.source.snapshot===pack.snapshot))
       throw Error('Edition unavailable')
+    pack.authors=pack.authors.map(writer)
     data=pack
     return pack
   }

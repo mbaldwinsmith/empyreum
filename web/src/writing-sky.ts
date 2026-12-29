@@ -1,3 +1,4 @@
+import {nameQuery} from './saints'
 import type { Archive, Unit } from './history'
 import type { SourceTopic } from './source-sky'
 
@@ -8,10 +9,10 @@ export type WritingAccess={
 
 // Local handles inside one pinned projection, never durable catalogue IDs.
 export const writingId=(u:Unit)=>'writing/'+u.digest
-export const seriesId=(a:Archive,u:Unit)=>'series/'+a.periods[u.period]!.name
+export const seriesId=(a:Archive,u:Unit)=>'series/'+(a.periods[u.period]!.key??a.periods[u.period]!.name)
 
 export function writingTopics(data:Archive,text:string) {
-  const query=text.trim().toLowerCase().replace(/\s+/g,' ')
+  const query=nameQuery(text).toLowerCase().replace(/\s+/g,' ')
   const verse=/^.+ \d+:\d+$/.test(query)
   const groups=new Map<string,SourceTopic>()
   for (const u of data.units) {
