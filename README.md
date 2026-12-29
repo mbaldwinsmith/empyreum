@@ -80,7 +80,9 @@ Choose **2 Maccabees** in the book sky and follow **Deuteronomy**. The two refer
 
 From a selected verse, use Tab to reach **Reading tools ↑** and jump back to the toolbar. **Lectio** opens the selected passage in quiet reading. Use **References and trail** to inspect its sources and add a reading to the current session’s trail. **Print** includes the passage, credits, trail and references. **Return** takes you back to your place.
 
-Open the [Offline library](https://mbaldwinsmith.github.io/empyreum/offline/) while connected. Each edition lists its coverage, download size and credit. Choose **Save on this device** and wait for **Saved**. Bookmark the offline library or add it to your home screen, then reopen it in the same browser to read. The library checks the complete edition before replacing an older copy. Remove a copy here without clearing your notes or bookmarks. A source revision change requires a fresh download. Saved copies can be lost if the browser clears its storage. Original languages, commentary and the wider atlas still require a connection.
+Open the [Offline library](https://www.empyreum.live/offline/) while connected. Each edition lists its coverage, download size and credit. Choose **Save on this device** and wait for **Saved**. Bookmark the offline library or add it to your home screen, then reopen it in the same browser to read. The library checks the complete edition before replacing an older copy. Remove a copy here without clearing your notes or bookmarks. A source revision change requires a fresh download. Saved copies can be lost if the browser clears its storage. The full original-language tools, commentary and wider atlas require a connection.
+
+[**In the beginning**](https://www.empyreum.live/offline/john-prologue.html) pairs a human reading of John 1:1–14 with its transcript and a Greek word study of *λόγος*. Choose **Save on this device** in the offline library to keep all three together. Select a verse number to bookmark it. This World English Bible recording follows earlier wording in verses 3 and 14. [Recording and text credits](dev/phase-three.md).
 
 Use **Download for offline reading** to save a complete, self-contained edition. Each English download includes its text. Online, **References** opens selected parallel readings and publisher references, including continued lists. **Cosmos** lets you explore the current chapter, its references and the wider book inventory in 3D. Use the scale beside the star list to move between books, chapters and verses. **Open a bundle** still works for [private study files](DEVELOPING.md#private-study-copies).
 
@@ -384,7 +386,7 @@ In Cosmos choose **Reviewed connections**, then **Only · St John · chapter by 
 
 - Verify the six-view journey and the return to a writing group on the integration branch. Use both text and graphical navigation.
 - The [29 December decisions](sources/alpha/decisions-29.json) cover the named C09, F09, G07 and St John revisions. Recheck the two offices, both reading trails and the offline library with the full distribution.
-- Use the Offline library for the three English editions and The brothers and the song. Any future recording must be a permitted human reading. Keep the full offline journey, named-device measurements, independent reader trials and release approval as separate checks.
+- Use the Offline library for the three English editions and the two journeys, *The brothers and the song* and *In the beginning*. Keep the full offline journey, named-device measurements, independent reader trials and release approval as separate checks.
 
 ### Ongoing — Care for the collection
 

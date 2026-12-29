@@ -8,7 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urljoin
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 class OfflinePreview(SimpleHTTPRequestHandler):
@@ -37,8 +37,8 @@ def check(browser, base, width, server=None):
     page.goto(url)
     page.get_by_text("Storage available.", exact=False).wait_for()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    assert page.locator("article").count() == 4
-    assert "29 addresses" in page.locator("article").nth(2).inner_text()
+    assert page.locator("article").count() == 5
+    assert "29 addresses" in page.locator("article").nth(3).inner_text()
     assert (
         page.evaluate(
             "caches.keys().then(async k=>(await (await caches.open(k[0])).keys()).length)"
@@ -56,8 +56,14 @@ def check(browser, base, width, server=None):
     page.set_default_timeout(10000)
     page.goto(url)
     page.get_by_text("Offline.", exact=False).first.wait_for()
+    page.locator("article").first.get_by_text("Read saved copy").click()
+    assert page.locator("section button").count() == 14
+    assert page.locator("audio").evaluate("a=>a.paused && !a.autoplay")
+    page.locator("details summary").click()
+    expect(page.locator("details")).to_contain_text("λόγος")
+    page.goto(url)
     for i in range(3):
-        row = page.locator("article").nth(i)
+        row = page.locator("article").nth(i + 1)
         row.get_by_text("Read saved copy").click()
         page.wait_for_function("document.querySelectorAll('#book option').length>0")
         assert page.locator("#book option").count() == [73, 52, 81][i]

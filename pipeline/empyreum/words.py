@@ -12,6 +12,7 @@ from contextlib import ExitStack, closing
 from pathlib import Path
 from zipfile import ZipFile
 
+from . import listening
 from .witnesses import Word, greek, hebrew, key, latin, swete
 from .word_notes import attach
 
@@ -271,6 +272,7 @@ def main():
                 ),
                 encoding="utf8",
             )
+            listening.publish(dist)
         else:
             # Keep one local rehearsal, never write to a serving directory.
             output = store / ("preview-" + sha)

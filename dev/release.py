@@ -71,6 +71,26 @@ def offline(site):
             f"Missing notice for {name}",
         )
         allowed[name] = digest(raw)
+    listening = SRC / "alpha/listening.json"
+    if listening.is_file():
+        require(
+            digest(listening.read_bytes())
+            == "0b7e233c082d4d3775eb67a6f01c1b4a87b8babbce86a70fc3b2c175acc20ba2",
+            "Unapproved listening evidence",
+        )
+        entry = load(listening)
+        key = entry["key"]
+        page = (home / (key + ".html")).read_bytes()
+        require(
+            digest(listening.with_suffix(".mp3").read_bytes()) == entry["audio_sha256"],
+            "Changed recording",
+        )
+        require(
+            digest(page)
+            == "08ab97b70e224ec803db07d62a4de4fb162f87e56d660c562171d1ef635de35d",
+            "Changed listening journey",
+        )
+        allowed[key] = digest(page)
     if (home / "song.pack").is_file():
         approved = {
             c.get("code") for c in embedded(site, "cosmos-connections")["items"]
@@ -107,6 +127,17 @@ def credits(site):
             changes=row["changes"],
             offline=True,
         )
+    entry = load(SRC / "alpha/listening.json")
+    add(
+        entry["key"],
+        entry["reader"],
+        [entry["source"], entry["text"]],
+        entry["permission"],
+        notice=entry["rights"],
+        revision=entry["audio_sha256"],
+        offline=True,
+        changes="Excerpt, transcription, mono MP3 and approved Greek word study",
+    )
     languages = load(SRC / "languages.json")["sources"]
     require(
         [e["source"] for e in load(site / "words/index.json")["editions"]] == languages,
@@ -223,7 +254,7 @@ def notices(site):
     lines.extend(
         [
             "## Texts and data",
-            "The downloadable library includes only the three registered English editions and any currently authorised saved trail. External citations identify sources. They do not grant permission to copy those works.",
+            "The downloadable library includes three registered English editions, the approved reading trail and a World English Bible listening excerpt. External citations identify sources. They do not grant permission to copy those works.",
         ]
     )
     for key, r in registry.items():

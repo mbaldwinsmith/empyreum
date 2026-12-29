@@ -2,7 +2,7 @@
 
 [Project vision](README.md) · [First working journey](#e-cosmos-and-the-first-working-journey) · [Release checks](#k-release-and-recovery) · [Find ready work](#find-ready-work) · [Handoff log](#handoff-log)
 
-**Start here.** Read the [development guide](DEVELOPING.md), then check the [handoff log](#handoff-log) and [ready tasks](#find-ready-work). The C09, F09 and G07 decisions are recorded in [the decision register](sources/alpha/decisions-29.json). Synthetic speech is out of scope. J04 remains open for a separately cleared human recording. Check staged work in the handoff before integration.
+**Start here.** Read the [development guide](DEVELOPING.md), then check the [handoff log](#handoff-log) and [ready tasks](#find-ready-work). The C09, F09 and G07 decisions are recorded in [the decision register](sources/alpha/decisions-29.json). Synthetic speech is out of scope. The project owner approved the human reading of John 1:1–14 and offline use on 29 December 2026. Check staged work in the handoff before integration.
 
 **Starting point.** The [research archive](dev/README.md) contains the original SQLite pilot, source snapshots and independent measurements. The pilot recorded nine proposed matches and two unresolved note targets. The later research kit traced both references. The [private import checks](DEVELOPING.md#import-and-check-the-private-catalogue) now reproduce these results. See the dated register for the scope of the subsequent decisions.
 
@@ -328,7 +328,7 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
-Codex · 29 December 2026 · J04, J05, J10 and K01 staged on phase-three · pipeline, web and dev · [listening and offline evidence](dev/phase-three.md) and [performance record](dev/phase-three-performance.md). Human transcript review and an instrumented modest phone run remain open. The isolated benchmark repeat passed existing limits. The public build still excludes the review recording. Repeat J10 on integration.
+Codex · 29 December 2026 · J04, J05, J10 and K01 staged on phase-three · pipeline, web and dev · [listening and offline evidence](dev/phase-three.md) and [performance record](dev/phase-three-performance.md). The project owner approved the John 1:1–14 recording, transcript, evidence, offline use and deployment. Check the five-pack release on main. The isolated benchmark repeat passed existing limits. A physical modest phone run remains open.
 
 Codex · 29 December 2026 · J01–03 verified on main · [deployment 8736107](https://github.com/mbaldwinsmith/empyreum/actions/runs/52580418466) · web, pipeline, sources/alpha and dev · [coverage, rights and verification](dev/phase-two.md). The project owner approved all nine readings, supporting evidence and deployment on 29 December 2026. All 13 published occurrences and citations matched the approved packet across six source books. The live release manifest matched the local build. All 108 reader tests, 17 publication checks and the packaged browser journeys passed. J04 remains open for cleared human audio.
 

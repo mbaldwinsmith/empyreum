@@ -2,6 +2,7 @@
 
 import json
 
+from empyreum import listening
 from empyreum.alpha import GAP, PINS, ROOT, digest, encode
 from empyreum.bundle import Bundle
 from empyreum.guide import compile_guide
@@ -568,7 +569,10 @@ def test_private_supplement_excluded():
 
 def test_offline_library():
     home = DIST / "offline"
-    assert {f.name for f in home.iterdir()} - {"song.pack", "versions.json"} == {
+    audio, journey = listening.approved(DIST)
+    path = journey["key"] + ".html"
+    assert (home / path).read_bytes() == audio
+    assert {f.name for f in home.iterdir()} - {"song.pack", "versions.json", path} == {
         "index.html", "worker.js", "app.webmanifest", "empyreum-192.png", "empyreum-512.png"
     }
     manifest = json.loads((home / "app.webmanifest").read_bytes())
@@ -586,7 +590,9 @@ def test_offline_library():
     pins = json.loads((PINS / "release.json").read_bytes())
     versions = json.loads((home / "versions.json").read_bytes())
     assert versions == {"version": 1, "packs": {p["key"]:p["sha"] for p in items}}
-    trails = [p for p in items if p.get("trail")]
+    assert items[0] == journey
+    assert sum(bool(p.get("listening")) for p in items) == 1
+    trails = [p for p in items if p.get("trail") and not p.get("listening")]
     if trails:
         trail, = trails
         assert trail["sha"] == digest((home / "song.pack").read_bytes())
