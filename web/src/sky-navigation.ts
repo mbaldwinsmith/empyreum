@@ -133,7 +133,9 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
   surface.onpointerup=e=>{
     if(!points.delete(e.pointerId)||!start||drag||e.button!==0||!enabled()||Math.hypot(e.clientX-start[0],e.clientY-start[1])>6)return
     start=undefined
-    const id=options.hit(e)
+    pick(options.hit(e),e)
+  }
+  function pick(id:string,e:PointerEvent){
     const now=performance.now()
     if(id&&id===prior&&now-when<330){
       cancelTap()
@@ -157,5 +159,5 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
     }else return
     e.preventDefault()
   })
-  return {get view(){return view},save,set,restore,undo,fly,centre,zoom,reset,stop,cancelTap}
+  return {get view(){return view},pick,save,set,restore,undo,fly,centre,zoom,reset,stop,cancelTap}
 }

@@ -90,12 +90,11 @@ def check(page, base, touch):
     page.click('#livingOpen')
     card = page.locator('.lcStar').first
     card.wait_for()
-    before = centre(page.locator('.lcWindow'))
     fly(card)
-    expect(page.locator('.lcNote')).to_be_visible()
-    assert math.dist(before, centre(page.locator('.lcWindow'))) < 1
-    page.click('.lcCamera [data-back]')
-    expect(page.locator('.lcNote')).to_be_hidden()
+    expect(page.locator('.lcTop button').nth(1)).to_be_enabled()
+    expect(page.locator('#workspace')).to_be_hidden()
+    page.locator('.lcTop button').nth(1).click()
+    expect(page.locator('.lcTop button').nth(1)).to_be_disabled()
     assert not errors, errors
 
 

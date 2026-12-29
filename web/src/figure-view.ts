@@ -88,9 +88,9 @@ export function figureView(dialog:HTMLDialogElement,access:FigureAccess,all:()=>
     render()
     input.focus({preventScroll:true})
   }
-  function open(p:Person,branch=0,from=0){
+  function open(p:Person,branch=0,from=0,preview=false){
     const top=header()
-    access.select(p)
+    if(!preview)access.select(p)
     const map=action('Star map',toMap)
     top.insertBefore(map,top.lastChild)
     const box=tag('div'),sky=tag('section'),content=tag('section'),title=tag('h2',p.name)

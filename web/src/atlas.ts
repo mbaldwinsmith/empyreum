@@ -28,7 +28,7 @@ export function key(panel:HTMLElement) {
   panel.append(densityControl(),tag('p','The large ring marks your selection. Each coloured group gathers related stars. Choose its name to zoom in, then use Back to return. Group by changes the arrangement while keeping every reference. A reading shared by several groups is placed once, using its first matching value. Numbered arrows fly to destinations outside the view. Point to a reference or focus it to trace its thread. Use All clusters to narrow the map to readings sharing a book, theme, author or other recorded detail. Grouping implies no new interpretation.'))
   const intro = document.createElement('p')
   intro.textContent = 'Choose Scripture, Figures, Shared wording, Patristics, Tradition or Liturgy. Select a subject to see its readings. Choose a line to inspect the match or a passage star to read. Figures and worship searches find exact terms in a verse. Check the context for namesakes and local liturgical use. The faint dust is decorative. A ring marks the selection. WEB British notes also connect Deuterocanonical books. Choose a WEB note to open it in that edition.'
-  panel.append(tag('h3','Moving around the sky'),tag('p','Double-click or double-tap a star to fly to it. Scroll or pinch over a star to zoom. Drag to rotate, or pan with two fingers, right-drag or Shift and drag. Focus fits the selection and its links. Back restores the previous camera position in this map.'),tag('p','With the sky selected, use + and − to zoom, Shift and arrows to pan, F to focus, Backspace to go back and Home to reset. Zoom in for full addresses and short readings.'),intro)
+  panel.append(tag('h3','Moving around the sky'),tag('p','Click or tap a star to read without moving the map. Return and choose the same star again, or double-click it, to switch the map to it. Scroll or pinch over a star to zoom. Drag to rotate, or pan with two fingers, right-drag or Shift and drag. Focus fits the selection and its links. Back restores the previous camera position in this map.'),tag('p','With the sky selected, use + and − to zoom, Shift and arrows to pan, F to focus, Backspace to go back and Home to reset. Zoom in for full addresses and short readings.'),intro)
   if (document.querySelector('#layer option[value="citations"]')) {
     panel.append(tag('p','In Citations, filter by attribution, work or passage. A verse shows the labels indexed there. × counts entries on the same line. In Reading room, lines group documents by collection. Choose a line for its source. Neither view implies agreement or endorsement.'))
   }
@@ -58,7 +58,7 @@ export function key(panel:HTMLElement) {
   }
 }
 
-export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, inspect:(r:Reader|undefined,edges:Connection[],opener:HTMLElement,p:Place,network?:Network)=>void,
+export function atlas(scripture:Scripture, sample:Reader, inspectStar:(target:Place|string,switchTo?:boolean)=>void, open:(p:Place)=>void, inspect:(r:Reader|undefined,edges:Connection[],opener:HTMLElement,p:Place,network?:Network)=>void,
   guide:Guide|null,openHash:(hash:string)=>void,show:(title:string,trigger:HTMLElement)=>HTMLElement,sources?:SourceAccess, changed?:(r:Reader)=>void) {
   if (net) attachPublisher(net,scripture)
   const first=scripture.listings[0]
@@ -73,7 +73,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   const unfold=el('unfold') as HTMLButtonElement
   const taps=starTaps()
   const mobile=matchMedia('(max-width: 44rem), (pointer: coarse)')
-  const cosmosHint='Drag to rotate · Right-drag to pan · Double-click to fly'
+  const cosmosHint='Click to read · Click again or double-click to switch stars'
   let concentric=false
   let orbits:Orbit[]|undefined
   let islands:Island[]=[]
@@ -142,7 +142,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     if (!graphics) return
     const view=(el('layer') as HTMLSelectElement).value
     if(!el('arrange').hidden){state.textContent='Tap a group to zoom in · Pinch or scroll for labels';return}
-    if(view==='figures'){state.textContent='Zoom for labels · Double-tap or double-click to fly';return}
+    if(view==='figures'){state.textContent='Tap to read · Tap again to switch stars';return}
     if (view==='connections') {
       state.textContent='Choose a connection and open Details for evidence and suggested readings.'
       return
@@ -156,13 +156,13 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       return
     }
     if (mobile.matches && !explore?.active() && (!concentric || level.selectedIndex===2)) {
-      state.textContent='Double-tap to fly · Two fingers to pan or zoom'
+      state.textContent='Tap to read · Tap again to switch stars'
       return
     }
     state.textContent=!concentric?cosmosHint:[
-      'Choose a book to unfold its chapters',
-      'Choose a chapter to unfold its verses',
-      'Choose a verse to read'
+      'Tap to read · Tap again to switch · Chapters to unfold',
+      'Tap to read · Tap again to switch · Verses to unfold',
+      'Tap to read · Tap again to switch stars'
     ][level.selectedIndex]!
   }
   mobile.addEventListener('change',()=>{taps.reset();hint()})
@@ -342,23 +342,21 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       el('retryLinks').hidden=false
     })
   }
-  function read(id:string,expand=false) {
+  function read(id:string,preview=false) {
     if (explore?.active()) return explore.choose(id)
-    if (expand && concentric && level.selectedIndex<2) {
-      if (id!==graph.selected) choose(id)
-      drill(level.selectedIndex+1)
-      return
-    }
     const place=graph.stars.get(id)!.place
-    const current=reader?.place
-    open(current?.end!==undefined && current.edition===place.edition && current.book===place.book &&
-      current.chapter===place.chapter && current.verse===place.verse ? current : place)
+    const current=focus?.place
+    const target=current?.end!==undefined && current.edition===place.edition && current.book===place.book &&
+      current.chapter===place.chapter && current.verse===place.verse ? current : place
+    if(preview)inspectStar(target)
+    else open(target)
   }
   list.onchange=()=>explore?.active()?explore.choose(list.value,true):choose(list.value)
   function choose(id:string,centre=true) {
     if (id===graph.selected) return
     const star=graph.stars.get(id)!
     if (reader) focus=new Reader(reader.editions,star.place)
+    else if(scripture.editions[star.place.edition]?.books.length)focus=reader=new Reader(scripture.editions,star.place)
     else graph=books(first!.source.id,first!.contents,0,star.place.book)
     refresh(level.selectedIndex,centre)
   }
@@ -367,7 +365,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
   unfold.onclick=()=>drill(level.selectedIndex+1)
   function drill(scale:number) {
     if (concentric) list.focus({preventScroll:true})
-    if (focus || !scale) return refresh(scale)
+    if (focus) return refresh(scale)
     // Drill down from the landing sky without opening the reader or fetching text.
     task?.abort()
     const load=new AbortController()
@@ -414,18 +412,23 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
     state.textContent='3D is unavailable. Choose a reading from the list below or open the library.'
     state.className='fallback'
   }
-  function pickStar(id:string,pointerType:string) {
-    taps.pick(id,mobile.matches || pointerType==='touch',()=>{
-      if (explore?.active()) {
-        if(explore.preview(id)===false)return
-        graphics?.select(id,false)
-      } else choose(id,false)
-      state.textContent=concentric && level.selectedIndex<2
-        ? 'Tap the same star again to unfold it'
-        : 'Tap the same star again to open it'
+  function pickStar(id:string,double:boolean) {
+    taps.pick(id,double,()=>{
+      if(explore?.active()){
+        if(id.startsWith('#v1/'))inspectStar(id)
+        else explore.inspect(id)
+      }else read(id,true)
     },()=>{
-      hint()
-      read(id,true)
+      if(explore?.active()){
+        if(id.startsWith('#v1/'))return inspectStar(id,true)
+        explore.switchStar(id)
+      }else{
+        choose(id,false)
+        // A cold landing map has book names only. Resolve the selected book
+        // for Bible reader and sharing without unfolding a different scale.
+        if(!focus)drill(0)
+      }
+      graphics?.fly(id)
     })
   }
   // No scene, graphics dependency or network request is required by a standalone copy.
@@ -435,7 +438,7 @@ export function atlas(scripture:Scripture, sample:Reader, open:(p:Place)=>void, 
       const p=visibleStars.get(id)?.place
       if(!p||!first)return Promise.resolve('')
       return excerpt(scripture,id,signal,p)
-    },id=>read(id,true))
+    },id=>pickStar(id,false))
     if (explore?.active()) explore.redraw()
     else {
       graphics.update({stars:visibleStars,edges:graph.edges,islands},locate,inventory,orbits)

@@ -11,7 +11,7 @@ import './living.css'
 
 type State={id:string,filter:string,term:string,page:number,relation:string}
 const fresh=(id=''):State=>({id,filter:'',term:'',page:0,relation:''})
-export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,directory?: (signal:AbortSignal)=>Promise<Archive>){
+export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,directory:((signal:AbortSignal)=>Promise<Archive>)|undefined,read:(hash:string,resume:()=>void)=>void){
   const dialog=tag('dialog')
   dialog.id='living'
   dialog.setAttribute('aria-label','Living Cosmos')
@@ -37,9 +37,9 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
     trigger=document.activeElement instanceof HTMLElement?document.activeElement:opener
     dialog.showModal()
   }
-  function person(p:Person){
+  function person(p:Person,preview=false){
     enter()
-    figures?.open(p)
+    figures?.open(p,0,0,preview)
   }
   function directoryView(q=''){
     enter()
@@ -139,10 +139,32 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
     sky.append(controls,peoplePins,scene,foot)
     grid.append(detail,sky)
     dialog.replaceChildren(top,grid)
+    const original=Array.from(detail.childNodes)
+    function inspect(star:Star,card:HTMLButtonElement){
+      const passage=star.links.find(([,url])=>url.startsWith('#v1/'))
+      if(passage){
+        const scroll=dialog.scrollTop
+        close()
+        read(passage[1],()=>{
+          enter()
+          dialog.scrollTop=scroll
+          card.focus({preventScroll:true})
+        })
+        return
+      }
+      const title=tag('h2',star.name)
+      title.tabIndex=-1
+      detail.replaceChildren(tag('small',star.kind),title,
+        action('Switch to this star',()=>move(star)),
+        action('← Map',()=>{detail.replaceChildren(...original);card.focus()}),
+        ...star.body.map(line=>tag('p',line)),...star.links.map(([name,url])=>external(name,url)))
+      title.focus()
+    }
     const pageSize=8
     let clearCamera:(()=>void)|undefined
     function render(){
       clearCamera?.();clearCamera=undefined
+      detail.replaceChildren(...original)
       if(figures&&!here&&(!current.filter||current.filter==='Figures & places'))pins(peoplePins,current.term,person,directoryView)
       else peoplePins.replaceChildren()
       const tokens=fold(current.term).split(/\s+/)
@@ -194,7 +216,8 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
         }
         scene.append(b)
       })
-      if(!list)clearCamera=livingCamera(scene,shown,access?.scripture,i=>move(shown[i]!.star))
+      if(!list)clearCamera=livingCamera(scene,shown,access?.scripture,i=>move(shown[i]!.star),
+        i=>inspect(shown[i]!.star,scene.querySelectorAll<HTMLButtonElement>('.lcStar')[i]!))
     }
     query.oninput=layer.onchange=relation.onchange=()=>{
       current={...current,term:query.value,filter:layer.value,relation:relation.value,page:0}

@@ -19,18 +19,17 @@ export const styles = { citation:'solid', liturgy:'double', interpretation:'dash
 export type Star = { id:string, label:string, place:Place }
 export type Edge = { from:string, to:string, kind:keyof typeof styles }
 
-// A preselected star (including one restored from the reader) is not a first tap.
-// No timer: a reader can study the links before deciding to open the same star.
+// Keep the last inspected identity across a trip to the reader. A rapid
+// double press is recognised by navigation before the first action fires.
 export function starTaps() {
-  let pending:string|undefined
+  let inspected:string|undefined
   return {
-    reset() { pending=undefined },
-    pick(id:string, twoStep:boolean, select:()=>void, activate:()=>void) {
-      const open=!twoStep || pending===id
-      pending=undefined
-      if (open) return activate()
-      select()
-      pending=id
+    reset() { inspected=undefined },
+    pick(id:string, double:boolean, inspect:()=>void, switchTo:()=>void) {
+      const change=double || inspected===id
+      inspected=change?undefined:id
+      if(change)switchTo()
+      else inspect()
     }
   }
 }

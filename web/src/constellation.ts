@@ -90,7 +90,7 @@ function tracks(bands:Orbit[]) {
   return new BufferGeometry().setAttribute('position',new Float32BufferAttribute(coords,3))
 }
 
-export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:string)=>void, inspect:(edges:Edge[])=>void, unavailable:()=>void,load:(id:string,signal:AbortSignal)=>Promise<string>,read:(id:string)=>void) {
+export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boolean)=>void, inspect:(edges:Edge[])=>void, unavailable:()=>void,load:(id:string,signal:AbortSignal)=>Promise<string>,read:(id:string)=>void) {
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
   const renderer=context ? new WebGLRenderer({canvas,context,alpha:true,antialias:true}) : null
   const raster=renderer ? null : software(canvas)
@@ -378,13 +378,13 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   canvas.onpointerleave=()=>{hint.hidden=true;highlight('')}
   const nav=navigation(canvas,bar,{limit:12,draw,focus:fit,hit:nearest,hover:hoverStar,
     enabled:()=>!stopped,
-    fly:id=>{hover='';centre(id,Math.max(2,nav.view.zoom))},
+    fly:id=>{highlight('');open(id,true)},
     tap:(id,e)=>{
       if(id&&projectedDots.has(id)){
-        if(labels.some(l=>!l.hidden&&l.dataset.fly&&l.dataset.id===id)){
-          highlight('')
+        highlight('')
+        if(labels.some(l=>!l.hidden && l.dataset.fly && l.dataset.id===id))
           centre(id,Math.max(2,nav.view.zoom))
-        }else{open(id,e.pointerType);highlight(id)}
+        else open(id,false)
       }
       else {
         const chosen=linesAt(e)
@@ -404,6 +404,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,pointerType:
   },{once:true})
   resize()
   return {
+    fly(id:string){centre(id,Math.max(2,nav.view.zoom))},
     update(graph:Graph, locate:typeof position, base=Array.from(graph.stars.keys()), bands?:Orbit[]) {
       islands=graph.islands??[]
       canvas.parentElement!.classList.toggle('grouped',islands.length>0)

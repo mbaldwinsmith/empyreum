@@ -1,26 +1,23 @@
 import {expect,it} from 'vitest'
 import {starTaps} from '../src/cosmos'
 
-function sky() {
+function sky(){
   const taps=starTaps()
   const events:string[]=[]
-  const pick=(id:string,mobile=true)=>taps.pick(id,mobile,()=>{
-    // Selecting a star rebuilds its links synchronously.
-    taps.reset()
-    events.push('select '+id)
-  },()=>events.push('open '+id))
+  const pick=(id:string,double=false)=>taps.pick(id,double,
+    ()=>events.push('read '+id),()=>events.push('switch '+id))
   return {pick,events,reset:taps.reset}
 }
 
-it('requires a deliberate pair even for the initial or previously opened star',()=>{
+it('reads first and switches only on the next press of that star',()=>{
   const {pick,events}=sky()
   pick('a')
   pick('a')
   pick('a')
-  expect(events).toEqual(['select a','open a','select a'])
+  expect(events).toEqual(['read a','switch a','read a'])
 })
 
-it('switching stars or refreshing the sky starts a new selection',()=>{
+it('switching targets or refreshing the sky cancels a pending repeat',()=>{
   const {pick,events,reset}=sky()
   pick('a')
   pick('b')
@@ -28,13 +25,15 @@ it('switching stars or refreshing the sky starts a new selection',()=>{
   reset()
   pick('a')
   pick('a')
-  expect(events).toEqual(['select a','select b','select a','select a','open a'])
+  expect(events).toEqual(['read a','read b','read a','read a','switch a'])
 })
 
-it('keeps desktop activation immediate and clears any earlier tap',()=>{
+it('a rapid double press switches directly and consumes any pending repeat',()=>{
   const {pick,events}=sky()
   pick('a')
-  pick('b',false)
+  pick('b',true)
   pick('a')
-  expect(events).toEqual(['select a','open b','select a'])
+  pick('a',true)
+  pick('a')
+  expect(events).toEqual(['read a','switch b','read a','switch a','read a'])
 })

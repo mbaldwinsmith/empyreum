@@ -54,7 +54,49 @@ const libraryVisible = (show:boolean) => {
   button('library').setAttribute('aria-expanded',String(show))
 }
 let whole:ReturnType<typeof wholeSky>|undefined
+// A reading opened from a star owns a separate cursor. Keep the live map,
+// including its camera, selected range and filters, mounted behind it.
+let inspection:{url:URL,previous:Reader,resume?:()=>void}|undefined
+function returnToSky(){
+  if(!inspection)return
+  const {url,previous,resume}=inspection
+  inspection=undefined
+  reader=previous
+  el('workspace').hidden=true
+  libraryVisible(false)
+  writeURL(url,true)
+  if(resume)return resume()
+  if(whole?.active())whole.back()
+  else el('space').focus({preventScroll:true})
+}
+function inspectStar(target:Place|string,switchTo=false,resume?:()=>void){
+  const local=!whole?.active() && syncSky?.selection()
+  const editions=local && typeof target!=='string'?local.editions:scripture.editions
+  const show=(p:Place)=>{
+    const cursor=new Reader(editions,p)
+    if(switchTo){
+      syncSky?.(cursor,true)
+      refreshMapAddress()
+      return
+    }
+    inspection={url:new URL(location.href),previous:reader,...(resume?{resume}:{})}
+    reader=cursor
+    enter(null,false)
+  }
+  if(typeof target!=='string' && editions!==scripture.editions)return show(target)
+  const index=typeof target==='string'?scripture.match(target):target.edition
+  if(index<0)return feedback('This edition is unavailable.')
+  void loading('Opening passage…',async signal=>{
+    await scripture.index(index,signal)
+    const p=typeof target==='string'?resolve(scripture.editions,target):target
+    if(!p)throw Error('Missing passage')
+    await scripture.read(p,signal)
+    return p
+  },show)
+}
 function skyHome(verses=false,returnToField=false) {
+  if(inspection && !verses)return returnToSky()
+  inspection=undefined
   if(location.hash)writeURL(new URL(location.pathname,location.href),false)
   el('workspace').hidden=true
   libraryVisible(false)
@@ -202,7 +244,7 @@ function source() {
 
 function mark() {
   refreshChain(reader, online() && !!historyPanel.sky)
-  syncSky?.(reader)
+  if(!inspection)syncSky?.(reader)
   if (el('layouts').hidden) whole?.exit()
   tools()
   el('amend').replaceChildren()
@@ -439,7 +481,7 @@ if(document.getElementById('cosmos-connections')){
   button('quickCosmos').hidden=false
   button('quickCosmos').onclick=()=>{button('quickCosmos').focus();button('livingOpen').click()}
   button('livingOpen').hidden=false
-  cosmos=living(button('livingOpen'),figureAccess,historyPanel.sky?.directory)
+  cosmos=living(button('livingOpen'),figureAccess,historyPanel.sky?.directory,(hash,resume)=>inspectStar(hash,false,resume))
   button('peopleOpen').hidden=!figureAccess
   button('peopleOpen').onclick=()=>cosmos?.directoryView()
 }
@@ -956,6 +998,7 @@ function enter(place: Place | null, replace: boolean) {
 
 function open(raw: string, explicitSample = false, attachedCopy = false) {
   const next = new Reader(openLibrary(raw))
+  inspection=undefined
   if (attachedCopy) offlineReader = next
   const pending = explicitSample ? '' : location.hash
   const place = resolve(next.editions, pending || shelf.last)
@@ -985,6 +1028,7 @@ function openEdition(index: number, hash = '', fromHistory = false, target?: Pla
       status.textContent = 'This passage link is unavailable in the published edition. Choose a Bible or open the original file.'
       return
     }
+    inspection=undefined
     reader = active ?? new Reader(scripture.editions, place)
     if(!fromHistory)return enter(place,false)
     const params=new URLSearchParams(location.search)
@@ -1070,6 +1114,8 @@ function restore() {
   if (quiet.open) quiet.close()
   idle()
   if (dialog.open) closePanel(false)
+  if(inspection?.url.href===location.href)return returnToSky()
+  inspection=undefined
   if(location.hash.startsWith('#w1/')){
     const target=writingTarget(location.hash)
     el('workspace').hidden=true
@@ -1470,7 +1516,7 @@ async function start() {
     attached.remove()
   } else {
     const preview = new Reader(openLibrary(JSON.stringify(sample)))
-    syncSky = atlas(scripture,preview,place=>{
+    syncSky = atlas(scripture,preview,inspectStar,place=>{
       if (!reader && scripture.listings.length) return openEdition(place.edition,'',false,place)
       if (!reader) reader=preview
       if (el('workspace').hidden) {
@@ -1511,9 +1557,9 @@ async function start() {
       showPanel('stars',title)
       opener=trigger
       return panel
-    },sources.sky || historyPanel.sky || figureAccess?{...sources.sky,writings:historyPanel.sky,...(figureAccess?{figure:(p:Person)=>cosmos?.person(p)}:{})}:undefined,mapAddress)
+    },sources.sky || historyPanel.sky || figureAccess?{...sources.sky,writings:historyPanel.sky,...(figureAccess?{figure:(p:Person,preview=false)=>cosmos?.person(p,preview)}:{})}:undefined,mapAddress)
     if (guide && scripture.listings.length)
-      whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p),net,()=>{
+      whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p),inspectStar,net,()=>{
         const r=syncSky?.selection()
         return r?.editions===scripture.editions?r.place:undefined
       },(p,links)=>mapAddress(new Reader(scripture.editions,p),links))

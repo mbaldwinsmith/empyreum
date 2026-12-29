@@ -20,9 +20,18 @@ def check(page, base, study=None):
     page.wait_for_selector('.lcStar')
     assert '2287' in page.locator('.lcFoot').inner_text()
     page.fill('.lcControls input', 'living Ark')
-    page.locator('.lcStar').first.click()
-    page.locator('.lcStar').filter(has_text='Revelation 11:19').first.click()
-    # Allow the map to distinguish a single activation from a double-click flight.
+    first = page.locator('.lcStar').first
+    first.click()
+    page.get_by_text('Switch to this star', exact=True).wait_for()
+    assert page.locator('.lcTop button').nth(1).is_disabled()
+    first.click()
+    reading = page.locator('.lcStar').filter(has_text='Revelation 11:19').first
+    reading.click()
+    page.locator('#workspace').wait_for()
+    assert 'Revelation 11:19' in page.locator('#position').inner_text()
+    page.click('#home')
+    assert 'Mary, the living Ark' in page.locator('.lcStory h2').inner_text()
+    reading.click()
     page.locator('.lcStory a[href*="/v/segment:"]').first.wait_for()
     assert '/v/segment:' in page.locator('.lcStory a').first.get_attribute('href')
     page.locator('.lcTop button').nth(1).click()

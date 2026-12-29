@@ -16,7 +16,7 @@ import type { Reader } from './reader'
 type Topic={connection?:Connection,id:string,label:string,kind:keyof typeof subjects,layer:string,card?:Card,refs:Reading[]}
 export type SkyData={islands?:Island[],accent?:Set<string>,locate?:ReturnType<typeof sourceFan>,stars:Map<string,{id:string,label:string,colour?:string}>,edges:Edge[]}
 type Line=Edge & {caption:string,reading:Reading|SourceReading}
-export type SourceAccess={figure?:(p:Person)=>void,load?:(signal:AbortSignal)=>Promise<Reception>,map?:MapSource,writings?:WritingAccess|undefined}
+export type SourceAccess={figure?:(p:Person,preview?:boolean)=>void,load?:(signal:AbortSignal)=>Promise<Reception>,map?:MapSource,writings?:WritingAccess|undefined}
 
 // A reviewed interpretation is an evidence node. It must never be
 // counted as a literal occurrence of a name or bypass its source panel.
@@ -398,16 +398,25 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       switchLayer(id)
       list.focus({preventScroll:true})
     },
-    preview:(id:string)=>{
-      // Passage satellites are absent from the topic picker. Keep their parent
-      // and its evidence list intact while highlighting the passage on the sky.
-      const index=shown.findIndex(edge=>edge.to===id)
-      if(index>=0){
-        el('skyState').textContent=(index+1)+' · '+shown[index]!.reading.label+' · Tap again to open'
-        return false
+    inspect:(id:string)=>{
+      const item=matches.find(t=>t.id===id)
+      const edge=shown.find(e=>e.to===id)
+      if(item && item.layer==='figures' && people.has(id) && sources?.figure)
+        sources.figure(people.get(id)!,true)
+      else if(item)details(el('space'),undefined,item)
+      else if(edge)details(el('space'),[edge])
+    },
+    switchStar:(id:string)=>{
+      if(selected?.layer==='connections' && mode.value==='related')visit(id)
+      else if(matches.some(item=>item.id===id))render(id)
+      else if(all.some(item=>item.id===id && item.connection)){
+        layer.value='connections'
+        switchLayer(id)
+      }else{
+        // A writing or document may have no independent topic of its own.
+        const edge=shown.find(e=>e.to===id)
+        if(edge)details(el('space'),[edge])
       }
-      if (id!==selected?.id) render(id)
-      return true
     },
     choose:(id:string,fromList=false)=>{
       const edge=shown.find(e=>e.to===id)

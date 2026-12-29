@@ -62,7 +62,7 @@ function painter(canvas:HTMLCanvasElement) {
   }
 }
 
-export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net:Network|undefined, current:()=>Place|undefined,
+export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p:Place)=>void,net:Network|undefined, current:()=>Place|undefined,
   changed:(p:Place,links:boolean)=>void) {
   const host=el('atlas'),canvas=el('verseCanvas') as HTMLCanvasElement
   const edition=select('fieldEdition'),book=select('fieldBook'),chapter=select('fieldChapter'),verse=select('fieldVerse')
@@ -285,9 +285,9 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net:Network|un
       node.style.cssText='left:'+box.x+'px;top:'+box.y+'px;width:'+w+'px;height:'+h+'px;color:'+c.colour+';font-size:'+size+'px'
       node.textContent=c.title
       node.dataset.index=String(c.id)
-      node.onclick=()=>{
+      node.onclick=e=>{
         if(c.group)enter(c.group,overview?2:books?5:16)
-        else{flyTo(c.id,Math.max(32,zoom));showLinks=true;choose(c.id)}
+        else nav.pick(String(c.id),e)
       }
     }
     for(let i=used;i<names.length;i++)names[i]!.hidden=true
@@ -391,7 +391,16 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net:Network|un
   function read() { taps.reset();stopTest();open(selection()) }
   el('fieldRead').onclick=read
 
-  const card=preview(el('versePreview') as HTMLButtonElement,(id,signal)=>excerpt(scripture,'',signal,data.places[+id]),id=>{choose(+id);read()})
+  const card=preview(el('versePreview') as HTMLButtonElement,(id,signal)=>excerpt(scripture,'',signal,data.places[+id]),id=>pickStar(id,false))
+  function pickStar(id:string,double:boolean){
+    if(!id)return
+    const i=Number(id)
+    taps.pick(id,double,()=>inspectStar(i===chosen?selection():data.places[i]!),()=>{
+      flyTo(i,Math.max(32,nav.view.zoom))
+      showLinks=true
+      choose(i)
+    })
+  }
   window.addEventListener('sky-density',draw)
   const nav=navigation(canvas,el('verseNav'),{limit:200,draw,focus:fit,
     remember:()=>{
@@ -417,14 +426,8 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net:Network|un
       const hit=nearest(xy,e.offsetX,e.offsetY,e.pointerType==='touch'?18:11)
       return hit<0?'':String(hit)
     },
-    fly:id=>{taps.reset();flyTo(+id,Math.max(32,nav.view.zoom));showLinks=true;choose(+id)},
-    tap:(id,e)=>{
-      if(!id)return
-      taps.pick(id,true,()=>{
-        showLinks=true
-        choose(+id)
-      },()=>{choose(+id);read()})
-    }
+    fly:id=>pickStar(id,true),
+    tap:id=>pickStar(id,false)
   })
   canvas.onkeydown=e=>{
     if(!xyz||testing||e.shiftKey)return
@@ -524,6 +527,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net:Network|un
 
   function exit() {
     if (!active()) return
+    taps.reset()
     stopTest()
     pending?.abort()
     request?.abort()
@@ -610,5 +614,5 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,net:Network|un
     const p=current()
     void show(p?.edition??Math.max(0,index),p)
   }
-  return {active,exit,show,selection:()=>active()&&!el('versePanel').hidden?selection():undefined,back:()=>{stopTest();taps.reset();status();canvas.focus({preventScroll:true});draw()}}
+  return {active,exit,show,selection:()=>active()&&!el('versePanel').hidden?selection():undefined,back:()=>{stopTest();status();canvas.focus({preventScroll:true});draw()}}
 }
