@@ -120,7 +120,7 @@ jobs:
           trap 'kill "$pid"' EXIT
           url=http://127.0.0.1:4392/empyreum/
           curl --fail --retry 5 --retry-connrefused -s "$url" -o /dev/null
-          python web/tests/offline_library.py "$url"
+          python web/tests/offline_library.py --site candidate
           python web/tests/performance.py "$url" | tee performance.log
           cd candidate
           sha256sum -c SHA256SUMS

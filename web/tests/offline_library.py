@@ -1,12 +1,35 @@
 """Run against a packaged preview with Python Playwright and CHROMIUM."""
+
 import os
 import sys
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
 
-def check(browser, base, width):
+class OfflinePreview(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.server.disconnected.is_set():
+            self.close_connection = True
+            return
+        if self.server.retired.is_set() and self.path.split("?")[0].endswith(
+            "/offline/versions.json"
+        ):
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(b'{"version":1,"packs":{}}')
+            self.server.checked.set()
+            return
+        super().do_GET()
+
+
+def check(browser, base, width, server=None):
     ctx = browser.new_context(viewport={"width": width, "height": 810})
     page = ctx.new_page()
     page.set_default_timeout(10000)
@@ -16,11 +39,18 @@ def check(browser, base, width):
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert page.locator("article").count() == 4
     assert "29 addresses" in page.locator("article").nth(2).inner_text()
-    assert page.evaluate("caches.keys().then(async k=>(await (await caches.open(k[0])).keys()).length)") == 0
+    assert (
+        page.evaluate(
+            "caches.keys().then(async k=>(await (await caches.open(k[0])).keys()).length)"
+        )
+        == 0
+    )
     for row in page.locator("article").all():
         row.get_by_text("Save on this device").click()
         row.get_by_text("Read saved copy").wait_for()
     page.close()
+    if server:
+        server.disconnected.set()
     ctx.set_offline(True)
     page = ctx.new_page()
     page.set_default_timeout(10000)
@@ -46,13 +76,24 @@ def check(browser, base, width):
     assert "online only" in page.locator("main").inner_text()
     assert "eBible.org" in page.locator("footer").inner_text()
     saved = page.url
+
     # Simulate a release without the trail while it is still open.
     def withdraw(route):
         route.fulfill(json={"version": 1, "packs": {}})
-    ctx.route("**/versions.json", withdraw)
+
+    if server:
+        # A service worker's own requests do not always reach Playwright routing.
+        server.retired.set()
+        server.disconnected.clear()
+    else:
+        ctx.route("**/versions.json", withdraw)
     ctx.set_offline(False)
     page.get_by_text("Saved edition unavailable.", exact=False).wait_for()
+    if server:
+        assert server.checked.is_set()
     assert not page.locator("blockquote").count()
+    if server:
+        server.disconnected.set()
     ctx.set_offline(True)
     page.goto(saved)
     page.get_by_text("Saved edition unavailable.", exact=False).wait_for()
@@ -63,6 +104,25 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
         for width in (320, 1200):
-            check(browser, sys.argv[1], width)
+            if sys.argv[1] == "--site":
+                handler = partial(
+                    OfflinePreview, directory=str(Path(sys.argv[2]).resolve())
+                )
+                with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+                    server.retired = threading.Event()
+                    server.disconnected = threading.Event()
+                    server.checked = threading.Event()
+                    threading.Thread(target=server.serve_forever, daemon=True).start()
+                    try:
+                        check(
+                            browser,
+                            f"http://127.0.0.1:{server.server_port}/empyreum/",
+                            width,
+                            server,
+                        )
+                    finally:
+                        server.shutdown()
+            else:
+                check(browser, sys.argv[1], width)
             print(width, "offline passed", flush=True)
         browser.close()

@@ -49,11 +49,11 @@ python dev/release.py "$out/empyreum" --verify "$(awk 'NR==2{print $1}' "$out/SH
 python -m http.server 4392 --bind 127.0.0.1 --directory "$out"
 ```
 
-From another terminal, run the packaged browser checks.
+From another terminal, set out to the same candidate directory and run the packaged browser checks.
 
 ```sh
 url=http://127.0.0.1:4392/empyreum/
-python web/tests/offline_library.py "$url"
+python web/tests/offline_library.py --site "$out"
 python web/tests/performance.py "$url"
 python web/tests/core_reader.py "$url"
 ```
