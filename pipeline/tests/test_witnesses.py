@@ -60,3 +60,24 @@ def test_john_chapters_and_paragraphs(tmp_path):
             assert rows[i - 1]["id"] in row["see"]
             assert row["id"] in rows[i - 1]["see"]
         assert "packetRevision" not in row
+
+
+def test_contemplative_withdrawal_and_changed_evidence(tmp_path):
+    from empyreum.cosmos_release import catalogue_digest, contemplative
+
+    data = {"items": [], "snapshot": "test"}
+    batch = {"version": 1, "base": catalogue_digest([]), "snapshot": "test",
+             "items": [{"revision": "first", "reflection": "Sample", "see": [], "id": "a"}],
+             "links": {}}
+    blob = tmp_path / "contemplative.json"
+    blob.write_text(json.dumps(batch))
+    import hashlib
+    record = {"version": 1, "withdrawn": ["first"], "evidence": {"first": "example"},
+              "accepted": hashlib.sha256(blob.read_bytes()).hexdigest(),
+              "published": catalogue_digest(batch["items"])}
+    (tmp_path / "contemplative-release.json").write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="Withdrawn"):
+        contemplative(tmp_path, data)
+    blob.write_text("{}")
+    with pytest.raises(ValueError, match="Unreviewed"):
+        contemplative(tmp_path, data)

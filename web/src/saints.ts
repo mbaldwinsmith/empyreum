@@ -63,6 +63,8 @@ function citation(value:string){
 }
 
 export function presentConnection(c:Connection){
+  // Reflection cards carry their own reviewed titles, including figurative names.
+  if(c.reflection||c.sky||c.group==='Selected writings')return
   c.title=editorial(c.title)
   c.group=editorial(c.group)
   c.claim=editorial(c.claim)

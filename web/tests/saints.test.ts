@@ -51,3 +51,12 @@ it('keeps authorship qualifications, stable keys, verbatim paragraphs and study 
   expect(c.citation).toBe('St John of Damascus · On the Assumption · Mary H. Allies')
   expect(c.passages[0]!.slice(0,2)).toEqual(['John 1:1','#v1/test'])
 })
+
+it('preserves the exact prose and figurative names supplied with a reflection',()=>{
+  const c:Connection={id:'trial',revision:'1',kind:'fathers',category:'Allusion',
+    source:'',see:[],words:[],passages:[],group:'Study',citation:'St Andrew of Crete',
+    title:'Eve in a thought',claim:'The singer sees an inward Eve.',reflection:'Where can I pause?'}
+  const before={...c}
+  presentConnection(c)
+  expect(c).toEqual(before)
+})

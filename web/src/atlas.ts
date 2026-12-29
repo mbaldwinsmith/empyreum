@@ -142,6 +142,7 @@ export function atlas(scripture:Scripture, sample:Reader, inspectStar:(target:Pl
     if (!graphics) return
     const view=(el('layer') as HTMLSelectElement).value
     if(!el('arrange').hidden){state.textContent='Tap a group to zoom in · Pinch or scroll for labels';return}
+    if(el('atlas').classList.contains('evidenceSky')){state.textContent='Tap to explore · Tap again to centre';return}
     if(view==='figures'){state.textContent='Tap to read · Tap again to switch stars';return}
     if (view==='connections') {
       state.textContent='Choose a connection and open Details for evidence and suggested readings.'
@@ -391,6 +392,12 @@ export function atlas(scripture:Scripture, sample:Reader, inspectStar:(target:Pl
   const params=new URLSearchParams(location.search)
   const view=params.get('view')
   if (explore && view==='empyrean') layout(true)
+  else if (!location.hash && explore && view==='constellation'){
+    if(!explore.centre(params.get('id')??'',false)){
+      refresh()
+      el('linkCount').textContent='This star is unavailable in this release.'
+    }
+  }
   else if (!location.hash && explore && guide && view==='figures') {
     const id=params.get('id')
     if (id && (people.has(id)||guide.layers.searches.some(([key,kind])=>key===id && (kind==='persons' || kind==='revelation'))))

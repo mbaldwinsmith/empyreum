@@ -1,7 +1,7 @@
 import {nameQuery} from './saints'
 import {arrangement,groupLayout,type Island} from './star-groups'
 import {clusterPicker,facets,bookOf} from './clusters'
-import {categories,figureGroups,figureLayout,type Reading} from './figure-sky'
+import {categories,figureGroups,figureLayout,writerLayout,type Reading} from './figure-sky'
 import {people,pathHash,available,type Person} from './figures'
 import { catalogue, connectionDetail, type Connection } from './connections'
 import { writingTopics, type WritingAccess } from './writing-sky'
@@ -43,15 +43,16 @@ export function topics(g:Guide,s:Scripture,records=catalogue()) {
   }
   for (const c of records) {
     const refs=c.passages.map(([label,hash])=>({hash,label,detail:c.category,credit:c.group}))
-    items.push({id:c.id,kind:c.kind,layer:'connections',label:c.title,connection:c,refs})
+    items.push({id:c.id,kind:c.kind,layer:'connections',label:c.group==='Selected writings'?c.title+' · '+c.byline:c.title,connection:c,refs})
   }
   return items
 }
 
 export function matching(items:Topic[],layer:string,query:string) {
   const term=nameQuery(query).toLowerCase()
-  return items.filter(t=>(t.layer===layer || (layer==='worship' && t.connection?.category==='Liturgical use') || (layer==='tradition' && t.card) ||
-    ((layer==='tradition'||layer==='fathers') && (t.connection?.figure || t.connection?.paragraph) && t.kind==='fathers')) &&
+  return items.filter(t=>(t.layer===layer || ((layer==='writers'||layer==='figures')&&t.connection?.sky==='writer') ||
+    (layer==='paths'&&t.connection?.pathway) || (layer==='worship' && t.connection?.category==='Liturgical use') || (layer==='tradition' && t.card) ||
+    ((layer==='tradition'||layer==='fathers') && (t.connection?.figure || t.connection?.paragraph || t.connection?.reflection) && t.kind==='fathers')) &&
     [t.label,t.connection?.claim??'',t.connection?.category??'',t.connection?.context??'',t.connection?.group??'',t.connection?.citation??'',...t.refs.flatMap(r=>[r.label,r.detail,r.credit])].some(text=>text.toLowerCase().includes(term)))
 }
 
@@ -61,6 +62,17 @@ export function reverseTopics(g:Guide,r:Reader) {
   return g.layers.searches.filter(([key])=>g.layers.hits[key]!.some(([i,id])=>i===edition && ids.has(id)))
 }
 
+export function readingStyle(c:Connection){
+  if(c.sky==='writer')return {mark:'✧',colour:'#a4e8db'}
+  if(c.sky==='thread')return {mark:'◆',colour:'#ffdb8a'}
+  switch(c.category){
+    case 'Direct citation':return {mark:'◆',colour:'#ffda91'}
+    case 'Commentary':return {mark:'■',colour:'#cbb5ff'}
+    case 'Allusion':return {mark:'◇',colour:'#9eddfa'}
+    case 'Editorial pairing':return {mark:'○',colour:'#ffc0ae'}
+    default:return {mark:'✧',colour:'#cbb5ff'}
+  }
+}
 const el=(id:string)=>document.getElementById(id)!
 export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   panel:(title:string,trigger:HTMLElement)=>HTMLElement,
@@ -116,6 +128,16 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   if (sources?.load && sources.map) layer.append(new Option('Citations','citations'),new Option('Reading room','documents'))
   if (sources?.writings) layer.append(new Option('Full writings','writings'))
   if (all.some(t=>t.connection)) layer.append(new Option('Reviewed connections','connections'))
+  if(records.some(c=>c.sky)) {
+    const figures=layer.querySelector('option[value=figures]')!
+    const writersLink=action('✧ Writers',()=>{
+      layer.value='writers'
+      layer.dispatchEvent(new Event('change'))
+      list.focus()
+    })
+    el('peopleOpen').after(writersLink)
+    figures.after(new Option('Fathers & writers','writers'),new Option('Theological paths','paths'))
+  }
   const mode=tag('select')
   mode.hidden=true
   mode.setAttribute('aria-label','Connection display')
@@ -133,6 +155,44 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
   back.hidden=true
   mode.after(back)
   mode.onchange=()=>{trail.length=0;search(selected?.id)}
+  const history:{id:string,layer:string,filter:string,mode:string}[]=[]
+  const jump=action('',()=>{
+    const first=related.querySelector('button')
+    first?.focus({preventScroll:true})
+    first?.scrollIntoView({block:'center'})
+  })
+  jump.hidden=true
+  jump.id='jumpToLinks'
+  el('dock').querySelector('.caption')!.after(jump)
+  const cameraBack=el('skyNav').querySelector('button[data-back]')!
+  function resetPicker(){
+    el('dock').scrollTop=0
+    list.focus({preventScroll:true})
+  }
+  const returnStar=action('← Back to star',()=>{
+    const entry=history.pop()
+    if(!entry)return
+    layer.value=entry.layer
+    switchLayer(entry.id,entry.filter)
+    if(entry.mode){mode.value=entry.mode;search(entry.id)}
+    resetPicker()
+  })
+  returnStar.id='returnStar'
+  returnStar.hidden=true
+  list.before(returnStar)
+  function centre(id:string,remember=true) {
+    const next=byId.get(id)
+    if(!next)return false
+    if(remember && selected && selected.id!==id){
+      history.push({id:selected.id,layer:layer.value,filter:filter.value,mode:mode.value})
+      if(history.length>40)history.shift()
+    }
+    if(el('panel').hasAttribute('open'))el('dismiss').click()
+    layer.value=next.sky==='writer'?'writers':next.pathway?'paths':'connections'
+    switchLayer(id)
+    resetPicker()
+    return true
+  }
   function visit(id:string){
     if(selected && selected.id!==id){
       trail.push(selected.id)
@@ -152,10 +212,12 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     const person=item.layer==='figures'&&people.get(item.id)
     if(person&&sources?.figure&&!lines)return sources.figure(person)
     if(person&&lines?.length===1&&(lines[0] as Line).reading.detail==='Selected passage')return open(lines[0]!.to)
-    const root=panel(item.label,trigger)
     const picks=lines?.map(e=>(e as Line).reading)
-    if ('connection' in item && item.connection)
-      return connectionDetail(root,item.connection,open,sources?.writings,picks?.[0]?.hash)
+    const target=picks?.length===1?byId.get(picks[0]!.hash):undefined
+    const root=panel(target?'From '+item.label:item.layer==='connections'?'Explore connection':item.label,trigger)
+    if ('connection' in item && item.connection) {
+      return connectionDetail(root,target??item.connection,open,sources?.writings,picks?.[0]?.hash,centre)
+    }
     if (item.layer==='writings' && sources?.writings) {
       const access=sources.writings
       const rows=picks??shown.map(e=>e.reading)
@@ -224,6 +286,12 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     if(view==='connections' && mode.value && mode.value!=='related')
       matches=matches.filter(t=>'connection' in t && t.connection?.category===mode.value)
     list.replaceChildren(...matches.map(t=>new Option(t.label,t.id)))
+    if(view==='figures'){
+      const group=document.createElement('optgroup')
+      group.label='Fathers & writers'
+      for(const opt of Array.from(list.options))if(byId.get(opt.value)?.sky==='writer')group.append(opt)
+      if(group.childElementCount)list.append(group)
+    }
     render(key,neighbour)
   }
   function render(key='',neighbour='') {
@@ -231,25 +299,51 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     const data:SkyData={stars:new Map(),edges:[]}
     // Keep all search matches in the picker. A figure's sky contains
     // just its centre and the linked readings added below.
-    const directory=selected?.layer==='figures'?[selected]:matches
+    const chosen=selected&&byId.get(selected.id)
+    const portrait=chosen&&(chosen.sky||chosen.reflection||chosen.routes)
+    const directory=selected&&(selected.layer==='figures'||portrait||layer.value==='paths')?[selected]:matches
+    returnStar.hidden=!history.length||!selected
     for (const t of directory) {
       const [,colour,shape]=subjects[t.kind]
-      data.stars.set(t.id,{id:t.id,label:shape+' '+t.label,colour})
+      const style='connection' in t&&t.connection?.sky?readingStyle(t.connection):{mark:shape,colour}
+      data.stars.set(t.id,{id:t.id,label:style.mark+' '+t.label,colour:style.colour})
     }
     list.disabled=button.disabled=!selected
     list.value=selected?.id??''
     const item=selected
-    if(layer.value==='figures')button.textContent='Explore'
     const c=item && 'connection' in item?item.connection:undefined
-    const network=c && layer.value==='connections' && mode.value==='related'
+    const hub=!!c&&(!!c.sky||layer.value==='paths'||(!c.passages.length&&!!c.routes))
+    const network=c && (hub || (layer.value==='connections' && mode.value==='related'))
+    mode.hidden=layer.value!=='connections'||hub
+    button.textContent=hub||item?.layer==='figures'?'Explore':'Details'
+    el('atlas').classList.toggle('evidenceSky',hub)
+    if(layer.value==='writers'||layer.value==='paths')filter.placeholder=layer.value==='writers'?'Find a writer':'Find a path'
     back.hidden=!network || !trail.length
     let refs:(Reading|SourceReading)[]=network?c.see.flatMap(id=>{
       const t=all.find(t=>t.id===id)
       if(!t?.connection)return []
-      const [,colour,shape]=subjects[t.kind]
-      data.stars.set(id,{id,label:shape+' '+t.label,colour})
-      return [{hash:id,label:t.label,detail:t.connection.category,credit:t.connection.group}]
+      const target=t.connection
+      const style=readingStyle(target)
+      const parts=target.title.split(' · ')
+      const name=target.reflection?parts[0]!:/^[A-Z]+\d+$/.test(parts[0]!)&&parts[1]?parts[1]:target.title
+      data.stars.set(id,{id,label:style.mark+' '+name,colour:style.colour})
+      const role=c.routes?.[id]
+      const detail=target.reflection?[target.category,target.passages[0]?.[0]].join(' · '):role??target.category
+      return [{hash:id,label:t.label,detail,credit:target.group}]
     }):item?.refs??[]
+    if(hub && c){
+      const addresses=new Map<string,Reading>()
+      for(const id of [c.id,...c.see]){
+        const target=byId.get(id)
+        if(!target)continue
+        if(target!==c && !(c.sky==='writer'?target.byline===c.title:target.reflection))continue
+        for(const [label,hash] of target.passages){
+          addresses.set(hash,{label,hash,detail:'Scripture',credit:'WEB British'})
+          data.stars.set(hash,{id:hash,label:'✦ '+label,colour:'#ffda91'})
+        }
+      }
+      refs=[...refs,...addresses.values()]
+    }
     const figure=item?.layer==='figures'
     tools.hidden=!figure
     if(figure){
@@ -276,20 +370,30 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     refs=clusterPicker(JSON.stringify([layer.value,item?.id,scope,mode.value,filter.value]),refs,
       r=>facets(r,byId.get(r.hash)),()=>render(item?.id))
     const cluster=(el('cluster') as HTMLSelectElement).value
+    if(network && refs!==unfiltered){
+      const visible=new Set(refs.map(r=>r.hash))
+      for(const id of data.stars.keys())if(id!==item?.id&&!visible.has(id))data.stars.delete(id)
+    }
     const count=refs.length
-    const islands=arrangement(refs.map(r=>({id:r.hash,tags:facets(r,byId.get(r.hash))})),()=>render(item?.id))
+    jump.hidden=!hub||!count
+    jump.textContent=(item?.label??'')+' · '+count+(count===1?' linked star ↓':' linked stars ↓')
+    cameraBack.textContent=hub||history.length?'← View':'← Back'
+    const smallSky=hub&&count<=10
+    const islands=arrangement((smallSky?[]:refs).map(r=>({id:r.hash,tags:facets(r,byId.get(r.hash))})),()=>render(item?.id))
     if(item){
       if(islands.length>1){
         data.islands=islands
         data.locate=groupLayout(item.id,islands,directory.map(t=>t.id))
-      }else if(figure||count>8){
+      }else if(smallSky){
+        data.locate=writerLayout(item.id,refs.map(r=>r.hash))
+      }else if(figure||portrait||count>8||layer.value==='paths'){
         data.locate=figureLayout(item.id,refs.map(r=>r.hash),directory.map(t=>t.id))
       }else if(refs!==unfiltered||'total' in item&&matches.length===1){
         data.locate=sourceFan(item.id,refs.map(r=>r.hash))
       }
       if(data.locate)data.accent=new Set(refs.map(r=>r.hash))
     }
-    const description=item?.layer==='figures'?'Connections':network?'Related stars · browse by topic':item?.layer==='connections'?'Suggested readings':item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
+    const description=hub?'Linked stars':item?.layer==='figures'?'Connections':network?'Related stars · browse by topic':item?.layer==='connections'?'Suggested readings':item?.layer==='writings'?'Writings':item?.layer==='citations'?(item.kind==='attribution'?'Addresses':'Attributions'):
       item?.layer==='documents'?'Documents':item && 'card' in item && item.card?'Guide':item?.refs.some(r=>'interpretation' in r && r.interpretation)?'Tradition and text':'Text matches'
     const source=item && 'total' in item
     el('skyEdition').textContent=source?
@@ -319,7 +423,22 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
         data.edges.push(edge)
         const match=byId.get(ref.hash)?.passages.find(([title])=>'Book · '+bookOf(title)===cluster)?.[0]
         const context=match&&!label.includes(match)?' · '+match:''
-        const link=action((index+1)+' · '+(network?caption:label)+context,()=>network?visit(ref.hash):details(link,[edge]))
+        const link=action((index+1)+' · '+(network?caption:label)+context,()=>{
+          if(hub)return ref.hash.startsWith('#')?open(ref.hash):details(link,[edge])
+          if(network)return visit(ref.hash)
+          details(link,[edge])
+        })
+        if(hub){
+          const target=byId.get(ref.hash)
+          const style=target?readingStyle(target):{mark:'✦',colour:'#ffda91'}
+          const mark=tag('b',style.mark)
+          mark.setAttribute('aria-hidden','true')
+          mark.style.color=style.colour
+          const label=tag('span',(index+1)+' · '+ref.label.replace(/^[A-Z]+\d+ · /,''))
+          label.append(tag('small',ref.detail))
+          link.className='orbitLink'
+          link.replaceChildren(mark,label)
+        }
         link.dataset.star=ref.hash
         link.title=ref.detail
         related.append(link)
@@ -337,6 +456,9 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     }
   }
   function switchLayer(id='',query='',neighbour='') {
+    el('atlas').classList.remove('evidenceSky')
+    returnStar.hidden=jump.hidden=true
+    cameraBack.textContent='← Back'
     el('arrange').hidden=el('cluster').hidden=true
     loading?.abort()
     loading=undefined
@@ -395,16 +517,17 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     return true
   }
   layer.hidden=false
-  layer.onchange=()=>switchLayer()
+  layer.onchange=()=>{history.length=0;switchLayer()}
   filter.oninput=()=>search(selected?.id)
   const showSource:MapSource=(view,query,id,neighbour)=>{
     layer.value=view
     switchLayer(id,query,neighbour)
     if (!neighbour) (loading?layer:list).focus({preventScroll:true})
   }
-  return {active,details,startConnections,showSource,christ:(trigger:HTMLElement)=>details(trigger,undefined,all.find(t=>t.id===g.layers.centre)),redraw:()=>render(selected?.id),
+  return {active,details,centre,startConnections,showSource,christ:(trigger:HTMLElement)=>details(trigger,undefined,all.find(t=>t.id===g.layers.centre)),redraw:()=>render(selected?.id),
     leave:()=>{layer.value='scripture';switchLayer()},
     show:(id:string)=>{
+      if(byId.get(id)?.sky)return centre(id,false)
       layer.value=people.has(id)?'figures':all.find(t=>t.id===id)!.layer
       switchLayer(id)
       list.focus({preventScroll:true})
@@ -418,7 +541,8 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       else if(edge)details(el('space'),[edge])
     },
     switchStar:(id:string)=>{
-      if(selected?.layer==='connections' && mode.value==='related')visit(id)
+      if(el('atlas').classList.contains('evidenceSky')&&byId.has(id))centre(id)
+      else if(selected?.layer==='connections' && mode.value==='related')visit(id)
       else if(matches.some(item=>item.id===id))render(id)
       else if(all.some(item=>item.id===id && item.connection)){
         layer.value='connections'
@@ -431,6 +555,11 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     },
     choose:(id:string,fromList=false)=>{
       const edge=shown.find(e=>e.to===id)
+      if(fromList && matches.some(t=>t.id===id)){
+        render(id)
+        if(!jump.hidden)el('dock').scrollTop=0
+        return
+      }
       if (selected?.layer==='connections' && mode.value==='related' && id!==selected.id) visit(id)
       else if (edge && selected?.layer==='connections') details(el('space'),[edge])
       else if (id.startsWith('#')) open(id)

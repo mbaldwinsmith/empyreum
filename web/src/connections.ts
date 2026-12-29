@@ -6,7 +6,8 @@ import {correction} from './correction'
 import type {WritingAccess} from './writing-sky'
 
 export type Connection={
-  code?:string,paragraph?:number,id:string,revision:string,title:string,group:string,claim:string,context?:string,
+  sky?:'writer'|'thread',pathway?:boolean,byline?:string,routes?:Record<string,string>,
+  reflection?:string,code?:string,paragraph?:number,id:string,revision:string,title:string,group:string,claim:string,context?:string,
   category:string,kind:keyof typeof subjects,citation:string,source:string,
   sources?:[string,string][],lemma?:string,credit?:string,section?:number,
   observance?:{date:string,rite:string,name:string,feast:string},
@@ -39,7 +40,7 @@ export function connectionsFor(reader:Reader,records=catalogue()) {
 }
 
 export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:string)=>void,
-  writing:WritingAccess|undefined,focus?:string) {
+  writing:WritingAccess|undefined,focus?:string,centre?:(id:string)=>void) {
   const content=tag('div')
   content.className='hist'
   const records=catalogue()
@@ -55,7 +56,13 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
     title.tabIndex=-1
     content.replaceChildren(tag('small',c.group+' · '+c.category),title,tag('p',c.claim))
     if(trail.length)row().append(action('Back to '+trail.at(-1)!.title,()=>present(trail.pop()!)))
+    if(centre && (c.sky||c.reflection||c.routes)) {
+      const go=action('Centre on this star',()=>centre(c.id))
+      go.className='centreEvidence'
+      row().append(go)
+    }
     if (c.context) content.append(tag('p',c.context))
+    if(c.reflection) content.append(tag('h3','For prayer'),tag('p',c.reflection))
     content.append(tag('h3','Evidence'),tag('p',c.citation))
     if (c.source) row().append(external('Open source',c.source))
     for(const [label,url] of c.sources??[])row().append(external(label,url))
@@ -115,15 +122,20 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
     }
     const related=c.see.filter(id=>!children.some(item=>item.id===id))
     if (related.length) {
-      content.append(tag('h3','Related connections'))
-      const links=row()
-      for (const id of related) {
-        const next=records.find(r=>r.id===id)
-        if (next) links.append(action(next.title,()=>{trail.push(c);present(next)}))
+      const roles=new Set(related.map(id=>c.routes?.[id]??'Related connections'))
+      for(const role of roles){
+        content.append(tag('h3',role))
+        if(role==='Shared passage')content.append(tag('p','These readings share at least one verse. Their interpretations may differ.'))
+        const links=row()
+        for(const id of related){
+          if((c.routes?.[id]??'Related connections')!==role)continue
+          const next=records.find(r=>r.id===id)
+          if(next)links.append(action(next.title,()=>{trail.push(c);present(next)}))
+        }
       }
     }
     const share=tag('a','Link to this connection')
-    share.href='?view=connections&id='+encodeURIComponent(c.id)
+    share.href='?view='+(c.sky?'constellation':'connections')+'&id='+encodeURIComponent(c.id)
     row().append(share)
     content.append(correction({id:c.id,revision:c.revision,claim:c.claim}))
     title.focus({preventScroll:true})

@@ -72,4 +72,33 @@ def release(pins, readings):
             for label, href in span:
                 if not re.fullmatch(r'#w1/[a-f0-9]{64}/[^/]+/\d+/[a-f0-9]{24}', href):
                     raise ValueError('Invalid word route')
-    return data
+    return contemplative(pins, data)
+
+
+def catalogue_digest(rows):
+    raw = json.dumps(rows, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def contemplative(pins, data):
+    """Bind the approved paths to the exact released Scripture and witness set."""
+    decision = json.loads((pins / 'contemplative-release.json').read_bytes())
+    raw = (pins / 'contemplative.json').read_bytes()
+    if decision['version'] != 1 or hashlib.sha256(raw).hexdigest() != decision['accepted']:
+        raise ValueError('Unreviewed contemplative catalogue')
+    overlay = json.loads(raw)
+    if (overlay['version'] != 1 or data['snapshot'] != overlay['snapshot']
+            or catalogue_digest(data['items']) != overlay['base']):
+        raise ValueError('Review the changed witness set before extending it')
+    rows = [dict(row, **overlay['links'].get(row['id'], {})) for row in data['items']]
+    rows.extend(overlay['items'])
+    ids = {row['id'] for row in rows}
+    if (len(ids) != len(rows) or catalogue_digest(rows) != decision['published']
+            or {r['revision'] for r in rows if 'reflection' in r} != set(decision['evidence'])):
+        raise ValueError('Changed writer or reading decisions')
+    withdrawn = set(decision['withdrawn'])
+    for row in rows:
+        if (row['revision'] in withdrawn or not set(row['see']) <= ids
+                or not set(row.get('routes', {})) <= set(row['see'])):
+            raise ValueError('Withdrawn or unresolved connection')
+    return {**data, 'items': rows}

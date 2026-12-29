@@ -367,3 +367,14 @@ html.stackSky #atlas > #workspace.docked {flex:none;height:max(16rem,45dvh)}
   }
   #workspace:has(#expandReader:not([hidden])) .mast {max-height:50%;overflow:auto}
 }
+
+#related button.orbitLink {display:flex;align-items:center;gap:.75rem;text-align:left;min-height:48px}
+#related .orbitLink span {display:grid;min-width:0;white-space:normal;overflow-wrap:anywhere;gap:.2rem}
+#related .orbitLink small {color:var(--muted,#bdd0e2);font-size:.88rem;text-align:left}
+#returnStar {max-width:100%;white-space:normal;color:#ffdb8a}
+#related .orbitLink span {color:#eff5ff;font-size:1rem;line-height:1.4}
+#related .orbitLink small {margin:0;color:#b7cde2}
+#dock #returnStar {flex-basis:100%}
+#atlas.evidenceSky #dock #stars {flex-basis:100%;font-size:1.15rem}
+#atlas.evidenceSky #dock #readStar {flex:1 1 auto}
+#dock #jumpToLinks {width:100%;min-height:44px;margin:.4rem 0;padding:.45rem .6rem;white-space:normal;overflow-wrap:anywhere;line-height:1.4;color:#f9d998;background:#13243b;border:1px solid #68778a;border-radius:.6rem}

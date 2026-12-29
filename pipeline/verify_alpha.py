@@ -649,7 +649,7 @@ def check_collections(items):
         'John of Damascus': ['1 Kings 8:1–6', '2 Chronicles 5:2–7', 'Joshua 3:14–17'],
     }
     for child in children:
-        assert child in marian and child['kind'] == 'fathers' and child['see'] == [ark['id']]
+        assert child in marian and child['kind'] == 'fathers' and [i for i in child['see'] if i not in child.get('routes', {})] == [ark['id']]
         assert child['theme'] == 'Mary and the Ark' and child['context']
         assert all(url.startswith('https://') for _, url in child['sources'])
     assert {r['passages'][0][0] for r in marian if r not in children} == {
@@ -662,7 +662,20 @@ def test_reviewed_cosmos():
     page = (DIST / 'index.html').read_text(encoding='utf8')
     records = attached(page, 'cosmos-connections')
     items = records['items']
-    check_collections(items)
+    additions = json.loads((PINS / 'contemplative.json').read_bytes())['items']
+    assert items[-len(additions):] == additions
+    check_collections(items[:-len(additions)])
+    assert sum(c.get('sky') == 'writer' for c in items) == 42
+    assert sum(bool(c.get('pathway')) for c in items) == 21
+    cards = [c for c in additions if 'reflection' in c]
+    assert len(cards) == 16 and all(c['source'].startswith('https://') for c in cards)
+    by_id = {c['id']: c for c in items}
+    shared = [(c, by_id[k]) for c in cards for k, role in c['routes'].items()
+              if role == 'Shared passage']
+    assert len(shared) == 30
+    for card, other in shared:
+        assert other['routes'][card['id']] == 'Shared passage'
+        assert any(set(card['passages'][0][2]) & set(p[2]) for p in other['passages'])
     path = DIST / 'scripture' / records['snapshot'].split(':')[1]
     index = json.loads((path / 'index.json').read_bytes())
     ids = {'segment:' + v[0] for b in index for c in b[3] for v in c[1] if not v[2]}
@@ -670,6 +683,7 @@ def test_reviewed_cosmos():
     hp = json.loads((ROOT / 'web/src/history-pin.json').read_bytes())
     history = json.loads((DIST / 'history' / ('index-'+hp['directory']+'.json')).read_bytes())
     works = {u['digest'] for u in history['units']}
+    works.update(r['revision'] for r in json.loads((PINS / 'voices.json').read_bytes())['units'])
     works.add(digest((PINS / 'incarnation.json').read_bytes()))
     works.update(t['links'][0]['digest'] for t in json.loads((PINS / 'early.json').read_bytes())['texts'])
     words = DIST / 'words'

@@ -328,6 +328,12 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · 29 December 2026 · C04–C07, I09–I10 · Phase 5B approved for publication. This supersedes both private holds below. The owner approved the new editorial links, guides and publication. See [release checks](dev/release-review.md) and the versioned register in sources/alpha/contemplative-release.json. Verify the main workflow and live release after publishing. Audio remains on hold.
+
+Codex · 29 December 2026 · Phase 5B private rehearsal complete, awaiting owner approval for editorial links and publication. Supersedes the Phase 5 reading hold below. The owner approved all sixteen readings and supporting evidence. The private catalogue has 42 writer guides, 21 theological paths and 30 shared-passage links. Verified all guides and paths at 360 and 1366 px, sixteen passage returns, four six-view journeys and 112 web tests. Three independent reviews reached at least 9/10 on both layouts in Chromium. No physical device or screen reader test. The private overlay, approval records and staged catalogue stay outside Git. Keep publication and audio on hold.
+
+Codex · 29 December 2026 · blocked on editorial review · Phase 5, C04–C07 and I09–I10. Local reader support in web/src and web/tests. A private 16-reading rehearsal passed at 360 and 1366 px, with representative six-view returns and 110 web tests. No readings or decisions in Git. Await individual decisions on wording and supporting evidence before any publication. Retest approved subsets and filter sibling links before release.
+
 Codex · 29 December 2026 · [Phase 4 deployment record](dev/phase-four.md) · Published de9305f on main with owner approval. K09 and K10 evidence for this update includes the live manifest, offline checks and rollback target. The complete local connection rerun passed. Retain the separate first-edition gates including K01 measurements, K05 matrix and K07 independent readers. J04, J05 and J10 remain open.
 
 Codex · 29 December 2026 · [Phase 4 rehearsal](dev/release-review.md) on phase-four · K05–K08 and K10 preflight. Reader storage, word names and edition guidance corrected in web/src. Staged data checks, independent retests and rollback passed. See web/tests and dev for regression coverage and limits. Next K01 physical measurements and K07 independent readers. Recording, integration, release decision and live verification remain open.

@@ -37,3 +37,19 @@ export function figureLayout(centre:string,refs:string[],directory:string[]):typ
   })
   return id=>slots.get(id)??position(id)
 }
+
+// Two short arcs leave space for a long central title at the opening zoom.
+// Keep the order stable so the numbered list also locates each star.
+export function writerLayout(centre:string,refs:string[]):typeof position {
+  const slots=new Map<string,ReturnType<typeof position>>([[centre,[0,0,0]]])
+  const split=Math.ceil(refs.length/2)
+  refs.forEach((id,i)=>{
+    const top=i<split
+    const count=top?split:refs.length-split
+    const j=top?i:i-split
+    const x=count===1?0:(j-(count-1)/2)*Math.min(.82,1.72/(count-1))
+    const y=Math.max(.43,.46+.32*Math.cos(x*1.72)+(j%2?-.12:.03))
+    slots.set(id,[x,y*(top?1:-1),position(id)[2]*.16])
+  })
+  return id=>slots.get(id)??position(id)
+}
