@@ -13,6 +13,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from .witnesses import Word, greek, hebrew, key, latin, swete
+from .word_notes import attach
 
 ROOT = Path(__file__).resolve().parents[2]
 PINS = ROOT / "sources/alpha/words.json"
@@ -261,9 +262,12 @@ def main():
                 raise ValueError("Build a fresh shell")
             shutil.copytree(folder / "words", dist / "words")
             html.write_text(
-                page.replace(
-                    "<!-- word-release -->",
-                    f'<meta name="word-release" content="{sha}">',
+                attach(
+                    dist,
+                    page.replace(
+                        "<!-- word-release -->",
+                        f'<meta name="word-release" content="{sha}">',
+                    ),
                 ),
                 encoding="utf8",
             )

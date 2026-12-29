@@ -31,8 +31,7 @@ function jump(n:Note,language:string,restore:()=>void){
   return a
 }
 
-// A preview script can supply the proposed readings in an isolated local copy.
-// No proposals are imported into Vite or included in the public release.
+// Only the complete language release includes the occurrence notes.
 export function wordNotes(restore:()=>void){
   const json=document.getElementById('wordNotes')?.textContent
   const packet:Packet=json?JSON.parse(json):{notes:[],references:{}}
@@ -46,7 +45,7 @@ export function wordNotes(restore:()=>void){
     notes=packet.notes.filter(n=>n.edition===p.source.id&&n.stamp===p.stamp)
     examples.hidden=!notes.length
     const summary=document.createElement('summary')
-    summary.textContent='Explore meanings · review examples'
+    summary.textContent='Explore meanings in context'
     examples.replaceChildren(summary)
     const seen=new Set<string>()
     for(const n of notes){
@@ -61,7 +60,7 @@ export function wordNotes(restore:()=>void){
     const panel=document.createElement('section')
     panel.className='senseNote'
     const title=document.createElement('strong')
-    title.textContent=n.title+' · editorial preview'
+    title.textContent=n.title+' · editorial note'
     const para=document.createElement('p')
     para.textContent=n.note
     panel.append(title,para)

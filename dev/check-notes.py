@@ -1,4 +1,4 @@
-"""Check the private preview on an isolated local server and reject altered pins."""
+"""Check the approved release on an isolated local server and reject altered pins."""
 
 import argparse
 import copy
@@ -74,13 +74,14 @@ if __name__ == "__main__":
     parser.add_argument("site", type=Path)
     args = parser.parse_args()
     data = json.loads(args.packet.read_bytes())
-    validate(args.site, data)
-    assert 'id="wordNotes"' not in (args.site / "index.html").read_text()
+    html = (args.site / "index.html").read_text()
+    validate(args.site, data, html)
+    assert html.count('id="wordNotes"') == 1
     for key in ("id", "raw", "stamp", "word"):
         bad = copy.deepcopy(data)
         bad["notes"][0][key] = 0 if key == "word" else "stale"
         try:
-            validate(args.site, bad)
+            validate(args.site, bad, html)
         except ValueError:
             continue
         raise AssertionError(key)

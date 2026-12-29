@@ -328,7 +328,7 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
-Codex · 29 December 2026 · J01–03 staged on phase-two · web/src, web/tests and dev · [coverage, rights and verification](dev/phase-two.md). The private occurrence packet passed local preview checks. Await individual editorial decisions and integration checks before closing. J04 remains open for cleared human audio.
+Codex · 29 December 2026 · J01–03 staged on phase-two · web/src, web/tests and dev · [coverage, rights and verification](dev/phase-two.md). The project owner approved all nine readings, supporting evidence and deployment on 29 December 2026. The approved packet covers 13 individual occurrences. Await verification on main before closing. J04 remains open for cleared human audio.
 
 Codex · 29 December 2026 · J07–09 and K02–04 verified on main · [Phase 1 deployment 306e706](https://github.com/mbaldwinsmith/empyreum/actions/runs/52575772790) · pipeline/empyreum/offline, web/tests, dev/release.py and Pages workflow. [Evidence and commands](dev/phase-one.md). Physical installation was confirmed on the prior release. The live release manifest matched the local build exactly and 20 live files matched their hashes, including the maskable icon, offline packs and 2,307 credit records. The isolated rollback rehearsal timed out once at reconnection, then passed on repeat and with the offline event explicitly observed. K01 still needs timed measurements on a modest physical phone. The new launcher crop awaits on-device confirmation.
 

@@ -7,6 +7,7 @@ from empyreum.bundle import Bundle
 from empyreum.guide import compile_guide
 from empyreum.publication import thread_data
 from empyreum.registry import load_registry
+from empyreum.word_notes import approved
 
 DIST = ROOT / "web/dist"
 
@@ -98,6 +99,14 @@ def test_publication():
             *(f"{i + 1}.json" for i in range(n)),
         }
         print(key, n, "chapters,", running, "texts,", addresses - running, "gaps")
+
+
+def test_word_notes():
+    page = (DIST / "index.html").read_text()
+    packet = attached(page, "wordNotes")
+    assert packet == approved(DIST, page)
+    assert len(packet["notes"]) == 13
+    assert len({(n["edition"], n["group"], n["title"]) for n in packet["notes"]}) == 9
 
 
 def test_word_release():

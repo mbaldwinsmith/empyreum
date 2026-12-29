@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "status": "Approved by the project owner on 29 December 2026. All nine readings and supporting evidence, covering thirteen occurrences. External citations only. Original editorial commentary with source forms and analysis credited separately.",
+  "sources": {
+    "oshb": {
+      "annotations": "OSHB CC BY 4.0. Credit the project, retain notices and identify changes.",
+      "credit": "Westminster Leningrad Codex. Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb",
+      "direction": "rtl",
+      "edition": "Open Scriptures Hebrew Bible, Westminster Leningrad Codex 4.20",
+      "id": "oshb",
+      "indexes": "Keep OSHB attribution and modifications with derived lemma and morphology data. No share-alike condition.",
+      "language": "he",
+      "offline": "Redistribute with the same per-layer notices and credits offline.",
+      "pilot": "heb.xml",
+      "references": "Native OSIS verse osisID in the WLC files",
+      "revision": "db6c5c9b46b8f39346f10915ddb1a70dcd429901",
+      "script": "Hebr",
+      "terms": [
+        "https://github.com/openscriptures/morphhb/blob/db6c5c9b46b8f39346f10915ddb1a70dcd429901/LICENSE.md",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "text": "WLC public domain. Preserve source credit.",
+      "tokenisation": "Preserve pointed w elements, source IDs, intervening punctuation, slash-delimited morphemes and nested variant readings. Keep each lemma and morph analysis with its source word."
+    },
+    "lxx-swete": {
+      "annotations": "Repository annotation data CC BY-SA 4.0. Do not infer lemmas from the surface export.",
+      "credit": "H. B. Swete, First1KGreek and nathans/lxx-swete contributors.",
+      "direction": "ltr",
+      "edition": "Swete, The Old Testament in Greek, via First1KGreek and nathans/lxx-swete",
+      "id": "lxx-swete",
+      "indexes": "Isolate derived data. Retain credit and change notices, and distribute adaptations under CC BY-SA 4.0.",
+      "language": "grc",
+      "offline": "Redistribution requires credits, licence and changes in the pack. Preserve share-alike for adaptations.",
+      "pilot": "lxx.txt",
+      "references": "Swete native book.chapter.verse at the start of each row",
+      "revision": "26bad3eb42bba98471d154c954e36a6f30a0279d",
+      "script": "Grek",
+      "terms": [
+        "https://github.com/nathans/lxx-swete/blob/26bad3eb42bba98471d154c954e36a6f30a0279d/README.md",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "text": "Greek data CC BY-SA 4.0. The MIT code licence applies separately.",
+      "tokenisation": "Retain repeated references in row order, including accents and punctuation. Preserve the printed form before splitting surface tokens."
+    },
+    "morphgnt-sblgnt": {
+      "annotations": "MorphGNT analysis CC BY-SA 3.0. Keep analysis credit and changes distinct from the text.",
+      "credit": "Michael W. Holmes, ed., The Greek New Testament: SBL Edition. Copyright 2010 Society of Biblical Literature and Logos Bible Software. James K. Tauber, ed., MorphGNT SBLGNT 6.12 (2017), doi:10.5281/zenodo.376200.",
+      "direction": "ltr",
+      "edition": "SBL Greek New Testament and MorphGNT SBLGNT 6.12",
+      "id": "morphgnt-sblgnt",
+      "indexes": "Separate text-only indexes from adapted MorphGNT analysis. Keep adaptations of the analysis under CC BY-SA 3.0, including credit and changes.",
+      "language": "grc",
+      "offline": "Combine only after verse-by-verse form verification. Include both notices and share-alike terms for adapted analysis in any offline pack.",
+      "pilot": "grc.txt",
+      "references": "MorphGNT BBCCVV in New Testament order. Check against the pinned Faithlife XML by native reference and wording.",
+      "revision": "aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d",
+      "script": "Grek",
+      "terms": [
+        "https://github.com/morphgnt/sblgnt/blob/aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d/README.md",
+        "https://github.com/Faithlife/SBLGNT/blob/489e9591fcb25c7d13c953247376aec4e3b5f431/README.md",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "text": "Use the official Faithlife text under CC BY 4.0 with attribution and modifications recorded. MorphGNT cites earlier text terms. Verify each alignment before combining.",
+      "textRevision": "489e9591fcb25c7d13c953247376aec4e3b5f431",
+      "tokenisation": "Seven whitespace-separated columns per occurrence. Keep BBCCVV, part of speech, parse, punctuated text, stripped form, normalised form and lemma separately."
+    },
+    "vulgclementine": {
+      "annotations": "No separate morphology registered. Any later annotation layer requires its own terms.",
+      "credit": "Clementine Vulgate Project, Michael Tweedale, via CrossWire Bible Society, VulgClementine.",
+      "direction": "ltr",
+      "edition": "Clementine Vulgate, Madrid 1946, CrossWire VulgClementine 2.0.1 (2017-10-28)",
+      "id": "vulgclementine",
+      "indexes": "No share-alike condition identified for text-derived indexes. Retain provenance.",
+      "language": "la",
+      "offline": "Public-domain text may be redistributed offline with project credits. Check any bundled software separately.",
+      "pilot": "lat.zip",
+      "references": "CrossWire SWORD Vulg versification, native module order",
+      "revision": "4871dd2b2ffbe1b8999c8f1f96e4f36d9efadc4a6174db0ee3b98b7c687b2904",
+      "script": "Latn",
+      "terms": [
+        "https://www.crosswire.org/sword/modules/ModInfo.jsp?modName=VulgClementine"
+      ],
+      "text": "Module marked public domain. Preserve project credit, module notice and conversion history.",
+      "tokenisation": "Decode SWORD zText OSIS. Preserve punctuation, ligatures and source verse boundaries before deriving word spans."
+    }
+  },
+  "references": {
+    "Brown–Driver–Briggs · 7307": "https://biblehub.com/bdb/7307.htm",
+    "NRSVue · Genesis 1 notes": "https://www.biblegateway.com/passage/?search=Genesis+1%3A1-2&version=NRSVUE",
+    "Thayer · πνεῦμα": "https://biblehub.com/greek/4151.htm",
+    "Thayer · λόγος": "https://biblehub.com/greek/3056.htm",
+    "Ellicott · John 5:39": "https://biblehub.com/commentaries/john/5-39.htm",
+    "Lewis & Short · verbum": "https://alatius.com/ls/index.php?l=verbum"
+  },
+  "notes": [
+    {
+      "edition": "oshb",
+      "stamp": "6c83e9fe5e825388a9d2e1e5f3f3640e670ea441e335ad2012a55b60782a28ed",
+      "book": "Gen",
+      "verse": "1:2",
+      "word": 9,
+      "id": "81b50a33efc99471dfee49c0",
+      "raw": "וְ/ר֣וּחַ",
+      "group": "7307",
+      "title": "Spirit or wind",
+      "note": "The noun is linked to אֱלֹהִים (God) in a construct phrase. Both “Spirit of God” and “wind from God” have been proposed. The grammatical tag alone cannot decide between them.",
+      "ref": [
+        "Brown–Driver–Briggs · 7307",
+        "NRSVue · Genesis 1 notes"
+      ]
+    },
+    {
+      "edition": "oshb",
+      "stamp": "6c83e9fe5e825388a9d2e1e5f3f3640e670ea441e335ad2012a55b60782a28ed",
+      "book": "Gen",
+      "verse": "8:1",
+      "word": 16,
+      "id": "ecd09c4c1c827a26ef4890a1",
+      "raw": "ר֨וּחַ֙",
+      "group": "7307",
+      "title": "Wind",
+      "note": "As the flood subsides, God sends a wind over the earth. Here the noun stands in the absolute state.",
+      "ref": [
+        "Brown–Driver–Briggs · 7307"
+      ]
+    },
+    {
+      "edition": "lxx-swete",
+      "stamp": "219a5eef96b884564b26ebb523530e04c5d4a143df940892abbbe6f1eaaa0248",
+      "book": "Genesis",
+      "verse": "1:2",
+      "word": 14,
+      "id": "38784516dc6472f9b5080b99",
+      "raw": "πνεῦμα",
+      "group": "pneuma",
+      "title": "Spirit",
+      "note": "Here πνεῦμα is the subject (nominative), moving over the water. The word can also mean wind.",
+      "ref": [
+        "Thayer · πνεῦμα"
+      ]
+    },
+    {
+      "edition": "lxx-swete",
+      "stamp": "219a5eef96b884564b26ebb523530e04c5d4a143df940892abbbe6f1eaaa0248",
+      "book": "Genesis",
+      "verse": "8:1",
+      "word": 34,
+      "id": "30254ff4e32d4460304c65db",
+      "raw": "πνεῦμα",
+      "group": "pneuma",
+      "title": "Wind",
+      "note": "The same spelling is the object (accusative) here. God brings a wind over the earth.",
+      "ref": [
+        "Thayer · πνεῦμα"
+      ]
+    },
+    {
+      "edition": "morphgnt-sblgnt",
+      "stamp": "f80566bff8519e240455fe52d09e304525b44801aaf6a7798881c1dd03cbb10d",
+      "book": "John",
+      "verse": "1:1",
+      "word": 5,
+      "id": "b15597e257f53f7bf09d212a",
+      "raw": "λόγος",
+      "group": "logos",
+      "title": "The Word",
+      "note": "John uses the title three times in this verse, speaking of the Word in relation to God.",
+      "ref": [
+        "Thayer · λόγος"
+      ]
+    },
+    {
+      "edition": "morphgnt-sblgnt",
+      "stamp": "f80566bff8519e240455fe52d09e304525b44801aaf6a7798881c1dd03cbb10d",
+      "book": "John",
+      "verse": "1:1",
+      "word": 8,
+      "id": "b1179901f325afa697cbec70",
+      "raw": "λόγος",
+      "group": "logos",
+      "title": "The Word",
+      "note": "John uses the title three times in this verse, speaking of the Word in relation to God.",
+      "ref": [
+        "Thayer · λόγος"
+      ]
+    },
+    {
+      "edition": "morphgnt-sblgnt",
+      "stamp": "f80566bff8519e240455fe52d09e304525b44801aaf6a7798881c1dd03cbb10d",
+      "book": "John",
+      "verse": "1:1",
+      "word": 17,
+      "id": "7d19b723f364a46a38dfa831",
+      "raw": "λόγος",
+      "group": "logos",
+      "title": "The Word",
+      "note": "John uses the title three times in this verse, speaking of the Word in relation to God.",
+      "ref": [
+        "Thayer · λόγος"
+      ]
+    },
+    {
+      "edition": "morphgnt-sblgnt",
+      "stamp": "f80566bff8519e240455fe52d09e304525b44801aaf6a7798881c1dd03cbb10d",
+      "book": "Matt",
+      "verse": "12:36",
+      "word": 15,
+      "id": "12b7c61aca69dd6f0f3f0e4e",
+      "raw": "λόγον",
+      "group": "logos",
+      "title": "Account",
+      "note": "With the verb for giving, this means an account to be rendered. The idle word earlier in the verse is ῥῆμα.",
+      "ref": [
+        "Thayer · λόγος"
+      ]
+    },
+    {
+      "edition": "morphgnt-sblgnt",
+      "stamp": "f80566bff8519e240455fe52d09e304525b44801aaf6a7798881c1dd03cbb10d",
+      "book": "John",
+      "verse": "5:39",
+      "word": 1,
+      "id": "627f20bb6cc093178a0be756",
+      "raw": "Ἐραυνᾶτε",
+      "group": "search",
+      "title": "Searching the Scriptures",
+      "note": "MorphGNT · indicative, “you search”. Jesus describes what his hearers do.",
+      "ref": [
+        "Ellicott · John 5:39"
+      ],
+      "alternative": "Imperative, “search!” The same present active form can address the hearers with a command. See Ellicott for the debate."
+    },
+    {
+      "edition": "vulgclementine",
+      "stamp": "3dd92a0483c3b3e5e7f6b5274aa456717cea5045019145748eb2fa4194b42f19",
+      "book": "John",
+      "verse": "1:1",
+      "word": 4,
+      "id": "81100cfa8f79f3af9cfaafcc",
+      "raw": "Verbum",
+      "group": "verbum",
+      "title": "The Word",
+      "note": "The repeated title names the Word who was with God.",
+      "ref": [
+        "Lewis & Short · verbum"
+      ]
+    },
+    {
+      "edition": "vulgclementine",
+      "stamp": "3dd92a0483c3b3e5e7f6b5274aa456717cea5045019145748eb2fa4194b42f19",
+      "book": "John",
+      "verse": "1:1",
+      "word": 6,
+      "id": "36a4d6f0fa65b113b011749a",
+      "raw": "Verbum",
+      "group": "verbum",
+      "title": "The Word",
+      "note": "The repeated title names the Word who was with God.",
+      "ref": [
+        "Lewis & Short · verbum"
+      ]
+    },
+    {
+      "edition": "vulgclementine",
+      "stamp": "3dd92a0483c3b3e5e7f6b5274aa456717cea5045019145748eb2fa4194b42f19",
+      "book": "John",
+      "verse": "1:1",
+      "word": 13,
+      "id": "3597de2cdfb55c9ba20b96b7",
+      "raw": "Verbum",
+      "group": "verbum",
+      "title": "The Word",
+      "note": "The repeated title names the Word who was with God.",
+      "ref": [
+        "Lewis & Short · verbum"
+      ]
+    },
+    {
+      "edition": "vulgclementine",
+      "stamp": "3dd92a0483c3b3e5e7f6b5274aa456717cea5045019145748eb2fa4194b42f19",
+      "book": "Matt",
+      "verse": "12:36",
+      "word": 6,
+      "id": "542ef72ac7bd66f392a07956",
+      "raw": "verbum",
+      "group": "verbum",
+      "title": "A spoken word",
+      "note": "Verbum otiosum is the idle word. Reddent rationem means they will give an account.",
+      "ref": [
+        "Lewis & Short · verbum"
+      ]
+    }
+  ]
+}
