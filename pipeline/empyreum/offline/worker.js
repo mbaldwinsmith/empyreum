@@ -6,7 +6,18 @@ const unavailable=()=>new Response('<meta charset="utf-8"><p>Saved edition unava
   {status:404,headers:{"Content-Type":"text/html; charset=utf-8"}})
 const readers=new Map(editions.map(p=>[new URL('read-'+p.key+'.html',base).href,p]))
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()))
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  // Retire the withdrawn recording without affecting other packs or bookmarks.
+  try {
+    const cache=await caches.open('empyreum:offline:v1:'+base)
+    for(const [url,pack] of readers){
+      if(!pack.listening)continue
+      const saved=await cache.match(url)
+      if(saved?.headers.get('X-Empyreum-Revision')==='08ab97b70e224ec803db07d62a4de4fb162f87e56d660c562171d1ef635de35d')
+        await cache.delete(url)
+    }
+  } finally {await self.clients.claim()}
+})()))
 self.addEventListener('fetch',event=>{
   const request=event.request
   if (request.method!=='GET'||request.mode!=='navigate') return

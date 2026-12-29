@@ -1,7 +1,6 @@
-"""Publish the approved listening journey or stage a separate review copy."""
+"""Publish the approved text journey or stage a separate review copy."""
 
 import argparse
-import base64
 import json
 import re
 import shutil
@@ -23,9 +22,9 @@ def grammar(analysis):
     return " · ".join(filter(None, [lemma, label, code]))
 
 
-def render(site, entry, sound):
-    if entry["version"] != 1 or digest(sound) != entry["audio_sha256"]:
-        raise ValueError("Unexpected recording")
+def render(site, entry):
+    if entry["version"] != 1 or "audio_sha256" in entry:
+        raise ValueError("Expected a text-only passage")
     if not re.fullmatch("[a-z][a-z0-9-]*", entry["key"]):
         raise ValueError("Invalid journey key")
     verses = entry["verses"]
@@ -62,7 +61,6 @@ def render(site, entry, sound):
             "title",
             "passage",
             "edition",
-            "reader",
             "source",
             "permission",
             "text",
@@ -77,13 +75,12 @@ def render(site, entry, sound):
         .substitute(
             **fields,
             identity=identity,
-            audio=base64.b64encode(sound).decode(),
             word=escape(note["raw"]),
             address=escape(f"{note['book']} {note['verse']} · word {note['word']}"),
             note=escape(note["note"]),
             sense=escape(note["title"]),
             grammar=escape("MorphGNT · " + " / ".join(grammar(a) for a in token[4])),
-            credit="An editorial note on the Greek verse. The recording follows a separate English text.",
+            credit="An editorial note on the Greek verse. The English reading comes from a separate edition.",
             citation=escape(citation),
             reference=escape(reference),
             greek=escape(
@@ -118,31 +115,31 @@ def render(site, entry, sound):
             [
                 entry["passage"],
                 entry["edition"],
-                "Audio, transcript and Greek word study",
+                "Scripture and Greek word study",
             ]
         ),
     )
 
 
 PACKET = word_notes.PACKET.with_name("listening.json")
-APPROVED = "0b7e233c082d4d3775eb67a6f01c1b4a87b8babbce86a70fc3b2c175acc20ba2"
+APPROVED = "d0200bc4836633fb688f402276c1da79e3eacacc879ce17167018468cb19487d"
 
 
 def approved(site):
     raw = PACKET.read_bytes()
     if digest(raw) != APPROVED:
-        raise ValueError("Unapproved listening transcript or evidence")
-    return render(site, json.loads(raw), PACKET.with_suffix(".mp3").read_bytes())
+        raise ValueError("Unapproved passage or evidence")
+    return render(site, json.loads(raw))
 
 
 def publish(site):
     install(site / "offline", *approved(site))
 
 
-def stage(site, output, entry, sound):
+def stage(site, output, entry):
     if output.resolve().is_relative_to(site.resolve()) or output.exists():
         raise ValueError("Use a fresh, separate review directory")
-    data, item = render(site, entry, sound)
+    data, item = render(site, entry)
     shutil.copytree(site, output, ignore=shutil.ignore_patterns("release"))
     install(output / "offline", data, item)
 
@@ -159,12 +156,11 @@ def install(folder, data, item):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("site", "output", "entry", "recording"):
+    for name in ("site", "output", "entry"):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
     stage(
         args.site,
         args.output,
         json.loads(args.entry.read_bytes()),
-        args.recording.read_bytes(),
     )

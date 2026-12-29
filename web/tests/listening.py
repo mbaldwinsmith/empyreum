@@ -1,4 +1,4 @@
-"""Exercise a saved listening pack across Chromium restarts and catalogue updates."""
+"""Exercise a saved reading pack across Chromium restarts and catalogue updates."""
 
 import hashlib
 import json
@@ -84,7 +84,7 @@ def check(pw, site, width):
             row.get_by_text("Save on this device").click()
             row.get_by_text("Read saved copy").click()
             expect(page.locator("section button")).to_have_count(14)
-            assert page.locator("audio").evaluate("a=>a.paused && !a.autoplay")
+            assert page.locator("audio").count() == 0
             page.locator("section button").last.click()
             expect(page.locator("#resume")).to_be_visible()
             ctx.close()
@@ -102,16 +102,8 @@ def check(pw, site, width):
                 "nominative singular masculine"
             )
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-            audio = page.locator("audio")
-            page.wait_for_function("document.querySelector('audio').duration>80")
-            audio.focus()
-            page.keyboard.press("Space")
-            page.wait_for_function("document.querySelector('audio').currentTime>.1")
-            page.keyboard.press("Space")
-            page.wait_for_function("document.querySelector('audio').paused")
-            audio.evaluate("a=>{a.src='data:audio/mpeg;base64,AA==';a.load()}")
-            expect(page.locator("#error")).to_be_visible()
-            expect(page.locator("section button")).to_have_count(14)
+            assert page.locator("audio").count() == 0
+            assert "data:audio" not in page.content()
             new = revise(home, item)
             server.disconnected.clear()
             ctx.set_offline(False)
@@ -143,7 +135,7 @@ def check(pw, site, width):
             server.shutdown()
             print(
                 width,
-                "saved, restarted offline, studied, played, paused, failed safely, updated and removed",
+                "saved, restarted offline, studied, confirmed text only, updated and removed",
                 flush=True,
             )
 

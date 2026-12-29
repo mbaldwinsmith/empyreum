@@ -58,7 +58,7 @@ def check(browser, base, width, server=None):
     page.get_by_text("Offline.", exact=False).first.wait_for()
     page.locator("article").first.get_by_text("Read saved copy").click()
     assert page.locator("section button").count() == 14
-    assert page.locator("audio").evaluate("a=>a.paused && !a.autoplay")
+    assert page.locator("audio").count() == 0
     page.locator("details summary").click()
     expect(page.locator("details")).to_contain_text("λόγος")
     page.goto(url)

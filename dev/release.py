@@ -75,19 +75,21 @@ def offline(site):
     if listening.is_file():
         require(
             digest(listening.read_bytes())
-            == "0b7e233c082d4d3775eb67a6f01c1b4a87b8babbce86a70fc3b2c175acc20ba2",
+            == "d0200bc4836633fb688f402276c1da79e3eacacc879ce17167018468cb19487d",
             "Unapproved listening evidence",
         )
         entry = load(listening)
         key = entry["key"]
         page = (home / (key + ".html")).read_bytes()
         require(
-            digest(listening.with_suffix(".mp3").read_bytes()) == entry["audio_sha256"],
-            "Changed recording",
+            not listening.with_suffix(".mp3").exists()
+            and b"data:audio" not in page
+            and b"<audio" not in page,
+            "Withdrawn audio",
         )
         require(
             digest(page)
-            == "08ab97b70e224ec803db07d62a4de4fb162f87e56d660c562171d1ef635de35d",
+            == "52ab5c21b0e1d41c9c0174a847de5f9425d08cd425527cf09a78bdd5a51805fb",
             "Changed listening journey",
         )
         allowed[key] = digest(page)
@@ -130,13 +132,13 @@ def credits(site):
     entry = load(SRC / "alpha/listening.json")
     add(
         entry["key"],
-        entry["reader"],
+        entry["edition"],
         [entry["source"], entry["text"]],
         entry["permission"],
         notice=entry["rights"],
-        revision=entry["audio_sha256"],
+        revision=digest((SRC / "alpha/listening.json").read_bytes()),
         offline=True,
-        changes="Excerpt, transcription, mono MP3 and approved Greek word study",
+        changes="Text excerpt and approved Greek word study",
     )
     languages = load(SRC / "languages.json")["sources"]
     require(
@@ -254,7 +256,7 @@ def notices(site):
     lines.extend(
         [
             "## Texts and data",
-            "The downloadable library includes three registered English editions, the approved reading trail and a World English Bible listening excerpt. External citations identify sources. They do not grant permission to copy those works.",
+            "The downloadable library includes three registered English editions, the approved reading trail and a World English Bible text excerpt. External citations identify sources. They do not grant permission to copy those works.",
         ]
     )
     for key, r in registry.items():

@@ -2,7 +2,7 @@
 
 [Project vision](README.md) · [First working journey](#e-cosmos-and-the-first-working-journey) · [Release checks](#k-release-and-recovery) · [Find ready work](#find-ready-work) · [Handoff log](#handoff-log)
 
-**Start here.** Read the [development guide](DEVELOPING.md), then check the [handoff log](#handoff-log) and [ready tasks](#find-ready-work). The C09, F09 and G07 decisions are recorded in [the decision register](sources/alpha/decisions-29.json). Synthetic speech is out of scope. The project owner approved the human reading of John 1:1–14 and offline use on 29 December 2026. Check staged work in the handoff before integration.
+**Start here.** Read the [development guide](DEVELOPING.md), then check the [handoff log](#handoff-log) and [ready tasks](#find-ready-work). The C09, F09 and G07 decisions are recorded in [the decision register](sources/alpha/decisions-29.json). Synthetic speech is out of scope. The owner withdrew the recording of John 1:1–14. Keep the passage text-only pending a separately authorised replacement. Check staged work in the handoff before integration.
 
 **Starting point.** The [research archive](dev/README.md) contains the original SQLite pilot, source snapshots and independent measurements. The pilot recorded nine proposed matches and two unresolved note targets. The later research kit traced both references. The [private import checks](DEVELOPING.md#import-and-check-the-private-catalogue) now reproduce these results. See the dated register for the scope of the subsequent decisions.
 
@@ -220,13 +220,13 @@ Build comparative reading and named canon profiles on the existing inventories a
 - [x] **J01** `L06 C10` Extend language coverage with a documented lexicon or additional morphological analysis. Check text, annotation and derivative rights separately. Provide a citation-only fallback.
 - [x] **J02** `J01 B03` Attach cited senses and competing grammatical analyses to existing occurrences. Preserve their separate source identities. Round-trip Hebrew pointing, Greek accents and Latin punctuation without changing the display text.
 - [x] **J03** `J02 D04` Extend the existing word inspector with sense comparisons and coverage filters. Test a word with multiple senses and a translation with no reliable word alignment.
-- [x] **J04** `B01 D02` Prepare a short, explicitly reusable recording with a documented text, credit, permission and transcript. Build user-initiated playback, pause and a visible text fallback. No autoplay or dependency on audio for navigation.
-- [x] **J05** `J03 J04 C03` **Human.** Verify the examples against the named editions and the recording against the transcript. Check redistribution and offline rights. If a recording cannot be cleared, keep its task open and retain text-only access.
+- [ ] **J04** `B01 D02` Prepare a short, explicitly reusable recording with a documented text, credit, permission and transcript. Build user-initiated playback, pause and a visible text fallback. No autoplay or dependency on audio for navigation.
+- [ ] **J05** `J03 J04 C03` **Human.** Verify the examples against the named editions and the recording against the transcript. Check redistribution and offline rights. If a recording cannot be cleared, keep its task open and retain text-only access.
 - [x] **J06** `A06 D06` Store bookmarks, reading preferences and last selection in IndexedDB with a schema version. Test clearing data, disabled storage and migration. Keep reading history off shared URLs.
 - [x] **J07** `J06 F06` Add a web app manifest, service worker and explicit reading downloads. Show size and coverage before download. Cache only allowed content with its credits and provide a removal control.
 - [x] **J08** `J07` Stage updates by manifest version. Activate a pack only when required files match. Simulate insufficient space, interruption and corrupt data. Preserve the last working pack and identify stale content to the reader.
 - [x] **J09** `J08 H08` Save a complete permitted trail with referenced passages, evidence and credits. Label remote-only items. Reconcile withdrawals on reconnect and test that a withdrawn step cannot be shown as current.
-- [x] **J10** `J05 J09` **Check.** Open a saved journey without a connection, inspect an original word, play a permitted recording or show its offline restriction, restart and return to a bookmark. Reconnect, update and remove the pack.
+- [ ] **J10** `J05 J09` **Check.** Open a saved journey without a connection, inspect an original word, play a permitted recording or show its offline restriction, restart and return to a bookmark. Reconnect, update and remove the pack.
 
 ## K. Release and recovery
 
@@ -327,6 +327,8 @@ for key, (checked, needs, label) in tasks.items():
 </details>
 
 ## Handoff log
+
+Codex · 29 December 2026 · J04, J05 and J10 reopened at the owner’s request following withdrawal of the John recording. The [text-only journey](dev/phase-three.md) keeps the Scripture, Greek word study and bookmarks. The earlier recording approval below is superseded. No replacement audio or change of translation is authorised.
 
 Codex · 29 December 2026 · J04, J05 and J10 verified on main · [deployment 559f500](https://github.com/mbaldwinsmith/empyreum/actions/runs/52585036408) · pipeline, web and dev · [listening and offline evidence](dev/phase-three.md) and [performance record](dev/phase-three-performance.md). The project owner approved the John 1:1–14 recording, transcript, evidence, offline use and deployment. The live manifest matched the local package. The audio matched all 495,164 approved bytes. All 14 verses, citations and five offline packs verified. Persistent Chromium restart, bookmark return, Greek, play, pause, fallback, update and removal passed at 320, 393 and 1366 pixels. The packaged desktop and emulated mobile benchmarks passed. K01 remains open for instrumented modest phone measurements.
 

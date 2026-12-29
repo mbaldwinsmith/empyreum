@@ -1,30 +1,14 @@
-# Listening to Scripture · J04, J05 and J10
+# John 1:1–14 · Text and Greek word study
 
-**29 December 2026 · approved for publication and offline use.** The first listening journey pairs a human reading with a complete printed transcript, a Greek word study and a verse bookmark. The project owner approved the [recording](../sources/alpha/listening.mp3), [transcript and evidence](../sources/alpha/listening.json), offline use and deployment to main on 29 December 2026. The recording is the fifth pack in the library. No listening content loads with the main application.
+The owner withdrew the recording on 29 December 2026. The earlier recording approval is superseded. The [passage](../sources/alpha/listening.json) retains the wording of the [24 January 2006 World English Bible](https://www.mail-archive.com/bible@ebible.org/msg03174.html). Verses 3 and 14 differ from the [current edition](https://ebible.org/eng-web/JHN01.htm). The [publisher](https://ebible.org/eng-web/copyright.htm) places the text in the public domain. The approved Greek study carries separate credits.
 
-## Source record
+The release verifies the text and rendered page, rejects the withdrawn MP3 and checks for embedded audio. The offline worker removes the withdrawn pack revision on activation. It leaves the other saved readings and bookmark storage alone. Reopen the library online and save *In the beginning* again to keep the text offline.
 
-The [eBible.org MP3 catalogue](https://ebible.org/webaudio/mp3.htm) identifies both the text and recordings as public domain, permits redistribution and explicitly describes offline playback. It credits Michael Paul Johnson and other volunteers as a group. The individual voice is unconfirmed. The collection is the World English Bible. Keep this witness distinct from the British edition in Empyreum.
-
-The [original chapter](https://ebible.org/webaudio/John01.mp3) has SHA-256 `9372cb41e770a8e40a4d0d311090afc144036fa63f681c419b84652370638f81`. Decode the speech between the end of the spoken introduction and the start of verse 15. The reviewed excerpt has SHA-256 `407066fa97e7b3e163ec467c01349e756a6a0983e4c2a707823f719982264f85`. The encoder version affects the bytes. Preserve the reviewed file.
-
-```sh
-ffmpeg -v error -i John01.mp3 -ss 15.10 -t 82.42 -map_metadata -1 -ac 1 -ar 24000 -c:a libmp3lame -b:a 48k John-1-1-14.mp3
-```
-
-The 227 normalised transcript words match the [24 January 2006 text from the WEB editors](https://www.mail-archive.com/bible@ebible.org/msg03174.html). This corroborates the earlier wording in verses 3 and 14 without identifying the exact script used for the recording. Compare the [current edition](https://ebible.org/eng-web/JHN01.htm). Automated recognition of the final MP3 with Vosk 0.3.45 and vosk-model-small-en-us-0.15 agreed on 225 words. The two uncertain recognitions at 1:07 and 1:09 in verse 13 were highlighted for the editor. The Greek example comes from the existing approved occurrence register and carries its own source and analysis credits. No new translation alignment was inferred.
-
-## Release checks
-
-The publisher verifies the exact transcript register, audio digest and approved Greek occurrence before adding the listening pack. The release policy also checks the complete rendered file. The package includes the recording credit and its source links. Run the following from the repository with site pointing at the packaged empyreum directory, Python Playwright installed and CHROMIUM set.
+With the packaged directory in site and CHROMIUM set, run the following checks.
 
 ```sh
 python web/tests/listening.py "$site"
 python web/tests/offline_library.py --site "$(dirname "$site")"
 ```
 
-Open /empyreum/offline/ and choose the first journey. The audio and transcript are one verified copy. The bookmark stores the verse ID locally, scoped to the site, edition and transcript. It survives a presentation update and removal of the downloaded pack. Clear it by selecting the bookmarked verse again. Audio never starts automatically. When audio fails, all 14 verses and the word study remain readable.
-
-The Chromium test closes the persistent browser, makes the server unavailable and launches again offline at 320, 393 and 1366 pixels. It checks bookmark return, Greek grammar, keyboard playback, pause, decoder failure, reconnection, a simulated revision, replacement and removal. The five-pack checks also exercise the three complete editions and withdrawal of the other saved trail at 320 and 1200 pixels.
-
-See the [K01 measurement record](phase-three-performance.md) for device conditions and limits. A named modest physical phone check is still outstanding.
+Keep J04, J05 and J10 open until a replacement recording is separately cleared, approved and verified. See the [K01 measurement record](phase-three-performance.md) for the remaining physical phone check.

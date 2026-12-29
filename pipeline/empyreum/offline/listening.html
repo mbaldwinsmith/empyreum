@@ -20,12 +20,6 @@ p{margin:.55rem 0}
 header{text-align:center;padding:.6rem 0 1rem}
 header span{color:var(--gold);letter-spacing:.14em;font-size:.82rem;text-transform:uppercase}
 header p,footer,small{color:#c4d4e9}
-aside{padding:.6rem .8rem;background:#192f50;border-radius:1.2rem;border:1px solid var(--line)}
-@media (min-height:28rem){
-  html{scroll-padding-top:6rem}
-  aside{position:sticky;top:.25rem;z-index:1;box-shadow:0 .4rem 1.4rem #08101e66}
-}
-audio{width:100%;display:block}
 #feedback{font-size:.95rem;color:#b4eee0}
 nav{display:flex;gap:.6rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
 details,footer{border-block-start:1px solid var(--line);margin-top:1rem;padding-top:.6rem}
@@ -42,11 +36,7 @@ footer a{margin-right:.8rem}
 <nav><a href="./">← Offline library</a><button id="resume" hidden></button></nav>
 <header><span>✦ $passage ✦</span>
 <h1>$title</h1>
-<p>$edition<br>$reader</p></header>
-<aside aria-label="Listen to the passage">
-<audio aria-label="$passage · $reader" controls preload="metadata" src="data:audio/mpeg;base64,$audio"></audio>
-</aside>
-<p id="error" role="status" hidden>Audio unavailable. Read the full transcript below.</p>
+<p>$edition · 2006</p></header>
 <details>
 <summary>Explore the Greek word <b lang="grc">$word</b></summary>
 <p><strong>$sense</strong> · $address</p><p>$note</p>
@@ -54,8 +44,8 @@ footer a{margin-right:.8rem}
 <p>$credit</p>
 <a href="$reference" target="_blank" rel="noopener">$citation (online) ↗</a>
 </details>
-<section aria-labelledby="transcript">
-<h2 id="transcript">Transcript</h2>
+<section aria-labelledby="passage">
+<h2 id="passage">John 1:1–14</h2>
 <small>Select a verse number to bookmark it on this device. Select it again to clear it.</small>
 <div id="feedback" role="status"></div>
 $verses
@@ -63,8 +53,8 @@ $verses
 <footer>
 <h2>Sources and permissions</h2>
 <p>$rights</p>
-<a href="$source">Full chapter (online) ↗</a>
-<a href="$permission">Recording rights (online) ↗</a>
+<a href="$source">Current edition (online) ↗</a>
+<a href="$permission">Text rights (online) ↗</a>
 <a href="$text">2006 text (online) ↗</a>
 <p>$greek</p>
 $terms
@@ -72,10 +62,6 @@ $terms
 </footer>
 </main>
 <script>
-const audio=document.querySelector('audio')
-const fallback=()=>{document.getElementById('error').hidden=false}
-audio.addEventListener('error',fallback)
-if(audio.error)fallback()
 const resume=document.getElementById('resume')
 const feedback=document.getElementById('feedback')
 const buttons=Array.from(document.querySelectorAll('section button'))
