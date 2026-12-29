@@ -112,9 +112,12 @@ jobs:
           python dev/test_release.py
           python dev/release.py web/dist --version "$GITHUB_SHA" --out candidate
       - name: Check the packaged site under the repository path
+        timeout-minutes: 6
         run: |
           python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
+          export CHROMIUM="$(command -v google-chrome)"
+          test -x "$CHROMIUM"
+          "$CHROMIUM" --version
           python -m http.server 4392 --bind 127.0.0.1 --directory candidate >"$RUNNER_TEMP/http.log" 2>&1 &
           pid=$!
           trap 'kill "$pid"' EXIT
