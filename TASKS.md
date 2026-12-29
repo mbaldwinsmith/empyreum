@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · 29 December 2026 · E08, I09 · Owner approved publishing the All Verses spiral layout in web/src. Checked all three editions at 320, 393 and 1366 CSS pixels, region to verse navigation, linked verse return and labels. Mobile testing used Chromium emulation. Release policy refreshed for the approved build.
+
 Codex · 29 December 2026 · C04–C07, I09–I10 · Phase 5B approved for publication. This supersedes both private holds below. The owner approved the new editorial links, guides and publication. See [release checks](dev/release-review.md) and the versioned register in sources/alpha/contemplative-release.json. Verify the main workflow and live release after publishing. Audio remains on hold.
 
 Codex · 29 December 2026 · Phase 5B private rehearsal complete, awaiting owner approval for editorial links and publication. Supersedes the Phase 5 reading hold below. The owner approved all sixteen readings and supporting evidence. The private catalogue has 42 writer guides, 21 theological paths and 30 shared-passage links. Verified all guides and paths at 360 and 1366 px, sixteen passage returns, four six-view journeys and 112 web tests. Three independent reviews reached at least 9/10 on both layouts in Chromium. No physical device or screen reader test. The private overlay, approval records and staged catalogue stay outside Git. Keep publication and audio on hold.

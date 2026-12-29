@@ -1,19 +1,17 @@
-# Empyreum · The Patristic Cosmos
+# Empyreum · The spiral Scripture Galaxy
 
-29 December 2026 · Phase 5 and 5B
+29 December 2026 · All Verses
 
-Policy SHA-256 `aa306e928dc8b47394247c2bfcad5f563d0f0f52aaf6d8cbabfc2c55d983ff75`
+Policy SHA-256 `caa08b396552d14d7adf14214f9fe52c0438aba2fcd534f29ec3702b4ea5c47a`
 
-Home page SHA-256 `61c897996eabf04ff948948757f6f77248b70342a687bf79937e7903828be477`
+Home page SHA-256 `cbde5a5cb5820750e5c4ed1e5335d2d4a004522c08be2d701e6e3cd9329a497e`
 
-The owner approved sixteen readings and their evidence, then the proposed connections and publication. The release register binds both reviews to the exact catalogue. Opening a source may require an internet connection. External works and translations retain their own terms.
+The owner approved publishing the spiral layout. The verse stars form two continuous arms with a shared luminous centre. Each region label points to a verse in that region. Proximity is visual and does not establish a textual relationship.
 
 ## What to try
 
-Choose Writers, then St Maximus the Confessor. Open a reading or choose Creation Transfigured. Select a star once to preview it or again to centre it. The numbered list gives the same destinations. The six new paths present editorial comparisons. Shared passages identify at least one verse in common without implying that one writer relied on the other.
+Choose All verses, then Gospels, Luke and Luke 1. Turn on threads, follow a connection and use Back to return. Reset the sky to see both arms again.
 
 ## Rehearsal
 
-The production catalogue matched the reviewed data. Checks covered 42 writer guides and 21 paths at 360 and 1366 CSS pixels, all sixteen passage returns, and four sample journeys across six views. Independent design, accessibility and attribution reviews scored at least 9/10 on both layouts. Mobile checks used Chromium emulation. Physical devices and screen readers remain untested in this round.
-
-Local results include 112 reader tests, 82 pipeline tests, 17 staged-site checks, 14 offline checks and four packaging checks. The local build reused verified research assets from the preceding release. GitHub Pages performs a separate source build. The original Scripture landing view and text-only John prologue remain available.
+All 113 reader tests passed. Chromium checks at 320, 393 and 1366 CSS pixels covered the three editions, label placement, zoom, navigation and cross-reference return. Mobile layouts used touch emulation. The production assets matched the reviewed preview. The Scripture data, the approved Patristic Cosmos catalogue and the texts of the offline editions are unchanged. The offline packages include the updated reader.

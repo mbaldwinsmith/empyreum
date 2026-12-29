@@ -10,14 +10,15 @@ const books=['PSA','OBA','GEN','1MA','DAG','JHN','ACT','HEB','JAS','REV','PS2','
   }))}))
 }))
 const {groups,places}=addresses(books,0)
-it('packs every indexed text once per level with area proportional to the number of entries',()=>{
+it('places every indexed text once per level and anchors each label to its own verses',()=>{
   const layout=galaxy(books,groups,places)
   for(const level of [layout.regions,layout.volumes,layout.chapters]){
+    for(const group of level)expect(group.ids).toContain(group.anchor)
     expect(level.flatMap(c=>c.ids).sort((a,b)=>a-b)).toEqual(places.map((_,i)=>i))
   }
   expect(layout.xyz.every(Number.isFinite)).toBe(true)
   expect(places.every((_,i)=>Math.abs(layout.xyz[3*i]!)<1&&Math.abs(layout.xyz[3*i+1]!)<1)).toBe(true)
-  expect((layout.volumes[0]!.r/layout.volumes[1]!.r)**2).toBeCloseTo(22/4)
+  expect(layout.volumes[0]!.ids).toHaveLength(22)
   expect(layout.regions).toHaveLength(11)
   expect(family('BEL')).toBe(family('DAN'))
   expect(family('PS2')).toBe(family('PSA'))
@@ -35,15 +36,14 @@ it('resolves printed references by native address, merging reciprocal links and 
 
 import regions from '../src/galaxy-regions.v1.json'
 
-it('defines unique public collection codes, finite anchors and an unassigned fallback',()=>{
+it('defines unique public collection codes, an unassigned fallback',()=>{
   const codes=new Set<string>()
   const names=new Set<string>()
-  for(const [name,colour,group,x,y] of regions){
+  for(const [name,colour,group] of regions){
     expect(name).toBeTruthy()
     expect(names.has(String(name))).toBe(false)
     names.add(String(name))
     expect(colour).toMatch(/^#[a-f0-9]{6}$/i)
-    expect([x,y].every(Number.isFinite)).toBe(true)
     if(group)for(const code of String(group).split(' ')){
       expect(codes.has(code)).toBe(false)
       codes.add(code)
@@ -51,4 +51,32 @@ it('defines unique public collection codes, finite anchors and an unassigned fal
   }
   expect(regions.at(-1)?.[2]).toBe('')
   expect(family('unknown')).toBe(regions.length-1)
+})
+
+it('winds both arms from the centre outwards with clear space between them',()=>{
+  const sample=['GEN','JHN'].map(code=>({code,name:code,chapters:Array.from({length:70},(_,i)=>({
+    label:String(i+1),verses:Array.from({length:50},(_,v)=>({kind:'text',id:code+i+'.'+v,label:String(v+1)}))
+  }))}))
+  const {groups,places}=addresses(sample,0)
+  const {xyz,regions}=galaxy(sample,groups,places)
+  // Measure each arm's mean direction in successive annuli after removing
+  // the display tilt. Loose bounds allow changes to pitch and star scatter.
+  const arms=regions.map(group=>{
+    const bands=Array.from({length:8},()=>({x:0,y:0,n:0}))
+    for(const id of group.ids){
+      const x=xyz[3*id]!,y=xyz[3*id+1]!
+      const u=.92*x-.39*y,v=(.39*x+.92*y)/.77
+      const a=bands[Math.floor(10*Math.hypot(u,v))-1]
+      if(a){a.x+=u;a.y+=v;a.n++}
+    }
+    return bands.map((a,i)=>{
+      expect(a.n).toBeGreaterThan(100)
+      expect(Math.hypot(a.x,a.y)/a.n).toBeGreaterThan((i+1)*.06)
+      return Math.atan2(a.y,a.x)
+    })
+  })
+  for(const [i,angle] of arms[0]!.entries()){
+    expect(Math.cos(angle-arms[1]![i]!)).toBeLessThan(-.9)
+    if(i)expect(Math.sin(arms[0]![i-1]!-angle)).toBeGreaterThan(.15)
+  }
 })

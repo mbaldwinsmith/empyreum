@@ -1,13 +1,13 @@
 [
-  ["Pentateuch", "#ffd198", "GEN EXO LEV NUM DEU", -0.54, -0.68],
-  ["History", "#8ec6ff", "JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST ESG TOB JDT 1MA 2MA 3MA 4MA 1ES 2ES", 0.39, -0.62],
-  ["Wisdom & Poetry", "#d5afff", "JOB PSA PS2 PRO ECC SNG WIS SIR MAN", -0.59, -0.01],
-  ["Major Prophets", "#ffac9f", "ISA JER LAM BAR LJE EZK DAN DAG BEL SUS", 0.07, 0.01],
-  ["Minor Prophets", "#84e6de", "HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL", 0.79, -0.08],
-  ["Gospels", "#ffe89e", "MAT MRK LUK JHN", -0.6, 0.64],
-  ["Acts", "#9ee4ff", "ACT", -0.24, 0.42],
-  ["Pauline Epistles", "#a7b6ff", "ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB", 0.15, 0.69],
-  ["Catholic Epistles", "#95ebbf", "JAS 1PE 2PE 1JN 2JN 3JN JUD", 0.78, 0.31],
-  ["Revelation", "#ffabc9", "REV", 0.7, 0.79],
-  ["Other writings", "#d1daef", "", -0.86, 0.65]
+  ["Pentateuch", "#ffd198", "GEN EXO LEV NUM DEU"],
+  ["History", "#8ec6ff", "JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST ESG TOB JDT 1MA 2MA 3MA 4MA 1ES 2ES"],
+  ["Wisdom & Poetry", "#d5afff", "JOB PSA PS2 PRO ECC SNG WIS SIR MAN"],
+  ["Major Prophets", "#ffac9f", "ISA JER LAM BAR LJE EZK DAN DAG BEL SUS"],
+  ["Minor Prophets", "#84e6de", "HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL"],
+  ["Gospels", "#ffe89e", "MAT MRK LUK JHN"],
+  ["Acts", "#9ee4ff", "ACT"],
+  ["Pauline Epistles", "#a7b6ff", "ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB"],
+  ["Catholic Epistles", "#95ebbf", "JAS 1PE 2PE 1JN 2JN 3JN JUD"],
+  ["Revelation", "#ffabc9", "REV"],
+  ["Other writings", "#d1daef", ""]
 ]

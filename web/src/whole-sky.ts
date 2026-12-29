@@ -21,6 +21,10 @@ const fmt=(n:number)=>n.toLocaleString('en-GB')
 function painter(canvas:HTMLCanvasElement) {
   const ctx=canvas.getContext('2d')
   if (!ctx) return
+  // Scatter light from the projected verses on a reduced canvas. The glow
+  // follows the current camera and never contributes extra pickable stars.
+  const haze=document.createElement('canvas')
+  const soft=haze.getContext('2d')
   let image:ImageData|undefined
   return (xy:Float32Array,ratio:number,zoom:number,group?:number[],colours?:Uint8Array)=>{
     const {width,height}=canvas
@@ -51,6 +55,17 @@ function painter(canvas:HTMLCanvasElement) {
     ctx.putImageData(image,0,0)
     ctx.setTransform(ratio,0,0,ratio,0,0)
     ctx.globalCompositeOperation='lighter'
+    if(soft&&!group&&zoom<5){
+      const w=Math.ceil(width/6),h=Math.ceil(height/6)
+      if(haze.width!==w||haze.height!==h){haze.width=w;haze.height=h}
+      soft.clearRect(0,0,w,h)
+      soft.filter='blur('+ratio+'px)'
+      soft.drawImage(canvas,0,0,w,h)
+      ctx.save()
+      ctx.globalAlpha=Math.min(.71,(5-zoom)*.29)
+      ctx.drawImage(haze,0,0,width/ratio,height/ratio)
+      ctx.restore()
+    }
     const step=zoom>14?3:zoom>5?27:zoom>2?89:321
     for(let i=0;i<xy.length/2;i+=step){
       const x=xy[2*i]!,y=xy[2*i+1]!
@@ -106,7 +121,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
     taps.reset()
     const id=group.ids[0]!
     const b=bounds(group.ids)
-    const z=Math.min(200,Math.max(level,nav.view.zoom*Math.min(width*.70/(b.w||1),height*.65/(b.h||1))))
+    const z=Math.min(200,Math.max(1,nav.view.zoom*Math.min(width*.86/(b.w||1),height*.78/(b.h||1))))
     const token=level+':'+id+':'+z
     scopes.set(token,group)
     nav.centre(token,b.x,b.y,z)
@@ -216,7 +231,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
         const b=bounds(group.ids)
         if(b.x+b.w/2<0||b.y+b.h/2<0||b.x-b.w/2>width||b.y-b.h/2>height)continue
         const title=chapters?reference(scripture.editions,{...data.places[id]!,verse:null}):group.name
-        candidates.push({...b,title,colour:group.colour,id,group,priority:group.ids.length+(group.ids.includes(chosen)?100000:0),offset:b.h*.41+9})
+        candidates.push({x:xy[group.anchor*2]!,y:xy[group.anchor*2+1]!,title,colour:group.colour,id,group,priority:group.ids.length+(group.ids.includes(chosen)?100000:0),offset:b.h*.41+9})
       }
     }else{
       const linked=new Set(links.map(l=>l.index))
@@ -229,6 +244,14 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
         candidates.push({x:a,y:b,title:reference(scripture.editions,p),colour:linked.has(i)?'#ffe49f':'#e3edff',id:i,
           priority:(linked.has(i)?10000:0)-Math.hypot(a-width/2,b-height/2),offset:21})
       }
+    }
+    // Prefer open sky for overview labels. A coarse density map avoids
+    // testing every label candidate against tens of thousands of verses.
+    const cell=12,columns=Math.ceil(width/cell),rows=Math.ceil(height/cell)
+    const counts=overview?new Uint32Array(columns*rows):undefined
+    if(counts)for(let i=0;i<xy.length;i+=2){
+      const u=Math.floor(xy[i]!/cell),v=Math.floor(xy[i+1]!/cell)
+      if(u>=0&&u<columns&&v>=0&&v<rows)counts[u+v*columns]!++
     }
     candidates.sort((a,b)=>overview?b.id-a.id:b.priority-a.priority)
     for(const c of candidates){
@@ -252,7 +275,17 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
           const dx=p.x-c.x,dy=p.y-c.y
           const length=Math.hypot(dx,dy)
           let score=length*.7+Math.abs(dx)*.2
+          const inner=Math.min(width,height)*.17
+          const gap=Math.hypot(Math.max(0,Math.abs(p.x-width/2)-w/2),Math.max(0,Math.abs(p.y-height/2)-h/2))
+          score+=Math.max(0,inner-gap)*3
           if(compact)score+=Math.max(0,length-Math.max(32,c.offset+6))*7
+          if(counts){
+            const left=Math.floor((p.x-w/2)/cell),right=Math.floor((p.x+w/2)/cell)
+            const top=Math.floor((p.y-h/2)/cell),bottom=Math.floor((p.y+h/2)/cell)
+            for(let v=top;v<=bottom;v++)for(let u=left;u<=right;u++){
+              score+=Math.min(12,counts[v*columns+u]!*.36)
+            }
+          }
           for(const b of candidates){
             const gap=Math.hypot(Math.max(0,Math.abs(p.x-b.x)-w/2),Math.max(0,Math.abs(p.y-b.y)-h/2))
             score+=Math.max(0,Math.min(compact?44:74,b.offset)-gap)*(b===c?2:3)
@@ -304,13 +337,14 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
     const highlight=view.focus?data.groups[place().book]![place().chapter]:scope?.ids
     const ctx=paint(xy,ratio,view.zoom,highlight,sky.colours)
     ctx.globalCompositeOperation='lighter'
-    for(const group of sky.volumes){
-      if(!group.ids.length||scope&&group.region!==scope.region)continue
-      const b=bounds(group.ids),r=Math.max(12,b.w,b.h)*.94
-      if(b.x+r<0||b.x-r>width||b.y+r<0||b.y-r>height||r>width*2)continue
-      const light=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,r)
-      light.addColorStop(0,group.colour+'24');light.addColorStop(1,group.colour+'00')
-      ctx.fillStyle=light;ctx.fillRect(b.x-r,b.y-r,r*2,r*2)
+    if(!highlight&&view.zoom<5){
+      const centerX=width/2+view.x,centerY=height/2+view.y
+      const r=Math.min(width,height)*.145*view.zoom
+      const light=ctx.createRadialGradient(centerX,centerY,0,centerX,centerY,r)
+      light.addColorStop(0,'#fff2bbdc')
+      light.addColorStop(.26,'#ffbc6385')
+      light.addColorStop(1,'#de813200')
+      ctx.fillStyle=light;ctx.fillRect(centerX-r,centerY-r,2*r,2*r)
     }
     ctx.globalCompositeOperation='source-over'
     illuminate(ctx,xy[2*chosen]!,xy[2*chosen+1]!)
