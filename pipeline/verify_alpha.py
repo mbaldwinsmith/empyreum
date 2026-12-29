@@ -560,12 +560,16 @@ def test_private_supplement_excluded():
 def test_offline_library():
     home = DIST / "offline"
     assert {f.name for f in home.iterdir()} - {"song.pack", "versions.json"} == {
-        "index.html", "worker.js", "app.webmanifest", "star-192.png", "star-512.png"
+        "index.html", "worker.js", "app.webmanifest", "empyreum-192.png", "empyreum-512.png"
     }
     manifest = json.loads((home / "app.webmanifest").read_bytes())
     assert manifest["start_url"] == manifest["scope"] == "./"
+    assert any(i.get("purpose") == "maskable" and i["sizes"] == "512x512" for i in manifest["icons"])
     for icon in manifest["icons"]:
-        assert (home / icon["src"]).read_bytes().startswith(b"\x89PNG")
+        image = (home / icon["src"]).read_bytes()
+        assert image.startswith(b"\x89PNG")
+        assert image == (ROOT / "pipeline/empyreum/offline" / icon["src"]).read_bytes()
+        assert icon["sizes"] == "x".join(str(int.from_bytes(image[i:i+4], "big")) for i in (16, 20))
     html = (home / "index.html").read_text(encoding="utf-8")
     items = json.loads(html.rsplit("start(", 1)[1].split(")\n</script>", 1)[0])
     worker = (home / "worker.js").read_text(encoding="utf-8")

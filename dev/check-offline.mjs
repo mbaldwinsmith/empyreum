@@ -39,19 +39,19 @@ import { runInNewContext } from 'node:vm'
 // Exercise the deployed event handlers without a live connection or browser.
 const scope='https://example.org/empyreum/offline/'
 const page=scope+'read-sample.html'
-function worker(entry) {
+function worker(entry,extra={},request,store) {
   const template=readFileSync(new URL('../pipeline/empyreum/offline/worker.js',import.meta.url),'utf8')
   const listeners={}
-  const source=template.replace('/*editions*/',JSON.stringify([{key:'sample',snapshot:'s1'}]))
+  const source=template.replace('/*editions*/',JSON.stringify([{key:'sample',snapshot:'s1',...extra}]))
     .replace('/*shell*/',JSON.stringify('saved library'))
   runInNewContext(source,{
     URL,Response,
     self:{registration:{scope},addEventListener:(name,cb)=>{listeners[name]=cb}},
     caches:{open:async name=>{
       assert.equal(name,'empyreum:offline:v1:'+scope)
-      return {match:async key=>key===page?entry:undefined}
+      return store??{match:async key=>key===page?entry:undefined}
     }},
-    fetch:async()=>{throw Error('disconnected')}
+    fetch:request??(async()=>{throw Error('disconnected')})
   })
   return (url,mode='navigate',method='GET')=>{
     let answer
@@ -74,8 +74,29 @@ test('deleted and superseded readers are unavailable',async()=>{
 })
 test('ignore other navigation, private inputs and non-navigation requests',()=>{
   const visit=worker(undefined)
-  for (const url of [scope+'notes.json',scope+'read-unlisted.html',scope+'../',scope+'review.html'])
+  for (const url of [scope+'notes.json',scope+'../',scope+'review.html'])
     assert.equal(visit(url),undefined)
   assert.equal(visit(page,'cors'),undefined)
   assert.equal(visit(page,'navigate','POST'),undefined)
+})
+
+test('a disconnected worker never serves a trail with a mismatched revision',async()=>{
+  const old=new Response('withdrawn',{headers:{'X-Empyreum-Snapshot':'s1','X-Empyreum-Revision':'old'}})
+  assert.equal((await worker(old,{trail:true,sha:'new'})(page)).status,404)
+})
+test('a withdrawn trail disappears on reconnect even if the worker update fails',async()=>{
+  const store=cache()
+  store.match=async()=>store.active
+  store.delete=async()=>{store.active=null}
+  await save(pack,store,page,new AbortController().signal,async()=>new Response(raw))
+  const visit=worker(store.active,{trail:true,sha:pack.sha},async()=>Response.json({version:1,packs:{}}),store)
+  assert.equal((await visit(page)).status,404)
+  assert.equal(store.active,null)
+  assert.equal((await visit(page)).status,404)
+})
+
+test('a retired saved link has an offline route back to the library',async()=>{
+  const response=await worker(undefined)(scope+'read-unlisted.html')
+  assert.equal(response.status,404)
+  assert.match(await response.text(),/Open offline library/)
 })

@@ -36,6 +36,7 @@ export async function start(packs) {
     return el
   }
   const url=key=>new URL('./read-'+key+'.html',location.href).href
+  const withdrawn=new Set()
   async function reconcile() {
     if (!navigator.onLine) return
     try {
@@ -45,13 +46,17 @@ export async function start(packs) {
       if(current.version!==1 || !current.packs)throw Error()
       if(packs.some(p=>current.packs[p.key]!==p.sha) || Object.keys(current.packs).length!==packs.length){
         status.textContent='The catalogue has changed. Refresh to see available copies.'
-        await navigator.serviceWorker.getRegistration().then(r=>r?.update())
+        const cache=await caches.open('empyreum:offline:v1:'+new URL('./',location.href).href)
         for(const {pack,controls,feedback} of rows){
           if(pack.trail && current.packs[pack.key]!==pack.sha){
+            withdrawn.add(pack.key)
             controls.replaceChildren()
+            const saved=await cache.match(url(pack.key))
+            if(saved?.headers.get('X-Empyreum-Revision')===pack.sha)await cache.delete(url(pack.key))
             feedback.textContent='This trail has changed or been withdrawn.'
           }
         }
+        await navigator.serviceWorker.getRegistration().then(r=>r?.update())
       }
     } catch {status.textContent='Could not check for changes. Saved copies may be out of date.'}
   }
@@ -93,7 +98,11 @@ export async function start(packs) {
       async function draw(message='',focus=false) {
         const current=state(pack,await cache.match(key))
         controls.replaceChildren()
-        if (current==='saved'||current==='older') {
+        if(withdrawn.has(pack.key)){
+          feedback.textContent='This trail has changed or been withdrawn.'
+          return
+        }
+        if (current==='saved'||(current==='older'&&!pack.trail)) {
           const a=append(controls,'a','Read saved copy')
           a.className='read'
           a.href=key
@@ -116,6 +125,10 @@ export async function start(packs) {
               result=abort.signal.aborted?'Cancelled.':e.name==='QuotaExceededError'?
                 'Not enough space. Free some storage and try again.':'Download could not be verified. Reconnect and try again.'
             }
+            if(pack.trail && !result){
+              if(withdrawn.has(pack.key))await cache.delete(key)
+              else await reconcile()
+            }
             await draw(result,true)
           }
         }
@@ -132,6 +145,7 @@ export async function start(packs) {
     }
     addEventListener('online',reconcile)
     addEventListener('pageshow',reconcile)
+    addEventListener('focus',reconcile)
     await reconcile()
     const obsolete=(await cache.keys()).filter(r=>!packs.some(p=>url(p.key)===r.url))
     if (obsolete.length) append(root,'button','Remove copies outside this catalogue').onclick=async()=>{

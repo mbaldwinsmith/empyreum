@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Empyreum · Light over the open Scriptures</title>
+  <defs>
+    <radialGradient id="sky" cy=".43" r=".59">
+      <stop stop-color="#51628e"/><stop offset=".44" stop-color="#1b305b"/>
+      <stop offset=".78" stop-color="#0b1731"/><stop offset="1" stop-color="#060e20"/>
+    </radialGradient>
+    <linearGradient id="gold" x2=".27" y2="1">
+      <stop stop-color="#ffe1a1"/><stop offset=".49" stop-color="#fff6ce"/>
+      <stop offset="1" stop-color="#e4a652"/>
+    </linearGradient>
+    <path id="leaf" d="M243 360 Q197 321 107 315 L107 345 Q187 346 243 378Z"/>
+    <path id="cover" d="M91 335V362 Q190 361 256 397" fill="none" stroke="#dfa44c" stroke-width="10"/>
+    <path id="spark" d="M0-13 Q2-2 12 0 Q2 2 0 13 Q-2 2-12 0 Q-2-2 0-13" fill="#fff0b4"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H512V512H0z"/>
+  <g fill="none" stroke="#e8b961">
+    <path d="M97 292 A163 163 0 1 1 415 292" stroke-width="7"/>
+    <path d="M71 295 A189 189 0 1 1 441 295" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 21" opacity=".75"/>
+  </g>
+  <g transform="translate(256 214)">
+    <use href="#spark" x="-125" y="-54"/><use href="#spark" x="125" y="-54"/>
+    <circle cx="-110" cy="60" r="5" fill="#f7ca79"/><circle cx="110" cy="60" r="5" fill="#f7ca79"/>
+    <path fill="#e5b05f" d="M-84-84L0-21 84-84 21 0 84 84 0 21-84 84-21 0Z"/>
+    <path fill="url(#gold)" stroke="#1b2e51" stroke-width="6" d="M0-164C12-47 27-20 141 0C28 16 16 39 0 150C-16 39-28 16-141 0C-27-20-12-47 0-164Z"/>
+    <path fill="#fffce6" d="M0-107L12-12 88 0 12 12 0 90-12 12-88 0-12-12Z"/>
+  </g>
+  <g fill="url(#gold)">
+    <use href="#leaf"/><use href="#cover"/>
+    <g transform="translate(512 0) scale(-1 1)"><use href="#leaf"/><use href="#cover"/></g>
+  </g>
+</svg>

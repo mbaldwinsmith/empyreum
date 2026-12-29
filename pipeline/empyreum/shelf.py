@@ -1,37 +1,11 @@
 """Build an isolated offline library from the approved stand-alone readers."""
 import hashlib
 import json
-from html import escape
-import math
 import re
-import struct
-import zlib
+from html import escape
 from pathlib import Path
 
 ASSETS = Path(__file__).with_name("offline")
-
-
-def icon(size):
-    """Draw a gold star with an orbital ring at native icon resolution."""
-    def chunk(tag, data):
-        return (struct.pack(">I", len(data)) + tag + data
-                + struct.pack(">I", zlib.crc32(tag + data)))
-
-    image = bytearray()
-    for y in range(size):
-        image.append(0)
-        for x in range(size):
-            u, v = (abs((n + 0.5) / size - 0.5) for n in (x, y))
-            r = math.hypot(u, v)
-            if u ** 0.5 + v ** 0.5 < 0.56:
-                image.extend((255, 219, 143))
-            elif 0.35 < r < 0.362 or 0.264 < r < 0.269:
-                image.extend((133, 190, 210))
-            else:
-                image.extend((13, 24, 43))
-    header = struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
-            + chunk(b"IDAT", zlib.compress(image)) + chunk(b"IEND", b""))
 
 
 def trail(folder, records, readings):
@@ -102,13 +76,18 @@ def build(dist, catalogue, pins, records, readings):
                     start_url="./", scope="./", display="standalone", lang="en-GB",
                     background_color="#0d182b", theme_color="#0d182b", icons=[])
     for size in [192, 512]:
-        name = f"star-{size}.png"
-        (folder / name).write_bytes(icon(size))
+        name = f"empyreum-{size}.png"
+        (folder / name).write_bytes((ASSETS / name).read_bytes())
         manifest["icons"].append(dict(src=name, sizes=f"{size}x{size}", type="image/png"))
+    manifest["icons"].append(dict(manifest["icons"][-1], purpose="maskable"))
     (folder / "app.webmanifest").write_text(json.dumps(manifest), encoding="utf-8")
     study = trail(folder, records, readings)
     if study:
         items.append(study)
+    write_library(folder, items)
+
+
+def write_library(folder, items):
     release = {p["key"]: p["sha"] for p in items}
     (folder / "versions.json").write_text(json.dumps(dict(version=1, packs=release)))
     packs = json.dumps(items, ensure_ascii=False, sort_keys=True).replace("<", r"\u003c")

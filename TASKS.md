@@ -223,9 +223,9 @@ Build comparative reading and named canon profiles on the existing inventories a
 - [ ] **J04** `B01 D02` Prepare a short, explicitly reusable recording with a documented text, credit, permission and transcript. Build user-initiated playback, pause and a visible text fallback. No autoplay or dependency on audio for navigation.
 - [ ] **J05** `J03 J04 C03` **Human.** Verify the examples against the named editions and the recording against the transcript. Check redistribution and offline rights. If a recording cannot be cleared, keep its task open and retain text-only access.
 - [x] **J06** `A06 D06` Store bookmarks, reading preferences and last selection in IndexedDB with a schema version. Test clearing data, disabled storage and migration. Keep reading history off shared URLs.
-- [ ] **J07** `J06 F06` Add a web app manifest, service worker and explicit reading downloads. Show size and coverage before download. Cache only allowed content with its credits and provide a removal control.
-- [ ] **J08** `J07` Stage updates by manifest version. Activate a pack only when required files match. Simulate insufficient space, interruption and corrupt data. Preserve the last working pack and identify stale content to the reader.
-- [ ] **J09** `J08 H08` Save a complete permitted trail with referenced passages, evidence and credits. Label remote-only items. Reconcile withdrawals on reconnect and test that a withdrawn step cannot be shown as current.
+- [x] **J07** `J06 F06` Add a web app manifest, service worker and explicit reading downloads. Show size and coverage before download. Cache only allowed content with its credits and provide a removal control.
+- [x] **J08** `J07` Stage updates by manifest version. Activate a pack only when required files match. Simulate insufficient space, interruption and corrupt data. Preserve the last working pack and identify stale content to the reader.
+- [x] **J09** `J08 H08` Save a complete permitted trail with referenced passages, evidence and credits. Label remote-only items. Reconcile withdrawals on reconnect and test that a withdrawn step cannot be shown as current.
 - [ ] **J10** `J05 J09` **Check.** Open a saved journey without a connection, inspect an original word, play a permitted recording or show its offline restriction, restart and return to a bookmark. Reconnect, update and remove the pack.
 
 ## K. Release and recovery
@@ -327,6 +327,8 @@ for key, (checked, needs, label) in tasks.items():
 </details>
 
 ## Handoff log
+
+Codex · 29 December 2026 · J07–09 verified on main dce0193, including physical installation and automated offline recovery. K01–04 staged on phase-one · pipeline/empyreum/offline, web/tests, dev/release.py and Pages workflow. [Evidence and commands](dev/phase-one.md). New maskable icon and stronger withdrawal handling await integration. K01 needs a timed modest handset run. K02–04 need integration verification. No deployment authorised for this branch.
 
 Codex · 29 December 2026 · C10 D09–10 E08 F10 G08–09 H10 H17 · verified on main 49bc9d39 · [commands, evidence and limits](dev/core-acceptance.md). The complete release passed collection reconciliation, reading, comparison, catalogue substitution and reciprocal journeys. The core-acceptance branch adds regression tests in web/tests and dev, plus easier access to worship evidence and printable connection citations in web/src. These enhancements passed locally and were approved for integration. E09–10 closed after an unaided reader on the live site found the Benedicite through the liturgy menu, identified both Roman and Anglican use and returned easily. See the anonymised report above. K01 remains open for instrumented measurements. Publication of the anonymised report and deployment to main approved on 29 December 2026.
 

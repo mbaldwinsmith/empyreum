@@ -2,6 +2,8 @@
 const editions=/*editions*/
 const shell=/*shell*/
 const base=self.registration.scope
+const unavailable=()=>new Response('<meta charset="utf-8"><p>Saved edition unavailable. This copy may have changed or been removed. <a href="./">Open offline library</a></p>',
+  {status:404,headers:{"Content-Type":"text/html; charset=utf-8"}})
 const readers=new Map(editions.map(p=>[new URL('read-'+p.key+'.html',base).href,p]))
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()))
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
@@ -22,7 +24,11 @@ self.addEventListener('fetch',event=>{
     return
   }
   const pack=readers.get(target.href)
-  if (!pack) return
+  if (!pack) {
+    if(target.href.startsWith(base) && /^read-[\w.-]+\.html$/.test(target.href.slice(base.length)))
+      event.respondWith(Promise.resolve(unavailable()))
+    return
+  }
   event.respondWith((async()=>{
     try {
       const cache=await caches.open('empyreum:offline:v1:'+base)
@@ -30,18 +36,18 @@ self.addEventListener('fetch',event=>{
       if (page && page.headers.get('X-Empyreum-Snapshot')===pack.snapshot) {
         if (!pack.trail) return page
         // A stale open library must not resurrect a withdrawn interpretation.
+        if (page.headers.get('X-Empyreum-Revision')!==pack.sha) throw Error('Superseded')
         let response
         try {response=await fetch(base+'versions.json',{cache:'no-store',redirect:'error'})}
         catch {return page}
         if(response.ok){
           const current=await response.json()
-          if(current.version===1 && current.packs[pack.key]===pack.sha &&
-             page.headers.get('X-Empyreum-Revision')===pack.sha)return page
-          await cache.delete(target.href)
+          if(current.version===1 && current.packs[pack.key]===pack.sha)return page
+          const saved=await cache.match(target.href)
+          if(saved?.headers.get('X-Empyreum-Revision')===pack.sha) await cache.delete(target.href)
         }
       }
     } catch {}
-    return new Response('<meta charset="utf-8"><p>Saved edition unavailable. <a href="./">Open offline library</a></p>',
-      {status:404,headers:{'Content-Type':'text/html; charset=utf-8'}})
+    return unavailable()
   })())
 })
