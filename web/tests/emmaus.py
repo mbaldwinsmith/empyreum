@@ -36,7 +36,22 @@ with sync_playwright() as pw:
           }
           return [count,missing,verses]
         }""")
-        assert result in ([205,28,1962],[3823,328,42427]) and not errors,(errors,result)
+        assert result in ([205,28,1962],[3823,328,42427],[3979,236,45602]) and not errors,(errors,result)
+        if result[0]==3979:
+            assert page.evaluate('''()=>{
+              let selections=0
+              for(const r of rows)for(const [n,options] of Object.entries(r.choices||{})){
+                go(r.date,r.service,+n)
+                for(const [i,[label,parts]] of options.entries()){
+                  document.querySelectorAll('button[aria-pressed]')[i].click()
+                  if(document.querySelectorAll('sup').length!==parts.reduce((a,p)=>a+p[2].length,0))throw Error(label)
+                  if(document.documentElement.scrollWidth>innerWidth)throw Error('overflow '+label)
+                  selections++
+                }
+              }
+              return selections
+            }''')==226
+            assert not errors,errors
         print(width,result)
         page.close()
     browser.close()
