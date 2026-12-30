@@ -25,7 +25,7 @@ export async function verifyPacket(text:string,scripture:Scripture) {
   return data
 }
 
-export function sourcePanel(scripture:Scripture,open:(hash:string)=>void,map:MapSource) {
+export function sourcePanel(scripture:Scripture,open:(hash:string)=>void,map:MapSource,desert?:()=>void) {
   const release=document.querySelector<HTMLMetaElement>('meta[name="reception-release"]')?.content
   const published=release===packet.sha256 && new URLSearchParams(location.search).get('sources')!=='local'
   let data:Reception|undefined
@@ -49,6 +49,7 @@ export function sourcePanel(scripture:Scripture,open:(hash:string)=>void,map:Map
     cancel()
     const host=tag('div')
     root.replaceChildren(host)
+    if(desert)root.prepend(action('Sayings of the Desert',desert))
     if (!data && published) {
       const active=new AbortController()
       task=active

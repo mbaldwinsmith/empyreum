@@ -303,6 +303,9 @@ def package(source, out, version):
     allowed = offline(source)
     files = inventory(source)
     policy = load(POLICY)
+    if sections(files) != policy:
+        print("Candidate section hashes:", dump(sections(files)).decode())
+        print("Candidate home page:", files.get("index.html"))
     check_policy(files, policy)
     generated = notices(source)
     target = out / "empyreum"

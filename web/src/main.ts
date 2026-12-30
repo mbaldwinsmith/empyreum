@@ -606,12 +606,19 @@ button('openHistory').onclick=()=>{
   showHistory(r?.editions===scripture.editions?r:undefined)
   opener=button('openHistory')
 }
+const records=catalogue()
+const desertGroup='Sayings of the Desert'
 const sources=sourcePanel(scripture,openGuide,(view,query,id,neighbour)=>{
   if (quiet.open) quiet.close()
   if (dialog.open) closePanel(false)
   skyHome()
   syncSky?.showSource(view,query,id,neighbour)
-})
+},records.some(c=>c.group===desertGroup)?()=>{
+  const trigger=opener
+  sources.cancel()
+  browseConnections(desertGroup)
+  opener=trigger
+}:undefined)
 function sourceIndex(trigger:HTMLElement,r?:Reader) {
   showPanel('sourceIndex','Fathers and Tradition')
   opener=trigger
@@ -620,9 +627,9 @@ function sourceIndex(trigger:HTMLElement,r?:Reader) {
 if (sources.published) button('sourceIndex').querySelector('span')!.textContent='Fathers & Tradition'
 button('sourceIndex').onclick=()=>sourceIndex(button('sourceIndex'))
 // Browse the released catalogue independently of graph rendering.
-const records=catalogue()
 button('connections').hidden=!records.length
-button('connections').onclick=()=>{
+button('connections').onclick=()=>browseConnections()
+function browseConnections(initial='') {
   showPanel('connections','Reviewed connections')
   const groups=document.createElement('select')
   groups.setAttribute('aria-label','Collection')
@@ -651,9 +658,11 @@ button('connections').onclick=()=>{
       list.append(row)
     }
   }
+  groups.value=initial
   groups.onchange=browseRecords
   panel.append(groups,list)
   browseRecords()
+  if(initial) groups.focus()
 }
 const threads = document.getElementById('threads')?.textContent
 let endThread: (()=>void) | undefined

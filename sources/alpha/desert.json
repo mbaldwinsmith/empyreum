@@ -1,0 +1,2625 @@
+{
+  "version": 1,
+  "status": "approved",
+  "base": "93e09b64320613277d4f5dd746a825cb04b43cfa14eff3df76bd5e3770bb5987",
+  "snapshot": "snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4",
+  "items": [
+    {
+      "id": "connection/9b3f5f8a23e60be4",
+      "see": [
+        "connection/0d47257fb0fcdaf1",
+        "connection/f79d0f2528e9c955",
+        "connection/bf78a92cc354f0d7",
+        "connection/055ab4a569c2b128",
+        "connection/cbe0d83cc75e8a9a",
+        "connection/35405176189dfd40",
+        "connection/82a2a4d5d1efe8b4",
+        "connection/6935723902a8758d",
+        "connection/e4dbf1b96cdefbe7",
+        "connection/79fe77f6d05d6530",
+        "connection/4057f4002e2f4af1",
+        "connection/e8d1f41c00188a60"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/0d47257fb0fcdaf1": "Companion reading",
+        "connection/f79d0f2528e9c955": "Desert guide",
+        "connection/bf78a92cc354f0d7": "Companion reading",
+        "connection/055ab4a569c2b128": "Desert guide",
+        "connection/cbe0d83cc75e8a9a": "Companion reading",
+        "connection/35405176189dfd40": "Desert guide",
+        "connection/82a2a4d5d1efe8b4": "Companion reading",
+        "connection/6935723902a8758d": "Desert guide",
+        "connection/e4dbf1b96cdefbe7": "Companion reading",
+        "connection/79fe77f6d05d6530": "Desert guide",
+        "connection/4057f4002e2f4af1": "Companion reading",
+        "connection/e8d1f41c00188a60": "Desert guide"
+      },
+      "source": "",
+      "title": "22  The Burning Heart",
+      "sky": "thread",
+      "group": "Golden Threads",
+      "category": "Editorial comparison",
+      "claim": "Smoke stings the eyes. A hand opens and each finger burns like a lamp. What might the love of God kindle in you?",
+      "context": "Choose a reading. Pause with the Scripture, then return to the invitation to pray.",
+      "citation": "Empyreum editorial path. Each reading identifies its source and the nature of its link to Scripture.",
+      "kind": "theme",
+      "pathway": true,
+      "revision": "c2106f968ed5f0ad5a1b18933c0b221aead6748aecf2d2cc6749bf5102333110"
+    },
+    {
+      "id": "connection/687c22b12d788408",
+      "see": [
+        "connection/ef53566ef6a08420",
+        "connection/f79d0f2528e9c955",
+        "connection/5ecfa594b60b15eb",
+        "connection/055ab4a569c2b128",
+        "connection/8e9dac63efd713e4",
+        "connection/045ab54368f593df",
+        "connection/d7becdc6c0319da1",
+        "connection/7af1ceab1e80f8e8",
+        "connection/48282c1fdbcfb375",
+        "connection/6935723902a8758d",
+        "connection/894f4e50ac6db946",
+        "connection/58d2c01b677626fa",
+        "connection/f948d37805e8aed4",
+        "connection/3adcc6c9cd12b8be",
+        "connection/fec4fd82d18a189d",
+        "connection/79fe77f6d05d6530",
+        "connection/066ad2208fc9b793",
+        "connection/f5a25fbd73e0c378",
+        "connection/77af2897db9530e0",
+        "connection/dc951bf512392e44",
+        "connection/46d5f3f9d1977f00"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/ef53566ef6a08420": "Companion reading",
+        "connection/f79d0f2528e9c955": "Desert guide",
+        "connection/5ecfa594b60b15eb": "Companion reading",
+        "connection/055ab4a569c2b128": "Desert guide",
+        "connection/8e9dac63efd713e4": "Companion reading",
+        "connection/045ab54368f593df": "Desert guide",
+        "connection/d7becdc6c0319da1": "Companion reading",
+        "connection/7af1ceab1e80f8e8": "Desert guide",
+        "connection/48282c1fdbcfb375": "Companion reading",
+        "connection/6935723902a8758d": "Desert guide",
+        "connection/894f4e50ac6db946": "Companion reading",
+        "connection/58d2c01b677626fa": "Desert guide",
+        "connection/f948d37805e8aed4": "Companion reading",
+        "connection/3adcc6c9cd12b8be": "Desert guide",
+        "connection/fec4fd82d18a189d": "Companion reading",
+        "connection/79fe77f6d05d6530": "Desert guide",
+        "connection/066ad2208fc9b793": "Companion reading",
+        "connection/f5a25fbd73e0c378": "Desert guide",
+        "connection/77af2897db9530e0": "Companion reading",
+        "connection/dc951bf512392e44": "Desert guide",
+        "connection/46d5f3f9d1977f00": "Companion reading"
+      },
+      "source": "",
+      "title": "23  The Inner Cell",
+      "sky": "thread",
+      "group": "Golden Threads",
+      "category": "Editorial comparison",
+      "claim": "A bird settles on its eggs. A boat carries the brothers and their psalms. Where can prayer make a home in your day?",
+      "context": "Choose a reading. Pause with the Scripture, then return to the invitation to pray.",
+      "citation": "Empyreum editorial path. Each reading identifies its source and the nature of its link to Scripture.",
+      "kind": "theme",
+      "pathway": true,
+      "revision": "48cbcf5dc60310cd7899eacd0671e07a223677b207c13b75f9b234b051d53028"
+    },
+    {
+      "id": "connection/f813089c0021b301",
+      "see": [
+        "connection/cce74611c5e1518a",
+        "connection/ac7b73d32bc5f2f4",
+        "connection/0d525fc2a478cc8a",
+        "connection/cb9c12aec6d8c6a7",
+        "connection/41e85a5cd9e6500c",
+        "connection/6a676e174393d2c9",
+        "connection/35405176189dfd40",
+        "connection/078fa609414ffc8a",
+        "connection/296d012e12c3222a",
+        "connection/3f65a342766bff5c",
+        "connection/58d2c01b677626fa",
+        "connection/46742a3711a90349",
+        "connection/3adcc6c9cd12b8be",
+        "connection/427dde034c2f2416",
+        "connection/79fe77f6d05d6530",
+        "connection/2eeceb919ca4585f",
+        "connection/83a21a3f3f56bfb3",
+        "connection/b84ece9309e3ba72",
+        "connection/dc951bf512392e44"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/cce74611c5e1518a": "Companion reading",
+        "connection/ac7b73d32bc5f2f4": "Desert guide",
+        "connection/0d525fc2a478cc8a": "Companion reading",
+        "connection/cb9c12aec6d8c6a7": "Companion reading",
+        "connection/41e85a5cd9e6500c": "Desert guide",
+        "connection/6a676e174393d2c9": "Companion reading",
+        "connection/35405176189dfd40": "Desert guide",
+        "connection/078fa609414ffc8a": "Companion reading",
+        "connection/296d012e12c3222a": "Desert guide",
+        "connection/3f65a342766bff5c": "Companion reading",
+        "connection/58d2c01b677626fa": "Desert guide",
+        "connection/46742a3711a90349": "Companion reading",
+        "connection/3adcc6c9cd12b8be": "Desert guide",
+        "connection/427dde034c2f2416": "Companion reading",
+        "connection/79fe77f6d05d6530": "Desert guide",
+        "connection/2eeceb919ca4585f": "Companion reading",
+        "connection/83a21a3f3f56bfb3": "Desert guide",
+        "connection/b84ece9309e3ba72": "Companion reading",
+        "connection/dc951bf512392e44": "Desert guide"
+      },
+      "source": "",
+      "title": "24  The Battle of Thoughts",
+      "sky": "thread",
+      "group": "Golden Threads",
+      "category": "Editorial comparison",
+      "claim": "Sometimes a fear takes several visits to name. Bring it into the company of someone who can listen without hurry.",
+      "context": "Choose a reading. Pause with the Scripture, then return to the invitation to pray.",
+      "citation": "Empyreum editorial path. Each reading identifies its source and the nature of its link to Scripture.",
+      "kind": "theme",
+      "pathway": true,
+      "revision": "b6ec68f88bb20d057e789bf1cfd929c0b00042b2f2401cd04d0d2375067ca045"
+    },
+    {
+      "id": "connection/34964b5eccb1b7e3",
+      "see": [
+        "connection/18d5fba043b1448d",
+        "connection/ac7b73d32bc5f2f4",
+        "connection/ba8874b48aa6d4d9",
+        "connection/045ab54368f593df",
+        "connection/0faaf7ed83ee9858",
+        "connection/8a8177f0ca94cb9a",
+        "connection/7af1ceab1e80f8e8",
+        "connection/95080f7d907f4fae",
+        "connection/6935723902a8758d",
+        "connection/969a31462f668ab2",
+        "connection/296d012e12c3222a",
+        "connection/fcdb173c38bc2655",
+        "connection/3adcc6c9cd12b8be",
+        "connection/08aaa67a1a843839",
+        "connection/f5a25fbd73e0c378",
+        "connection/c7d8140c012f9434",
+        "connection/83a21a3f3f56bfb3"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/18d5fba043b1448d": "Companion reading",
+        "connection/ac7b73d32bc5f2f4": "Desert guide",
+        "connection/ba8874b48aa6d4d9": "Companion reading",
+        "connection/045ab54368f593df": "Desert guide",
+        "connection/0faaf7ed83ee9858": "Companion reading",
+        "connection/8a8177f0ca94cb9a": "Companion reading",
+        "connection/7af1ceab1e80f8e8": "Desert guide",
+        "connection/95080f7d907f4fae": "Companion reading",
+        "connection/6935723902a8758d": "Desert guide",
+        "connection/969a31462f668ab2": "Companion reading",
+        "connection/296d012e12c3222a": "Desert guide",
+        "connection/fcdb173c38bc2655": "Companion reading",
+        "connection/3adcc6c9cd12b8be": "Desert guide",
+        "connection/08aaa67a1a843839": "Companion reading",
+        "connection/f5a25fbd73e0c378": "Desert guide",
+        "connection/c7d8140c012f9434": "Companion reading",
+        "connection/83a21a3f3f56bfb3": "Desert guide"
+      },
+      "source": "",
+      "title": "25  The Leaking Basket",
+      "sky": "thread",
+      "group": "Golden Threads",
+      "category": "Editorial comparison",
+      "claim": "Grains of sand fall behind St Moses as he walks. Before you judge another, pause to look back along your own path.",
+      "context": "Choose a reading. Pause with the Scripture, then return to the invitation to pray.",
+      "citation": "Empyreum editorial path. Each reading identifies its source and the nature of its link to Scripture.",
+      "kind": "theme",
+      "pathway": true,
+      "revision": "2ea5d1a78b14c7c4a577eb759d0c2b01e13cd26be3dca6553cf22c28432da4d7"
+    },
+    {
+      "id": "connection/989ceb8bf77c2e9f",
+      "see": [
+        "connection/5d7e8dc607e9ce64",
+        "connection/41e85a5cd9e6500c",
+        "connection/44abe505d332e615",
+        "connection/8aa927731b36cc23",
+        "connection/58d2c01b677626fa",
+        "connection/15d7653f0072b633",
+        "connection/e8d1f41c00188a60"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/5d7e8dc607e9ce64": "Companion reading",
+        "connection/41e85a5cd9e6500c": "Desert guide",
+        "connection/44abe505d332e615": "Companion reading",
+        "connection/8aa927731b36cc23": "Companion reading",
+        "connection/58d2c01b677626fa": "Desert guide",
+        "connection/15d7653f0072b633": "Companion reading",
+        "connection/e8d1f41c00188a60": "Desert guide"
+      },
+      "source": "",
+      "title": "26  The Gift of Tears",
+      "sky": "thread",
+      "group": "Golden Threads",
+      "category": "Editorial comparison",
+      "claim": "Beside the Jordan, St Mary of Egypt lifts her hands in thanksgiving. Come to prayer with tears or with dry eyes. God receives both.",
+      "context": "Choose a reading. Pause with the Scripture, then return to the invitation to pray.",
+      "citation": "Empyreum editorial path. Each reading identifies its source and the nature of its link to Scripture.",
+      "kind": "theme",
+      "pathway": true,
+      "revision": "6748d34617832864ee30db3ca2f465e3174d1c18612d00ffbf0f373f9f048db3"
+    },
+    {
+      "id": "connection/35712b2d5646516b",
+      "see": [
+        "connection/bc04516777f5d4a1",
+        "connection/f79d0f2528e9c955",
+        "connection/865514404dc98c92",
+        "connection/055ab4a569c2b128",
+        "connection/bb30486f7840ca3b",
+        "connection/7af1ceab1e80f8e8",
+        "connection/d747ea9c039d66c8",
+        "connection/35405176189dfd40",
+        "connection/453a9da9b390f586",
+        "connection/296d012e12c3222a",
+        "connection/b69e7cef19909446",
+        "connection/f5a25fbd73e0c378",
+        "connection/86eaa8e7409fef49",
+        "connection/83a21a3f3f56bfb3",
+        "connection/7953c1ef78b0b417",
+        "connection/e8d1f41c00188a60"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/bc04516777f5d4a1": "Companion reading",
+        "connection/f79d0f2528e9c955": "Desert guide",
+        "connection/865514404dc98c92": "Companion reading",
+        "connection/055ab4a569c2b128": "Desert guide",
+        "connection/bb30486f7840ca3b": "Companion reading",
+        "connection/7af1ceab1e80f8e8": "Desert guide",
+        "connection/d747ea9c039d66c8": "Companion reading",
+        "connection/35405176189dfd40": "Desert guide",
+        "connection/453a9da9b390f586": "Companion reading",
+        "connection/296d012e12c3222a": "Desert guide",
+        "connection/b69e7cef19909446": "Companion reading",
+        "connection/f5a25fbd73e0c378": "Desert guide",
+        "connection/86eaa8e7409fef49": "Companion reading",
+        "connection/83a21a3f3f56bfb3": "Desert guide",
+        "connection/7953c1ef78b0b417": "Companion reading",
+        "connection/e8d1f41c00188a60": "Desert guide"
+      },
+      "source": "",
+      "title": "27  The Desert in Bloom",
+      "sky": "thread",
+      "group": "Golden Threads",
+      "category": "Editorial comparison",
+      "claim": "For three years a brother waters a stick. When at last it bears fruit, he has a whole community to share it with. Who has tended your faith?",
+      "context": "Choose a reading. Pause with the Scripture, then return to the invitation to pray.",
+      "citation": "Empyreum editorial path. Each reading identifies its source and the nature of its link to Scripture.",
+      "kind": "theme",
+      "pathway": true,
+      "revision": "0d592f542fbea20e78fe03e936b163418cd12fab5d0146c85e11fa3f981f187e"
+    },
+    {
+      "id": "connection/f79d0f2528e9c955",
+      "see": [
+        "connection/0d47257fb0fcdaf1",
+        "connection/9b3f5f8a23e60be4",
+        "connection/ef53566ef6a08420",
+        "connection/687c22b12d788408",
+        "connection/bc04516777f5d4a1",
+        "connection/35712b2d5646516b"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/0d47257fb0fcdaf1": "Desert reading",
+        "connection/9b3f5f8a23e60be4": "Golden Thread",
+        "connection/ef53566ef6a08420": "Desert reading",
+        "connection/687c22b12d788408": "Golden Thread",
+        "connection/bc04516777f5d4a1": "Desert reading",
+        "connection/35712b2d5646516b": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Syncletica",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Syncletica.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "b37b5557e7ec3861a788e68537711cd0463f48a9b141bae0eaf1ed6d496e131a"
+    },
+    {
+      "id": "connection/0d47257fb0fcdaf1",
+      "see": [
+        "connection/f79d0f2528e9c955",
+        "connection/9b3f5f8a23e60be4"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Hebrews 12:29",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:616a593620024888967414ae9983640c",
+          [
+            "segment:616a593620024888967414ae9983640c"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/f79d0f2528e9c955": "Desert guide",
+        "connection/9b3f5f8a23e60be4": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/05_sel-gr-alph1.htm",
+      "title": "Before the flame catches · St Syncletica",
+      "group": "Sayings of the Desert",
+      "byline": "St Syncletica",
+      "claim": "“At first those who draw near to God face a struggle and much toil. Then comes joy beyond words.”",
+      "context": "She goes on to describe the smoke and tears that come with lighting a fire. The Greek saying quotes Hebrews 12:29 later on. The accompanying English selection gives 12:24 in error.",
+      "reflection": "Lord, stay with me while the smoke still stings.",
+      "kind": "fathers",
+      "category": "Direct citation",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Syncletica 1",
+      "speaker": "Amma Syncletica, teaching",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "χαρὰ ἀνεκλάλητος",
+      "revision": "93a73e21efcf98732c0d13ee48d1c90de19c0d847f60bbdccf82e87206456c93"
+    },
+    {
+      "id": "connection/ef53566ef6a08420",
+      "see": [
+        "connection/f79d0f2528e9c955",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "John 15:4",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:6db9e5b993304756abc9dad0607d7adf",
+          [
+            "segment:6db9e5b993304756abc9dad0607d7adf"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/f79d0f2528e9c955": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/05_rho-omegai.htm",
+      "title": "Warmth of the nest · St Syncletica",
+      "group": "Sayings of the Desert",
+      "byline": "St Syncletica",
+      "claim": "“As a bird that leaves her eggs makes them addled and barren, so a monk or a virgin who goes from place to place grows cold and dies to faith.”",
+      "context": "The image concerns moving between monastic communities. This counsel concerns monastic stability. It never obliges anyone to remain somewhere unsafe.",
+      "reflection": "What small commitment would benefit from your steady presence?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Syncletica 6",
+      "speaker": "Amma Syncletica, addressing monastics",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "τόπον ἐκ τόπου",
+      "revision": "ec38883b44e67ebe1f7dc6254947808838dea8238a3c35f4422ae5f49079423a"
+    },
+    {
+      "id": "connection/bc04516777f5d4a1",
+      "see": [
+        "connection/f79d0f2528e9c955",
+        "connection/35712b2d5646516b"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Luke 18:9–14",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:d2e909bf3fde4fb7881d5da024021d6a/segment:adacd23c808d459e9754dafb9935f802",
+          [
+            "segment:d2e909bf3fde4fb7881d5da024021d6a",
+            "segment:577c5aaac6b14765b4e6ddb1b1ccc8ab",
+            "segment:72210e9350ab463890cbfc31f38a23e2",
+            "segment:dfb316b6ae634877833522b612dd2cd9",
+            "segment:9124c827b7014097b286bd128d64a252",
+            "segment:adacd23c808d459e9754dafb9935f802"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/f79d0f2528e9c955": "Desert guide",
+        "connection/35712b2d5646516b": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/05_sel-gr-alph1.htm",
+      "title": "A spring in the rock · St Syncletica",
+      "group": "Sayings of the Desert",
+      "byline": "St Syncletica",
+      "claim": "“Choose the gentleness of Moses, so that you may turn your heart, sheer rock though it is, into springs of water.”",
+      "context": "The saying first commends the tax collector’s example. The saying alludes to the two men at prayer. The verse selection follows that first image.",
+      "reflection": "In the quiet, let the tax collector’s prayer be your own.",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Syncletica 11",
+      "speaker": "Amma Syncletica, teaching",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "πηγὰς ὑδάτων",
+      "revision": "52558aa6e897b82e3a24e7759e100503e1e2d2cd222b6079a66fc1a34a9429e1"
+    },
+    {
+      "id": "connection/ac7b73d32bc5f2f4",
+      "see": [
+        "connection/cce74611c5e1518a",
+        "connection/f813089c0021b301",
+        "connection/0d525fc2a478cc8a",
+        "connection/18d5fba043b1448d",
+        "connection/34964b5eccb1b7e3"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/cce74611c5e1518a": "Desert reading",
+        "connection/f813089c0021b301": "Golden Thread",
+        "connection/0d525fc2a478cc8a": "Desert reading",
+        "connection/18d5fba043b1448d": "Desert reading",
+        "connection/34964b5eccb1b7e3": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Sarah of the Desert",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Sarah of the Desert.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "341b03a58779e919a67e1553e6347e2649181e3f76293e5984278417d6948798"
+    },
+    {
+      "id": "connection/cce74611c5e1518a",
+      "see": [
+        "connection/ac7b73d32bc5f2f4",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "2 Corinthians 12:9",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:321bff4af10b4fb5b059bbf126cd670b",
+          [
+            "segment:321bff4af10b4fb5b059bbf126cd670b"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/ac7b73d32bc5f2f4": "Desert guide",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/05_rho-omegai.htm",
+      "title": "A prayer for strength · St Sarah of the Desert",
+      "group": "Sayings of the Desert",
+      "byline": "St Sarah of the Desert",
+      "claim": "“God, give me strength.”",
+      "context": "The narrator recalls thirteen years of struggle. Paul’s account of weakness helps us hear Sarah’s prayer. She does not quote him here.",
+      "reflection": "Where would it be a relief to ask for strength just for today?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Sarah 1",
+      "speaker": "Amma Sarah, praying",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "δός μοι ἰσχύν",
+      "revision": "4b61483bb0efc2ddfd6075d5736004906247695e8867e4b018e7ebaafd8d8639"
+    },
+    {
+      "id": "connection/0d525fc2a478cc8a",
+      "see": [
+        "connection/ac7b73d32bc5f2f4",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Matthew 5:8",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:e7b6aea33dec4f14a7cbfbe7fcccd240",
+          [
+            "segment:e7b6aea33dec4f14a7cbfbe7fcccd240"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/ac7b73d32bc5f2f4": "Desert guide",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/05_rho-omegai.htm",
+      "title": "At every door · St Sarah of the Desert",
+      "group": "Sayings of the Desert",
+      "byline": "St Sarah of the Desert",
+      "claim": "“I will pray instead for my heart to be pure with everyone.”",
+      "context": "She has imagined seeking approval at every door. The beatitude shares Sarah’s concern for purity of heart. Her saying does not name the verse.",
+      "reflection": "Whose approval could you leave in God’s hands as you pray for them?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Sarah 5",
+      "speaker": "Amma Sarah, describing her prayer",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "τὴν καρδίαν μου ἁγνήν",
+      "revision": "38166aebfe7a0a7c5781688f3fb94b8a006bba76e4b228a73ba07f363f753a10"
+    },
+    {
+      "id": "connection/18d5fba043b1448d",
+      "see": [
+        "connection/ac7b73d32bc5f2f4",
+        "connection/34964b5eccb1b7e3"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Philippians 2:4",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:63f656627cb744d0889c673287b72e4e",
+          [
+            "segment:63f656627cb744d0889c673287b72e4e"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/ac7b73d32bc5f2f4": "Desert guide",
+        "connection/34964b5eccb1b7e3": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/05_rho-omegai.htm",
+      "title": "What the guests left · St Sarah of the Desert",
+      "group": "Sayings of the Desert",
+      "byline": "St Sarah of the Desert",
+      "claim": "“You really are men of Scetis!”",
+      "context": "The visitors eat what is spoiled and leave the good things in the basket. The Greek does not name the contents. Paul’s care for others suggests one way to read the gesture. The story leaves the guests’ motives unstated.",
+      "reflection": "Is there something good you could leave for the next guest?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Sarah 8",
+      "speaker": "Amma Sarah, speaking to visiting monks",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "Ὄντως Σκητιῶταί ἐστε",
+      "revision": "c7318a80c58da8801d0ffa6d5a3b1c8dfa30cd017814301f25eadc822bac4a38"
+    },
+    {
+      "id": "connection/055ab4a569c2b128",
+      "see": [
+        "connection/bf78a92cc354f0d7",
+        "connection/9b3f5f8a23e60be4",
+        "connection/865514404dc98c92",
+        "connection/35712b2d5646516b",
+        "connection/5ecfa594b60b15eb",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/bf78a92cc354f0d7": "Desert reading",
+        "connection/9b3f5f8a23e60be4": "Golden Thread",
+        "connection/865514404dc98c92": "Desert reading",
+        "connection/35712b2d5646516b": "Golden Thread",
+        "connection/5ecfa594b60b15eb": "Desert reading",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "",
+      "title": "Amma Theodora (Sayings)",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with Amma Theodora (Sayings).",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "a512a46e39ce8566bac0e4f411cacedc525e4e3fc68addd429f8c2291a7f9176"
+    },
+    {
+      "id": "connection/bf78a92cc354f0d7",
+      "see": [
+        "connection/055ab4a569c2b128",
+        "connection/9b3f5f8a23e60be4"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "James 4:6–7",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:155ad2b5e84f4712ab0e1e356e82ddd3/segment:8ca0373ed17c4400b920864d451700f6",
+          [
+            "segment:155ad2b5e84f4712ab0e1e356e82ddd3",
+            "segment:8ca0373ed17c4400b920864d451700f6"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/055ab4a569c2b128": "Desert guide",
+        "connection/9b3f5f8a23e60be4": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/05_sel-gr-alph1.htm",
+      "title": "What sends the demons away · Amma Theodora (Sayings)",
+      "group": "Sayings of the Desert",
+      "byline": "Amma Theodora (Sayings)",
+      "claim": "“Do you see how humility wins the victory over demons?”",
+      "context": "The hermit has just heard the demons admit that humility alone defeats them. James links humility and resistance to evil. The story belongs to the desert amma of the Sayings, with no identification assumed beyond that collection.",
+      "reflection": "Where might you let go of the need to prove your strength?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Theodora 6",
+      "speaker": "Closing question in Amma Theodora’s saying",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "ἡ ταπεινοφροσύνη",
+      "revision": "306259e76814aa9203b52266c87a18a6e9a850e1283b192fff69a8524a1b91f8"
+    },
+    {
+      "id": "connection/865514404dc98c92",
+      "see": [
+        "connection/055ab4a569c2b128",
+        "connection/35712b2d5646516b"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "James 3:17",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:3c41c549079f461183edcdbcffbf086f",
+          [
+            "segment:3c41c549079f461183edcdbcffbf086f"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/055ab4a569c2b128": "Desert guide",
+        "connection/35712b2d5646516b": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/05_sel-gr-alph1.htm",
+      "title": "A teacher who listens · Amma Theodora (Sayings)",
+      "group": "Sayings of the Desert",
+      "byline": "Amma Theodora (Sayings)",
+      "claim": "“A teacher ought to be a stranger to the love of power, free of vainglory, far from pride, neither fooled by flattery nor blinded by gifts…”",
+      "context": "The saying continues with the patience and gentleness a teacher needs. The qualities of wisdom in James illuminate this portrait of a teacher. Theodora gives no biblical reference.",
+      "reflection": "Who has helped you learn by giving you a patient hearing?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Theodora 5",
+      "speaker": "Amma Theodora, as reported by the collector",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "ξένος φιλαρχίας",
+      "revision": "2ca52df3800ec2bb1904c75bb30be69fe00b72be9b7fba48aaece221c96b8dbf"
+    },
+    {
+      "id": "connection/5ecfa594b60b15eb",
+      "see": [
+        "connection/055ab4a569c2b128",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Psalm 139:23–24",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:8667de2d81be46ae9c96cb550bec9580/segment:9c511acafe8a4079bd03eea690988605",
+          [
+            "segment:8667de2d81be46ae9c96cb550bec9580",
+            "segment:9c511acafe8a4079bd03eea690988605"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/055ab4a569c2b128": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/05_sel-gr-alph1.htm",
+      "title": "Two pairs of sandals · Amma Theodora (Sayings)",
+      "group": "Sayings of the Desert",
+      "byline": "Amma Theodora (Sayings)",
+      "claim": "“Isn’t it because of me that you’re leaving? Look, wherever you go, I go ahead of you.”",
+      "context": "The monk sees the other man putting on his sandals too. The psalm offers a prayer for discernment. The story leaves the second figure unnamed. Greek Psalter · Psalm 138.",
+      "reflection": "What concern seems to travel with you even when your surroundings change?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Theodora 7",
+      "speaker": "The other man in Amma Theodora’s story",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "ἐγώ σε προάγω",
+      "revision": "0a95294a185347bb2edd2ceebb3900933289f36e3a958c6c714e376e78c96c05"
+    },
+    {
+      "id": "connection/045ab54368f593df",
+      "see": [
+        "connection/ba8874b48aa6d4d9",
+        "connection/34964b5eccb1b7e3",
+        "connection/0faaf7ed83ee9858",
+        "connection/8e9dac63efd713e4",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/ba8874b48aa6d4d9": "Desert reading",
+        "connection/34964b5eccb1b7e3": "Golden Thread",
+        "connection/0faaf7ed83ee9858": "Desert reading",
+        "connection/8e9dac63efd713e4": "Desert reading",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Melania the Elder",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Melania the Elder.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "02eb789660a609170cec16c803db3ad5045c1d4b53ca295befeb297dfa2e0ab8"
+    },
+    {
+      "id": "connection/ba8874b48aa6d4d9",
+      "see": [
+        "connection/045ab54368f593df",
+        "connection/34964b5eccb1b7e3"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Matthew 6:19–21",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:c87dca39b76a430ca9794d9f8b76bb9c/segment:b6d85200848d4c96a53449a0170bd601",
+          [
+            "segment:c87dca39b76a430ca9794d9f8b76bb9c",
+            "segment:e2483f242a2b4fa3a2910b9ade2aafdd",
+            "segment:b6d85200848d4c96a53449a0170bd601"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/045ab54368f593df": "Desert guide",
+        "connection/34964b5eccb1b7e3": "Golden Thread"
+      },
+      "source": "https://www.tertullian.org/fathers/palladius_lausiac_02_text.htm",
+      "title": "Where her wealth went · St Melania the Elder",
+      "group": "Sayings of the Desert",
+      "byline": "St Melania the Elder",
+      "claim": "“she possessed not even a span of land”",
+      "context": "Palladius describes the extent of her hospitality. The teaching on treasure invites reflection on this account of the elder Melania. Palladius gives no quotation from Matthew here.",
+      "reflection": "What does the way you use your possessions tell you about what you love?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Palladius, Lausiac History · W. K. Lowther Clarke, 1918 · 54.2",
+      "speaker": "Palladius narrating",
+      "rendering": "Historical English",
+      "revision": "3fbfa7c4448bb6f7dbd9c8af4964ffc96178eb90adee6b5fc1be89930e51d334"
+    },
+    {
+      "id": "connection/0faaf7ed83ee9858",
+      "see": [
+        "connection/045ab54368f593df",
+        "connection/34964b5eccb1b7e3"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Hebrews 13:3",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:d5494aa7a2ad4cd6907b1c498e2093f8",
+          [
+            "segment:d5494aa7a2ad4cd6907b1c498e2093f8"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/045ab54368f593df": "Desert guide",
+        "connection/34964b5eccb1b7e3": "Golden Thread"
+      },
+      "source": "https://www.tertullian.org/fathers/palladius_lausiac_02_text.htm",
+      "title": "An evening errand · St Melania the Elder",
+      "group": "Sayings of the Desert",
+      "byline": "St Melania the Elder",
+      "claim": "“she brought them in the evenings what they required.”",
+      "context": "Dressed as a young slave, she brought provisions to the exiles. The verse speaks of solidarity with those who suffer. The people Melania served were in exile, and she herself was briefly imprisoned.",
+      "reflection": "Whose practical needs might be easy to overlook this evening?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Palladius, Lausiac History · W. K. Lowther Clarke, 1918 · 46.3",
+      "speaker": "Palladius narrating",
+      "rendering": "Historical English",
+      "revision": "4025603a77354396a96d2d1fd9afd619c3a26d9c1bfc7e3764dde55c7bf029ea"
+    },
+    {
+      "id": "connection/8e9dac63efd713e4",
+      "see": [
+        "connection/045ab54368f593df",
+        "connection/687c22b12d788408",
+        "connection/1151ce27ee546d28"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Romans 12:13",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:3d94b3d17be04461ab0c5173564e0e8a",
+          [
+            "segment:3d94b3d17be04461ab0c5173564e0e8a"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/045ab54368f593df": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread",
+        "connection/1151ce27ee546d28": "Golden Thread"
+      },
+      "source": "https://www.tertullian.org/fathers/palladius_lausiac_02_text.htm",
+      "title": "Room in Jerusalem · St Melania the Elder",
+      "group": "Sayings of the Desert",
+      "byline": "St Melania the Elder",
+      "claim": "“she founded a monastery in Jerusalem”",
+      "context": "The same chapter describes the welcome she and Rufinus gave pilgrims. Paul’s invitation to practise hospitality accompanies this account of a shared undertaking. The verse is our choice.",
+      "reflection": "With whom could you share the work of welcoming a visitor?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Palladius, Lausiac History · W. K. Lowther Clarke, 1918 · 46.5",
+      "speaker": "Palladius narrating",
+      "rendering": "Historical English",
+      "revision": "abececb84a952b79a25247966a3820e6659e22bdc337863e7c2244284488880b"
+    },
+    {
+      "id": "connection/41e85a5cd9e6500c",
+      "see": [
+        "connection/5d7e8dc607e9ce64",
+        "connection/989ceb8bf77c2e9f",
+        "connection/cb9c12aec6d8c6a7",
+        "connection/f813089c0021b301",
+        "connection/44abe505d332e615"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/5d7e8dc607e9ce64": "Desert reading",
+        "connection/989ceb8bf77c2e9f": "Golden Thread",
+        "connection/cb9c12aec6d8c6a7": "Desert reading",
+        "connection/f813089c0021b301": "Golden Thread",
+        "connection/44abe505d332e615": "Desert reading"
+      },
+      "source": "",
+      "title": "St Mary of Egypt",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Mary of Egypt.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "cfd6c2a495e82546e994cc7b487fa298ea12570dd01e1a6563538be0755f7297"
+    },
+    {
+      "id": "connection/5d7e8dc607e9ce64",
+      "see": [
+        "connection/41e85a5cd9e6500c",
+        "connection/989ceb8bf77c2e9f"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Luke 7:36–50",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:60f067d6ec854f4d9b3f6e363592c14c/segment:79880ae5ab3d4932aa61872f19861f28",
+          [
+            "segment:60f067d6ec854f4d9b3f6e363592c14c",
+            "segment:f4fb513c96b74b45bb738aa057675ca1",
+            "segment:c85068fe2f4748dfb7985d0387d3f1e8",
+            "segment:c8f671a145ff4a389663cc59455adfcb",
+            "segment:2899db6de25b4a3c8b8d26276fb97da5",
+            "segment:9a608c86ebb5425dad81d2db3332a414",
+            "segment:180c0a2505144bb2b69db89bc41de4f8",
+            "segment:ceca4bd3a82e4e6faa630173c2bef4fa",
+            "segment:8730811498af42d780bc4cabeb0a27be",
+            "segment:9ffb1d7985064774a4b48c7f949b3a92",
+            "segment:4c9c16fcb3494294a01c4ceae94189da",
+            "segment:00de93991bc84b5883f2960702bae8e5",
+            "segment:df98e9e5fe4c439e85b15dac4458d85f",
+            "segment:d50af21d6051472d8d292a5f9cfb5fb6",
+            "segment:79880ae5ab3d4932aa61872f19861f28"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/41e85a5cd9e6500c": "Desert guide",
+        "connection/989ceb8bf77c2e9f": "Golden Thread"
+      },
+      "source": "https://florianjanner.de/MaryOfEgypt/PDF/Patrologia%20Graece%2087.3.pdf#page=26",
+      "title": "At the church door · St Mary of Egypt",
+      "group": "Sayings of the Desert",
+      "byline": "St Mary of Egypt",
+      "claim": "“I saw the mysteries of God and how ready he is to receive repentance.”",
+      "context": "Mary has just seen the Cross in Jerusalem. Tears and forgiveness connect the two accounts. The unnamed woman in Luke is a different person.",
+      "reflection": "What would you like to entrust to the prayers of the Mother of God as you turn to Christ?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Life of Mary of Egypt, attributed to Sophronius, PG 87.3 · New English translation from Greek (AI-assisted) · PG 87.3, col. 3713 · Inside the church, on seeing the Cross",
+      "speaker": "Mary of Egypt, recounting her entry into the church to Zosimas",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "τοῦ Θεοῦ τὰ μυστήρια",
+      "revision": "b349a41d43e2ac8d8ce8219513b37d5a65663a7c2ddc2826e16c5d12ad9df0ab"
+    },
+    {
+      "id": "connection/cb9c12aec6d8c6a7",
+      "see": [
+        "connection/41e85a5cd9e6500c",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Psalm 116:7–8",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:a653f49ce02a47988b7186abb8cc8635/segment:15407a865dc348dfa3ccf42c26026e33",
+          [
+            "segment:a653f49ce02a47988b7186abb8cc8635",
+            "segment:15407a865dc348dfa3ccf42c26026e33"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/41e85a5cd9e6500c": "Desert guide",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "https://florianjanner.de/MaryOfEgypt/PDF/Patrologia%20Graece%2087.3.pdf#page=29",
+      "title": "Remembering the icon · St Mary of Egypt",
+      "group": "Sayings of the Desert",
+      "byline": "St Mary of Egypt",
+      "claim": "“But the word of God, living and active, itself teaches a person knowledge.”",
+      "context": "Zosimas has asked how she came to know Scripture. Mary recalls seventeen years of struggle. Her experience sets no timetable for anyone else. The psalm gives words to the movement from distress towards rest. Greek Psalter · Psalm 114.",
+      "reflection": "When prayer is difficult, what word of Scripture comes back to you?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Life of Mary of Egypt, attributed to Sophronius, PG 87.3 · New English translation from Greek (AI-assisted) · PG 87.3, col. 3720 · The conversation about Scripture",
+      "speaker": "Mary of Egypt, answering Zosimas",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "ζῶν τε καὶ ἐνεργής",
+      "revision": "85dd40a223e156e32e141a0aadefa1dbfcf8def4c4c466aac1e46821c750e649"
+    },
+    {
+      "id": "connection/44abe505d332e615",
+      "see": [
+        "connection/41e85a5cd9e6500c",
+        "connection/989ceb8bf77c2e9f"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Luke 2:29–30",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:909cbc03e8a149fc88cee94074a0b789/segment:5cc7f2459afc4c49b17e2712936cbb76",
+          [
+            "segment:909cbc03e8a149fc88cee94074a0b789",
+            "segment:5cc7f2459afc4c49b17e2712936cbb76"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/41e85a5cd9e6500c": "Desert guide",
+        "connection/989ceb8bf77c2e9f": "Golden Thread"
+      },
+      "source": "https://florianjanner.de/MaryOfEgypt/PDF/Patrologia%20Graece%2087.3.pdf#page=30",
+      "title": "Simeon’s prayer by the Jordan · St Mary of Egypt",
+      "group": "Sayings of the Desert",
+      "byline": "St Mary of Egypt",
+      "claim": "“Now, Master, you release your handmaid in peace according to your word, for my eyes have seen your salvation.”",
+      "context": "Mary takes up Simeon’s prayer with the feminine form of the Greek word for servant. The Life places the opening of Simeon’s canticle on Mary’s lips. Its author is traditionally identified as Sophronius.",
+      "reflection": "How might you give thanks to Christ after receiving Holy Communion?",
+      "kind": "fathers",
+      "category": "Direct citation",
+      "citation": "Life of Mary of Egypt, attributed to Sophronius, PG 87.3 · New English translation from Greek (AI-assisted) · PG 87.3, col. 3721 · Second meeting with Zosimas, immediately after Communion",
+      "speaker": "Mary of Egypt, praying after Communion",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "σωτήριόν σου",
+      "revision": "502465889904c48c732dae34e97de79aa5e81e6a5fea1a05d2935f77c468cd31"
+    },
+    {
+      "id": "connection/7af1ceab1e80f8e8",
+      "see": [
+        "connection/d7becdc6c0319da1",
+        "connection/687c22b12d788408",
+        "connection/8a8177f0ca94cb9a",
+        "connection/34964b5eccb1b7e3",
+        "connection/bb30486f7840ca3b",
+        "connection/35712b2d5646516b"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/d7becdc6c0319da1": "Desert reading",
+        "connection/687c22b12d788408": "Golden Thread",
+        "connection/8a8177f0ca94cb9a": "Desert reading",
+        "connection/34964b5eccb1b7e3": "Golden Thread",
+        "connection/bb30486f7840ca3b": "Desert reading",
+        "connection/35712b2d5646516b": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Paula of Rome",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Paula of Rome.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "eb3ed441cb0631c510a7b2398b622ed7cfe89df822aa07d74d1056ff2c34b20d"
+    },
+    {
+      "id": "connection/d7becdc6c0319da1",
+      "see": [
+        "connection/7af1ceab1e80f8e8",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Philippians 3:7–8",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:a00b3100b1ff4cb7bd8a39cf741649e8/segment:15c7cf37bc3748258cdd51f17e3e8527",
+          [
+            "segment:a00b3100b1ff4cb7bd8a39cf741649e8",
+            "segment:15c7cf37bc3748258cdd51f17e3e8527"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/7af1ceab1e80f8e8": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "https://ccel.org/ccel/schaff/npnf206/.v.CVIII.html",
+      "title": "A house in Bethlehem · St Paula of Rome",
+      "group": "Sayings of the Desert",
+      "byline": "St Paula of Rome",
+      "claim": "“preferred Bethlehem to Rome”",
+      "context": "St Jerome contrasts her home in Rome with her new dwelling. Paul’s reckoning of gain and loss illuminates Jerome’s tribute. The words of Philippians 3 are our pairing.",
+      "reflection": "As your love for Christ has grown, what has lost its hold on you?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "St Jerome, Letter 108 · W. H. Fremantle et al., NPNF II.6 · 1",
+      "speaker": "St Jerome narrating",
+      "rendering": "Historical English",
+      "revision": "2ef4d0b83d13ce2022b204557018960763af1be2df245891fa9dd3a5aef7cbf7"
+    },
+    {
+      "id": "connection/8a8177f0ca94cb9a",
+      "see": [
+        "connection/7af1ceab1e80f8e8",
+        "connection/34964b5eccb1b7e3",
+        "connection/1151ce27ee546d28"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Luke 2:7",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:ae6a73c0df864edabe3dd9a4a8b1de34",
+          [
+            "segment:ae6a73c0df864edabe3dd9a4a8b1de34"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/7af1ceab1e80f8e8": "Desert guide",
+        "connection/34964b5eccb1b7e3": "Golden Thread",
+        "connection/1151ce27ee546d28": "Golden Thread"
+      },
+      "source": "https://ccel.org/ccel/schaff/npnf206/.v.CVIII.html",
+      "title": "A bed for the traveller · St Paula of Rome",
+      "group": "Sayings of the Desert",
+      "byline": "St Paula of Rome",
+      "claim": "“a guest house for passing travellers”",
+      "context": "St Jerome draws the comparison with the Nativity. Jerome evokes the Nativity in his account of the guest house. The verse is an allusion, without a direct quotation.",
+      "reflection": "What would make a stranger feel expected when they arrive?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "St Jerome, Letter 108 · W. H. Fremantle et al., NPNF II.6 · 14",
+      "speaker": "St Jerome narrating",
+      "rendering": "Historical English",
+      "revision": "82361af2d22e6f8f5e9759f3eef864a883da1592cac59e1b363cc911f83b3fea"
+    },
+    {
+      "id": "connection/bb30486f7840ca3b",
+      "see": [
+        "connection/7af1ceab1e80f8e8",
+        "connection/35712b2d5646516b"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Proverbs 2:3–5",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:0e588eb692444a2e9810969fa55aa64e/segment:96d000c1c97941e9bfed16c2f2301576",
+          [
+            "segment:0e588eb692444a2e9810969fa55aa64e",
+            "segment:bc936bc28b0d4457b4bf1738be7c6fd3",
+            "segment:96d000c1c97941e9bfed16c2f2301576"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/7af1ceab1e80f8e8": "Desert guide",
+        "connection/35712b2d5646516b": "Golden Thread"
+      },
+      "source": "https://ccel.org/ccel/schaff/npnf206/.v.CVIII.html",
+      "title": "One more question · St Paula of Rome",
+      "group": "Sayings of the Desert",
+      "byline": "St Paula of Rome",
+      "claim": "“she would by no means rest content but would force me by fresh questions”",
+      "context": "When St Jerome was uncertain, she pressed him to consider the possible readings. The invitation to seek understanding in Proverbs accompanies this recollection. Jerome does not attribute these verses to Paula.",
+      "reflection": "Which verse would you linger over with a trusted friend?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "St Jerome, Letter 108 · W. H. Fremantle et al., NPNF II.6 · 27",
+      "speaker": "St Jerome narrating",
+      "rendering": "Historical English",
+      "revision": "ce906054f7e87c8e8d8c54cb8a766aa45f824cec15bbe0dfe96a0a3149e9ba33"
+    },
+    {
+      "id": "connection/35405176189dfd40",
+      "see": [
+        "connection/cbe0d83cc75e8a9a",
+        "connection/9b3f5f8a23e60be4",
+        "connection/d747ea9c039d66c8",
+        "connection/35712b2d5646516b",
+        "connection/6a676e174393d2c9",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/cbe0d83cc75e8a9a": "Desert reading",
+        "connection/9b3f5f8a23e60be4": "Golden Thread",
+        "connection/d747ea9c039d66c8": "Desert reading",
+        "connection/35712b2d5646516b": "Golden Thread",
+        "connection/6a676e174393d2c9": "Desert reading",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Anthony the Great",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Anthony the Great.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "e4f5ae4871ce7e20e9b2fe216ba18b9a8fac430c6777be397e4516c834fd82e1"
+    },
+    {
+      "id": "connection/cbe0d83cc75e8a9a",
+      "see": [
+        "connection/35405176189dfd40",
+        "connection/9b3f5f8a23e60be4"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Matthew 19:21",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:36e369488d9e40c0aa60e599a3ae3238",
+          [
+            "segment:36e369488d9e40c0aa60e599a3ae3238"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/35405176189dfd40": "Desert guide",
+        "connection/9b3f5f8a23e60be4": "Golden Thread"
+      },
+      "source": "https://ccel.org/ccel/schaff/npnf204/npnf204.xvi.ii.iii.html",
+      "title": "A Gospel heard in person · St Anthony the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Anthony the Great",
+      "claim": "“as though God had put him in mind of the Saints, and the passage had been read on his account”",
+      "context": "St Anthony hears the Gospel in church. Athanasius cites the Gospel as Anthony heard it and describes his particular response.",
+      "reflection": "What could you share today while caring for those who depend on you?",
+      "kind": "fathers",
+      "category": "Direct citation",
+      "citation": "St Athanasius, Life of Antony · H. Ellershaw, NPNF II.4 · 2",
+      "speaker": "St Athanasius narrating",
+      "rendering": "Historical English",
+      "revision": "b86c43a3fccba3527375b19ac912306beb6571e3d80f726a62efdd57a7f20947"
+    },
+    {
+      "id": "connection/d747ea9c039d66c8",
+      "see": [
+        "connection/35405176189dfd40",
+        "connection/35712b2d5646516b"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Philippians 4:9",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:fe023829394a4f22b1fcefdbd6a8b7de",
+          [
+            "segment:fe023829394a4f22b1fcefdbd6a8b7de"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/35405176189dfd40": "Desert guide",
+        "connection/35712b2d5646516b": "Golden Thread"
+      },
+      "source": "https://ccel.org/ccel/schaff/npnf204/npnf204.xvi.ii.iv.html",
+      "title": "The journeys of a bee · St Anthony the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Anthony the Great",
+      "claim": "“like the prudent bee, he went forth and sought him”",
+      "context": "He sets off whenever he hears of someone from whom he can learn. Paul’s invitation to practise what we have seen echoes the visits described here.",
+      "reflection": "Whose small kindness would you like to practise this week?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "St Athanasius, Life of Antony · H. Ellershaw, NPNF II.4 · 3",
+      "speaker": "St Athanasius narrating",
+      "rendering": "Historical English",
+      "revision": "247411adee88e8b25f9735b6975661498539ea02970b76f5d3e0767b63e95e21"
+    },
+    {
+      "id": "connection/6a676e174393d2c9",
+      "see": [
+        "connection/35405176189dfd40",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Ephesians 4:26",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:60bc9ca7585145f3b12cd0ee8ab07cc0",
+          [
+            "segment:60bc9ca7585145f3b12cd0ee8ab07cc0"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/35405176189dfd40": "Desert guide",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "https://ccel.org/ccel/schaff/npnf204/npnf204.xvi.ii.xx.html",
+      "title": "Before the sun sets · St Anthony the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Anthony the Great",
+      "claim": "“not on wrath alone, but not on any other sin of ours, ought the sun to go down”",
+      "context": "St Athanasius describes how St Anthony extends the counsel in Ephesians. Anthony extends the apostle’s counsel beyond the anger named in the verse.",
+      "reflection": "As the day ends, what wrong might you ask God to forgive and help you put right?",
+      "kind": "fathers",
+      "category": "Direct citation",
+      "citation": "St Athanasius, Life of Antony · H. Ellershaw, NPNF II.4 · 55",
+      "speaker": "St Athanasius narrating",
+      "rendering": "Historical English",
+      "revision": "0ab0031befd15a4dbe922a566bd68ea19a421e3eab80d37042144f3fbab477db"
+    },
+    {
+      "id": "connection/6935723902a8758d",
+      "see": [
+        "connection/95080f7d907f4fae",
+        "connection/34964b5eccb1b7e3",
+        "connection/82a2a4d5d1efe8b4",
+        "connection/9b3f5f8a23e60be4",
+        "connection/48282c1fdbcfb375",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/95080f7d907f4fae": "Desert reading",
+        "connection/34964b5eccb1b7e3": "Golden Thread",
+        "connection/82a2a4d5d1efe8b4": "Desert reading",
+        "connection/9b3f5f8a23e60be4": "Golden Thread",
+        "connection/48282c1fdbcfb375": "Desert reading",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Moses the Black",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Moses the Black.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "6001f18f6ee71760c2c5d530175bc600c94575e372c95cbc78ba79c6f1cddcde"
+    },
+    {
+      "id": "connection/95080f7d907f4fae",
+      "see": [
+        "connection/6935723902a8758d",
+        "connection/34964b5eccb1b7e3",
+        "connection/20c0e3eca82982f8"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Matthew 7:1–5",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:08d0ddc4f534408fae1b4f2a7e79e972/segment:1ba3a948f7d64c5ab845e28b87dd2025",
+          [
+            "segment:08d0ddc4f534408fae1b4f2a7e79e972",
+            "segment:fdb88611e3434e05819e6f87511740f3",
+            "segment:dc4ae390e90e4d1bbbdeb596a2ebe1bb",
+            "segment:e71ec6bc80ee401ba4b140166c1c31a0",
+            "segment:1ba3a948f7d64c5ab845e28b87dd2025"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/6935723902a8758d": "Desert guide",
+        "connection/34964b5eccb1b7e3": "Golden Thread",
+        "connection/20c0e3eca82982f8": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_1/Chapter_10",
+      "title": "Sand behind his footsteps · St Moses the Black",
+      "group": "Sayings of the Desert",
+      "byline": "St Moses the Black",
+      "claim": "“[The sands are] my sins which are running down behind me and I cannot see them”",
+      "context": "Moses explains the leaking basket. The brackets are Budge’s. Matthew shares the warning about blind judgement. Another telling in Benedicta Ward’s Moses 2 uses a leaking jug of water.",
+      "reflection": "Lord, before I speak, let me hear the sand falling behind me.",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise of the Holy Fathers · trans. E. A. Wallis Budge, vol. II · Book I, ch. 10, §542",
+      "speaker": "Abba Moses at the council",
+      "rendering": "Historical English",
+      "revision": "44627e8246089014b15399b571f09f63510c83c237aea003e53eb912b9ab292d"
+    },
+    {
+      "id": "connection/82a2a4d5d1efe8b4",
+      "see": [
+        "connection/6935723902a8758d",
+        "connection/9b3f5f8a23e60be4",
+        "connection/1151ce27ee546d28"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Hebrews 13:2",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:9e298025d49d4429847e79e6e35651d9",
+          [
+            "segment:9e298025d49d4429847e79e6e35651d9"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/6935723902a8758d": "Desert guide",
+        "connection/9b3f5f8a23e60be4": "Golden Thread",
+        "connection/1151ce27ee546d28": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_1/Chapter_9",
+      "title": "Smoke from the kitchen · St Moses the Black",
+      "group": "Sayings of the Desert",
+      "byline": "St Moses the Black",
+      "claim": "“O Abbâ Moses, though thou dost break the command of men, thou stablishest [that of God].”",
+      "context": "The clergy speak after Moses cooks for visitors during a fast. The welcome in Hebrews helps us read the smoke that worried the neighbours.",
+      "reflection": "Who might appreciate a place at your table?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise of the Holy Fathers · trans. E. A. Wallis Budge, vol. II · Book I, ch. 9, §441",
+      "speaker": "The clergy addressing Abba Moses",
+      "rendering": "Historical English",
+      "revision": "3d2dd9e7a054d4542f711ffa1bdcc81b8890c0af1d2091eb5a43eefa2bbe4bd2"
+    },
+    {
+      "id": "connection/48282c1fdbcfb375",
+      "see": [
+        "connection/6935723902a8758d",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Lamentations 3:28",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:f20cf75d8ece4f3b9c0b6b5df7e84cb4",
+          [
+            "segment:f20cf75d8ece4f3b9c0b6b5df7e84cb4"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/6935723902a8758d": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_1/Chapter_1",
+      "title": "A seat in the cell · St Moses the Black",
+      "group": "Sayings of the Desert",
+      "byline": "St Moses the Black",
+      "claim": "“sit in thy cell, and thy cell shall teach thee everything.”",
+      "context": "The visitor has come to Scete for a word. The verse lends an image of sitting alone to a counsel addressed to one monk.",
+      "reflection": "Sit for a moment in silence. What can you hear?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise of the Holy Fathers · trans. E. A. Wallis Budge, vol. II · Book I, ch. 1, §62",
+      "speaker": "Abba Moses to a visiting brother",
+      "rendering": "Historical English",
+      "revision": "08e1d2db37d05d1c4431ba60eb8c64f65dcc25dbdde4da7ba1e2081eefaafe14"
+    },
+    {
+      "id": "connection/296d012e12c3222a",
+      "see": [
+        "connection/969a31462f668ab2",
+        "connection/34964b5eccb1b7e3",
+        "connection/078fa609414ffc8a",
+        "connection/f813089c0021b301",
+        "connection/453a9da9b390f586",
+        "connection/35712b2d5646516b"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/969a31462f668ab2": "Desert reading",
+        "connection/34964b5eccb1b7e3": "Golden Thread",
+        "connection/078fa609414ffc8a": "Desert reading",
+        "connection/f813089c0021b301": "Golden Thread",
+        "connection/453a9da9b390f586": "Desert reading",
+        "connection/35712b2d5646516b": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Poemen",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Poemen.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "9131f9f978263da795b3a054a73680665be8e3acf85a99b210e36d09b4aa9521"
+    },
+    {
+      "id": "connection/969a31462f668ab2",
+      "see": [
+        "connection/296d012e12c3222a",
+        "connection/34964b5eccb1b7e3",
+        "connection/20c0e3eca82982f8"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Galatians 6:2",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:28f9bf64f6bf4ce0b444e0f9d402a292",
+          [
+            "segment:28f9bf64f6bf4ce0b444e0f9d402a292"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/296d012e12c3222a": "Desert guide",
+        "connection/34964b5eccb1b7e3": "Golden Thread",
+        "connection/20c0e3eca82982f8": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/04_xi-pi.htm",
+      "title": "A pillow at prayer · St Poemen",
+      "group": "Sayings of the Desert",
+      "byline": "St Poemen",
+      "claim": "“For my part, when I see my brother nodding off, I lay his head on my knees and give him rest.”",
+      "context": "The elders ask whether to wake those who doze during worship. Paul’s image of bearing a burden takes a very physical form in this gesture.",
+      "reflection": "Whose tiredness could you make room for today?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Poemen 92",
+      "speaker": "Abba Poemen to the elders",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "ἐπὶ τὰ γόνατά μου",
+      "revision": "d6db4fed9a36369b2aa77009de9ffc5da2c48d88c07ad1d4a795336a8409251a"
+    },
+    {
+      "id": "connection/078fa609414ffc8a",
+      "see": [
+        "connection/296d012e12c3222a",
+        "connection/f813089c0021b301",
+        "connection/20c0e3eca82982f8"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "1 Thessalonians 5:14",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:834fe61f5f21455db1397f4ad6d67e13",
+          [
+            "segment:834fe61f5f21455db1397f4ad6d67e13"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/296d012e12c3222a": "Desert guide",
+        "connection/f813089c0021b301": "Golden Thread",
+        "connection/20c0e3eca82982f8": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_2/Questions_And_Answers_On_The_Rule_Of_Life_Of_The_Holy_Men",
+      "title": "The words that took so long · St Poemen",
+      "group": "Sayings of the Desert",
+      "byline": "St Poemen",
+      "claim": "“Be not vexed, O my son”",
+      "context": "The brother has finally spoken of an unwanted thought. An unwanted thought is different from consent. St Paul’s appeal for patience illuminates the elder’s care.",
+      "reflection": "Who has given you time to find the words you needed?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise of the Holy Fathers · trans. E. A. Wallis Budge, vol. II · Book II, Questions and Answers on the Rule of Life, §59",
+      "speaker": "Abba Poemen reassuring a brother",
+      "rendering": "Historical English",
+      "revision": "81d8e621b490b6861839f1f27e60b012d5470d2c744782f30cbdcdd00b4a839b"
+    },
+    {
+      "id": "connection/453a9da9b390f586",
+      "see": [
+        "connection/296d012e12c3222a",
+        "connection/35712b2d5646516b"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Ecclesiastes 3:7",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:7fed9ff85fa34575a90c6072a0b98ae9",
+          [
+            "segment:7fed9ff85fa34575a90c6072a0b98ae9"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/296d012e12c3222a": "Desert guide",
+        "connection/35712b2d5646516b": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/04_xi-pi.htm",
+      "title": "A time to answer · St Poemen",
+      "group": "Sayings of the Desert",
+      "byline": "St Poemen",
+      "claim": "“Whoever speaks for God’s sake does well, and so does whoever keeps silent for God’s sake.”",
+      "context": "A brother wants to know whether speaking or keeping silent is better. Ecclesiastes weighs the season for each choice, while Poemen asks about its purpose.",
+      "reflection": "For whose sake will you speak or keep silent?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Poemen 147",
+      "speaker": "Abba Poemen to a brother",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "Ὁ λαλῶν διὰ τὸν Θεὸν",
+      "revision": "1086821f2a1ca253b5e33df47220a6fc7b5de8a1ecfe35330391b3bd428daa3b"
+    },
+    {
+      "id": "connection/58d2c01b677626fa",
+      "see": [
+        "connection/894f4e50ac6db946",
+        "connection/687c22b12d788408",
+        "connection/3f65a342766bff5c",
+        "connection/f813089c0021b301",
+        "connection/8aa927731b36cc23",
+        "connection/989ceb8bf77c2e9f"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/894f4e50ac6db946": "Desert reading",
+        "connection/687c22b12d788408": "Golden Thread",
+        "connection/3f65a342766bff5c": "Desert reading",
+        "connection/f813089c0021b301": "Golden Thread",
+        "connection/8aa927731b36cc23": "Desert reading",
+        "connection/989ceb8bf77c2e9f": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Arsenius the Great",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Arsenius the Great.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "b8086ad6b56004554c8541ff02bbc7f95d3d56a556d4fe33163966b042a3fdac"
+    },
+    {
+      "id": "connection/894f4e50ac6db946",
+      "see": [
+        "connection/58d2c01b677626fa",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Matthew 6:6",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:bd51037116d546349fb7e83d5e177874",
+          [
+            "segment:bd51037116d546349fb7e83d5e177874"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/58d2c01b677626fa": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_1/Chapter_10",
+      "title": "A prayer overheard · St Arsenius the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Arsenius the Great",
+      "claim": "“O God, forsake me not.”",
+      "context": "Those attending Arsenius overhear him from outside his cell. The prayer in the cell recalls the privacy of prayer in Matthew.",
+      "reflection": "Behind the closed door, tell God where you would like to begin.",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise of the Holy Fathers · trans. E. A. Wallis Budge, vol. II · Book I, ch. 10, §547",
+      "speaker": "Abba Arsenius in prayer",
+      "rendering": "Historical English",
+      "revision": "8204474d32291ed88e1b4f19df896125929977f72d1630ebc321b5c83b2946a5"
+    },
+    {
+      "id": "connection/3f65a342766bff5c",
+      "see": [
+        "connection/58d2c01b677626fa",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Proverbs 12:15",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:b17ed930b74d4755beaf4b0b157f96fe",
+          [
+            "segment:b17ed930b74d4755beaf4b0b157f96fe"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/58d2c01b677626fa": "Desert guide",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_2/Questions_And_Answers_On_The_Rule_Of_Life_Of_The_Holy_Men",
+      "title": "Another alphabet · St Arsenius the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Arsenius the Great",
+      "claim": "“I have not yet learned the alphabet of this villager.”",
+      "context": "Arsenius explains why he consults an Egyptian elder. The proverb honours the willingness to take advice that Arsenius shows here.",
+      "reflection": "Whose quiet wisdom have you yet to ask for?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise of the Holy Fathers · trans. E. A. Wallis Budge, vol. II · Book II, Questions and Answers on the Rule of Life, §234",
+      "speaker": "Abba Arsenius answering a brother",
+      "rendering": "Historical English",
+      "revision": "b5121ac0f16eda7a2b8a6b28283e04dce840135903efb2e18603d4b952e61e7c"
+    },
+    {
+      "id": "connection/8aa927731b36cc23",
+      "see": [
+        "connection/58d2c01b677626fa",
+        "connection/989ceb8bf77c2e9f"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Matthew 5:4",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:25971119b4e142f287f3841bf7b5a3bf",
+          [
+            "segment:25971119b4e142f287f3841bf7b5a3bf"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/58d2c01b677626fa": "Desert guide",
+        "connection/989ceb8bf77c2e9f": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_1/Chapter_4",
+      "title": "Tears at work · St Arsenius the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Arsenius the Great",
+      "claim": "“Blessed art thou, O Abbâ Arsenius, for thou didst weep over thyself in this world.”",
+      "context": "Poemen speaks on hearing of the elder’s death. The beatitude offers comfort here without making visible tears a measure of devotion.",
+      "reflection": "What would you like to bring before God in repentance as you work?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise of the Holy Fathers · trans. E. A. Wallis Budge, vol. II · Book I, ch. 4, §152",
+      "speaker": "Abba Poemen on the death of Arsenius",
+      "rendering": "Historical English",
+      "revision": "490a46343332cb2e71f06ebed5d733edcb3f7b012c77cde9563d38848ad4c62e"
+    },
+    {
+      "id": "connection/3adcc6c9cd12b8be",
+      "see": [
+        "connection/46742a3711a90349",
+        "connection/f813089c0021b301",
+        "connection/fcdb173c38bc2655",
+        "connection/34964b5eccb1b7e3",
+        "connection/f948d37805e8aed4",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/46742a3711a90349": "Desert reading",
+        "connection/f813089c0021b301": "Golden Thread",
+        "connection/fcdb173c38bc2655": "Desert reading",
+        "connection/34964b5eccb1b7e3": "Golden Thread",
+        "connection/f948d37805e8aed4": "Desert reading",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Macarius the Great",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Macarius the Great.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "e7af28c0384b5b21b70bcce0f31ae48638664f810da9c59117c2ec82769f14f4"
+    },
+    {
+      "id": "connection/46742a3711a90349",
+      "see": [
+        "connection/3adcc6c9cd12b8be",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Matthew 5:8",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:e7b6aea33dec4f14a7cbfbe7fcccd240",
+          [
+            "segment:e7b6aea33dec4f14a7cbfbe7fcccd240"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/3adcc6c9cd12b8be": "Desert guide",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "https://iapsop.com/archive/materials/theosophical_review/theosophical_review_v41_n245_jan_1908.pdf#page=45",
+      "title": "The heart behind a rebuke · St Macarius the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Macarius the Great",
+      "claim": "“Never chide an erring brother in anger”",
+      "context": "Macarius warns of the cost to the person giving the rebuke. The beatitude invites a reading about purity of motive. The saying itself concerns anger in correction.",
+      "reflection": "What do you hope for the person you feel moved to correct?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Some Sayings of the Saints of the Desert · A. A. Wells, The Theosophical Review, January 1908 · Vol. XLI, no. 245, p. 429, §8",
+      "speaker": "Abbot Macarius on correction",
+      "rendering": "Historical English",
+      "revision": "b89a7870ff7aabb984daec620295dd4e43638014bfa971f812003e941002d231"
+    },
+    {
+      "id": "connection/fcdb173c38bc2655",
+      "see": [
+        "connection/3adcc6c9cd12b8be",
+        "connection/34964b5eccb1b7e3"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "1 Timothy 6:7",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:f205c6ff914f440d92312d0713749e07",
+          [
+            "segment:f205c6ff914f440d92312d0713749e07"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/3adcc6c9cd12b8be": "Desert guide",
+        "connection/34964b5eccb1b7e3": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/03_kappa-nu.htm",
+      "title": "At the laden animal · St Macarius the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Macarius the Great",
+      "claim": "“he helped load the animal and sent him on his way in great tranquillity”",
+      "context": "The man he helps is stealing his goods. The biblical words follow this action. The story cites this verse alongside Job 1:21. It describes the elder’s own choice in a theft.",
+      "reflection": "Which possession could you hold a little more lightly?",
+      "kind": "fathers",
+      "category": "Direct citation",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Macarius the Great 18",
+      "speaker": "The narrator of the Sayings",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "συνεγέμου τὸ κτῆνος",
+      "revision": "1051014f83aa17f311296ede6b980980eeffa76af9db423b572f69babf6ea3f0"
+    },
+    {
+      "id": "connection/f948d37805e8aed4",
+      "see": [
+        "connection/3adcc6c9cd12b8be",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Matthew 6:7–8",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:13cc9a4f183b4836bf972944031ea95f/segment:5b915365a8f344719edcef9b10faa0aa",
+          [
+            "segment:13cc9a4f183b4836bf972944031ea95f",
+            "segment:5b915365a8f344719edcef9b10faa0aa"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/3adcc6c9cd12b8be": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "https://iapsop.com/archive/materials/theosophical_review/theosophical_review_v41_n245_jan_1908.pdf#page=45",
+      "title": "When words run short · St Macarius the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Macarius the Great",
+      "claim": "“Lord, as Thou wilt, and as Thou knowest, have mercy on me!”",
+      "context": "Macarius gives these words to those asking how to pray. Matthew echoes the elder’s trust that God knows our needs. The saying gives no explicit citation.",
+      "reflection": "If you stretched out your hands now, what would you ask for?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Some Sayings of the Saints of the Desert · A. A. Wells, The Theosophical Review, January 1908 · Vol. XLI, no. 245, p. 429, §12",
+      "speaker": "Abbot Macarius offering a prayer",
+      "rendering": "Historical English",
+      "revision": "d10dd65cbac004ddbd8d3714b968c400ca5f8727b4762b8dbde463c1e7712311"
+    },
+    {
+      "id": "connection/79fe77f6d05d6530",
+      "see": [
+        "connection/e4dbf1b96cdefbe7",
+        "connection/9b3f5f8a23e60be4",
+        "connection/427dde034c2f2416",
+        "connection/f813089c0021b301",
+        "connection/fec4fd82d18a189d",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/e4dbf1b96cdefbe7": "Desert reading",
+        "connection/9b3f5f8a23e60be4": "Golden Thread",
+        "connection/427dde034c2f2416": "Desert reading",
+        "connection/f813089c0021b301": "Golden Thread",
+        "connection/fec4fd82d18a189d": "Desert reading",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Joseph of Panephysis",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Joseph of Panephysis.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "bbd4f4fde6dd7204e552e90012edab09919e3f2705b73ff61f0318f8f6daf81c"
+    },
+    {
+      "id": "connection/e4dbf1b96cdefbe7",
+      "see": [
+        "connection/79fe77f6d05d6530",
+        "connection/9b3f5f8a23e60be4",
+        "connection/0b16083f844d2f67"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Luke 12:49",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:c2635923744945ad85692b06d179f8a5",
+          [
+            "segment:c2635923744945ad85692b06d179f8a5"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/79fe77f6d05d6530": "Desert guide",
+        "connection/9b3f5f8a23e60be4": "Golden Thread",
+        "connection/0b16083f844d2f67": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_1/Chapter_8",
+      "title": "Ten little lamps · St Joseph of Panephysis",
+      "group": "Sayings of the Desert",
+      "byline": "St Joseph of Panephysis",
+      "claim": "“If thou wishest, let the whole of thee be like unto fire.”",
+      "context": "Joseph raises his hands and his fingers shine like lamps. Fire links the two passages, but Joseph gives no interpretation of the fire Jesus brings.",
+      "reflection": "What part of your life do you still hesitate to offer to God?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise, vol. II, translated by E. A. Wallis Budge (1907) · Book I, chapter 8, §303",
+      "speaker": "Abba Joseph to Abba Lot",
+      "rendering": "Historical English",
+      "revision": "93256d10cb8f68e1dd26a83619ed17476f30c3f1655fe48db887a1ee88f86a0a"
+    },
+    {
+      "id": "connection/427dde034c2f2416",
+      "see": [
+        "connection/79fe77f6d05d6530",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Romans 13:10",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:facf31673c4c4f048993199282758b6a",
+          [
+            "segment:facf31673c4c4f048993199282758b6a"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/79fe77f6d05d6530": "Desert guide",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/02_delta-iota.htm",
+      "title": "When strength runs short · St Joseph of Panephysis",
+      "group": "Sayings of the Desert",
+      "byline": "St Joseph of Panephysis",
+      "claim": "“If you cannot do even one of these things, at least keep your conscience free from every evil towards your neighbour, and you will be saved.”",
+      "context": "Joseph answers a brother who feels unable to endure hardship or to work and give alms. Paul’s words about doing no harm illuminate the counsel without being cited in it.",
+      "reflection": "Can you let it be enough today to wish your neighbour no harm?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Joseph of Panephysis 4",
+      "speaker": "Abba Joseph to a brother",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "τήρησον τὴν συνείδησίν σου",
+      "revision": "62d8b148f55582f869212e3fa810b3a059e606398523b743791b126ab485ce66"
+    },
+    {
+      "id": "connection/fec4fd82d18a189d",
+      "see": [
+        "connection/79fe77f6d05d6530",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Philippians 1:9–10",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:b5def9f7e36f4189be1b07dc2509802b/segment:ff15cf08ee0e4a209c5a9c3a3bcbd440",
+          [
+            "segment:b5def9f7e36f4189be1b07dc2509802b",
+            "segment:ff15cf08ee0e4a209c5a9c3a3bcbd440"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/79fe77f6d05d6530": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/02_delta-iota.htm",
+      "title": "Two places of peace · St Joseph of Panephysis",
+      "group": "Sayings of the Desert",
+      "byline": "St Joseph of Panephysis",
+      "claim": "“If you find rest both in community and alone, weigh your two thoughts as on a balance…”",
+      "context": "Joseph continues by asking where the brother’s thoughts will benefit most. Paul prays for discernment here, while Joseph addresses a particular choice of home.",
+      "reflection": "When two paths seem peaceful, where do you sense room to grow in love?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Joseph of Panephysis 8",
+      "speaker": "Abba Joseph to a brother",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "ὡς ἐν ζυγῷ",
+      "revision": "0ee3c617a96610eb2ea7026b7b623f9dc5ff32586d7e534c2eaf5810f6249dec"
+    },
+    {
+      "id": "connection/f5a25fbd73e0c378",
+      "see": [
+        "connection/08aaa67a1a843839",
+        "connection/34964b5eccb1b7e3",
+        "connection/b69e7cef19909446",
+        "connection/35712b2d5646516b",
+        "connection/066ad2208fc9b793",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/08aaa67a1a843839": "Desert reading",
+        "connection/34964b5eccb1b7e3": "Golden Thread",
+        "connection/b69e7cef19909446": "Desert reading",
+        "connection/35712b2d5646516b": "Golden Thread",
+        "connection/066ad2208fc9b793": "Desert reading",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "",
+      "title": "St Pachomius the Great",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St Pachomius the Great.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "abe76dc7bd4446d5f38748babbf24ec09f6cf4ce69c2037e25c38a0b2effb2e7"
+    },
+    {
+      "id": "connection/08aaa67a1a843839",
+      "see": [
+        "connection/f5a25fbd73e0c378",
+        "connection/34964b5eccb1b7e3"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Acts 4:32–35",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:ebbe0cca66594b94a92666f14ccbbffe/segment:61499f9de0dd403784300e42b0411925",
+          [
+            "segment:ebbe0cca66594b94a92666f14ccbbffe",
+            "segment:3e5e634f05f74d4f80f52aeb78448129",
+            "segment:f7fc6191d7c7450fbb62788b698052d1",
+            "segment:61499f9de0dd403784300e42b0411925"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/f5a25fbd73e0c378": "Desert guide",
+        "connection/34964b5eccb1b7e3": "Golden Thread"
+      },
+      "source": "https://la.wikisource.org/wiki/Regula_S._Pachomii",
+      "title": "Fruit at the gate · St Pachomius the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Pachomius the Great",
+      "claim": "“and he shall carry the rest to the room of the sick.”",
+      "context": "The porter gives the brother some of the fruit. This is §52 in this Latin text and Precept 53 in Veilleux. Acts describes sharing according to need. This later community rule grew over time and does not cite Acts here.",
+      "reflection": "Who might enjoy a share of something given to you?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Regula S. Pachomii · St Jerome’s Latin version · New English translation (AI-assisted) · LII · fruit at the gate",
+      "speaker": "The Pachomian rule",
+      "rendering": "From Latin · new translation",
+      "originalPhrase": "ad cellam languentium deportabit",
+      "revision": "e7461c9ae3131056fbba0cdefe32494db786537f36f6ad386e470769293f561f"
+    },
+    {
+      "id": "connection/b69e7cef19909446",
+      "see": [
+        "connection/f5a25fbd73e0c378",
+        "connection/35712b2d5646516b"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Psalm 119:11",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:43dcfa47fb6a42109622d60dd0231dc1",
+          [
+            "segment:43dcfa47fb6a42109622d60dd0231dc1"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/f5a25fbd73e0c378": "Desert guide",
+        "connection/35712b2d5646516b": "Golden Thread"
+      },
+      "source": "https://la.wikisource.org/wiki/Regula_S._Pachomii",
+      "title": "A teacher for the newcomer · St Pachomius the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Pachomius the Great",
+      "claim": "“and he shall stand before him and learn most diligently, with every expression of thanks.”",
+      "context": "A brother who cannot read goes to his appointed teacher. The psalm shares the desire to treasure Scripture inwardly. The rule makes the lessons compulsory. Greek Psalter · Psalm 118.",
+      "reflection": "Whose patience helped a word of Scripture find a home in you?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Regula S. Pachomii · St Jerome’s Latin version · New English translation (AI-assisted) · CXXXIX · learning to read",
+      "speaker": "The Pachomian rule",
+      "rendering": "From Latin · new translation",
+      "originalPhrase": "et discet studiosissime",
+      "revision": "31e8e0af639496bf2911ed62c6f8beae072d4cda3fe9ac82ed854a32386a98d8"
+    },
+    {
+      "id": "connection/066ad2208fc9b793",
+      "see": [
+        "connection/f5a25fbd73e0c378",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Psalm 55:17",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:5918c6809b58471dbaeac49e73b914ed",
+          [
+            "segment:5918c6809b58471dbaeac49e73b914ed"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/f5a25fbd73e0c378": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "https://la.wikisource.org/wiki/Regula_S._Pachomii",
+      "title": "Psalms aboard a boat · St Pachomius the Great",
+      "group": "Sayings of the Desert",
+      "byline": "St Pachomius the Great",
+      "claim": "“Even if he is on a boat, in the monastery, in a field, on the road or engaged in any service, he must not leave out the times for prayer and psalmody.”",
+      "context": "The rule names places where work might interrupt prayer. The psalm names times of day. This precept names places and leaves the hours unspecified. Greek Psalter · Psalm 54.",
+      "reflection": "Where might you pause for prayer on a familiar journey?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Regula S. Pachomii · St Jerome’s Latin version · New English translation (AI-assisted) · CXLII · prayer on the road",
+      "speaker": "The Pachomian rule",
+      "rendering": "From Latin · new translation",
+      "originalPhrase": "orandi et psallendi tempora non praetermittat",
+      "revision": "86ba33b015af44ca714f38b4bf3e99f0cadb4346330d5d43790436d3c1239d65"
+    },
+    {
+      "id": "connection/83a21a3f3f56bfb3",
+      "see": [
+        "connection/86eaa8e7409fef49",
+        "connection/35712b2d5646516b",
+        "connection/c7d8140c012f9434",
+        "connection/34964b5eccb1b7e3",
+        "connection/2eeceb919ca4585f",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/86eaa8e7409fef49": "Desert reading",
+        "connection/35712b2d5646516b": "Golden Thread",
+        "connection/c7d8140c012f9434": "Desert reading",
+        "connection/34964b5eccb1b7e3": "Golden Thread",
+        "connection/2eeceb919ca4585f": "Desert reading",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "",
+      "title": "St John the Dwarf",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings with St John the Dwarf.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "c764d14401775404c968348715f6a00c250ab6d17aa85ad5478b4b30af152721"
+    },
+    {
+      "id": "connection/86eaa8e7409fef49",
+      "see": [
+        "connection/83a21a3f3f56bfb3",
+        "connection/35712b2d5646516b",
+        "connection/10ff44091c956273"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "John 15:4–5",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:6db9e5b993304756abc9dad0607d7adf/segment:145e27d80815486784d504533b5b5cde",
+          [
+            "segment:6db9e5b993304756abc9dad0607d7adf",
+            "segment:145e27d80815486784d504533b5b5cde"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/83a21a3f3f56bfb3": "Desert guide",
+        "connection/35712b2d5646516b": "Golden Thread",
+        "connection/10ff44091c956273": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/02_delta-iota.htm",
+      "title": "A long walk for water · St John the Dwarf",
+      "group": "Sayings of the Desert",
+      "byline": "St John the Dwarf",
+      "claim": "“Take, eat the fruit of obedience.”",
+      "context": "After three years the dry wood bears fruit. It is John’s elder who speaks in church. The elder sees obedience in the fruit. The Gospel’s vine offers a further image of abiding in Christ. You are free to rest and to decline an unsafe demand.",
+      "reflection": "What task of love have you freely undertaken whose fruit you cannot yet see?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · John the Dwarf 1",
+      "speaker": "St John’s elder to the brothers",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "καρπὸν ὑπακοῆς",
+      "revision": "b700db8860947e0a186803019f57b98979f423ea9ba8008d82a891ca03c46a86"
+    },
+    {
+      "id": "connection/c7d8140c012f9434",
+      "see": [
+        "connection/83a21a3f3f56bfb3",
+        "connection/34964b5eccb1b7e3"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Matthew 10:42",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:10f4a423745d4dc99a6a2e7637ddb82e",
+          [
+            "segment:10f4a423745d4dc99a6a2e7637ddb82e"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/83a21a3f3f56bfb3": "Desert guide",
+        "connection/34964b5eccb1b7e3": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/02_delta-iota.htm",
+      "title": "Receiving the cup · St John the Dwarf",
+      "group": "Sayings of the Desert",
+      "byline": "St John the Dwarf",
+      "claim": "“That is why I too accepted, to give him a reward, lest he be saddened because no one had accepted from him.”",
+      "context": "St John alone accepts the water the priest offers. The giver’s reward connects these texts. St John does not say whether the water was cold.",
+      "reflection": "Whose kindness could you receive with a simple thank you?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · John the Dwarf 7",
+      "speaker": "Abba John to the brothers",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "ἵνα ποιήσω αὐτῷ μισθόν",
+      "revision": "bfaac554048df46d99b7bc7517b336ed0b2613fe664415e6ba59bbeeefac5446"
+    },
+    {
+      "id": "connection/2eeceb919ca4585f",
+      "see": [
+        "connection/83a21a3f3f56bfb3",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Psalm 46:1",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:4073bcac1545466682046e1afc66e7ad",
+          [
+            "segment:4073bcac1545466682046e1afc66e7ad"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/83a21a3f3f56bfb3": "Desert guide",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_2/Questions_And_Answers_On_The_Rule_Of_Life_Of_The_Holy_Men",
+      "title": "Up into the branches · St John the Dwarf",
+      "group": "Sayings of the Desert",
+      "byline": "St John the Dwarf",
+      "claim": "“I flee and take refuge in God by prayer”",
+      "context": "John compares prayer to climbing a tree to escape wild beasts. Refuge is the shared image. The tree belongs to John’s story. Greek Psalter · Psalm 45.",
+      "reflection": "When your thoughts crowd in, what small prayer helps you turn to God?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise, vol. II, translated by E. A. Wallis Budge (1907) · Book II, Questions and Answers, §211",
+      "speaker": "Abba John the Dwarf",
+      "rendering": "Historical English",
+      "revision": "0fd07cd3d29c8841927503bce2749dd92ae43448843c672cf0bbd37d4b4cda7f"
+    },
+    {
+      "id": "connection/e8d1f41c00188a60",
+      "see": [
+        "connection/15d7653f0072b633",
+        "connection/989ceb8bf77c2e9f",
+        "connection/4057f4002e2f4af1",
+        "connection/9b3f5f8a23e60be4",
+        "connection/7953c1ef78b0b417",
+        "connection/35712b2d5646516b"
+      ],
+      "words": [],
+      "passages": [],
+      "routes": {
+        "connection/15d7653f0072b633": "Desert reading",
+        "connection/989ceb8bf77c2e9f": "Golden Thread",
+        "connection/4057f4002e2f4af1": "Desert reading",
+        "connection/9b3f5f8a23e60be4": "Golden Thread",
+        "connection/7953c1ef78b0b417": "Desert reading",
+        "connection/35712b2d5646516b": "Golden Thread"
+      },
+      "source": "",
+      "title": "Abba Sisoes (Sayings)",
+      "sky": "writer",
+      "group": "Fathers and writers",
+      "category": "Desert guide",
+      "claim": "Three readings attributed to Abba Sisoes. The accounts do not always distinguish elders with this name.",
+      "context": "This star gathers sayings, teachings or accounts of a life. The source on each card identifies who tells the story.",
+      "citation": "Sayings of the Desert · Empyreum editorial guide",
+      "kind": "collection",
+      "revision": "6a5d1544c6cf31f82648020badcff914258b57a2fc8371b9e6997a016a6db8b1"
+    },
+    {
+      "id": "connection/15d7653f0072b633",
+      "see": [
+        "connection/e8d1f41c00188a60",
+        "connection/989ceb8bf77c2e9f"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Luke 18:13",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:9124c827b7014097b286bd128d64a252",
+          [
+            "segment:9124c827b7014097b286bd128d64a252"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/e8d1f41c00188a60": "Desert guide",
+        "connection/989ceb8bf77c2e9f": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_1/Chapter_1",
+      "title": "The hunter on the mountain · Abba Sisoes (Sayings)",
+      "group": "Sayings of the Desert",
+      "byline": "Abba Sisoes (Sayings)",
+      "claim": "“Behold, O Sisoes, well mayest thou think that thou hast done nothing”",
+      "context": "After meeting the hunter, Sisoes strikes his face in Budge’s version. The source names Sisoes without specifying which elder. Both Sisoes and the tax collector express remorse, though their gestures differ.",
+      "reflection": "For a moment, leave your achievements at the door of prayer.",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise, vol. II, translated by E. A. Wallis Budge (1907) · Book I, chapter 1, §8",
+      "speaker": "Abba Sisoes to himself",
+      "rendering": "Historical English",
+      "revision": "1101461d24a898bdb929b93e4d5c05069e8321c690d49c40fb1f6662cd44ebcc"
+    },
+    {
+      "id": "connection/4057f4002e2f4af1",
+      "see": [
+        "connection/e8d1f41c00188a60",
+        "connection/9b3f5f8a23e60be4"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Romans 12:19",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:cd03711176964597a946dba26d7ce31c",
+          [
+            "segment:cd03711176964597a946dba26d7ce31c"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/e8d1f41c00188a60": "Desert guide",
+        "connection/9b3f5f8a23e60be4": "Golden Thread"
+      },
+      "source": "https://www.ldysinger.com/@texts/0400_apophth/greek_alph/05_rho-omegai.htm",
+      "title": "A prayer that stopped revenge · Abba Sisoes (Sayings)",
+      "group": "Sayings of the Desert",
+      "byline": "Abba Sisoes (Sayings)",
+      "claim": "“No, my child. Leave the matter of vengeance to God instead.”",
+      "context": "The Greek says Abba Sisoes. Budge’s parallel (§198) names Sisoes the Theban. The precise identity remains open. The warning against revenge echoes Paul. It leaves room to seek safety and help after harm.",
+      "reflection": "What hurt would you like to entrust to God today?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "Sayings of the Desert Fathers, Alphabetical Collection, PG 65 · New English translation from Greek (AI-assisted) · Sisoes 1",
+      "speaker": "Abba Sisoes in the Greek collection",
+      "rendering": "From Greek · new translation",
+      "originalPhrase": "τῷ Θεῷ τὰ τῆς ἐκδικήσεως",
+      "revision": "b3c2390b1aea8a2cebb5b8f942039ef77864a76aa48747d9c182f37bbaa3effe"
+    },
+    {
+      "id": "connection/7953c1ef78b0b417",
+      "see": [
+        "connection/e8d1f41c00188a60",
+        "connection/35712b2d5646516b",
+        "connection/10ff44091c956273"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Proverbs 24:15–16",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/r/segment:3788b7191b744a66b01108eea1825486/segment:dc59f4c100e7402ba224f7f07cce2047",
+          [
+            "segment:3788b7191b744a66b01108eea1825486",
+            "segment:dc59f4c100e7402ba224f7f07cce2047"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/e8d1f41c00188a60": "Desert guide",
+        "connection/35712b2d5646516b": "Golden Thread",
+        "connection/10ff44091c956273": "Golden Thread"
+      },
+      "source": "https://en.wikisource.org/wiki/The_Paradise/Volume_2/Book_1/Chapter_12",
+      "title": "Another beginning · Abba Sisoes (Sayings)",
+      "group": "Sayings of the Desert",
+      "byline": "Abba Sisoes (Sayings)",
+      "claim": "“Rise up again”",
+      "context": "Sisoes repeats this answer when the brother reports another fall. The source names Sisoes without specifying which elder. The proverb pictures the righteous rising after adversity. In the saying, a brother needs courage to begin again after repeated personal falls.",
+      "reflection": "Lord, help me to my feet once more.",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "The Paradise, vol. II, translated by E. A. Wallis Budge (1907) · Book I, chapter 12, §605",
+      "speaker": "Abba Sisoes to a brother",
+      "rendering": "Historical English",
+      "revision": "51abed42cebe6fff172d1c5f99049b7f088e5ba8298e6e510c4849611064bedf"
+    },
+    {
+      "id": "connection/b84ece9309e3ba72",
+      "see": [
+        "connection/dc951bf512392e44",
+        "connection/f813089c0021b301"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "1 Thessalonians 5:17",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:ff9f358f5d724065b081ddcfc854b9e9",
+          [
+            "segment:ff9f358f5d724065b081ddcfc854b9e9"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/dc951bf512392e44": "Desert guide",
+        "connection/f813089c0021b301": "Golden Thread"
+      },
+      "source": "https://www.ccel.org/ccel/cassian/conferences.ii.xi.xiv.html",
+      "title": "Before we kneel · St John Cassian",
+      "group": "Sayings of the Desert",
+      "byline": "St John Cassian",
+      "claim": "“And therefore what we would be found when at our prayers, that we ought to be before the time of prayer.”",
+      "context": "Abba Isaac links the thoughts we entertain through the day with the attention we bring to prayer. Cassian presents this teaching in the voice of Isaac, who expressly cites Paul.",
+      "reflection": "Which thoughts from your day linger when you kneel to pray?",
+      "kind": "fathers",
+      "category": "Direct citation",
+      "citation": "St John Cassian · C. S. Gibson, NPNF II.11 · Conference X.14",
+      "speaker": "Abba Isaac as reported by St John Cassian",
+      "rendering": "Historical English",
+      "revision": "ff8d4ca223224470f3585fc346d8719c788b402df14bdd944e3551de94f7d279"
+    },
+    {
+      "id": "connection/77af2897db9530e0",
+      "see": [
+        "connection/dc951bf512392e44",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Psalm 70:1",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:0b92bf40c60d4760857fce4cfa64e093",
+          [
+            "segment:0b92bf40c60d4760857fce4cfa64e093"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/dc951bf512392e44": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "https://www.ccel.org/ccel/cassian/conferences.ii.xi.x.html",
+      "title": "A prayer for the road · St John Cassian",
+      "group": "Sayings of the Desert",
+      "byline": "St John Cassian",
+      "claim": "“Whatever work you are doing, or office you are holding, or journey you are going, do not cease to chant this.”",
+      "context": "The subject is the short psalm verse asking God to come quickly to our aid. The verse is Psalm 70:1 in common English numbering and belongs to Psalm 69 in the Greek Psalter. In the NABRE, see Psalm 70:2.",
+      "reflection": "At what moment today would you most welcome God’s help?",
+      "kind": "fathers",
+      "category": "Direct citation",
+      "citation": "St John Cassian · C. S. Gibson, NPNF II.11 · Conference X.10",
+      "speaker": "Abba Isaac as reported by St John Cassian",
+      "rendering": "Historical English",
+      "revision": "0a35197ac5055c2d7b82aef26d6fb408f7c56b02d0c7ee03957257d6019dfbe6"
+    },
+    {
+      "id": "connection/46d5f3f9d1977f00",
+      "see": [
+        "connection/dc951bf512392e44",
+        "connection/687c22b12d788408"
+      ],
+      "words": [],
+      "passages": [
+        [
+          "Colossians 3:23",
+          "#v1/edition:eng-webbe/snapshot:83460d2f4114bde7d37211ef88b25d9df17c4f973880f6b40929bafa0494a5d4/v/segment:5b6897f16dba46adbb1d082bbf4e9d6b",
+          [
+            "segment:5b6897f16dba46adbb1d082bbf4e9d6b"
+          ]
+        ]
+      ],
+      "routes": {
+        "connection/dc951bf512392e44": "Desert guide",
+        "connection/687c22b12d788408": "Golden Thread"
+      },
+      "source": "https://www.ccel.org/ccel/schaff/npnf211.iv.iii.x.xxiv.html",
+      "title": "A year of palm leaves · St John Cassian",
+      "group": "Sayings of the Desert",
+      "byline": "St John Cassian",
+      "claim": "“each year he would burn with fire that at which he had so diligently laboured”",
+      "context": "St John Cassian tells how Abbot Paul worked with palm leaves far from any market. Paul’s letter offers a way to ponder the labour. Cassian names no finished product in this chapter.",
+      "reflection": "If the work of your hands vanished tomorrow, what would remain in your heart?",
+      "kind": "fathers",
+      "category": "Editorial pairing",
+      "citation": "St John Cassian · C. S. Gibson, NPNF II.11 · Institutes X.24",
+      "speaker": "St John Cassian narrating",
+      "rendering": "Historical English",
+      "revision": "ab021dabe1801eca88b5c642a6e2cd30985425b51b069336964d4fdab9db79f5"
+    }
+  ],
+  "links": {
+    "connection/0b16083f844d2f67": {
+      "see": [
+        "connection/6ea4c1ad356379b5",
+        "connection/11c637fb4e78bced",
+        "connection/b45b3bad797f1d4c",
+        "connection/9dc93d202b9e8f96",
+        "connection/5c90e204d10834e8",
+        "connection/3345c7c833da8be5",
+        "connection/5f22781520c42f81",
+        "connection/57075e7248caad1b",
+        "connection/ea25d2293a3078d8",
+        "connection/5d8a6e3ef5956350",
+        "connection/6b9265915c318a1d",
+        "connection/ac74260c475de43d",
+        "connection/30369ee63a942833",
+        "connection/59bfac4277dad745",
+        "connection/20c86f7fa62c06e5",
+        "connection/fa5bc095560db0db",
+        "connection/c6a88839c100af43",
+        "connection/d31cc34d6d837c50",
+        "connection/91a517494cff2584",
+        "connection/eca35c278ca79846",
+        "connection/bd345d96e941a5de",
+        "connection/4b86bc3d33edfcec",
+        "connection/335344428768cba4",
+        "connection/866eb1a28fd742fa",
+        "connection/d21000df564eaca3",
+        "connection/32923d1a20d70d9a",
+        "connection/cceff5445f42cf1b",
+        "connection/0d2f597eeb1503f2",
+        "connection/e4dbf1b96cdefbe7"
+      ],
+      "routes": {
+        "connection/e4dbf1b96cdefbe7": "Companion reading"
+      }
+    },
+    "connection/1151ce27ee546d28": {
+      "see": [
+        "connection/b9514ebc9f66f41a",
+        "connection/e5ccb497700b08ca",
+        "connection/5ce6ab3cd8b190f7",
+        "connection/8a25269fcf81aec3",
+        "connection/feacdbb1d9698f93",
+        "connection/e8783cd1f875ebed",
+        "connection/289e72d8e9802b0f",
+        "connection/154dacc46581d7c2",
+        "connection/95fdceb3ced564c3",
+        "connection/06880ead27d3ef7f",
+        "connection/9253d43c42474dad",
+        "connection/147d1c488f239c8e",
+        "connection/27e3f1a4425bb175",
+        "connection/a8d1d5aef5a56410",
+        "connection/d6e3b5b73673278b",
+        "connection/3c5675dadc38ed26",
+        "connection/163e3c46d77d7931",
+        "connection/56691474e9bb8166",
+        "connection/8fc44eea20968e8e",
+        "connection/3b331669b5a4dda4",
+        "connection/5406a6b030d851ea",
+        "connection/d92e96a3fe21b094",
+        "connection/8e9dac63efd713e4",
+        "connection/8a8177f0ca94cb9a",
+        "connection/82a2a4d5d1efe8b4"
+      ],
+      "routes": {
+        "connection/5406a6b030d851ea": "Related theme",
+        "connection/d92e96a3fe21b094": "Related theme",
+        "connection/8e9dac63efd713e4": "Companion reading",
+        "connection/8a8177f0ca94cb9a": "Companion reading",
+        "connection/82a2a4d5d1efe8b4": "Companion reading"
+      }
+    },
+    "connection/20c0e3eca82982f8": {
+      "see": [
+        "connection/5406a6b030d851ea",
+        "connection/d92e96a3fe21b094",
+        "connection/22e75108f387fec3",
+        "connection/f386e3bf540a75c9",
+        "connection/cea7c9f15ec07aca",
+        "connection/09c8910b96831969",
+        "connection/95080f7d907f4fae",
+        "connection/969a31462f668ab2",
+        "connection/078fa609414ffc8a"
+      ],
+      "routes": {
+        "connection/5406a6b030d851ea": "Companion reading",
+        "connection/d92e96a3fe21b094": "Companion reading",
+        "connection/22e75108f387fec3": "Companion reading",
+        "connection/f386e3bf540a75c9": "Companion reading",
+        "connection/cea7c9f15ec07aca": "Writer",
+        "connection/09c8910b96831969": "Writer",
+        "connection/95080f7d907f4fae": "Companion reading",
+        "connection/969a31462f668ab2": "Companion reading",
+        "connection/078fa609414ffc8a": "Companion reading"
+      }
+    },
+    "connection/10ff44091c956273": {
+      "see": [
+        "connection/22e75108f387fec3",
+        "connection/f386e3bf540a75c9",
+        "connection/c3f3304061bb1d3a",
+        "connection/b4b751ae19330dd9",
+        "connection/6bf0b49377a07225",
+        "connection/93e40ddbe4735879",
+        "connection/09c8910b96831969",
+        "connection/fae929c067f8abc4",
+        "connection/86eaa8e7409fef49",
+        "connection/7953c1ef78b0b417"
+      ],
+      "routes": {
+        "connection/22e75108f387fec3": "Companion reading",
+        "connection/f386e3bf540a75c9": "Companion reading",
+        "connection/c3f3304061bb1d3a": "Companion reading",
+        "connection/b4b751ae19330dd9": "Companion reading",
+        "connection/6bf0b49377a07225": "Companion reading",
+        "connection/93e40ddbe4735879": "Writer",
+        "connection/09c8910b96831969": "Writer",
+        "connection/fae929c067f8abc4": "Writer",
+        "connection/86eaa8e7409fef49": "Companion reading",
+        "connection/7953c1ef78b0b417": "Companion reading"
+      }
+    },
+    "connection/dc951bf512392e44": {
+      "see": [
+        "connection/b4928abc721e5ae4",
+        "connection/b84ece9309e3ba72",
+        "connection/f813089c0021b301",
+        "connection/77af2897db9530e0",
+        "connection/687c22b12d788408",
+        "connection/46d5f3f9d1977f00"
+      ],
+      "routes": {
+        "connection/b4928abc721e5ae4": "Writing",
+        "connection/b84ece9309e3ba72": "Desert reading",
+        "connection/f813089c0021b301": "Golden Thread",
+        "connection/77af2897db9530e0": "Desert reading",
+        "connection/687c22b12d788408": "Golden Thread",
+        "connection/46d5f3f9d1977f00": "Desert reading"
+      }
+    }
+  }
+}

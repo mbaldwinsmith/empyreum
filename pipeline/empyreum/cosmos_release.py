@@ -72,7 +72,7 @@ def release(pins, readings):
             for label, href in span:
                 if not re.fullmatch(r'#w1/[a-f0-9]{64}/[^/]+/\d+/[a-f0-9]{24}', href):
                     raise ValueError('Invalid word route')
-    return contemplative(pins, data)
+    return desert(pins, contemplative(pins, data))
 
 
 def catalogue_digest(rows):
@@ -102,3 +102,42 @@ def contemplative(pins, data):
                 or not set(row.get('routes', {})) <= set(row['see'])):
             raise ValueError('Withdrawn or unresolved connection')
     return {**data, 'items': rows}
+
+
+def desert(pins, data):
+    decision = pins / 'desert-release.json'
+    if not decision.exists():
+        return data
+    record = json.loads(decision.read_bytes())
+    raw = (pins / 'desert.json').read_bytes()
+    if record['version'] != 1 or hashlib.sha256(raw).hexdigest() != record['accepted']:
+        raise ValueError('Unreviewed desert catalogue')
+    delta = json.loads(raw)
+    if (delta['version'] != 1 or delta['status'] != 'approved'
+            or data['snapshot'] != delta['snapshot']
+            or catalogue_digest(data['items']) != delta['base']):
+        raise ValueError('Review the changed desert witness set')
+    parents = {c['id'] for c in data['items']}
+    if not set(delta['links']) <= parents:
+        raise ValueError('Unknown desert parent')
+    rows = []
+    for c in data['items']:
+        patch = delta['links'].get(c['id'], {})
+        if (set(patch) - {'see', 'routes'} or not set(c['see']) <= set(patch.get('see', c['see']))):
+            raise ValueError('Invalid desert link update')
+        rows.append(dict(c, **patch))
+    rows.extend(delta['items'])
+    index = {r['id']: r for r in rows}
+    if (len(index) != len(rows) or catalogue_digest(rows) != record['published']
+            or {r['revision'] for r in delta['items']} != set(record['evidence'])):
+        raise ValueError('Changed desert decisions')
+    withdrawn = set(record['withdrawn'])
+    for c in rows:
+        if (c['revision'] in withdrawn or not set(c['see']) <= index.keys()
+                or not set(c.get('routes', {})) <= set(c['see'])):
+            raise ValueError('Withdrawn or unresolved desert link')
+    for c in delta['items']:
+        if (any(c['id'] not in index[k]['see'] for k in c['see'])
+                or catalogue_digest({k: v for k, v in c.items() if k != 'revision'}) != c['revision']):
+            raise ValueError('Changed desert record')
+    return dict(data, items=rows)

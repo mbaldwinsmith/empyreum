@@ -663,10 +663,25 @@ def test_reviewed_cosmos():
     records = attached(page, 'cosmos-connections')
     items = records['items']
     additions = json.loads((PINS / 'contemplative.json').read_bytes())['items']
-    assert items[-len(additions):] == additions
-    check_collections(items[:-len(additions)])
-    assert sum(c.get('sky') == 'writer' for c in items) == 42
-    assert sum(bool(c.get('pathway')) for c in items) == 21
+    desert = json.loads((PINS / 'desert.json').read_bytes())
+    extra = desert['items']
+    assert len(extra) == 69 and items[-len(extra):] == extra
+    earlier = items[:-len(extra)]
+    assert earlier[-len(additions):] == [
+        dict(row, **desert['links'].get(row['id'], {})) for row in additions]
+    check_collections(earlier[:-len(additions)])
+    assert sum(c.get('sky') == 'writer' for c in items) == 57
+    assert sum(bool(c.get('pathway')) for c in items) == 27
+    sayings = [r for r in items if r['group'] == 'Sayings of the Desert']
+    assert len(sayings) == 48 and len({r['claim'] for r in sayings}) == 48
+    assert sum(r['category'] == 'Direct citation' for r in sayings) == 7
+    assert sum('originalPhrase' in r for r in sayings) == 23
+    guides = {r['title']: r for r in items if r.get('sky') == 'writer'}
+    assert len({r['byline'] for r in sayings}) == 16
+    for r in sayings:
+        assert r['speaker'] and r['source'].startswith('https://') and r['reflection']
+        assert len(r['passages']) == 1 and r['id'] in guides[r['byline']]['see']
+        assert any(t.get('pathway') and r['id'] in t['see'] for t in extra)
     cards = [c for c in additions if 'reflection' in c]
     assert len(cards) == 16 and all(c['source'].startswith('https://') for c in cards)
     by_id = {c['id']: c for c in items}
