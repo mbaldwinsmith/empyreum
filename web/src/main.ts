@@ -14,6 +14,7 @@ import {backup} from './backup'
 import {discoveryQuery,group,witnesses} from './discover'
 import { released,early } from './early'
 import { writingId } from './writing-sky'
+import { installToday } from './emmaus'
 import { reviewPanel } from './supplement'
 import { historyReader } from './history-panel'
 import { sourcePanel } from './source-panel'
@@ -521,6 +522,12 @@ function year(trigger:string) {
   showPanel(trigger,'Liturgical Year & Apostolic Fathers')
   review(panel,trigger==='returnYear'?review.origin()?.target:undefined)
 }
+const daily = button('todayReadings')
+installToday(daily,()=>{
+  showPanel('todayReadings','Today · Liturgical Year')
+  review.today(panel)
+})
+daily.hidden = !released() && !document.querySelector('meta[name="emmaus-local"]')
 button('year').onclick=()=>year('year')
 button('returnYear').onclick=()=>year('returnYear')
 const historyPanel=historyReader(scripture,openGuide,(...args)=>{
@@ -1689,6 +1696,7 @@ async function start() {
     restore()
     if (whole && !location.hash && new URLSearchParams(location.search).get('view')==='all')
       button('allVerses').click()
+    else if (!daily.hidden && !location.hash && new URLSearchParams(location.search).has('today')) daily.click()
     else if (new URLSearchParams(location.search).has('year')) {
       button('year').hidden=false
       if (!location.hash) {welcome(true);year('year')}
