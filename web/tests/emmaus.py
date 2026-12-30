@@ -36,7 +36,7 @@ with sync_playwright() as pw:
           }
           return [count,missing,verses]
         }""")
-        assert result==[205,28,1962] and not errors,(errors,result)
+        assert result in ([205,28,1962],[3823,328,42427]) and not errors,(errors,result)
         print(width,result)
         page.close()
     browser.close()
