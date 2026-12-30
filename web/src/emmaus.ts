@@ -1,6 +1,6 @@
 // Review builds may contain a same-origin, locally assembled companion.
 // Normal builds always use the existing approved calendar.
-export function installToday(trigger: HTMLButtonElement, fallback: () => void) {
+export function installToday(trigger: HTMLButtonElement, fallback: () => void, project: (hashes: string[]) => void) {
   let modal: HTMLDialogElement | undefined
   trigger.onclick = () => {
     if (!document.querySelector('meta[name="emmaus-local"]')) return fallback()
@@ -13,6 +13,15 @@ export function installToday(trigger: HTMLButtonElement, fallback: () => void) {
       close.style.cssText = 'margin:4px 12px;min-height:44px'
       close.onclick = () => modal?.close()
       const frame = document.createElement('iframe')
+      window.addEventListener('message', event => {
+        if (event.origin !== location.origin || event.source !== frame.contentWindow || !modal?.open) return
+        const data = event.data
+        if (data?.type !== 'emmaus-sky' || !Array.isArray(data.hashes) ||
+            !data.hashes.length || data.hashes.length > 128 ||
+            !data.hashes.every((h: unknown) => typeof h === 'string' && h.length <= 256)) return
+        modal.close()
+        project(data.hashes)
+      })
       frame.title = 'Scripture for today'
       frame.style.cssText = 'display:block;border:0;width:100%;height:calc(100% - 52px)'
       frame.src = new URL('./emmaus.html', location.href).href
