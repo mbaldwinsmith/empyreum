@@ -56,7 +56,7 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
     const pick=select('Calendar')
     data.calendar.forEach((c,i)=>pick.add(new Option(c.rite+' · '+c.jurisdiction,String(i))))
     pick.selectedIndex=state.calendar
-    pick.onchange=()=>{state.calendar=pick.selectedIndex;state.selected=0;state.date='';draw()}
+    pick.onchange=()=>{state.calendar=pick.selectedIndex;state.selected=0;draw()}
     const date=tag('input')
     date.type='date'
     date.setAttribute('aria-label','Civil date')
@@ -307,5 +307,9 @@ export function reviewPanel(open:(hash:string)=>void,back:HTMLButtonElement) {
       }
     }
   }
-  return Object.assign(show,{remember,origin:()=>origin})
+  return Object.assign(show,{remember,origin:()=>origin,today:(root:HTMLElement)=>{
+    direct=null
+    state={...initial(),calendar:state.calendar,date:today()}
+    show(root)
+  }})
 }
