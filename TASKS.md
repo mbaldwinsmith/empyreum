@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · 30 December 2026 · I05–I10 · dev/emmaus. Owner approved the exact A pilot selection and B prompts (payload 4a0a74ae52551f50ee2bc042b407d4290cbe1de6589ca8d4275223dabf56104e). No deployment authorised. Annual candidates are private and excluded from the production build. See dev/emmaus.md for coverage and tests. Next verify unresolved sources, licensing and production integration before requesting release.
+
 Codex · 30 December 2026 · I05–I10 · private pilot on dev/emmaus · web/src, web/index.html, dev and web/tests. Check dated service to passage and back at desktop and mobile widths. Standalone Chromium passed at 320, 393 and 1440 CSS pixels. Full integration and annual coverage remain open. Keep appointments and prayer prompts private pending approval. See dev/emmaus.md.
 
 Codex · 30 December 2026 · C04–C07, H08–H10, I09 · Owner approved the Into the Desert quotation edition and publication. The registered additions cover 48 readings, six paths and fifteen new guides. St John Cassian keeps his existing star. See sources/alpha/desert-release.json for the reviewed revisions. Verify the main deployment and live links. Audio remains on hold.
