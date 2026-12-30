@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · 30 December 2026 · I05–I10 · recovery tested on dev/emmaus. Private annual inputs remain outside Git. Public calendar fallback, choices, Psalm mappings and offline preview checked at desktop and mobile widths. See dev/emmaus.md. Await editorial and rights clearance before annual release and owner authorisation before main.
+
 Codex · 30 December 2026 · I05–I10 · dev/emmaus. Owner approved the exact A pilot selection and B prompts (payload 4a0a74ae52551f50ee2bc042b407d4290cbe1de6589ca8d4275223dabf56104e). No deployment authorised. Annual candidates are private and excluded from the production build. See dev/emmaus.md for coverage and tests. Next verify unresolved sources, licensing and production integration before requesting release.
 
 Codex · 30 December 2026 · I05–I10 · private pilot on dev/emmaus · web/src, web/index.html, dev and web/tests. Check dated service to passage and back at desktop and mobile widths. Standalone Chromium passed at 320, 393 and 1440 CSS pixels. Full integration and annual coverage remain open. Keep appointments and prayer prompts private pending approval. See dev/emmaus.md.
