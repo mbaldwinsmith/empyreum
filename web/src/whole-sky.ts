@@ -329,6 +329,57 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
     const text=(location?location+' · ':'')+hint+' · '+Number(zoom.toFixed(1))+'× · '+(focus?'Chapter focus':showLinks?(pending?'Checking…':links.length+' linked'):compact?'Zoom / pan':'Pinch or scroll to zoom')
     if(message.textContent!==text)message.textContent=text
   }
+  const service=document.createElement('section')
+  service.id='dailyStars'
+  service.hidden=true
+  el('versePanel').prepend(service)
+  let openings:number[]=[]
+  function setOpenings(places:Place[]) {
+    openings=[]
+    service.replaceChildren()
+    service.hidden=!places.length
+    if(!places.length)return
+    const caption=document.createElement('p')
+    caption.textContent='Reading order · passage openings'
+    const back=document.createElement('button')
+    back.textContent='← Today'
+    back.onclick=()=>el('todayReadings').click()
+    service.append(back,caption)
+    for(const p of places){
+      const id=data.groups[p.book]?.[p.chapter]?.find(n=>data.places[n]!.verse===p.verse)
+      if(id===undefined)continue
+      openings.push(id)
+      const jump=document.createElement('button')
+      jump.textContent=openings.length+' · '+reference(scripture.editions,p)
+      jump.style.cssText='min-height:44px;max-width:100%;white-space:normal;margin:2px'
+      jump.onclick=()=>{choose(id,false,false);status();flyTo(id,32)}
+      service.append(jump)
+    }
+    const overview=document.createElement('button')
+    overview.textContent='Show all readings'
+    overview.onclick=()=>{nav.restore();draw()}
+    service.append(overview)
+  }
+  function traceReadings(ctx:CanvasRenderingContext2D){
+    if(!openings.length)return
+    ctx.save()
+    ctx.beginPath()
+    ctx.strokeStyle='#ffd991'
+    ctx.setLineDash([4,5])
+    for(const n of openings)ctx.lineTo(xy[2*n]!,xy[2*n+1]!)
+    ctx.stroke()
+    ctx.setLineDash([])
+    for(const n of openings){
+      const x=xy[2*n]!,y=xy[2*n+1]!
+      ctx.beginPath()
+      ctx.arc(x,y,8,0,Math.PI*2)
+      ctx.fillStyle='#fff4b3'
+      ctx.fill()
+      ctx.strokeStyle='#462e08'
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
   function draw() {
     if (!xyz || chosen<0 || index<0 || !active() || !width || !height || testing || !paint) return
     const view=nav.view
@@ -347,6 +398,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
       ctx.fillStyle=light;ctx.fillRect(centerX-r,centerY-r,2*r,2*r)
     }
     ctx.globalCompositeOperation='source-over'
+    traceReadings(ctx)
     illuminate(ctx,xy[2*chosen]!,xy[2*chosen+1]!)
     const target=view.pin===String(chosen)&&Math.abs(xy[2*chosen]!-width/2)<40&&Math.abs(xy[2*chosen+1]!-height/2)<40?chosen:-1
     if(view.zoom>=28&&target>=0&&!view.focus)card(String(target),reference(scripture.editions,data.places[target]!))
@@ -591,7 +643,7 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
     taps.reset()
     nav.stop();nav.cancelTap()
   }
-  async function show(i:number,target?:Place,links=false) {
+  async function show(i:number,target?:Place,links=false,appointments:Place[]=[]) {
     previewReturn=undefined
     stopTest()
     pending?.abort()
@@ -646,7 +698,9 @@ export function wholeSky(scripture:Scripture,open:(p:Place)=>void,inspectStar:(p
         showLinks=links
         nav.restore()
       }else range=undefined
-      choose(id??Math.max(0,chosen))
+      setOpenings(appointments)
+      if(openings.length)nav.restore()
+      choose(openings[0]??id??Math.max(0,chosen))
       status()
       resize()
       if(id!==undefined && paint && width && height) flyTo(id,32)
