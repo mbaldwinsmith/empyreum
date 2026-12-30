@@ -22,7 +22,7 @@ aside{background:#14243b;border-left:3px solid #e3be84;padding:10px 14px;margin:
 <script>
 const [rows,prompts,groups]=/*PACK*/null
 const app=document.querySelector('#app'),key='emmaus.review.1',site='https://www.empyreum.live/'
-const names={catholic:'Roman Catholic · England · Mass',am:'Church of England · Morning Prayer',pm:'Church of England · Evening Prayer',orthodox:'Orthodox Church in America · Daily readings'}
+const names={catholic:'Roman Catholic · England · Roman Rite',am:'Church of England · Morning Prayer',pm:'Church of England · Evening Prayer',orthodox:'Orthodox Church in America · Daily readings'}
 const sources={catholic:'https://www.liturgyoffice.org.uk/Calendar/',orthodox:'https://www.oca.org/readings',am:'https://www.churchofengland.org/prayer-and-reflection/services-daily-prayer'}
 const local=d=>new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
 const pretty=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{dateStyle:'full'})
@@ -31,7 +31,14 @@ try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
 const q=new URLSearchParams(location.hash.slice(1))
 let service=q.get('service')||saved.service||'catholic',day=q.get('date')||local(new Date()),index=q.has('reading')?Number(q.get('reading')):-1
 if(!Object.hasOwn(names,service)||!/^\d{4}-\d\d-\d\d$/.test(day)||isNaN(Date.parse(day))||new Date(day).toISOString().slice(0,10)!==day){service='catholic';day=local(new Date());index=-1;error='Invalid link. Choose a service below.'}
-const get=()=>rows.find(r=>r.date===day&&r.service===service)
+const entries=new Map(rows.map(r=>[r.date+r.service,r]))
+const get=()=>entries.get(day+service)
+const coverage=Object.keys(names).map(k=>[names[k],rows.filter(r=>r.service===k&&r.date.startsWith('2027')&&r.readings.length).length])
+const launchSky=(r,p)=>{
+ if(parent===window)return
+ const parts=r.readings.filter(x=>!x[0].includes('variant')).flatMap(x=>x[2])
+ if(parts.length)btn('Show '+parts.length+' passage openings in Scripture Galaxy',()=>parent.postMessage({type:'emmaus-sky',hashes:parts.map(x=>x[1])},location.origin),p)
+}
 const pos=()=>day+service
 function store(){try{localStorage.setItem(key,JSON.stringify(saved))}catch{error='Storage unavailable. Settings apply to this visit only.'}}
 function go(d,s,i=-1){
@@ -45,6 +52,10 @@ function node(tag,value='',parent=app,cls=''){let e=document.createElement(tag);
 function btn(label,fn,p=app,cls=''){let e=node('button',label,p,cls);e.onclick=fn;return e}
 function link(label,url,p=app){let a=node('a',label+' ↗',p);a.href=url;if(p.dataset.label)a.setAttribute('aria-label',label+' · '+p.dataset.label+' · new tab');a.target='_blank';a.rel='noopener noreferrer';return a}
 function detail(t,p=app){let e=node('details','',p);node('summary',t,e);return e}
+function source(r){
+ link(r.url.includes('universalis.com')?'Source · Universalis (publisher)':r.url.includes('oremus.org')?'Source · Oremus Almanac':'Source for this service',r.url)
+ if(r.url.includes('/monthly/'))link('OCA daily page','https://www.oca.org/readings/daily/'+day.replaceAll('-','/'))
+}
 function draw(){
  const r=get()
  if(!Number.isInteger(index)||index< -1||index>=0&&!r?.readings[index]){index=-1;error='Reading unavailable. Check the date and service.'}
@@ -53,7 +64,7 @@ function draw(){
  node('b','✦ EMPYREUM',head)
  if(index>=0)btn('← Readings',()=>{go(day,service);document.querySelectorAll('.card')[last]?.focus({preventScroll:true});window.scrollTo(0,scroll)},head)
  else btn('Today',()=>go(local(new Date()),service),head)
- node('p','Private review · Selected readings only',app,'muted')
+ node('p',day==='2026-12-30'||day>='2027-01-01'&&day<='2027-01-14'?'Approved selection · Personal study':'Annual review · Provisional selection',app,'muted')
  if(error)node('aside',error)
  const h=node('h1',index<0?pretty(day):r.readings[index][1])
  h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
@@ -65,12 +76,31 @@ function draw(){
  date.onchange=()=>date.value&&go(date.value,service)
  btn('›',()=>move(1),nav).setAttribute('aria-label','Next day')
  const select=node('select');select.setAttribute('aria-label','Calendar and service')
- for(const [id,name] of Object.entries(names))select.add(new Option(({catholic:'England · Mass',am:'Common Worship · Morning',pm:'Common Worship · Evening',orthodox:'OCA · Daily readings'})[id],id))
+ for(const [id,name] of Object.entries(names))select.add(new Option(({catholic:'England · Roman Rite',am:'Common Worship · Morning',pm:'Common Worship · Evening',orthodox:'OCA · Daily readings'})[id],id))
  select.value=service;select.onchange=()=>go(day,select.value)
  node('small',names[service])
- if(r){
+ const year=detail('Browse 2027 · '+coverage.find(x=>x[0]===names[service])[1]+' dates with readings')
+ year.ontoggle=()=>{
+   if(!year.open||year.childElementCount>1)return
+   node('p','Choose a month to see coverage. A reference may need the source Bible. A gap means no verified reading in this edition.',year)
+   for(let m=1;m<=12;m++){
+     const dates=Array.from({length:new Date(2027,m,0).getDate()},(_,i)=>local(new Date(2027,m-1,i+1,12)))
+     const count=dates.filter(d=>entries.get(d+service)?.readings.length).length
+     const box=detail(new Date(2027,m-1,1).toLocaleDateString('en-GB',{month:'long'})+' · '+count+'/'+dates.length,year)
+     box.ontoggle=()=>{
+       if(!box.open||box.childElementCount>1)return
+       for(const d of dates){
+         const item=entries.get(d+service)
+         const label=item?.readings.length?item.feast+' · '+item.readings.length+' refs':'Gap · check source'
+         btn(pretty(d)+' · '+label,()=>go(d,service),box,'card')
+       }
+     }
+   }
+ }
+ if(r?.readings.length){
  node('h2',r.feast)
  node('p',r.title,app,'muted')
+ if(r.readings.some(v=>v[0].includes('variant')))node('aside','Alternative pair available. Choose a variant below to read it separately. The main sequence skips these alternatives.')
  const start=node('div','',app,'row')
  btn('Begin readings',()=>go(day,service,0),start,'primary')
  if(saved[pos()]!=null)btn('Resume · '+(saved[pos()]+1),()=>go(day,service,saved[pos()]),start)
@@ -78,21 +108,36 @@ function draw(){
  const c=btn('',()=>go(day,service,i),app,'card')
  node('small',role+(parts.length?'':' · Reference only'),c);node('span',ref+' ›',c)
  })
- link(r.url.includes('universalis.com')?'Source · Universalis (publisher)':'Source for this service',r.url)
+ source(r)
+ launchSky(r,app)
  const sky=detail('✦ Today’s Cosmos');sky.open=skyOpen;if(skyOpen)stars(sky,r)
  sky.ontoggle=()=>{skyOpen=sky.open;if(sky.open&&!sky.querySelector('svg'))stars(sky,r)}
- compare('Compare this date',rows.filter(x=>x.date===day&&x.service!==service))
+ const peers=rows.filter(x=>x.date===day&&x.service!==service&&x.readings.length)
+ if(peers.length)compare('Compare this date',peers)
+ else node('p','No other service verified for this date.',app,'muted')
  const group=groups.find(g=>g.includes(pos()))
  if(group)compare('Compare related celebrations',rows.filter(x=>group.includes(x.date+x.service)&&x!==r))
- else node('p','No reviewed feast comparison in this sample.',app,'muted')
+ else node('p','No linked celebration in this selection.',app,'muted')
  }else{
- node('aside','No entry in this selection. Coverage includes 30 December 2026 and 1–14 January 2027.')
- btn('Open 1 January 2027',()=>go('2027-01-01',service))
- link('Source calendar',sources[service]||sources.am)
+ if(r)node('h2',r.feast)
+ if(r?.feast==='Calendar requires review'){
+   node('p','The annual Ordo and monthly calendar disagree on the date of All Souls. Both dates are held for review.')
+   link('Annual Ordo','https://www.liturgyoffice.org.uk/Calendar/2027/Ordo-2027.pdf')
+ }
+ if(r?.title.includes('no daytime Mass')){
+ node('aside','No daytime Mass. The Easter Vigil follows after nightfall. Vigil readings are not included here.')
+ link('Triduum readings','https://www.liturgyoffice.org.uk/Calendar/Sunday/Triduum.shtml')
+ }else node('aside','No verified reading here for this date. Check the source calendar or choose a different service.')
+ const alternatives=rows.filter(x=>x.date===day&&x.service!==service&&x.readings.length)
+ if(alternatives.length)compare('Other services on this date',alternatives)
+ const near=rows.filter(x=>x.service===service&&x.readings.length).sort((a,b)=>Math.abs(Date.parse(day)-Date.parse(a.date))-Math.abs(Date.parse(day)-Date.parse(b.date)))[0]
+ if(near)btn('Nearest selection · '+pretty(near.date),()=>go(near.date,service))
+ link('Source calendar',r?.url||sources[service]||sources.am)
  }
  if(saved.last&&saved.last[0]+saved.last[1]!==pos())btn('Continue · '+pretty(saved.last[0])+' · '+names[saved.last[1]],()=>go(...saved.last))
  const prefs=detail('Preferences & coverage')
- node('p','30 December 2026 and 1–14 January 2027. Common Worship offices, Mass in England and selected OCA readings. Parish choices may differ. Offline text is included for mapped passages. Links open online in a new tab.',prefs)
+ node('p','2027 coverage by dates with at least one reference. Common Worship offices, Mass in England and selected OCA readings. Parish choices may differ. Offline text is included for mapped passages. Links open online in a new tab.',prefs)
+ for(const [n,count] of coverage)node('p',n+' · '+count+'/365',prefs)
  node('p',saved.service?'Default · '+names[saved.service]:'Saving is off. Remembering a service also stores your last reading on each day on this device.',prefs)
  btn('Remember this service',()=>{saved.service=service;store();draw()},prefs)
  btn('Clear saved places and preference',()=>{saved={};store();draw()},prefs)
@@ -111,8 +156,11 @@ function draw(){
  }
  }
  const nav=node('div','',app,'row')
- if(index)btn('Previous',()=>go(day,service,index-1),nav)
- if(index+1<r.readings.length)btn('Next · '+r.readings[index+1][1],()=>go(day,service,index+1),nav,'primary')
+ const variant=role.includes('variant')
+ const path=r.readings.map((v,i)=>v[0].includes('variant')===variant?i:-1).filter(i=>i>=0)
+ const at=path.indexOf(index)
+ if(at>0)btn('Previous',()=>go(day,service,path[at-1]),nav)
+ if(at+1<path.length)btn('Next · '+r.readings[path[at+1]][1],()=>go(day,service,path[at+1]),nav,'primary')
  else btn('Finish selected readings',()=>go(day,service),nav,'primary')
  if(parts.length){
  const prayer=detail('Lectio Divina · optional')
@@ -122,9 +170,9 @@ function draw(){
  for(const [label,hash] of parts){node('h2',label,explore);const tools=node('div','',explore,'row');tools.dataset.label=label
  link('Chapter',site+hash,tools);link('Cosmos',site+'?map=1&view=all&threads=1'+hash,tools);link('Fathers & history',site+'?reception=1'+hash,tools)}
  }
- link(r.url.includes('universalis.com')?'Source · Universalis (publisher)':'Source for this service',r.url)
+ source(r)
  }
- node('footer','Draft · For personal study. Scripture from the public-domain World English Bible British Edition (eBible.org). Church texts and local choices may differ. ↗ opens a new tab.')
+ node('footer','For personal study. Scripture from the public-domain World English Bible British Edition (eBible.org). Church texts and local choices may differ. ↗ opens a new tab.')
  try{history.replaceState(null,'','#date='+day+'&service='+service+(index>=0?'&reading='+index:''))}catch{}
 }
 function compare(title,list){
