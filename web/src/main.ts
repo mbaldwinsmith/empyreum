@@ -526,6 +526,20 @@ const daily = button('todayReadings')
 installToday(daily,()=>{
   showPanel('todayReadings','Today · Liturgical Year')
   review.today(panel)
+}, async hashes=>{
+  const i=scripture.match(hashes[0]!)
+  try {
+    if(!whole||i<0||hashes.some(hash=>scripture.match(hash)!==i))throw Error()
+    await scripture.index(i,new AbortController().signal)
+    const places=hashes.map(hash=>resolve(scripture.editions,hash))
+    if(places.some(p=>!p||p.verse===null))throw Error()
+    skyHome(true)
+    await whole.show(i,undefined,false,places.map(p=>p!))
+  } catch {
+    showPanel('todayReadings','Today')
+    panel.append('These readings cannot be mapped in the installed edition. ',
+      option('Return to Today',()=>{closePanel(false);daily.click()}))
+  }
 })
 daily.hidden = !released() && !document.querySelector('meta[name="emmaus-local"]')
 button('year').onclick=()=>year('year')
@@ -1678,7 +1692,7 @@ async function start() {
       opener=trigger
       return panel
     },sources.sky || historyPanel.sky || figureAccess?{...sources.sky,writings:historyPanel.sky,...(figureAccess?{figure:(p:Person,preview=false)=>cosmos?.person(p,preview)}:{})}:undefined,mapAddress,endPreview)
-    if (guide && scripture.listings.length)
+    if ((guide || document.querySelector('meta[name="emmaus-local"]')) && scripture.listings.length)
       whole=wholeSky(scripture,p=>openEdition(p.edition,'',false,p),inspectStar,net,()=>{
         const r=syncSky?.selection()
         return r?.editions===scripture.editions?r.place:undefined
