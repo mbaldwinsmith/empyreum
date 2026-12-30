@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today · Empyreum</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ebe9e4;background:radial-gradient(ellipse at top left,#192f48,transparent 65%),#091322 fixed;font:16px/1.55 system-ui;color-scheme:dark}
+main{max-width:790px;margin:auto;padding:24px clamp(12px,4vw,34px) 80px;overflow-wrap:anywhere}
+header,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid #617083;padding-bottom:14px}
+b,small,summary,sup{color:#efd198}header b{letter-spacing:.17em;font-size:.81rem}
+h1,h2{font:normal clamp(1.7rem,5vw,2.55rem)/1.16 Georgia;margin:.68em 0 .4em}
+h2{font-size:1.44rem}p{margin:12px 0}small{font-size:.91rem}
+a,button,select,input,summary{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:0;min-height:46px;padding:9px 13px;border:1px solid #647892;border-radius:10px;font:inherit;color:#f4f4ed;background:#15253b;cursor:pointer;text-align:left;text-decoration:none}
+button{min-width:46px}select{width:100%;margin:6px 0}summary{display:list-item;color:#efd198}details{margin:12px 0}details[open]{padding-bottom:14px}
+:focus-visible{outline:3px solid #9feaff;outline-offset:2px}button:hover,a:hover,summary:hover{border-color:#ffd786}
+.primary{background:#f0d39c;color:#142039;border-color:transparent;font-weight:600}
+.card{display:flex;align-items:center;justify-content:space-between;width:100%;margin:7px 0;padding:13px;gap:10px;flex-wrap:wrap}
+.card span{font:1.25rem Georgia}article{font:1.27rem/1.78 Georgia;border-block:1px solid #637086;margin:20px 0;padding:12px 0}
+sup{font: .74rem system-ui;margin-right:.25em}
+aside{background:#14243b;border-left:3px solid #e3be84;padding:10px 14px;margin:14px 0}
+.muted,footer{color:#bbcbdc;font-size:.94rem}footer{margin-top:32px}svg{width:100%;max-height:220px;display:block}
+@media(max-width:530px){main{padding-top:12px}.card span{width:100%}input{flex:1}button,a,summary{padding:9px}header{gap:4px}}
+</style>
+<main id="app"></main>
+<script>
+const [rows,prompts,groups]=/*PACK*/null
+const app=document.querySelector('#app'),key='emmaus.review.1',site='https://www.empyreum.live/'
+const names={catholic:'Roman Catholic · England · Mass',am:'Church of England · Morning Prayer',pm:'Church of England · Evening Prayer',orthodox:'Orthodox Church in America · Daily readings'}
+const sources={catholic:'https://www.liturgyoffice.org.uk/Calendar/',orthodox:'https://www.oca.org/readings',am:'https://www.churchofengland.org/prayer-and-reflection/services-daily-prayer'}
+const local=d=>new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
+const pretty=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{dateStyle:'full'})
+let saved={},error='',last=0,back=null,scroll=0,skyOpen=false
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const q=new URLSearchParams(location.hash.slice(1))
+let service=q.get('service')||saved.service||'catholic',day=q.get('date')||local(new Date()),index=q.has('reading')?Number(q.get('reading')):-1
+if(!Object.hasOwn(names,service)||!/^\d{4}-\d\d-\d\d$/.test(day)||isNaN(Date.parse(day))||new Date(day).toISOString().slice(0,10)!==day){service='catholic';day=local(new Date());index=-1;error='Invalid link. Choose a service below.'}
+const get=()=>rows.find(r=>r.date===day&&r.service===service)
+const pos=()=>day+service
+function store(){try{localStorage.setItem(key,JSON.stringify(saved))}catch{error='Storage unavailable. Settings apply to this visit only.'}}
+function go(d,s,i=-1){
+ if(i>=0&&index<0){scroll=window.scrollY;last=i}
+ day=d;service=s;index=i
+ if(saved.service&&i>=0){saved[pos()]=i;saved.last=[day,service,i];store()}
+ draw()
+}
+function move(n){let d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);go(local(d),service);document.querySelector(n<0?'[aria-label="Previous day"]':'[aria-label="Next day"]').focus()}
+function node(tag,value='',parent=app,cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=value;parent.append(e);return e}
+function btn(label,fn,p=app,cls=''){let e=node('button',label,p,cls);e.onclick=fn;return e}
+function link(label,url,p=app){let a=node('a',label+' ↗',p);a.href=url;if(p.dataset.label)a.setAttribute('aria-label',label+' · '+p.dataset.label+' · new tab');a.target='_blank';a.rel='noopener noreferrer';return a}
+function detail(t,p=app){let e=node('details','',p);node('summary',t,e);return e}
+function draw(){
+ const r=get()
+ if(!Number.isInteger(index)||index< -1||index>=0&&!r?.readings[index]){index=-1;error='Reading unavailable. Check the date and service.'}
+ app.replaceChildren()
+ const head=node('header')
+ node('b','✦ EMPYREUM',head)
+ if(index>=0)btn('← Readings',()=>{go(day,service);document.querySelectorAll('.card')[last]?.focus({preventScroll:true});window.scrollTo(0,scroll)},head)
+ else btn('Today',()=>go(local(new Date()),service),head)
+ node('p','Private review · Selected readings only',app,'muted')
+ if(error)node('aside',error)
+ const h=node('h1',index<0?pretty(day):r.readings[index][1])
+ h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
+ if(index<0){
+ if(back)btn('Return to '+names[back[1]],()=>{const prev=back;back=null;go(...prev)})
+ const nav=node('div','',app,'row')
+ btn('‹',()=>move(-1),nav).setAttribute('aria-label','Previous day')
+ const date=node('input','',nav);date.type='date';date.value=day;date.setAttribute('aria-label','Civil date')
+ date.onchange=()=>date.value&&go(date.value,service)
+ btn('›',()=>move(1),nav).setAttribute('aria-label','Next day')
+ const select=node('select');select.setAttribute('aria-label','Calendar and service')
+ for(const [id,name] of Object.entries(names))select.add(new Option(({catholic:'England · Mass',am:'Common Worship · Morning',pm:'Common Worship · Evening',orthodox:'OCA · Daily readings'})[id],id))
+ select.value=service;select.onchange=()=>go(day,select.value)
+ node('small',names[service])
+ if(r){
+ node('h2',r.feast)
+ node('p',r.title,app,'muted')
+ const start=node('div','',app,'row')
+ btn('Begin readings',()=>go(day,service,0),start,'primary')
+ if(saved[pos()]!=null)btn('Resume · '+(saved[pos()]+1),()=>go(day,service,saved[pos()]),start)
+ r.readings.forEach(([role,ref,parts],i)=>{
+ const c=btn('',()=>go(day,service,i),app,'card')
+ node('small',role+(parts.length?'':' · Reference only'),c);node('span',ref+' ›',c)
+ })
+ link(r.url.includes('universalis.com')?'Source · Universalis (publisher)':'Source for this service',r.url)
+ const sky=detail('✦ Today’s Cosmos');sky.open=skyOpen;if(skyOpen)stars(sky,r)
+ sky.ontoggle=()=>{skyOpen=sky.open;if(sky.open&&!sky.querySelector('svg'))stars(sky,r)}
+ compare('Compare this date',rows.filter(x=>x.date===day&&x.service!==service))
+ const group=groups.find(g=>g.includes(pos()))
+ if(group)compare('Compare related celebrations',rows.filter(x=>group.includes(x.date+x.service)&&x!==r))
+ else node('p','No reviewed feast comparison in this sample.',app,'muted')
+ }else{
+ node('aside','No entry in this selection. Coverage includes 30 December 2026 and 1–14 January 2027.')
+ btn('Open 1 January 2027',()=>go('2027-01-01',service))
+ link('Source calendar',sources[service]||sources.am)
+ }
+ if(saved.last&&saved.last[0]+saved.last[1]!==pos())btn('Continue · '+pretty(saved.last[0])+' · '+names[saved.last[1]],()=>go(...saved.last))
+ const prefs=detail('Preferences & coverage')
+ node('p','30 December 2026 and 1–14 January 2027. Common Worship offices, Mass in England and selected OCA readings. Parish choices may differ. Offline text is included for mapped passages. Links open online in a new tab.',prefs)
+ node('p',saved.service?'Default · '+names[saved.service]:'Saving is off. Remembering a service also stores your last reading on each day on this device.',prefs)
+ btn('Remember this service',()=>{saved.service=service;store();draw()},prefs)
+ btn('Clear saved places and preference',()=>{saved={};store();draw()},prefs)
+ }else{
+ const [role,ref,parts]=r.readings[index]
+ node('small',names[service]+' · '+pretty(day))
+ node('p',r.feast+' · '+role+' · '+(index+1)+' of '+r.readings.length)
+ if(!parts.length)node('aside','Reference only. The numbering, optional text or verse boundary needs checking. See the source below.')
+ else{
+ node('p','World English Bible · British Edition · study text',app,'muted')
+ const a=node('article')
+ for(const [label,hash,vs] of parts){
+ if(parts.length>1)node('h2',label,a)
+ const p=node('p','',a)
+ for(const [v,t] of vs){node('sup',v,p);p.append(t+' ')}
+ }
+ }
+ const nav=node('div','',app,'row')
+ if(index)btn('Previous',()=>go(day,service,index-1),nav)
+ if(index+1<r.readings.length)btn('Next · '+r.readings[index+1][1],()=>go(day,service,index+1),nav,'primary')
+ else btn('Finish selected readings',()=>go(day,service),nav,'primary')
+ if(parts.length){
+ const prayer=detail('Lectio Divina · optional')
+ prompts.forEach((t,i)=>{node('b',['Lectio','Meditatio','Oratio','Contemplatio'][i],prayer);node('p',t,prayer)})
+ const explore=detail('Explore in Empyreum')
+ node('p','Open the first verse of each section in a new tab. History shows available witnesses. These are study links, not appointed lessons.',explore)
+ for(const [label,hash] of parts){node('h2',label,explore);const tools=node('div','',explore,'row');tools.dataset.label=label
+ link('Chapter',site+hash,tools);link('Cosmos',site+'?map=1&view=all&threads=1'+hash,tools);link('Fathers & history',site+'?reception=1'+hash,tools)}
+ }
+ link(r.url.includes('universalis.com')?'Source · Universalis (publisher)':'Source for this service',r.url)
+ }
+ node('footer','Draft · For personal study. Scripture from the public-domain World English Bible British Edition (eBible.org). Church texts and local choices may differ. ↗ opens a new tab.')
+ try{history.replaceState(null,'','#date='+day+'&service='+service+(index>=0?'&reading='+index:''))}catch{}
+}
+function compare(title,list){
+ const box=detail(title)
+ for(const x of list){
+ node('h2',names[x.service],box);node('small',pretty(x.date)+' · '+x.feast,box)
+ node('p',x.readings.map(v=>v[1]).join(' · '),box)
+ btn('Open '+names[x.service],()=>{back=[day,service];go(x.date,x.service)},box)
+ }
+}
+function stars(p,r){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 300 200');svg.setAttribute('aria-hidden','true');p.append(svg)
+ const points=r.readings.map((_,i)=>[150+110*Math.cos(i*2*Math.PI/r.readings.length-1.57),100+75*Math.sin(i*2*Math.PI/r.readings.length-1.57)])
+ svg.innerHTML='<polyline stroke="#829dc2" fill="none" points="'+points.join(' ')+'"/>'
+ node('p','Stars follow reading order. Lines show sequence only.',p)
+ points.forEach(([x,y],i)=>{
+ const g=document.createElementNS(svg.namespaceURI,'g')
+ g.innerHTML='<circle r="21" fill="#efd198"/><text y="6" text-anchor="middle">'+(i+1)+'</text>'
+ g.setAttribute('transform','translate('+x+' '+y+')');g.style.cursor='pointer';g.onclick=()=>go(day,service,i);svg.append(g)
+ btn((i+1)+' · '+r.readings[i][1],g.onclick,p)
+ })
+}
+
+draw()
+</script></html>
