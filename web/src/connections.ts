@@ -7,6 +7,7 @@ import type {WritingAccess} from './writing-sky'
 
 export type Connection={
   sky?:'writer'|'thread',pathway?:boolean,byline?:string,routes?:Record<string,string>,
+  speaker?:string,rendering?:string,originalPhrase?:string,
   reflection?:string,code?:string,paragraph?:number,id:string,revision:string,title:string,group:string,claim:string,context?:string,
   category:string,kind:keyof typeof subjects,citation:string,source:string,
   sources?:[string,string][],lemma?:string,credit?:string,section?:number,
@@ -54,7 +55,15 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
   function present(c:Connection,selected?:string) {
     const title=tag('h2',c.title)
     title.tabIndex=-1
-    content.replaceChildren(tag('small',c.group+' · '+c.category),title,tag('p',c.claim))
+    content.replaceChildren(tag('small',c.group+' · '+c.category),title)
+    if(c.speaker)content.append(tag('strong',c.speaker))
+    content.append(tag('p',c.claim))
+    if(c.rendering)content.append(tag('small',c.rendering))
+    if(c.originalPhrase){
+      const phrase=tag('p',c.originalPhrase)
+      phrase.lang=c.rendering?.includes('Latin')?'la':'grc'
+      content.append(phrase)
+    }
     if(trail.length)row().append(action('Back to '+trail.at(-1)!.title,()=>present(trail.pop()!)))
     if(centre && (c.sky||c.reflection||c.routes)) {
       const go=action('Centre on this star',()=>centre(c.id))
