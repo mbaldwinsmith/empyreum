@@ -120,7 +120,18 @@ export function supplement(root:HTMLElement,data:Packet,state:State,open?:(hash:
       const summary=tag('p',entries.length?entries.length+' selected services':'No entry for this date in the selection. Check the source calendar.')
       summary.setAttribute('role','status')
       results.append(summary)
-      if (!entries.length) {drawWheel(state.date.slice(0,4));return}
+      if (!entries.length) {
+        drawWheel(state.date.slice(0,4))
+        if (published && state.date) {
+          const day=state.date.replaceAll('-','/')
+          results.append(tag('h3','Check a church calendar'),
+            tag('p','These links open online. Choose the date and service on the source site.'),
+            row(external('Roman Rite · England and Wales','https://www.liturgyoffice.org.uk/Calendar/'),
+              external('Church of England · Daily Prayer','https://www.churchofengland.org/prayer-and-reflection/services-daily-prayer'),
+              external('Orthodox Church in America · '+format(state.date),'https://www.oca.org/readings/daily/'+day)))
+        }
+        return
+      }
       const list=select('Feast and service')
       entries.forEach((s,i)=>list.add(new Option((use.services.indexOf(s)+1)+' · '+format(s.date)+' · '+s.feast+' · '+s.name,String(i))))
       list.selectedIndex=state.selected
