@@ -1,17 +1,19 @@
-# Empyreum · The spiral Scripture Galaxy
+# Empyreum · Into the Desert
 
-29 December 2026 · All Verses
+30 December 2026 · Sayings of the Desert
 
-Policy SHA-256 `caa08b396552d14d7adf14214f9fe52c0438aba2fcd534f29ec3702b4ea5c47a`
+Policy SHA-256 `1eb8f06f52c53770d6d03f56034113ea5dc268811f69302d6cf68da98d262140`
 
-Home page SHA-256 `cbde5a5cb5820750e5c4ed1e5335d2d4a004522c08be2d701e6e3cd9329a497e`
+Home page SHA-256 `74331b0ec4d9ac1af4b4af3d7b54f6293b8af0f031f0996bf6269ff04b0bbd86`
 
-The owner approved publishing the spiral layout. The verse stars form two continuous arms with a shared luminous centre. Each region label points to a verse in that region. Proximity is visual and does not establish a textual relationship.
+The owner approved publication of the quotation edition. Open Fathers & Tradition, choose Sayings of the Desert and read Before the flame catches. Follow Hebrews 12:29 and return through References. The six new Golden Threads begin with The Burning Heart.
 
-## What to try
+## Evidence and reuse
 
-Choose All verses, then Gospels, Luke and Luke 1. Turn on threads, follow a connection and use Back to return. Reset the sky to see both arms again.
+The 48 cards identify the speaker, narrator or rule separately from the guide. Seven pairings draw on direct citations in the wider text. The remaining 41 are editorial. The catalogue includes 25 short attributed excerpts from historical English editions, 20 new translations from Greek and three from Latin. Original prayers are labelled separately.
 
-## Rehearsal
+The historical excerpts are drawn from editions published before 1931. Where the UK term is uncertain, including the Clarke and Wells material, the use is limited to brief quotations from published works with source credit and commentary for comparison with Scripture under [CDPA section 30(1ZA)](https://www.legislation.gov.uk/ukpga/1988/48/section/30). No general licence to redistribute the underlying translations is asserted. The new translations use ancient texts and retain short original phrases for checking. Linked modern English editions are not imported.
 
-All 113 reader tests passed. Chromium checks at 320, 393 and 1366 CSS pixels covered the three editions, label placement, zoom, navigation and cross-reference return. Mobile layouts used touch emulation. The production assets matched the reviewed preview. The Scripture data, the approved Patristic Cosmos catalogue and the texts of the offline editions are unchanged. The offline packages include the updated reader.
+## Release checks
+
+The candidate passed 82 pipeline tests, 113 web tests and 17 packaged content checks. In isolated Chromium component tests, all 48 readings retained their quotations, speaker labels, source and passage links and return focus at widths of 320, 412 and 1440 CSS pixels. These were simulated viewports. Reader assets, the home page, the Scripture reader pages and offline packages changed. History, network, voices and word packs retained their previous section hashes.
