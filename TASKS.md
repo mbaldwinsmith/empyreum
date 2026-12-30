@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · 30 December 2026 · I05–I10 · private pilot on dev/emmaus · web/src, web/index.html, dev and web/tests. Check dated service to passage and back at desktop and mobile widths. Standalone Chromium passed at 320, 393 and 1440 CSS pixels. Full integration and annual coverage remain open. Keep appointments and prayer prompts private pending approval. See dev/emmaus.md.
+
 Codex · 30 December 2026 · C04–C07, H08–H10, I09 · Owner approved the Into the Desert quotation edition and publication. The registered additions cover 48 readings, six paths and fifteen new guides. St John Cassian keeps his existing star. See sources/alpha/desert-release.json for the reviewed revisions. Verify the main deployment and live links. Audio remains on hold.
 
 Codex · 29 December 2026 · E08, I09 · Owner approved publishing the All Verses spiral layout in web/src. Checked all three editions at 320, 393 and 1366 CSS pixels, region to verse navigation, linked verse return and labels. Mobile testing used Chromium emulation. Release policy refreshed for the approved build.
