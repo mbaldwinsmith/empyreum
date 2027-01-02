@@ -1,0 +1,20 @@
+.firstLight,.discovery {max-width:40rem;margin:auto;line-height:1.55}
+.firstLight a {display:grid;grid-template-columns:2.2rem 1fr;align-items:baseline;padding:.82rem .25rem;border-top:1px solid #40516a;text-decoration:none;color:#e3edff}
+.firstLight a:hover,.firstLight a:focus-visible {background:#1b314f}
+.firstLight small {grid-row:span 2;color:#efcf8d}
+.firstLight span {font-size:.94rem;color:#bbcee8}
+.firstLight strong {font:1.25rem Georgia,serif;color:#ffe3a6}
+.discovery input {width:100%;min-width:0}
+.discovery div {display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.discovery button {min-height:44px}
+.discovery canvas {display:block;max-width:100%;height:auto;margin:1rem auto;border-radius:.55rem}
+.discovery canvas:first-of-type {width:13rem;image-rendering:pixelated}
+#destinations #startHere {color:#ffdd99}
+#atlas:has(~ #welcome:not([hidden]),~ #workspace:not([hidden]):not(.docked)) #shareSky {display:none}
+.discovery textarea {width:100%;font:1rem/1.4 monospace}
+.discovery summary {cursor:pointer;min-height:44px;color:#efcf8d}
+#firstVisit {display:none}
+@media (max-width:66rem) and (min-height:32rem) {
+  #atlas:not(.whole) #firstVisit:not([hidden]):has(+ #skyState:not(.fallback)) {display:block;margin:auto;flex:none;min-height:44px;padding:.3rem .6rem;font-size:.88rem;border:none;color:#ffda94;background:transparent}
+  #firstVisit:not([hidden]) + #skyState:not(.fallback) {display:none}
+}

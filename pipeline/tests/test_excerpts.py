@@ -79,3 +79,21 @@ def test_other_targets_change_revision():
     base = ["u", 1, "Book 1", ["a"], "Explanation"]
     assert targets([], [base]) != targets([], [[*base, [["Book 2", ["b"]]]]])
     assert not targets([dict(rendering="Historical English")], [])
+
+
+def test_catena_release_scope():
+    import json
+    from pathlib import Path
+
+    pins = Path(__file__).resolve().parents[2] / "sources" / "alpha"
+    rows = approved(
+        json.loads((pins / "excerpts.json").read_bytes()),
+        json.loads((pins / "excerpt-release.json").read_bytes()),
+    )
+    assert len({r["key"] for r in rows}) == len(rows) == 1128
+    assert sum(r["key"].startswith("connection/") for r in rows) == 313
+    assert sum("original" in r for r in rows) == 17
+    assert not any(
+        "Clarke, 1918" in r["credit"] or "Hallock" in r["credit"] and "1932" in r["credit"]
+        for r in rows
+    )

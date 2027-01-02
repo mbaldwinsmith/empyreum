@@ -3,7 +3,7 @@ import type {Parallel} from './concordance'
 
 export type Extract={
   text:string, speaker:string, rendering:string, credit:string, locator:string, source:string,
-  original?:string, translationVersion?:string
+  original?:string, translationVersion?:string, note?:string, basis?:string
 }
 
 export function parallelKey([id,p,label]:Parallel){
@@ -32,8 +32,10 @@ export function showExcerpt(parent:HTMLElement,key:string){
   const caption=tag('figcaption')
   caption.append(tag('strong',e.speaker),tag('small',e.rendering))
   figure.append(tag('blockquote',e.text),caption)
+  if(e.note)figure.append(tag('p',e.note))
   const evidence=tag('details')
   evidence.append(tag('summary','Edition and source'),tag('p',e.locator),tag('p',e.credit))
+  if(e.basis)evidence.append(tag('small',e.basis))
   if(e.original){
     const span=tag('p',e.original)
     span.lang=e.rendering.endsWith('Greek')?'grc':e.rendering.endsWith('Latin')?'la':'und'

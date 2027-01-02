@@ -122,6 +122,8 @@ def project(rows, allowed, writings):
             item.update(
                 original=row["original"], translationVersion=row["translationVersion"]
             )
+        if row.get("note"):
+            item["note"] = row["note"]
         projected[key] = item
     return projected
 
@@ -132,7 +134,7 @@ def embedded(data):
     raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(
         "<", r"\u003c"
     )
-    return f'<script id="catena-excerpts" type="application/json">{raw}</script>'
+    return f'<script type="application/json" id="catena-excerpts">{raw}</script>'
 
 
 def approved(batch, register):

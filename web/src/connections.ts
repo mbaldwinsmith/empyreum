@@ -90,7 +90,7 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
     }
     if (c.context) content.append(tag('p',c.context))
     if(c.reflection) content.append(tag('h3','For prayer'),tag('p',c.reflection))
-    content.append(tag('h3','Evidence'),tag('p',c.citation))
+    content.append(tag('h3',quoted?'Connection reference':'Evidence'),tag('p',c.citation))
     if (c.source) row().append(external('Open source',c.source))
     for(const [label,url] of c.sources??[])row().append(external(label,url))
     if(c.lemma){

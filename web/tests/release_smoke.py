@@ -11,6 +11,7 @@ from core_reader import ROMAN, find
 from red_hat import check_red_hat
 from red_map import check_red_map
 from observatory import check_observatory
+from epiphany import check_epiphany
 from living_trace import check_trace
 from playwright.sync_api import expect, sync_playwright
 
@@ -82,4 +83,5 @@ if __name__ == "__main__":
         check_red_map(browser, base)
         check_observatory(browser, base)
         check_trace(browser, base)
+        check_epiphany(browser, base)
         browser.close()
