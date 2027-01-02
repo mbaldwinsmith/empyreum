@@ -28,6 +28,7 @@ import { correction } from './correction'
 import { thread } from './thread'
 import './style.css'
 import './clarity.css'
+import {thumbControls} from './pilgrim'
 import {bindReader, refreshChain, leaveChain, restoreReaderTool} from './catena'
 import { lectio } from './lectio'
 import { search } from './search'
@@ -64,6 +65,13 @@ let inspection:{url:URL,previous:Reader,resume?:()=>void}|undefined
 // Borrow the explorer's grid cell, including its responsive sizing. The
 // canvas never moves and the original controls retain their scroll state.
 const workspace=el('workspace'),expandReader=button('expandReader')
+const sheetSize=document.createElement('button')
+sheetSize.id='sheetSize'
+sheetSize.textContent='Less'
+sheetSize.setAttribute('aria-controls','readerBody')
+sheetSize.setAttribute('aria-expanded','true')
+sheetSize.title='Switch between a compact preview and half-screen reading'
+expandReader.before(sheetSize)
 const readerSlot=document.createComment('reader')
 workspace.before(readerSlot)
 function dockReader(dock:boolean){
@@ -72,6 +80,11 @@ function dockReader(dock:boolean){
   expandReader.textContent=dock?'Expand':'Split'
   expandReader.setAttribute('aria-expanded',String(!dock))
   workspace.classList.toggle('docked',dock)
+  if(!preview){
+    workspace.classList.remove('tight','half')
+    sheetSize.textContent='Less'
+    sheetSize.setAttribute('aria-expanded','true')
+  }
   if(dock)el('atlas').append(workspace)
   else if(workspace.parentElement===el('atlas'))readerSlot.after(workspace)
   if(syncSky)button('home').textContent=preview?'Close':'← Map'
@@ -89,15 +102,24 @@ function firstLine(){
 }
 let readingAnchor:Element|undefined
 readingBody.addEventListener('scroll',()=>{
-  if(inspection)readingAnchor=firstLine()
+  if(!workspace.hidden)readingAnchor=firstLine()
 })
 let lastWidth=0
 new ResizeObserver(()=>{
-  if(!inspection||!readingBody.clientWidth)return
+  if(workspace.hidden||!readingBody.clientWidth)return
   if(lastWidth && lastWidth!==readingBody.clientWidth && readingAnchor?.isConnected)
     readingAnchor.scrollIntoView({block:'start'})
   lastWidth=readingBody.clientWidth
 }).observe(readingBody)
+sheetSize.onclick=()=>{
+  const line=firstLine()
+  const tight=workspace.classList.toggle('tight')
+  workspace.classList.toggle('half',!tight)
+  sheetSize.textContent=tight?'Half':'Less'
+  sheetSize.setAttribute('aria-expanded',String(!tight))
+  line?.scrollIntoView({block:'start'})
+  sheetSize.focus({preventScroll:true})
+}
 expandReader.onclick=()=>{
   readingAnchor=firstLine()
   dockReader(!workspace.classList.contains('docked'))
@@ -109,6 +131,7 @@ function endPreview(){
   if(el('loading').parentElement===el('atlas'))idle()
   if(inspection && !inspection.resume)returnToSky()
 }
+thumbControls(endPreview)
 el('layouts').addEventListener('click',endPreview,true)
 function returnToSky(){
   if(!inspection)return
@@ -1002,6 +1025,19 @@ function bookmarks() {
     ? 'Bookmarks, text size and your last place stay in this browser.'
     : 'Browser storage is unavailable. Changes last for this session only.'
   panel.append(message)
+  const clearRecent=option('Clear reading history',async()=>{
+    clearRecent.disabled=true
+    await shelf.clearRecent()
+    button('continue').hidden=true
+    document.getElementById('pickUp')?.setAttribute('hidden','')
+    recentLabel.textContent='Recently read · 0'
+    recentSection.replaceChildren(recentLabel)
+    state.textContent=shelf.persistent?'Reading history cleared. Notes and bookmarks kept.':'Session history cleared. Device storage unavailable.'
+    note.focus()
+  })
+  clearRecent.disabled=!shelf.last && !shelf.recent.length
+  panel.append(clearRecent)
+  let recentSection:HTMLElement,recentLabel:HTMLElement
   const current=fragment(reader)
   const note=document.createElement('textarea')
   note.rows=4
@@ -1019,6 +1055,7 @@ function bookmarks() {
   for (const [name,keys] of [['Notes',[...shelf.notes.keys()]],['Recently read',shelf.recent]] as const) {
     const section=document.createElement('details')
     const label=document.createElement('summary')
+    if(keys===shelf.recent){recentSection=section;recentLabel=label}
     label.textContent=name+' · '+keys.length
     section.append(label)
     for (const key of keys) {
@@ -1064,6 +1101,8 @@ function bookmarks() {
   settings.append(size, option('Clear local data', async () => {
     if (!confirm('Clear all Empyreum notes, recent readings, bookmarks, saved connections, text size and last place in this browser?')) return
     await shelf.clear()
+    document.getElementById("pickUp")?.setAttribute("hidden","")
+    button("continue").hidden=true
     document.body.classList.remove('large')
     tools()
     bookmarks()
@@ -1253,7 +1292,7 @@ function remember(replace = false) {
   if(online()){
     if(!replace || location.hash!==key)writeURL(readingURL(reader),replace)
   }else address(key,replace)
-  void shelf.remember(key)
+  void shelf.remember(key,online() && el('atlas').classList.contains('empyrean'))
 }
 
 function welcome(show=false) {
@@ -1376,6 +1415,18 @@ function library() {
   button('skyFind').hidden=false
   el('online').hidden = false
   el('reader').textContent = 'Choose a Bible'
+  const pickUp=option('Resume last reading',()=>{
+    const index=scripture.match(shelf.last)
+    if(index<0)return
+    const url=new URL(location.href)
+    url.search=shelf.empyrean?'?view=empyrean':''
+    url.hash=shelf.last
+    writeURL(url,false)
+    openEdition(index,shelf.last,true)
+  })
+  pickUp.id='pickUp'
+  pickUp.hidden=!!location.hash || !!location.search || scripture.match(shelf.last)<0
+  button('readBible').before(pickUp)
   button('continue').onclick = () => openEdition(scripture.match(shelf.last), shelf.last)
   scripture.listings.forEach((item, i) => {
     const b = option(item.title, () => openEdition(i))

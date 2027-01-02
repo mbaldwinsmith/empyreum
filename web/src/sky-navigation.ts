@@ -27,6 +27,7 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
   const trail:(CameraView&{recall?:(()=>void)|undefined})[]=[]
   const back=bar.querySelector<HTMLButtonElement>('[data-back]')!
   const focus=bar.querySelector<HTMLButtonElement>('[data-focus]')!
+  const pan=bar.querySelector<HTMLButtonElement>('[data-pan]')
   const points=new Map<number,Point>()
   let start:Point|undefined,drag=false,pending=0,prior='',when=0
   const enabled=()=>surface.isConnected&&surface.clientWidth>0&&(options.enabled?.()??true)
@@ -157,7 +158,7 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
       set(anchored(view,now.d/prev.d,[prev.x,prev.y],options.limit,now.x-prev.x,now.y-prev.y))
     }else{
       const x=e.clientX-last[0],y=e.clientY-last[1]
-      if(options.flat||e.buttons===2||e.shiftKey)set({...view,x:view.x+x,y:view.y+y})
+      if(options.flat||e.buttons===2||e.shiftKey||(pan?.getAttribute('aria-pressed')==='true'&&pan.offsetWidth))set({...view,x:view.x+x,y:view.y+y})
       else set({...view,yaw:view.yaw-x*.007/view.zoom,pitch:Math.max(-1.55,Math.min(1.55,view.pitch+y*.007/view.zoom))})
     }
   }
