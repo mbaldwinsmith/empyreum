@@ -446,6 +446,13 @@ body:has(#atlas:not([hidden])) { background:#050a19; }
 }
 .skyHead h1 { gap:.65rem; letter-spacing:.01em; font-size:1.88rem; }
 .skyHead h1 svg { width:2.35rem; }
+.skyBrand { text-align:center; line-height:1.05; }
+.skyBrand small {
+  display:block; margin-top:.35em; color:#dec28f; white-space:nowrap;
+  font:500 clamp(.625rem, .38em, .75rem)/1.2 system-ui, sans-serif;
+  text-transform:uppercase; letter-spacing:clamp(.04em, .65vw - 2px, .21em);
+  padding-left:clamp(.04em, .65vw - 2px, .21em);
+}
 .skyHead button { justify-content:center; gap:.65rem; font-size:.91rem; min-width:44px; }
 #skyFind {
   min-width:0; flex:0 1 30rem; font-weight:400; background:#131e32; color:var(--muted);
