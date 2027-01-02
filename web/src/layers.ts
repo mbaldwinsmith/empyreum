@@ -216,7 +216,24 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     const target=picks?.length===1?byId.get(picks[0]!.hash):undefined
     const root=panel(target?'From '+item.label:item.layer==='connections'?'Explore connection':item.label,trigger)
     if ('connection' in item && item.connection) {
-      return connectionDetail(root,target??item.connection,open,sources?.writings,picks?.[0]?.hash,centre)
+      const connection=target??item.connection
+      root.dataset.mapConnection=connection.id
+      const switcher=tag('details')
+      switcher.append(tag('summary','Switch connection'))
+      const picker=tag('select')
+      picker.setAttribute('aria-label','Connection to open')
+      const choices=matches.filter(m=>'connection' in m && m.connection)
+      for(const m of choices)picker.add(new Option(m.label,m.id))
+      picker.value=connection.id
+      const change=action('Open selected connection',()=>{
+        const next=choices.find(m=>m.id===picker.value)
+        if(!next)return
+        render(next.id)
+        details(list,undefined,next)
+      })
+      switcher.append(picker,change)
+      if(choices.length>1)root.append(switcher)
+      return connectionDetail(root,connection,open,sources?.writings,picks?.[0]?.hash,centre)
     }
     if (item.layer==='writings' && sources?.writings) {
       const access=sources.writings
@@ -455,7 +472,19 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       target?.focus()
     }
   }
+  const picker=list.closest('.picker')!
+  const options=tag('div')
+  options.className='connectionOptions'
   function switchLayer(id='',query='',neighbour='') {
+    // Keep tab order aligned with the visual order. Put Details before filters.
+    if(layer.value==='connections'){
+      picker.after(options)
+      options.append(mode,back,el('arrange'))
+    }else if(options.isConnected){
+      filter.after(mode,back)
+      picker.before(el('arrange'))
+      options.remove()
+    }
     el('atlas').classList.remove('evidenceSky')
     returnStar.hidden=jump.hidden=true
     cameraBack.textContent='← Back'
@@ -557,6 +586,9 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
       const edge=shown.find(e=>e.to===id)
       if(fromList && matches.some(t=>t.id===id)){
         render(id)
+        const root=el('panelBody')
+        if(root.dataset.mapConnection && root.closest('dialog')?.open && selected && 'connection' in selected && selected.connection)
+          details(list)
         if(!jump.hidden)el('dock').scrollTop=0
         return
       }

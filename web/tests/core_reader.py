@@ -68,6 +68,9 @@ def check(browser, url, width):
             at("#position").click()
         at("#edition").select_option(index=i)
         expect(at("#loading")).to_be_hidden()
+        if at("#editionGap").is_visible():
+            at("#editionGap button").first.click()
+        expect(at("#loading")).to_be_hidden()
 
     def compare(i):
         if not at("#compare").is_visible():

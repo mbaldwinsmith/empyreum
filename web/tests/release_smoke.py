@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 from core_reader import ROMAN, find
+from observatory import check_observatory
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -74,4 +75,5 @@ if __name__ == "__main__":
             executable_path=os.getenv("CHROMIUM"), args=["--disable-webgl"]
         )
         check(browser, base, Path(manifest).read_bytes())
+        check_observatory(browser, base)
         browser.close()

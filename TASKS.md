@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · 2 January 2027 · I09 / I10 / J10 · dev/observatory · pipeline/empyreum and web · Tested locally using a partial staged fixture. Edition routes and in-place Catena lookup, three guided examples, saved connections, Lectio return and connection switching. Four independent critics tested numbering, evidence, touch and accessibility. Chromium regression passed at 1440×900, 393×851 and 320×568. Retested focus after failed loads and enlarged text. Full release checks pending CI. Physical phone, TalkBack and offline restart remain open. No publication.
+
 Codex · 2 January 2027 · I09 · Tested · web/index.html, web/src/style.css and dev/release-policy.json with dev/release-review.md. Verified the Bible Visualiser subtitle, tab title and controls in Chromium at 320–1440 CSS px including landscape and enlarged text. PR #2. Next I09 check the published header on a physical phone.
 
 Codex · 30 December 2026 · C04–C07, H08–H10, I09 · Owner approved the Into the Desert quotation edition and publication. The registered additions cover 48 readings, six paths and fifteen new guides. St John Cassian keeps his existing star. See sources/alpha/desert-release.json for the reviewed revisions. Verify the main deployment and live links. Audio remains on hold.

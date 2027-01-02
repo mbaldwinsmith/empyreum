@@ -8,6 +8,8 @@ import {loadUnit} from './history-panel'
 import pin from './semantic-pin.json'
 import './catena.css'
 
+type ParallelReader=(r:Reader,index:number,signal:AbortSignal)=>Promise<Reader|null>
+let lookup:ParallelReader
 type Directory=(signal:AbortSignal)=>Promise<Archive>
 const el=(id:string)=>document.getElementById(id)!
 const dialog=(id:string)=>el(id) as HTMLDialogElement
@@ -167,15 +169,27 @@ async function reviewed(r:Reader,directory:Directory,host:HTMLElement,signal:Abo
   const status=tag('p','Checking reviewed readings…')
   status.role='status'
   host.replaceChildren(status)
-  if(!supported(r)){
-    status.textContent=r.edition.source.id===pin.edition
-      ? 'Reviewed readings do not match this release. Check the other evidence below.'
-      : 'For reviewed readings, open the passage title, choose “WEB British · comparison” and find the passage there. Verse numbers may differ.'
-    return
-  }
   try{
-    const ids=new Set(selection(r).map(v=>v.id))
+    let source=r
+    if(!supported(r)){
+      const index=r.editions.findIndex(e=>e.source.id===pin.edition && e.source.snapshot===pin.snapshot)
+      if(index<0 || !el('semantic-links') || (pin.withdrawn as string[]).includes(pin.accepted)){
+        status.textContent='Reviewed readings are unavailable for this release. Check the other evidence below.'
+        return
+      }
+      const parallel=await lookup(r,index,signal)
+      signal.throwIfAborted()
+      if(!parallel || !supported(parallel)){
+        status.textContent='No verified route to the reviewed edition for this whole selection. Try a shorter passage or check the other evidence below.'
+        return
+      }
+      source=parallel
+      host.prepend(tag('p','Checked against '+source.edition.title+' · '+reference(source.editions,source.place)+
+        '. Numbering and wording can differ. Your original passage remains above.'))
+    }
+    const ids=new Set(selection(source).map(v=>v.id))
     const rows=(await readings()).filter(row=>targets(row,ids).length)
+    signal.throwIfAborted()
     if(!rows.length){
       status.textContent='No reviewed parallel for this selection. Printed references or shared wording may still be available.'
       return
@@ -264,7 +278,8 @@ function openChain(r:Reader,directory:Directory){
 export function leaveChain(){
   for(const id of ['chain','appearancePanel'])if(dialog(id).open)dialog(id).close()
 }
-export function bindReader(reader:()=>Reader,directory:Directory|undefined){
+export function bindReader(reader:()=>Reader,directory:Directory|undefined,parallel:ParallelReader){
+  lookup=parallel
   preferences(reader)
   const more=el('moreTools')
   more.onclick=()=>more.setAttribute('aria-expanded',String(more.getAttribute('aria-expanded')!=='true'))

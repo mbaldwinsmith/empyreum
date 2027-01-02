@@ -1,3 +1,4 @@
+import examples from './reading-examples.v1.json'
 import {presentGuide,nameQuery} from './saints'
 import { readerURL } from './site'
 import {edition as semanticEdition} from './semantic-pin.json'
@@ -17,11 +18,11 @@ import { writingId } from './writing-sky'
 import { reviewPanel } from './supplement'
 import { historyReader } from './history-panel'
 import { sourcePanel } from './source-panel'
-import { catalogue, connectionDetail, connectionsFor } from './connections'
+import { bindConnectionTools, catalogue, connectionDetail, connectionsFor } from './connections'
 import { reverseTopics, topics } from './layers'
 import { publisherPanel } from './publisher'
 import { compare } from './compare'
-import { browse, dual, trails, type Guide } from './guide'
+import { browse, dual, tag, trails, type Guide } from './guide'
 import { correction } from './correction'
 import { thread } from './thread'
 import './style.css'
@@ -31,6 +32,7 @@ import { lectio } from './lectio'
 import { search } from './search'
 import { networkPanel } from './network-panel'
 import { wholeSky } from './whole-sky'
+import {parallelPlace,type Routes} from './parallel-place'
 import { atlas, key, net } from './atlas'
 import { openWords } from './words'
 import { fragment, groups, parseRoute, reference, resolve } from './places'
@@ -231,6 +233,7 @@ let offlineReader: Reader | undefined
 const offlineCopy = () => !!reader && reader === offlineReader
 const guide:Guide|null=JSON.parse(document.getElementById('guide')?.textContent||'null')
 if(guide)presentGuide(guide)
+const routes:Routes=JSON.parse(document.getElementById('reading-routes')?.textContent||'{}')
 const online = () => reader?.editions === scripture.editions
 let pending: AbortController | undefined
 
@@ -307,6 +310,7 @@ function source() {
 }
 
 function mark() {
+  el('editionGap').hidden=true
   refreshChain(reader, online() && !!historyPanel.sky)
   if(!inspection)syncSky?.(reader)
   if (el('layouts').hidden) whole?.exit()
@@ -491,6 +495,7 @@ function tools() {
 }
 
 function showPanel(id: string, title: string) {
+  delete panel.dataset.mapConnection
   opener = button(id)
   el('panelTitle').textContent = title
   panel.replaceChildren()
@@ -529,7 +534,10 @@ const historyPanel=historyReader(scripture,openGuide,(...args)=>{
   syncSky?.showSource(...args)
 })
 if (document.querySelector('meta[name="early-release"]')) button('year').hidden=false
-bindReader(()=>reader,historyPanel.sky?.directory)
+bindReader(()=>reader,historyPanel.sky?.directory,async(r,index,signal)=>{
+  const place=await destination(r,index,signal)
+  return place?new Reader(scripture.editions,place):null
+})
 let cosmos:ReturnType<typeof living>|undefined
 const figureAccess:FigureAccess|undefined=guide&&available(scripture)>=0?{
   scripture,writings:historyPanel.sky,
@@ -607,6 +615,67 @@ button('openHistory').onclick=()=>{
   opener=button('openHistory')
 }
 const records=catalogue()
+// Keep the detail and its navigation stack mounted beneath the quiet dialog.
+// Only an explicit save writes a revision to the existing local shelf.
+bindConnectionTools((host,c)=>{
+  const controls=tag('div')
+  controls.className='hist-row'
+  const note=tag('small')
+  note.role='status'
+  const save=option('Save connection',async()=>{
+    const checked=!shelf.paths.has(c.revision)
+    await shelf.savePath(c.revision,checked)
+    save.setAttribute('aria-pressed',String(checked))
+    note.textContent=checked?(shelf.persistent?'Saved on this device. Open Connections, then Saved connections.':'Saved for this session only.'):'Removed from saved connections.'
+  })
+  save.setAttribute('aria-pressed',String(shelf.paths.has(c.revision)))
+  controls.append(save)
+  const pick=tag('select')
+  pick.setAttribute('aria-label','Passage for Lectio')
+  for(const [label,hash] of c.passages)pick.add(new Option(label,hash))
+  if(c.passages.length){
+    if(c.passages.length>1)controls.append(pick)
+    const read=option('Open in Lectio',async()=>{
+      const hash=pick.value, index=scripture.match(hash)
+      const outer=host.closest('dialog')
+      const job=new AbortController()
+      const stop=()=>job.abort()
+      outer?.addEventListener('close',stop,{once:true})
+      read.disabled=pick.disabled=true
+      note.textContent='Opening Scripture…'
+      try{
+        if(index<0)throw Error()
+        await scripture.index(index,job.signal)
+        const place=resolve(scripture.editions,hash)
+        if(!place)throw Error()
+        await scripture.read(place,job.signal)
+        if(!read.isConnected || job.signal.aborted || pick.value!==hash || quiet.open)return
+        const chosen=new Reader(scripture.editions,place)
+        note.textContent=''
+        const top=outer?.scrollTop
+        const link=el<HTMLAnchorElement>('quietLink')
+        link.hidden=false
+        link.href='?quiet=1'+fragment(chosen)
+        quiet.addEventListener('close',()=>{
+          if(!read.isConnected)return
+          if(outer && top!==undefined)outer.scrollTop=top
+          read.focus({preventScroll:true})
+        },{once:true})
+        lectio(chosen,refs=>refs.append(tag('p','From '+c.title),tag('p',c.citation)))
+      }catch{
+        if(!job.signal.aborted)note.textContent='This reading could not be verified. Please try again.'
+      }finally{
+        outer?.removeEventListener('close',stop)
+        read.disabled=false
+        pick.disabled=false
+        if(outer?.open && read.isConnected && !quiet.open && document.activeElement===document.body)
+          read.focus({preventScroll:true})
+      }
+    })
+    controls.append(read)
+  }
+  host.append(controls,note)
+})
 const desertGroup='Sayings of the Desert'
 const sources=sourcePanel(scripture,openGuide,(view,query,id,neighbour)=>{
   if (quiet.open) quiet.close()
@@ -636,16 +705,46 @@ function browseConnections(initial='') {
   groups.add(new Option('All collections · '+records.length,''))
   for (const name of new Set(records.map(c=>c.group)))
     groups.add(new Option(name+' · '+records.filter(c=>c.group===name).length,name))
+  const saved='@saved'
+  if(shelf.paths.size)groups.add(new Option('Saved connections',saved))
   const list=document.createElement('div')
   list.className='skyResults'
+  const first=tag('section')
+  first.className='firstReadings'
+  const cards=examples.flatMap(example=>{
+    const c=records.find(c=>c.id===example.id)
+    if(!c || !c.passages.length)return []
+    const choose=option(example.title,()=>{
+      const back=option('← Guided examples',()=>{
+        panel.replaceChildren(groups,first,list)
+        browseRecords()
+        choose.focus()
+      })
+      panel.replaceChildren(back,tag('p',example.prompt))
+      connectionDetail(panel,c,openGuide,historyPanel.sky)
+    })
+    return [choose]
+  })
+  const resumePaths=option('Saved connections',()=>{
+    groups.value=saved
+    browseRecords()
+    groups.focus()
+  })
+  first.append(resumePaths,tag('h3','Try a connection'),...cards)
   function browseRecords() {
+    if(shelf.paths.size && !Array.from(groups.options).some(o=>o.value===saved))
+      groups.add(new Option('Saved connections',saved))
+    resumePaths.hidden=!shelf.paths.size
+    first.hidden=!!groups.value || (!cards.length && resumePaths.hidden)
     list.replaceChildren()
     for (const c of records) {
-      if (groups.value && c.group!==groups.value) continue
+      if (groups.value===saved ? !shelf.paths.has(c.revision) : groups.value && c.group!==groups.value) continue
       const row=option(c.title,()=>{
         const back=option('← Connections',()=>{
-          panel.replaceChildren(groups,list)
-          row.focus()
+          panel.replaceChildren(groups,first,list)
+          browseRecords()
+          const restored=Array.from(list.querySelectorAll('button')).find(b=>b.textContent===row.textContent)
+          ;(restored??groups).focus()
         })
         panel.replaceChildren(back)
         if (guide && !el('layouts').hidden)
@@ -657,10 +756,11 @@ function browseConnections(initial='') {
       row.prepend(group)
       list.append(row)
     }
+    if(!list.childElementCount)list.append(tag('p','No saved connections in this release.'))
   }
   groups.value=initial
   groups.onchange=browseRecords
-  panel.append(groups,list)
+  panel.append(groups,first,list)
   browseRecords()
   if(initial) groups.focus()
 }
@@ -1285,7 +1385,31 @@ button('source').onclick = () => {
 button('back').onclick = () => {
   if (reader.previous) jump(reader.previous)
 }
-select('edition').onchange = () => jump(reader.placeFor(select('edition').selectedIndex), 'edition')
+async function destination(r:Reader,index:number,signal:AbortSignal){
+  await scripture.index(index,signal)
+  signal.throwIfAborted()
+  return parallelPlace(r,scripture,index,guide,net,routes)
+}
+
+select('edition').onchange = () => {
+  const index=select('edition').selectedIndex
+  if(!online())return jump(reader.placeFor(index),'edition')
+  const origin=reader, place=reader.place
+  resetChoices()
+  el('editionGap').hidden=true
+  void loading('Checking passage numbering…',signal=>destination(origin,index,signal),target=>{
+    if(origin!==reader || place!==reader.place)return
+    if(target)return jump(target,'edition')
+    const gap=el('editionGap'), fallback=reader.placeFor(index)
+    const name=scripture.editions[index]!.title
+    const label=reference(reader.editions,fallback)
+    const open=option('Open '+name+' at '+label,()=>jump(fallback,'edition'))
+    gap.replaceChildren('No verified route for this whole selection. Your passage is still open. ',open,
+      option('Stay here',()=>{gap.hidden=true;select('edition').focus()}))
+    gap.hidden=false
+    open.focus()
+  },workspace.classList.contains('docked'))
+}
 select('book').onchange = () => {
   jump({ ...reader.place, end: undefined, book: select('book').selectedIndex, chapter: 0, verse: null }, 'book')
 }

@@ -40,6 +40,10 @@ export function connectionsFor(reader:Reader,records=catalogue()) {
     hash.startsWith(prefix) && segments.some(id=>ids.has(id))))
 }
 
+type ReadingTools=(host:HTMLElement,c:Connection)=>void
+let tools:ReadingTools|undefined
+export function bindConnectionTools(render:ReadingTools){tools=render}
+
 export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:string)=>void,
   writing:WritingAccess|undefined,focus?:string,centre?:(id:string)=>void) {
   const content=tag('div')
@@ -112,6 +116,7 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
         links.append(b)
       }
     }
+    tools?.(content,c)
     const children=records.filter(item=>item.collection===c.id)
     if(children.length){
       content.append(tag('h3','Patristic readings · '+children.length),
@@ -149,7 +154,11 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
     content.append(correction({id:c.id,revision:c.revision,claim:c.claim}))
     title.focus({preventScroll:true})
     const modal=content.closest('dialog')
-    if (modal) modal.scrollTop=0
+    if (modal) {
+      modal.scrollTop=0
+      if(title.getBoundingClientRect().bottom>modal.getBoundingClientRect().bottom)
+        title.scrollIntoView({block:'start',behavior:'instant'})
+    }
   }
   root.append(content)
   present(item,focus)
