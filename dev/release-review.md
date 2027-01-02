@@ -1,3 +1,15 @@
+# Empyreum · Red Hat draft
+
+2 January 2027 · RH01–RH11 · PR #5 · Publication pending approval
+
+Policy SHA-256 `12e19903b52e878f0ee0011c5bd19740833abe4fc93734565db926a1a775de43`
+
+Home page SHA-256 `6febb7b350d1db4e54ac537f1aaf843cbd7c3584c3ed48f10c08ac0f7710401c`
+
+GitHub build a8904c6 passed all 18 packaged content checks. The reader scripts and styles change the asset bundle, home page references and generated Scripture pages. The offline package includes updated controls and connectivity messages. History, network, voices and words retain their previous hashes. No source records changed.
+
+These checksums identify this draft for packaged browser testing. Rebuild after combining with any other reader changes. Local Chromium checks used simulated phone sizes. Physical phone and TalkBack verification remain open.
+
 # Empyreum · Observatory draft
 
 2 January 2027 · I09 / I10 / J10 · PR #3 · Publication pending approval
