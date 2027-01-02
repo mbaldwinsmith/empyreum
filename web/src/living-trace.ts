@@ -1,7 +1,13 @@
 import examples from './reading-examples.v1.json'
 import {tag,action,external} from './guide'
+import {showExcerpt} from './excerpts'
 import {fold} from './discover'
 import type {graph,Star,Path} from './living-model'
+
+// Normalise only the search key, preserving each source's printed range.
+export function traceKey(value:string){
+  return fold(value).replace(/(\d)\s*[-‐‑‒–—−]\s*(?=\d)/g,'$1–')
+}
 
 const marks:Record<string,string>={
   'Direct citation':'❝','Quotation in reception':'❝',Allusion:'≈',Typology:'◇',
@@ -116,9 +122,9 @@ export function traceView(dialog:HTMLDialogElement,model:ReturnType<typeof graph
       }
       search()
     }
-    const index=all.filter(s=>s!==start).map(star=>({star,name:fold(star.name),text:fold(star.name+' '+star.kind)}))
+    const index=all.filter(s=>s!==start).map(star=>({star,name:traceKey(star.name),text:traceKey(star.name+' '+star.kind)}))
     function search(){
-      const key=fold(q.value),tokens=key.split(/\s+/)
+      const key=traceKey(q.value),tokens=key.split(/\s+/)
       const rows=index.filter(r=>tokens.every(t=>r.text.includes(t)))
       const rank=(name:string)=>name===key?0:name.startsWith(key)?1:name.includes(key)?2:3
       if(key)rows.sort((a,b)=>rank(a.name)-rank(b.name))
@@ -202,10 +208,14 @@ export function traceView(dialog:HTMLDialogElement,model:ReturnType<typeof graph
         story.append(tag('small',from.name+' → '+why))
         if(lineKind(why)==='overlap'){
           const ids=new Set(from.segments.filter(v=>star.segments.includes(v)))
-          const labels=[from,star].map(s=>model.nearby(s,false).filter(p=>p.why==='Listed passage'&&p.star.segments.some(v=>ids.has(v))).map(p=>p.star.name).join(', '))
+          // A range is itself the source passage and has no listed children.
+          const labels=[from,star].map(s=>s.id.startsWith('range/')?s.name:
+            model.nearby(s,false).filter(p=>p.why==='Listed passage'&&p.star.segments.some(v=>ids.has(v)))
+              .map(p=>p.star.name).join(', '))
           story.append(tag('p','Overlap only · '+labels.join(' / ')+'. Shared verses do not establish quotation or agreement.'))
         }
       }
+      if(star.excerptKey)showExcerpt(story,star.excerptKey)
       story.append(...star.body.map(s=>tag('p',s)),...star.links.map(([label,url])=>external(label,url)))
       if(star.links.length)story.append(tag('small','Sources open in a new tab.'))
       story.append(action('Explore this star',()=>{leave();move(star)}))
@@ -215,14 +225,16 @@ export function traceView(dialog:HTMLDialogElement,model:ReturnType<typeof graph
         const inset=getComputedStyle(top).position==='sticky'?top.offsetHeight:0
         dialog.scrollTop=Math.max(0,heading.top-box.top-inset-20)
         title.focus({preventScroll:true})
-        story.append(action('Back to steps',()=>{
-          dialog.scrollTop=Math.max(0,rail.getBoundingClientRect().top-box.top+dialog.scrollTop-inset-8)
-          const control=next.disabled?prev:next
-          control.focus({preventScroll:true})
-        }))
       }else if(!body.contains(document.activeElement)||document.activeElement?.matches(':disabled')){
         title.focus({preventScroll:true})
       }
+      // Text size or orientation can change while a reader is viewing evidence.
+      story.append(action('Back to steps',()=>{
+        const inset=getComputedStyle(top).position==='sticky'?top.offsetHeight:0
+        dialog.scrollTop=Math.max(0,rail.getBoundingClientRect().top-dialog.getBoundingClientRect().top+dialog.scrollTop-inset-8)
+        const control=next.disabled?prev:next
+        control.focus({preventScroll:true})
+      }))
       const b=buttons[i]!
       track.scrollTop=b.parentElement!.offsetTop+b.offsetTop-(track.clientHeight-b.offsetHeight)/2
     }

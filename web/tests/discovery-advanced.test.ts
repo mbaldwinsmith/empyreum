@@ -26,3 +26,11 @@ it('prioritises title equality and nearby occurrences',()=>{
   expect(titleRank('light','Light')).toBeGreaterThan(titleRank('light','in the light'))
   expect(relevance(900,[120,150])).toBeGreaterThan(relevance(900,[120,860]))
 })
+
+it('keeps a copied Bible range together before parsing exclusions',()=>{
+  for(const dash of ['-', '‑', '–', '—', '−', '‒']){
+    const plan=parseQuery('in:catena Isaiah 6:1 '+dash+' 7 AND Cyril -Gregory',0)
+    expect(plan.groups).toEqual([['Isaiah 6:1–7','Cyril']])
+    expect(plan.excluded).toEqual(['Gregory'])
+  }
+})

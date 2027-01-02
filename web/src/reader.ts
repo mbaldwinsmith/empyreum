@@ -10,8 +10,8 @@ const normal = (s: string) => s.normalize('NFC').toLowerCase().trim().replace(/\
 const nameKey = (s: string) => normal(s).replaceAll('.', '')
 
 // Accept copied hyphens within a reference only. Source text keeps its own punctuation.
-const addressParts = (query: string) => /^(.+?)\s+(\d[\da-z:–—‐‑− -]*)$/u.exec(query)
-const hyphens = (value: string) => value.replace(/[‐‑−]/g, '-')
+const addressParts = (query: string) => /^(.+?)\s+(\d[\da-z:–—‐‑‒− -]*)$/u.exec(query)
+const hyphens = (value: string) => value.replace(/[‐‑‒−]/g, '-')
 
 type Title = { names: string[], book: string, address: string }
 const bySnapshot: Record<string, Title[]> = titles.editions

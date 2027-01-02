@@ -1,4 +1,6 @@
 import {excerpt,showExcerpt,parallelKey} from './excerpts'
+import {Reader} from './reader'
+import type {Scripture} from './scripture'
 import {nameQuery} from './saints'
 import {inPeriod,titleRank,type Plan} from './query-plan'
 import {localSource,removeIndex,storeRequest} from './device-index'
@@ -40,7 +42,7 @@ function source(a:Archive,u:Unit,n:number){
   return item
 }
 
-export async function catenaSearch(parent:HTMLElement,plan:Plan,directory:Directory,signal:AbortSignal,only:boolean){
+export async function catenaSearch(parent:HTMLElement,plan:Plan,directory:Directory,signal:AbortSignal,only:boolean,scripture:Scripture){
   const text=plan.text
   if(!catenaAvailable())return
   const host=tag('div')
@@ -52,6 +54,23 @@ export async function catenaSearch(parent:HTMLElement,plan:Plan,directory:Direct
   host.append(summary)
   if(only)summary.textContent='Checking the Catena…'
   try{
+    // Overlap alone would accept impossible intervals such as Isaiah 6:1–999.
+    // Validate against the edition that actually supplies the Catena identifiers.
+    const ranges=[...plan.groups.flat(),...plan.excluded].filter(v=>/\d+:\d+[-–]\d+/.test(v))
+    if(ranges.length){
+      const edition=scripture.listings.findIndex(e=>e.source.id===pin.edition && e.source.snapshot===pin.snapshot)
+      if(edition<0)throw Error('Catena edition unavailable')
+      await scripture.index(edition,signal)
+      if(signal.aborted)return
+      const reader=new Reader(scripture.editions,{edition,book:0,chapter:0,verse:null})
+      for(const range of ranges){
+        const diagnostic=reader.addressDiagnostic(range)
+        if(diagnostic){
+          if(only||plan.advanced)summary.textContent='Living Catena · '+diagnostic
+          return
+        }
+      }
+    }
     const [a,links]=await Promise.all([directory(signal),readings()])
     if(signal.aborted)return
     summary.replaceChildren()

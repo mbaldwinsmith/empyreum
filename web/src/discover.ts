@@ -44,7 +44,7 @@ export function witnesses(root:HTMLElement,data:Reception,query:string,open:(h:s
 
 // Addresses are compared within each labelled collection, never used as cross-edition IDs.
 export function discoveryQuery(text:string){
-  const normal=(s:string)=>fold(s).replace(/\s+/g,' ')
+  const normal=(s:string)=>fold(s).replace(/\s+/g,' ').replace(/(\d+:\d+) *[-‐‑‒–—−] *(?=\d)/g,'$1–')
   const term=normal(text)
   const pattern=/^(.+?) (\d+):(\d+)(?:[–-](\d+))?$/u
   const address=pattern.exec(term)

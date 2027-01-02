@@ -8,7 +8,10 @@ export function parseQuery(input:string,scope:number):Plan{
   const plan:Plan={scope,text:'',groups:[[]],excluded:[],author:'',work:'',before:0,after:0,language:'',mode:'relaxed',advanced:false}
   const plain:string[]=[]
   const seen=new Set<string>()
-  let rest=input.trim().replace(/[“”]/g,'"'),need=false,filtered=false
+  // Resolve copied verse ranges before the minus sign is parsed as exclusion.
+  let rest=input.trim().replace(/[“”]/g,'"')
+    .replace(/(\d+:\d+)\s*[-‐‑‒–—−]\s*(?=\d)/g,'$1–')
+  let need=false,filtered=false
   while(rest){
     const token=/^(-?)(?:([a-zA-Z]+):)?(?:"([^"]+)"|([^"\s]+))(?=\s|$)/u.exec(rest)
     if(!token)throw syntax()

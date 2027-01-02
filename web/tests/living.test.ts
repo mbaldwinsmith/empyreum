@@ -36,6 +36,8 @@ describe('Living Cosmos',()=>{
     expect(partial.missing).toBe(1)
     expect(full.stars.get(found.id)?.links).toEqual(found.links)
     expect(found.links[0]![0]).toBe('Open paragraph 2')
+    expect(found.excerptKey).toBe('v/2/x')
+    expect(full.stars.get(found.id)?.excerptKey).toBe(found.excerptKey)
     expect(found.links[0]![1]).toMatch(/\/v\/2$/)
   })
 })
