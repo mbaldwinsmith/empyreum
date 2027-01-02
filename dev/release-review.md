@@ -1,4 +1,18 @@
-# Empyreum · Into the Desert
+# Empyreum · Bible Visualiser
+
+2 January 2027 · I09
+
+Policy SHA-256 `35efba91e4c52e2a945a4927a8605f2d06dc565bcaf069721993015add9c4bd6`
+
+Home page SHA-256 `941a27915e4005d01b7118c87c0c3daf89540558645b431299fd02027e4f7b5f`
+
+The Cosmos header now displays Bible Visualiser beneath Empyreum. The tab title is Empyreum — Bible Visualiser. The library retains its Scripture & Tradition tagline.
+
+The header was checked in Chromium at simulated widths from 320 to 1440 CSS pixels, including landscape and enlarged text. The release changes affect the reader assets, root files, generated Scripture pages and offline package. History, network, voices and words retain their previous hashes. The 17 packaged content checks passed.
+
+## Previous content review
+
+### Empyreum · Into the Desert
 
 30 December 2026 · Sayings of the Desert
 
@@ -8,12 +22,12 @@ Home page SHA-256 `74331b0ec4d9ac1af4b4af3d7b54f6293b8af0f031f0996bf6269ff04b0bb
 
 The owner approved publication of the quotation edition. Open Fathers & Tradition, choose Sayings of the Desert and read Before the flame catches. Follow Hebrews 12:29 and return through References. The six new Golden Threads begin with The Burning Heart.
 
-## Evidence and reuse
+#### Evidence and reuse
 
 The 48 cards identify the speaker, narrator or rule separately from the guide. Seven pairings draw on direct citations in the wider text. The remaining 41 are editorial. The catalogue includes 25 short attributed excerpts from historical English editions, 20 new translations from Greek and three from Latin. Original prayers are labelled separately.
 
 The historical excerpts are drawn from editions published before 1931. Where the UK term is uncertain, including the Clarke and Wells material, the use is limited to brief quotations from published works with source credit and commentary for comparison with Scripture under [CDPA section 30(1ZA)](https://www.legislation.gov.uk/ukpga/1988/48/section/30). No general licence to redistribute the underlying translations is asserted. The new translations use ancient texts and retain short original phrases for checking. Linked modern English editions are not imported.
 
-## Release checks
+#### Release checks
 
 The candidate passed 82 pipeline tests, 113 web tests and 17 packaged content checks. In isolated Chromium component tests, all 48 readings retained their quotations, speaker labels, source and passage links and return focus at widths of 320, 412 and 1440 CSS pixels. These were simulated viewports. Reader assets, the home page, the Scripture reader pages and offline packages changed. History, network, voices and word packs retained their previous section hashes.

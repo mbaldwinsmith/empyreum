@@ -328,7 +328,7 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
-Codex · 2 January 2027 · I09 · Active in web/index.html and web/src/style.css. Check the Bible Visualiser subtitle, tab title and header controls on desktop and mobile.
+Codex · 2 January 2027 · I09 · Tested · web/index.html, web/src/style.css and dev/release-policy.json with dev/release-review.md. Verified the Bible Visualiser subtitle, tab title and controls in Chromium at 320–1440 CSS px including landscape and enlarged text. PR #2. Next I09 check the published header on a physical phone.
 
 Codex · 30 December 2026 · C04–C07, H08–H10, I09 · Owner approved the Into the Desert quotation edition and publication. The registered additions cover 48 readings, six paths and fifteen new guides. St John Cassian keeps his existing star. See sources/alpha/desert-release.json for the reviewed revisions. Verify the main deployment and live links. Audio remains on hold.
 
