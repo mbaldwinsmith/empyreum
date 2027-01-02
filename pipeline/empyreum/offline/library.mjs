@@ -37,6 +37,11 @@ export async function start(packs) {
     return el
   }
   const url=key=>new URL('./read-'+key+'.html',location.href).href
+  // Keep in-flight cancellation and saved copies usable when the network changes.
+  const connectivity=()=>document.body.classList.toggle('offline',!navigator.onLine)
+  connectivity()
+  addEventListener('online',connectivity)
+  addEventListener('offline',connectivity)
   const withdrawn=new Set()
   async function reconcile() {
     if (!navigator.onLine) return
@@ -101,7 +106,7 @@ export async function start(packs) {
     const cache=await caches.open('empyreum:offline:v1:'+registration.scope)
     const describe=()=>{status.textContent=navigator.onLine?
       'Storage available. Updates are optional. Reload online to check for newer editions.':
-      'Offline. Saved copies reflect the last available catalogue.'}
+      'Offline. Read saved copies here. Reconnect to save, update or download.'}
     describe()
     addEventListener('online',describe)
     addEventListener('offline',describe)
@@ -128,6 +133,7 @@ export async function start(packs) {
         feedback.textContent=message+' '+labels[current]
         if (current!=='saved') {
           const button=append(controls,'button',current==='absent'?'Save on this device':'Update saved copy')
+          button.dataset.acquire=''
           button.onclick=async()=>{
             const abort=new AbortController()
             controls.replaceChildren()
@@ -139,7 +145,7 @@ export async function start(packs) {
             try {await save(pack,cache,key,abort.signal)}
             catch(e) {
               result=abort.signal.aborted?'Cancelled.':e.name==='QuotaExceededError'?
-                'Not enough space. Free some storage and try again.':'Download could not be verified. Reconnect and try again.'
+                'Not enough space. Free some storage and try again.':'Download could not be verified. Try again.'
             }
             if(pack.trail && !result){
               if(withdrawn.has(pack.key))await cache.delete(key)

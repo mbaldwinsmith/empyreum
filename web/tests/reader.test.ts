@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { openLibrary } from '../src/library'
 import { Reader } from '../src/reader'
+import { Scripture } from '../src/scripture'
+import { search } from '../src/search'
 import valid from '../../contracts/examples/valid.json'
 
 const chapter = (label: string, base: string) => ({
@@ -72,6 +74,42 @@ describe('private reader', () => {
     expect(r.search('next chapter')).toEqual([])
     expect(r.search('Waves 2:9')[0]?.excerpt).toBe('See next chapter')
     expect(r.search('TIDE   turns')).toHaveLength(6)
+  })
+
+  it('accepts single-chapter shorthand without reinterpreting chapter selections', () => {
+    const r = open()
+    expect(r.search('River 8')[0]?.label).toBe('River 1:8')
+    expect(r.search('River 8–9')[0]?.label).toBe('River 1:8–9')
+    expect(r.search('River 1')[0]?.label).toBe('River 1')
+    expect(r.search('Waves 8')).toEqual([])
+    expect(r.search('River 8:9')).toEqual([])
+    r.book.chapters.pop()
+    expect(r.search('Waves 8')).toEqual([])
+  })
+
+  it('recognises copy-pasted non-breaking hyphens and preserves mixed-script source text', () => {
+    const r = open()
+    const mixed = 'בְּרֵאשִׁ֖ית Λόγος cælum'
+    r.chapter.verses[0]!.text = mixed
+    expect(r.search(mixed.normalize('NFD'))[0]?.excerpt).toBe(mixed)
+    expect(r.search('Waves 2:8‑9')[0]?.label).toBe('Waves 2:8–9')
+  })
+
+  it('rejects impossible ranges without searching verse text or scheduling phrase downloads', async () => {
+    const r = open()
+    const scripture = new Scripture([])
+    scripture.editions.push(...r.editions)
+    for (const text of ['Waves 2:9–8', 'Sea 2:8-999', 'Waves 7:8–2:9']) {
+      r.chapter.verses[0]!.text = text
+      expect(r.search(text)).toEqual([])
+      expect(r.addressDiagnostic(text)).toContain('Check the range')
+      const result = await search(scripture,[0,1],text,false,new AbortController().signal)
+      expect(result.hits).toEqual([])
+      expect(result.missing).toEqual([])
+      expect(result.diagnostic).toContain('Check the range')
+    }
+    expect(r.addressDiagnostic('the tide turns')).toBeUndefined()
+    expect(r.addressDiagnostic('Waves 2:8–9')).toBeUndefined()
   })
 
   it('refuses duplicate keys, private fields, empty chapters and unknown formats', () => {

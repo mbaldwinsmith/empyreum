@@ -29,6 +29,11 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
     target?.focus()
     target?.scrollIntoView({block:'nearest'})
   }
+  // Escape backs out of a card before leaving the whole map.
+  dialog.addEventListener('cancel',event=>{
+    const back=dialog.querySelector<HTMLButtonElement>('.lcStory [data-return-card]')
+    if(back){event.preventDefault();back.click()}
+  })
   const close=()=>dialog.close()
   const home=()=>{trail.length=0;current=fresh();draw()}
   const figures=access?figureView(dialog,access,()=>{figures?.stop();void browse()},()=>{trigger=document.getElementById('readStar')!;access.map();dialog.close()}):undefined
@@ -154,9 +159,11 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
       }
       const title=tag('h2',star.name)
       title.tabIndex=-1
+      const backToCard=action('← Map',()=>{detail.replaceChildren(...original);card.focus()})
+      backToCard.dataset.returnCard=''
       detail.replaceChildren(tag('small',star.kind),title,
         action('Switch to this star',()=>move(star)),
-        action('← Map',()=>{detail.replaceChildren(...original);card.focus()}),
+        backToCard,
         ...star.body.map(line=>tag('p',line)),...star.links.map(([name,url])=>external(name,url)))
       title.focus()
     }

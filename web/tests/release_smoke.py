@@ -9,6 +9,8 @@ from urllib.parse import urljoin
 
 from core_reader import ROMAN, find
 from observatory import check_observatory
+from red_hat import check_red_hat
+from red_map import check_red_map
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -76,4 +78,6 @@ if __name__ == "__main__":
         )
         check(browser, base, Path(manifest).read_bytes())
         check_observatory(browser, base)
+        check_red_hat(browser, base)
+        check_red_map(browser, base)
         browser.close()

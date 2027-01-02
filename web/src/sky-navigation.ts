@@ -8,6 +8,7 @@ export function anchored(view:CameraView,factor:number,[x,y]:Point,limit:number,
 
 type Options={
   limit:number
+  zoomAnchor?:()=>Point|undefined
   draw:()=>void
   focus:()=>void
   hit:(e:PointerEvent)=>string
@@ -102,7 +103,7 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
     fly({...view,x:(view.x-x+surface.clientWidth/2)*factor,y:(view.y-y+surface.clientHeight/2)*factor,zoom,focus,pin:id})
   }
   function zoom(factor:number){
-    save();set(anchored(view,factor,[0,0],options.limit))
+    save();set(anchored(view,factor,options.zoomAnchor?.()??[0,0],options.limit))
   }
   function reset(){save();set(homeView())}
   back.disabled=true
