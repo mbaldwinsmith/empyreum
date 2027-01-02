@@ -24,16 +24,44 @@ def check_pilgrim(browser, base):
         origin = page.url.split("#")[-1]
         if q("#sheetSize").is_visible():
             q("#expandReader").tap()
+        verse = q("#passages bdi").nth(14)
+        verse.evaluate("e=>e.parentElement.scrollIntoView()")
+        page.wait_for_timeout(200)
+        if width == 393:
+            for w, h in [(height, width), (width, height)]:
+                page.set_viewport_size(dict(width=w, height=h))
+                expect(verse).to_be_in_viewport()
+                page.wait_for_timeout(200)
+                expect(verse).to_be_in_viewport()
+            q("#lectio").tap()
+            anchor = q("#quietText p").nth(19)
+            anchor.evaluate("e=>e.closest('dialog').scrollTop += e.getBoundingClientRect().top-document.querySelector('.quietBar').getBoundingClientRect().bottom")
+            q("#quietSize").tap()
+            page.set_viewport_size(dict(width=height, height=width))
+            expect(anchor).to_be_in_viewport()
+            page.set_viewport_size(dict(width=width, height=height))
+            q("#quietExit").tap()
+            expect(verse).to_be_in_viewport()
         page.goto(base)
-        q("#menu").tap()
-        q("#pickUp").tap()
+        if width == 320:
+            expect(q("#firstVisit")).to_contain_text("Resume")
+            q("#firstVisit").tap()
+        else:
+            q("#menu").tap()
+            q("#pickUp").tap()
+        expect(verse).to_be_in_viewport()
         q("#passages bdi").first.wait_for()
         assert page.url.split("#")[-1] == origin
         if not q("#saved").is_visible():
             q("#moreTools").tap()
+        q("#save").tap()
+        expect(q("#save")).to_have_attribute("aria-pressed", "true")
+        expect(q("#feedback")).to_have_text("Bookmark saved.")
         q("#saved").tap()
         page.get_by_role("button", name="Clear reading history").tap()
         expect(page.get_by_text("Recently read · 0", exact=True)).to_be_attached()
+        page.keyboard.press("Escape")
+        expect(q("#save")).to_have_attribute("aria-pressed", "true")
         page.goto(base)
         q("#menu").tap()
         expect(q("#pickUp")).to_be_hidden()

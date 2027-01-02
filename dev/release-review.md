@@ -1,3 +1,17 @@
+# Empyreum · The Pilgrim’s Companion
+
+2 January 2027 · M01–M07 · PR #9 · Draft awaiting owner approval
+
+Policy SHA-256 `23df5d5118fd6f8877521f523ffbb0e9de4bc6a091ed482eb583235f64f63da3`
+
+Home page SHA-256 `77e7db5b1e86f69ad4d543f66c7f6c4f315e7457a3ec7d8d74c4ecb5c257533b`
+
+Rebuilt the Red Hat III reader and checked the generated page and section digests against its recorded policy. The mobile candidate changes assets, generated Scripture pages, offline metadata and the root page. The other five section hashes match. No editions, source texts, editorial decisions or permissions changed.
+
+The mobile controls add single-finger panning and a text picker. The reader keeps a paragraph in view across rotation and can resume a chapter at a local verse identifier. Clearing recent readings keeps notes and bookmarks. Comparison uses the existing audited route when the guide has no row, and leaves unsupported passages unmatched. The trace source shortcut focuses the published link. A missing word selection leaves the verified chapter available.
+
+The browser review used emulated screens, including 320, 360, 393 and 430 CSS pixels, enlarged text and software rendering. Physical Android and iOS accessibility, human trials and overnight recovery are unverified. See the draft for test results and limitations.
+
 # Empyreum · Red Hat III draft
 
 2 January 2027 · RH12–RH19 · PR #8 · Awaiting owner approval
