@@ -58,4 +58,5 @@ html.stackSky #atlas .toSky {display:block;min-height:44px;margin:.3rem auto}
 #quiet .quietBar button {min-width:44px;min-height:44px}
 @media(max-height:28rem){
   #atlas:not([hidden]) ~ #workspace {scroll-padding-top:.4rem}
+  #nativeText button {scroll-margin-top:30svh}
 }

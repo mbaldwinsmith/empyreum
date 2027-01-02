@@ -65,7 +65,7 @@ def check(browser, width, words_only=False):
     expect(at("#nativeText [aria-current]")).to_have_text("λόγος")
     assert link == p.url
     p.set_viewport_size({"width": 820, "height": width})
-    expect(at("#nativeText [aria-current]")).to_be_in_viewport(ratio=0.95)
+    expect(at("#nativeText [aria-current]")).to_be_in_viewport(ratio=1)
     expect(at("#nativeText [aria-current]")).to_have_text("λόγος")
     p.set_viewport_size({"width": width, "height": 820})
     p.goto(link.rsplit("/", 1)[0] + "/missing-token")
