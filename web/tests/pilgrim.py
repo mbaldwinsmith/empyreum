@@ -36,10 +36,19 @@ def check_pilgrim(browser, base):
             q("#lectio").tap()
             anchor = q("#quietText p").nth(19)
             anchor.evaluate("e=>e.closest('dialog').scrollTop += e.getBoundingClientRect().top-document.querySelector('.quietBar').getBoundingClientRect().bottom")
+            expect(anchor).to_be_in_viewport()
             q("#quietSize").tap()
+            expect(q("#quiet.larger")).to_be_visible()
+            expect(anchor).to_be_in_viewport()
             page.set_viewport_size(dict(width=height, height=width))
             expect(anchor).to_be_in_viewport()
+            page.wait_for_function("""() => {
+                const row=document.querySelectorAll('#quietText p')[19]
+                return Math.abs(row.getBoundingClientRect().top -
+                    document.querySelector('.quietBar').getBoundingClientRect().bottom) < 3
+            }""", timeout=5000)
             page.set_viewport_size(dict(width=width, height=height))
+            expect(anchor).to_be_in_viewport()
             q("#quietExit").tap()
             expect(verse).to_be_in_viewport()
         page.goto(base)

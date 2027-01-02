@@ -2,9 +2,9 @@
 
 2 January 2027 · M01–M07 · PR #9 · Draft awaiting owner approval
 
-Policy SHA-256 `23df5d5118fd6f8877521f523ffbb0e9de4bc6a091ed482eb583235f64f63da3`
+Policy SHA-256 `7940e3f5e3089a56a6d28c3f1a5a3d903e7818dce1b591548994aab522c038bc`
 
-Home page SHA-256 `77e7db5b1e86f69ad4d543f66c7f6c4f315e7457a3ec7d8d74c4ecb5c257533b`
+Home page SHA-256 `0ef5bba4f03c9f760dea77c7bca2cf8cfa7aa77369e431a16946791fc717abe8`
 
 Rebuilt the Red Hat III reader and checked the generated page and section digests against its recorded policy. The mobile candidate changes assets, generated Scripture pages, offline metadata and the root page. The other five section hashes match. No editions, source texts, editorial decisions or permissions changed.
 

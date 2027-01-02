@@ -58,7 +58,11 @@ export function lectio(reader:Reader, evidence:(container:HTMLElement)=>void) {
   const bar=dialog.querySelector<HTMLElement>('.quietBar')!
   const edge=()=>Math.max(dialog.getBoundingClientRect().top,bar.getBoundingClientRect().bottom)
   let anchor:Element|undefined,offset=0
+  // The scroll event queued by a size change can run *after* the next
+  // reflow, before ResizeObserver. Ignore that stale pixel position.
+  let width=text.offsetWidth,height=text.offsetHeight,toolbar=bar.offsetHeight
   function capture(){
+    if(text.offsetWidth!==width || text.offsetHeight!==height || bar.offsetHeight!==toolbar)return
     const top=edge()
     anchor=Array.from(text.children).find(row=>row.getBoundingClientRect().bottom>top+2)
     if(anchor){
@@ -67,6 +71,9 @@ export function lectio(reader:Reader, evidence:(container:HTMLElement)=>void) {
     }
   }
   function restore(){
+    width=text.offsetWidth
+    height=text.offsetHeight
+    toolbar=bar.offsetHeight
     if(dialog.open && anchor?.isConnected)
       dialog.scrollTop+=anchor.getBoundingClientRect().top-edge()-offset
   }
@@ -93,4 +100,5 @@ export function lectio(reader:Reader, evidence:(container:HTMLElement)=>void) {
   el('quietExit').onclick=()=>dialog.close()
   dialog.showModal()
   dialog.scrollTop=0
+  restore()
 }
