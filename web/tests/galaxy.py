@@ -36,11 +36,17 @@ def check(page, base):
     tap(get('#threadsToggle'))
     first=get('#threadList button').first
     expect(first).to_be_visible(timeout=35000)
-    tap(first)
-    expect(get('#fieldTitle')).not_to_have_text('Luke 1:1')
-    tap(get('#verseNav [data-back]'))
-    expect(get('#fieldTitle')).to_have_text('Luke 1:1')
-    expect(first).to_be_visible(timeout=35000)
+    history=[]
+    for i in range(5):
+        expect(first).to_be_visible(timeout=35000)
+        history.append(get('#fieldTitle').inner_text())
+        links=get('#threadList button')
+        tap(links.nth(min(i,links.count()-1)))
+        expect(get('#fieldTitle')).not_to_have_text(history[-1])
+    for title in reversed(history):
+        tap(get('#verseNav [data-back]'))
+        expect(get('#fieldTitle')).to_have_text(title)
+        expect(first).to_be_visible(timeout=35000)
     tap(get('#threadsToggle'))
     for i in [1,2,0]:
         get('#fieldEdition').select_option(str(i))

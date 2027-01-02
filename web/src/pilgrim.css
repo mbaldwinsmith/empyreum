@@ -1,0 +1,62 @@
+.pilgrimStatus {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skyNav :is([data-list],[data-pan]),#workspace #sheetSize {display:none}
+@media(max-width:44rem), (pointer:coarse) and (max-height:31rem){
+  #atlas .skyNav :is([data-list],[data-pan]) {display:inline-flex;justify-content:center;align-items:center}
+  #atlas .skyNav {gap:2px;left:4px}
+  #atlas .skyNav button {min-height:44px;min-width:44px;font:500 .75rem/1.2 system-ui;padding:2px 4px}
+  #atlas .skyNav [data-back] {font-size:0}
+  #atlas .skyNav [data-back]::before {content:'↶';font:1.32rem/1 system-ui}
+  #atlas :is(#camera,#fieldCamera) {display:flex;right:4px;flex-direction:row}
+  #atlas :is(#camera,#fieldCamera) button {min-width:44px;min-height:44px;padding:0}
+  #atlas :is(#camera,#fieldCamera) button+button {border-top:none;border-left:1px solid var(--line)}
+  #atlas #workspace.docked #sheetSize {display:block;min-width:44px;font:500 .88rem system-ui;color:var(--gold)}
+  #atlas #workspace.docked .mast header {grid-template-columns:auto minmax(0,1fr) auto auto}
+  #workspace.docked #position {min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #atlas #workspace.docked #position {font-size:1rem}
+  #atlas #workspace.docked .mast header button {min-width:44px}
+  #workspace.docked .mast header {padding-block:.2rem}
+  #atlas #workspace.docked {padding-inline:.35rem}
+  #atlas #workspace.docked #position {order:0}
+  #atlas #workspace.docked.tight #readerBody {padding-bottom:1rem}
+  html.stackSky #atlas > #workspace.docked.tight {height:max(10rem,28dvh)}
+  #atlas :is([data-list],[data-pan],#sheetSize):focus-visible {outline:3px solid #b8e6ff;outline-offset:-3px}
+  #living .lcCamera button {min-width:44px}
+  #living .lcCamera,#living .lcRail {gap:.35rem}
+  #living .lcTraceTop {padding-top:max(.4rem,env(safe-area-inset-top))}
+}
+@media(max-width:44rem) and (min-height:31rem){
+  html:not(.stackSky) #atlas:has(> #workspace.docked.half) {grid-template-rows:var(--bar) minmax(0,1fr) min(48dvh,32rem)}
+  html:not(.stackSky) #atlas:has(> #workspace.docked.tight) {grid-template-rows:var(--bar) minmax(0,1fr) clamp(9rem,26dvh,15rem)}
+}
+@media(max-width:355px){
+  #atlas .skyNav,#atlas #verseNav {left:1px;gap:0}
+  #atlas :is(#camera,#fieldCamera) {right:1px}
+  #atlas .skyNav button,#atlas #verseNav button {padding-inline:2px}
+}
+@media(max-width:44rem){
+  html.spacious #atlas .skyNav {position:relative;inset:auto;justify-content:center;flex-wrap:wrap}
+  html.spacious #atlas #workspace.docked .mast header {display:flex;flex-wrap:wrap}
+  html.spacious #atlas #workspace.docked #position {flex-basis:100%;order:4}
+}
+#atlas .skyNav [data-pan][aria-pressed=true] {text-decoration:underline;text-underline-offset:.3em}
+#living .lcTraceTop strong {flex:1;min-width:4em}
+#living .lcTraceTop button {min-height:44px}
+#living .lcEvidence>a:focus {outline:2px solid currentColor;outline-offset:3px}
+@media(forced-colors:active){
+  [aria-pressed=true],[aria-current=step] {outline:3px double Highlight;outline-offset:-4px}
+}
+#atlas .toSky {display:none}
+html.stackSky #atlas .toSky {display:block;min-height:44px;margin:.3rem auto}
+@media(pointer:coarse) and (min-width:44.01rem) and (max-height:31rem){
+  #atlas :is(#camera,#fieldCamera),#atlas .skyNav {bottom:4px}
+  #atlas #workspace.docked #sheetSize {display:none}
+  #atlas #workspace.docked .mast header {grid-template-columns:auto minmax(0,1fr) auto}
+}
+@media(pointer:coarse), (max-width:44rem){
+  #nativeText p button {min-width:44px;min-height:44px}
+}
+#quiet .quietBar button {min-width:44px;min-height:44px}
+@media(max-height:28rem){
+  #atlas:not([hidden]) ~ #workspace {scroll-padding-top:.4rem}
+  #nativeText button {scroll-margin-top:30svh}
+}

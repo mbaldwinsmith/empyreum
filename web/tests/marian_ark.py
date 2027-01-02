@@ -20,7 +20,7 @@ def check(page, base):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(base + '?view=figures&id=mary')
     get = page.locator
-    expect(get('#related button')).to_have_count(65, timeout=15000)
+    expect(get('#related button')).to_have_count(71, timeout=15000)
     get('#figureCategory').select_option('2')
     for child in children:
         expect(get(f'#related button[data-star="{child["id"]}"]')).to_have_count(1)
@@ -42,11 +42,15 @@ def check(page, base):
     panel = get('#panelBody')
     for child in children:
         page.goto(base + '?view=connections&id=' + quote(root['id'], safe=''))
-        panel.locator('details summary').first.click()
-        panel.get_by_text(title(child), exact=True).click()
-        claim = panel.locator('.hist p').first.inner_text()
-        assert claim.replace('St ', '') == child['claim']
-        assert 'St ' + child['citation'].split(' · ')[0] in claim
+        topic = page.get_by_role('button', name=title(child), exact=True, include_hidden=True)
+        panel.locator('details').filter(has=topic).locator('summary').first.click()
+        panel.get_by_role('button', name=title(child), exact=True).click()
+        name = child['citation'].split(' · ')[0]
+        # The Catena excerpt may precede the editorial paragraph. Saint
+        # titles can apply to the writer and to figures within the claim.
+        paragraphs = panel.locator('.hist p').all_inner_texts()
+        assert any('St ' + name in text and text.replace('St ', '') == child['claim']
+                   for text in paragraphs)
         assert child['source'] in panel.locator('a').evaluate_all('aa=>aa.map(a=>a.href)')
         assert panel.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
         link = panel.get_by_text('Link to this connection').evaluate('el=>el.href')

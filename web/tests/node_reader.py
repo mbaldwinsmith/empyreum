@@ -73,7 +73,7 @@ def check(page, base, touch):
         expect(q("#workspace")).to_be_hidden()
 
     page.goto(base + "?view=figures&id=mary")
-    page.wait_for_function("document.querySelectorAll('#related button').length === 65")
+    page.wait_for_function("document.querySelectorAll('#related button').length === 71")
     q(".starGroup:visible").filter(has_text="Luke").first.click()
     label = q('#labels span.current[data-id^="#v1/"]:visible:not(.direction)').first
     label.wait_for()
@@ -106,7 +106,7 @@ def check(page, base, touch):
     page.click("#home")
     expect(q("#stars")).to_have_value("mary")
     assert centre(label) == location
-    expect(q("#related button")).to_have_count(65)
+    expect(q("#related button")).to_have_count(71)
     press(label)
     expect(q("#layer")).to_have_value("scripture")
     expect(q("#workspace")).to_be_hidden()

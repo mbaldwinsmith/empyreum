@@ -53,7 +53,44 @@ export function lectio(reader:Reader, evidence:(container:HTMLElement)=>void) {
   }
   el('clearTrail').onclick=()=>{trail.clear();update()}
   update()
-  el('quietSize').onclick=()=>dialog.classList.toggle('larger')
+  // Preserve the paragraph at the edge of the reading area, independently
+  // of changes to line breaks or the number of rows in the sticky toolbar.
+  const bar=dialog.querySelector<HTMLElement>('.quietBar')!
+  const edge=()=>Math.max(dialog.getBoundingClientRect().top,bar.getBoundingClientRect().bottom)
+  let anchor:Element|undefined,offset=0
+  // The scroll event queued by a size change can run *after* the next
+  // reflow, before ResizeObserver. Ignore that stale pixel position.
+  let width=text.offsetWidth,height=text.offsetHeight,toolbar=bar.offsetHeight
+  function capture(){
+    if(text.offsetWidth!==width || text.offsetHeight!==height || bar.offsetHeight!==toolbar)return
+    const top=edge()
+    anchor=Array.from(text.children).find(row=>row.getBoundingClientRect().bottom>top+2)
+    if(anchor){
+      offset=anchor.getBoundingClientRect().top-top
+      if(offset>20)anchor=undefined
+    }
+  }
+  function restore(){
+    width=text.offsetWidth
+    height=text.offsetHeight
+    toolbar=bar.offsetHeight
+    if(dialog.open && anchor?.isConnected)
+      dialog.scrollTop+=anchor.getBoundingClientRect().top-edge()-offset
+  }
+  const observer=new ResizeObserver(restore)
+  observer.observe(text)
+  observer.observe(bar)
+  dialog.style.overflowAnchor='none'
+  dialog.onscroll=capture
+  dialog.addEventListener('close',()=>{
+    observer.disconnect()
+    dialog.onscroll=null
+  },{once:true})
+  el('quietSize').onclick=()=>{
+    capture()
+    dialog.classList.toggle('larger')
+    restore()
+  }
   el('quietPrint').onclick=()=>{
     const wasOpen=details.open
     details.open=true
@@ -63,4 +100,5 @@ export function lectio(reader:Reader, evidence:(container:HTMLElement)=>void) {
   el('quietExit').onclick=()=>dialog.close()
   dialog.showModal()
   dialog.scrollTop=0
+  restore()
 }

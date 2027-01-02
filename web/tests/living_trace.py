@@ -29,6 +29,8 @@ def check_trace(browser, base):
         q(".lcRail button").last.click()
         expect(q(".lcEvidence")).to_contain_text("Cyprian")
         expect(q(".lcEvidence > a").first).to_be_visible()
+        q(".lcTraceTop button").filter(has_text="Source").click()
+        expect(q(".lcEvidence > a").first).to_be_focused()
         expect(q(".lcPathSky .now")).to_have_count(1)
         page.keyboard.press("Escape")
         expect(trace).to_be_focused()
@@ -47,7 +49,7 @@ def check_trace(browser, base):
         expect(q(".lcEvidence h2")).to_have_text("Hebrews 7:1–3")
         expect(q(".lcPathSky .lit")).to_have_count(steps.count())
         assert q("#living").evaluate("e => e.scrollWidth <= e.clientWidth + 1")
-        q(".lcTraceTop button").click()
+        q(".lcTraceTop button").filter(has_text="Return").click()
         expect(q(".lcList .lcStar").first).to_be_visible()
         expect(query).to_have_value("Melchizedek")
         # Search accepts pasted punctuation, evidence retains the published labels.
@@ -60,7 +62,7 @@ def check_trace(browser, base):
         q(".lcRail button").last.click()
         expect(q(".lcEvidence h2")).to_have_text("Salem")
         expect(q(".lcEvidence")).to_contain_text("Overlap only · Genesis 14:18–20 / Genesis 14:18.")
-        q(".lcTraceTop button").click()
+        q(".lcTraceTop button").filter(has_text="Return").click()
         expect(trace).to_be_focused()
         if width == 320:
             page.add_style_tag(content="html {font-size:200% !important}")

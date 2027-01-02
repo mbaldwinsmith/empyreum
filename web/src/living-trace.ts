@@ -78,7 +78,15 @@ export function traceView(dialog:HTMLDialogElement,model:ReturnType<typeof graph
   dialog.replaceChildren(top,body)
   const all=[...model.stars.values()]
   let shared=false
+  const jump=action('Source',()=>{
+    const link=body.querySelector<HTMLAnchorElement>('.lcEvidence > a')
+    link?.focus({preventScroll:true})
+    link?.scrollIntoView({block:'center'})
+  })
+  jump.hidden=true
+  top.append(jump)
   function choose(start?:Star,term=''){
+    jump.hidden=true
     const title=tag('h2',start?'Where would you like to go?':'Choose a starting star')
     const q=tag('input'),results=tag('div'),status=tag('small')
     status.role='status'
@@ -217,6 +225,7 @@ export function traceView(dialog:HTMLDialogElement,model:ReturnType<typeof graph
       }
       if(star.excerptKey)showExcerpt(story,star.excerptKey)
       story.append(...star.body.map(s=>tag('p',s)),...star.links.map(([label,url])=>external(label,url)))
+      jump.hidden=!star.links.length
       if(star.links.length)story.append(tag('small','Sources open in a new tab.'))
       story.append(action('Explore this star',()=>{leave();move(star)}))
       dialog.scrollTop=0

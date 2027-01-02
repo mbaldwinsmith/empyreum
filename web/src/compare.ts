@@ -17,7 +17,10 @@ export function resolveCell(s:Scripture,edition:number,cell:Cell):Place {
   return {edition,book,chapter,verse,end:verses.length>1?verse+verses.length-1:undefined}
 }
 
-export function compare(panel:HTMLElement,g:Guide,r:Reader,s:Scripture,open:(p:Place)=>void) {
+export type PairPosition={index:number,label:string,edition:number,manual?:Place|undefined}
+
+export function compare(panel:HTMLElement,g:Guide,r:Reader,s:Scripture,open:(p:Place,position:PairPosition)=>void,
+                        mapped:(index:number)=>Place|null,restore?:PairPosition) {
   const key=r.edition.source.id.slice(8)
   const edition=r.place.edition
   const start=r.place.verse??0
@@ -44,17 +47,22 @@ export function compare(panel:HTMLElement,g:Guide,r:Reader,s:Scripture,open:(p:P
   const target=candidates.find(o=>aligned.some(row=>row?.cells.some(([k,,ch])=>
     k===otherKey(Number(o.value)) && ch!==r.chapter.label))) ?? candidates[0]
   if (target) pick.value=target.value
+  if(restore)pick.value=String(restore.index)
   const auto=action('Restore alignment',()=>{manual.open=false;void refresh(false)})
   const controls=tag('div')
   controls.className='pairControls'
   controls.append(pick,auto)
   panel.append(tag('h3',r.edition.title+' · '+reference(r.editions,r.place)),controls,manual,status,content,foot)
   let job:AbortController|undefined
+  let manualPlace:Place|undefined
   function passage(p:Place) {
     const e=s.editions[p.edition]!
     const c=e.books[p.book]!.chapters[p.chapter]!
     const col=tag('div')
-    col.append(action(reference(s.editions,p),()=>open(p)))
+    const label=reference(s.editions,p)
+    const button=action(label,()=>open(p,{index:Number(pick.value),label,edition:p.edition,manual:manualPlace}))
+    button.dataset.edition=String(p.edition)
+    col.append(button)
     const subset=p.verse===null?c.verses:c.verses.slice(p.verse,(p.end??p.verse)+1)
     for (const v of subset) {
       const line=tag('p')
@@ -113,10 +121,25 @@ export function compare(panel:HTMLElement,g:Guide,r:Reader,s:Scripture,open:(p:P
         fragment.append(div)
         return div
       }
-      if (independent) {
+      if(!independent && restore?.manual && restore.index===index){
+        books.selectedIndex=restore.manual.book
+        listChapters()
+        chapters.selectedIndex=restore.manual.chapter
+        independent=true
+        auto.hidden=false
+      }
+      manualPlace=undefined
+      const match=!independent && r.selected && !aligned.some(Boolean) ? mapped(index) : null
+      if(match){
+        await s.read(match,signal)
+        signal.throwIfAborted()
+        pair(passage(r.place),passage(match))
+        status.textContent='Matched through the same audited Scripture reference. Wording may differ.'
+      } else if (independent) {
         const p={edition:index,book:books.selectedIndex,chapter:chapters.selectedIndex,verse:null}
         await s.read(p,signal)
         signal.throwIfAborted()
+        manualPlace=p
         pair(passage(r.place),passage(p))
         status.textContent='Manual comparison · no correspondence implied.'
       } else {
@@ -155,6 +178,12 @@ export function compare(panel:HTMLElement,g:Guide,r:Reader,s:Scripture,open:(p:P
           hasBook?'Awaiting alignment. Choose a chapter manually to read alongside.':'Book missing in this edition. Choose another edition or a different book.'
       }
       content.replaceChildren(fragment)
+      if(restore){
+        const selected=Array.from(content.querySelectorAll('button')).find(b=>b.textContent===restore?.label && b.dataset.edition===String(restore?.edition))
+        restore=undefined
+        selected?.focus()
+        selected?.scrollIntoView({block:'center'})
+      }
       if (independent) manual.open=false
     } catch {
       if (!signal.aborted) {

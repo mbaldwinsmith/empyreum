@@ -254,6 +254,7 @@ export function drawLabels(layer:HTMLElement,labels:HTMLElement[],fly:(g:Island)
         if(w>max&&!main&&!(title===concise&&zoom>=2||title===short&&zoom>=3))continue
         if(w>max&&main&&title!==choices.at(-1))continue
         const box=placeLabel(d,Math.min(w,max),main?28:24,width,height,occupied,obstacles,primary,badge,main,islands.length&&!main?leaders:undefined)
+          ?? (main && width<360 ? placeLabel(d,Math.min(w,max),28,width,height,occupied,[],true,false,true):undefined)
         if(!box)continue
         const {x,y}=box
         if(covered&&current){

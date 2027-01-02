@@ -234,13 +234,19 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
     stars.material.uniforms.pixel!.value=pixel*factor*glow
     return glow
   }
+  // Rotation changes the arrangement of grouped stars. The star nearest
+  // the centre can differ on the way back. Reuse the original framing
+  // until an actual camera action or graph change ends the resize sequence.
+  let framing:{width:number,height:number,initial:CameraView,latest:CameraView}|undefined
   function resize() {
     const w=canvas.clientWidth,h=canvas.clientHeight
     if(!w||!h||stopped)return
     // Portrait groups can change their 3D arrangement on rotation. Keep
     // the nearest visible star at its relative position through reflow.
     let anchor:Dot|undefined,dx=0,dy=0
-    if(width&&height&&(width!==w||height!==h)){
+    const resized=width>0&&height>0&&(width!==w||height!==h)
+    if(resized){
+      if(framing?.latest!==nav.view)framing={width,height,initial:nav.view,latest:nav.view}
       let best=Infinity
       if(nav.view.x||nav.view.y)for(const dot of dots){
         if(!dot.visible)continue
@@ -266,7 +272,13 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
     }
     dust.material.uniforms.pixel!.value=pixel*(width<500?.73:1)
     draw()
-    if(anchor)nav.set({...nav.view,x:nav.view.x+dx-anchor.x,y:nav.view.y+dy-anchor.y})
+    if(framing && framing.width===w && framing.height===h && resized){
+      nav.set(framing.initial)
+      framing=undefined
+    }else if(resized){
+      if(anchor)nav.set({...nav.view,x:nav.view.x+dx-anchor.x,y:nav.view.y+dy-anchor.y})
+      if(framing)framing.latest=nav.view
+    }
   }
   const observer=new ResizeObserver(resize)
   observer.observe(canvas)
@@ -442,6 +454,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
         cameras.set(inventory,nav.view)
         if (cameras.size>24) cameras.delete(cameras.keys().next().value!)
       }
+      framing=undefined
       const previousKey=inventory
       inventory=key
       inRings=!!bands

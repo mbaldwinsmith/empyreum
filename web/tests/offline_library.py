@@ -85,6 +85,22 @@ def check(browser, base, width, server=None):
         row.get_by_text("Read saved copy").click()
         page.wait_for_function("document.querySelectorAll('#book option').length>0")
         assert page.locator("#book option").count() == [73, 52, 81][i]
+        if i == 0:
+            # Reopen the saved edition in a new offline tab with no fragment.
+            page.locator('#passages button').nth(2).click()
+            if not page.locator('#save').is_visible():
+                page.locator('#moreTools').click()
+            page.locator('#save').click()
+            expect(page.locator('#save')).to_have_attribute('aria-pressed', 'true')
+            expect(page.locator('#feedback')).to_have_text('Bookmark saved.')
+            address = page.url
+            page.close()
+            page = ctx.new_page()
+            page.set_default_timeout(10000)
+            page.goto(address.split('#')[0])
+            expect(page.locator('#save')).to_have_attribute('aria-pressed', 'true')
+            expect(page).to_have_url(address)
+            row = page.locator('article').nth(i + 1)
         saved = page.url
         page.goto(url)
         page.once("dialog", lambda dialog: dialog.accept())

@@ -50,6 +50,12 @@ function initialise({editions,links}:Manifest) {
   const source=select('witness'), book=select('nativeBook'), chapter=select('nativeChapter')
   const input=el<HTMLInputElement>('term'), mode=select('spelling')
   const results=el('matches'), body=el('nativeText'), info=el('wordInfo')
+  let readingWidth=innerWidth
+  window.addEventListener('resize',()=>{
+    if(readingWidth===innerWidth)return
+    readingWidth=innerWidth
+    body.querySelector('[aria-current]')?.scrollIntoView({block:'center'})
+  })
   info.tabIndex=0
   info.setAttribute('aria-label','Selected word details')
   const compare=node('section','')
@@ -228,11 +234,24 @@ function initialise({editions,links}:Manifest) {
         if (!lines[i]!.length) line.append(node('small','No text in this source slot.'))
         content.append(line)
       }
-      if (target && !chosen) throw Error()
+
       if (!chosen && push) navigate(route())
       body.replaceChildren(content)
       hold.disabled=false
-      el('bookState').textContent=''
+      const state=el('bookState')
+      state.textContent=''
+      if(target && !chosen){
+        const link=node('a','Open chapter without a word selection')
+        link.href=route()
+        link.onclick=e=>{
+          if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+          e.preventDefault()
+          navigate(route())
+          state.textContent=''
+          body.querySelector('button')?.focus()
+        }
+        state.append('Word not found in this chapter. ',link)
+      }
       if (chosen) {
         chosen.focus({preventScroll:true})
         chosen.scrollIntoView({block:'center'})

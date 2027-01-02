@@ -10,6 +10,8 @@ export class Shelf {
   notes = new Map<string,string>()
   paths=new Set<string>()
   recent:string[]=[]
+  anchor=''
+  empyrean=false
   last = ''
   large = false
   get persistent() { return !!this.db }
@@ -31,6 +33,8 @@ export class Shelf {
       const tx = this.db.transaction(['marks', 'settings'])
       const marks = tx.objectStore('marks').getAllKeys()
       const last = tx.objectStore('settings').get('last')
+      const position=tx.objectStore('settings').get('position')
+      const view=tx.objectStore('settings').get('empyrean')
       const recent=tx.objectStore('settings').get('recent')
       const notes=tx.objectStore('settings').get('notes')
       const paths=tx.objectStore('settings').get('paths')
@@ -38,6 +42,8 @@ export class Shelf {
       await finished(tx)
       for (const key of marks.result) if (typeof key === 'string' && parseRoute(key)) this.marks.add(key)
       if (typeof last.result === 'string' && parseRoute(last.result)) this.last = last.result
+      if(position.result?.key===this.last && typeof position.result?.id==='string')this.anchor=position.result.id
+      this.empyrean=view.result===true
       if (Array.isArray(recent.result)) this.recent=recent.result.filter(k=>typeof k==='string' && parseRoute(k)).slice(0,30)
       if (notes.result instanceof Map) for (const [key,value] of notes.result)
         if (typeof key==='string' && parseRoute(key) && typeof value==='string') this.notes.set(key,value)
@@ -90,12 +96,36 @@ export class Shelf {
     })
   }
 
-  remember(key: string) {
-    if (key === this.last) return Promise.resolve()
+  saveAnchor(key:string,id:string){
+    if(!key || this.last!==key || this.anchor===id)return
+    this.anchor=id
+    return this.write(['settings'],tx=>{
+      const settings=tx.objectStore('settings')
+      const last=settings.get('last')
+      last.onsuccess=()=>{if(last.result===key)settings.put({key,id},'position')}
+    })
+  }
+
+  clearRecent(){
+    this.recent=[]
+    this.anchor=''
+    this.last=''
+    this.empyrean=false
+    return this.write(['settings'],tx=>{
+      for(const key of ['last','recent','empyrean','position'])tx.objectStore('settings').delete(key)
+    })
+  }
+
+  remember(key: string,empyrean=false) {
+    if (key === this.last && empyrean===this.empyrean) return Promise.resolve()
+    this.empyrean=empyrean
+    this.anchor=''
     this.last = key
     const visit=(items:string[])=>[key,...items.filter(k=>k!==key)].slice(0,30)
     this.recent=visit(this.recent)
     return this.write(['settings'], tx => {
+      tx.objectStore('settings').delete('position')
+      tx.objectStore('settings').put(empyrean,'empyrean')
       tx.objectStore('settings').put(key,'last')
       this.edit(tx,'recent',items=>visit(Array.isArray(items)?items:[]))
     })
@@ -160,6 +190,7 @@ export class Shelf {
     this.notes.clear()
     this.recent=[]
     this.large = false
+    this.anchor=''
     this.last = ''
     return this.write(['marks', 'settings'], tx => {
       tx.objectStore('marks').clear()
