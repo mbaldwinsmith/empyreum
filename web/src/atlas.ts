@@ -393,7 +393,11 @@ export function atlas(scripture:Scripture, sample:Reader, inspectStar:(target:Pl
   }
   const params=new URLSearchParams(location.search)
   const view=params.get('view')
-  if (explore && view==='empyrean') layout(true)
+  if (explore && view==='empyrean') {
+    const order=params.get('profile')
+    if(order && Array.from(profile.options).some(o=>o.value===order))profile.value=order
+    layout(true)
+  }
   else if (!location.hash && explore && view==='constellation'){
     if(!explore.centre(params.get('id')??'',false)){
       refresh()

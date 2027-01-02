@@ -2,13 +2,14 @@
 
 import json
 
-from empyreum import listening
-from empyreum.alpha import GAP, PINS, ROOT, digest, encode
 from empyreum.bundle import Bundle
 from empyreum.guide import compile_guide
 from empyreum.publication import thread_data
 from empyreum.registry import load_registry
 from empyreum.word_notes import approved
+
+from empyreum import listening
+from empyreum.alpha import GAP, PINS, ROOT, digest, encode
 
 DIST = ROOT / "web/dist"
 
@@ -890,8 +891,9 @@ def test_observatory_routes():
 
 
 def test_public_guides():
-    from xml.etree import ElementTree
     from html import escape
+    from xml.etree import ElementTree
+
     from empyreum.discovery_pages import BASE, WEB
 
     guides = json.loads((WEB / "src/discovery.v1.json").read_bytes())

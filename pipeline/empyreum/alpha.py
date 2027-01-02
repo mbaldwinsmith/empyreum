@@ -8,8 +8,8 @@ from pathlib import Path
 from pydantic import TypeAdapter
 
 from . import (
-    discovery_pages,
     cosmos_release,
+    discovery_pages,
     history_release,
     network,
     patristic_parallels,
@@ -195,6 +195,7 @@ def reading_collections(store, dist):
         encode(compile_guide(PINS, readings, paths)).decode().replace("<", r"\u003c")
     )
     script += f'<script type="application/json" id="guide">{guide}</script>'
+    html = discovery_pages.publish(dist, html, {item["id"] for item in records["items"]})
     return html, marker, script, catalogue, readings
 
 
@@ -237,7 +238,6 @@ def publish(store, dist, fetch=False):
         if digest(raw) != key or b"<" in raw:
             raise ValueError("Changed semantic parallels")
         script += '<script type="application/json" id="semantic-links">' + raw.decode() + '</script>'
-    html = discovery_pages.publish(dist, html, {item["id"] for item in records["items"]})
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 
