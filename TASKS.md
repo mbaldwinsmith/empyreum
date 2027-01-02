@@ -328,7 +328,7 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
-Codex · 2 January 2027 · Epiphany E01–E03 (campaign IDs) · dev/epiphany · Draft PR #6 · web, pipeline, README and dev/release*. Public metadata, seven guides and local sharing. Candidate passed 83 pipeline, 120 reader and 19 publication tests. Local Chromium covered both roots and widths 320, 393 and 1366 with a partial archive. Decoded a verse from both PNGs. See PR for packaged checks. Next E01–E03 integration and approval, including indexing. No deployment or search console changes.
+Codex · 2 January 2027 · Epiphany E01–E03 (campaign IDs) · PR #6 · Owner authorised merge. Combined with PR #5. Public metadata and seven guides in pipeline, local sharing and onboarding in web, release checks in dev. 83 pipeline, 123 reader and 19 staged content checks passed. See the PR for packaged browser and offline checks. Next verify the deployment and sitemap.
 
 Codex · 2 January 2027 · I09 / I10 · dev/living-cosmos · Draft · web/src and web/tests. Trace published records in map and list with optional shared verses. Six graph tests passed. Local Chromium checked sources, Escape, return and search retention at 1366, 393 and 320 px using the partial fixture. Full archive and release checks on CI. No deployment.
 
