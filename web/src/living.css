@@ -100,3 +100,70 @@
 #living .lcCamera button[aria-pressed=true] {color:#ffda92;border-color:currentColor}
 #living button.lcNote {width:100%;margin:.4rem 0;color:#ffda92;overflow-wrap:anywhere}
 @media (max-width:38rem){#living .lcCamera button{padding:.3rem .38rem}}
+
+/* Living Cosmos · position, evidence and the route through the stars */
+.lcPosition,.lcTraceTop,.lcRail {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lcPosition,.lcTraceTop {position:sticky;top:0;z-index:5;background:#101e33;border-bottom:1px solid #435571;padding:.4rem .9rem}
+.lcPosition span {flex:1 1 8rem;font:.89rem/1.4 system-ui;color:#c6dcf1;overflow-wrap:anywhere}
+#living .lcPosition button,#living .lcTrace button[aria-pressed=true] {color:#ffdb96;border-color:#b99a61;background:#2c2b31}
+.lcTraceTop strong {font:1.25rem Georgia;color:#ffdb96}
+.lcKey {font:.9rem/1.5 system-ui;color:#c3d6ea}
+.lcKey summary {cursor:pointer;padding:.8rem 0}
+.lcRay[data-line=passage] {border-top:2px solid #94d8eb}
+.lcRay[data-line=editorial] {border-top:2px dashed #efc781}
+.lcRay[data-line=overlap] {border-top:2px dotted #c3b8ec}
+#living .lcBadge::before {content:attr(data-mark) ' ';color:#ffda92}
+.lcMap .lcBadge {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lcMap[data-depth=wide] .lcStar span {display:none}
+.lcMap[data-depth=wide] .lcStar strong {-webkit-line-clamp:1}
+.lcMap[data-depth=near] .lcStar strong {-webkit-line-clamp:3}
+.lcTrace {max-width:60rem;margin:auto;padding:1rem clamp(.7rem,3vw,2rem) 3rem;overflow-wrap:anywhere}
+.lcTrace h2 {margin:.45rem 0;color:#ffe3af;font:normal clamp(1.35rem,3vw,2rem)/1.18 Georgia}
+.lcTrace p {font:1.06rem/1.5 Georgia;margin:.6rem 0}
+#living .lcTrace input {display:block;width:100%;margin:1rem 0 .5rem;font-size:1rem}
+.lcChoices {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:.55rem;margin:.6rem 0}
+#living .lcChoices button {text-align:left;padding:.8rem 1rem}
+.lcChoices strong {display:block;margin:.24rem 0;font:1.1rem Georgia}
+.lcRail {justify-content:space-between;margin:.7rem 0;font:.87rem system-ui}
+.lcRoute {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1rem}
+.lcTrack {list-style:none;margin:0;padding:.25rem;max-height:57dvh;overflow:auto;scroll-padding:.25rem;background:radial-gradient(ellipse at left,#193451,transparent 72%)}
+.lcTrack li {position:relative}
+.lcTrack li:not(:first-child)::before {content:'';position:absolute;left:1.31rem;top:-1.4rem;bottom:1.4rem;border-left:2px solid #92b6da;pointer-events:none}
+.lcTrack li[data-line=editorial]::before {border-left-style:dashed}
+.lcTrack li[data-line=overlap]::before {border-left-style:dotted}
+.lcTrack li.lit::before {border-color:#ffd18b}
+.lcTrack small {display:block;padding:.35rem 0 .35rem 3rem}
+#living .lcTrack button {display:flex;width:100%;align-items:center;gap:.72rem;text-align:left;background:none;border-color:transparent;padding:.42rem}
+.lcTrack b {position:relative;z-index:1;flex:0 0 1.7rem;line-height:1.7rem;text-align:center;border-radius:50%;border:1px solid #a8c2df;background:#12253d}
+.lcTrack .lit b {color:#14192c;background:#ffda92;box-shadow:0 0 1rem #ffcb7155}
+#living .lcTrack button[aria-current] {border-color:#edc682;background:#273952;color:#ffe4b6}
+.lcEvidence {padding:1rem;background:#132540;border:1px solid #3d5574;border-radius:.7rem}
+.lcEvidence a,.lcEvidence small {display:block}
+.lcEvidence a {color:#a6dfff;padding:.65rem 0}
+#living .lcEvidence button {margin-top:1rem}
+@media(max-width:44rem){
+ .lcRoute {grid-template-columns:minmax(0,1fr)}
+ .lcTrack {max-height:24dvh}
+ .lcPosition {padding:.35rem .55rem}
+ #living .lcPosition button,#living .lcRail button {padding:.4rem .55rem;font-size:.83rem}
+ .lcPosition span {flex-basis:6rem;font-size:.8rem;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .lcRail {gap:.25rem;font-size:.8rem}
+}
+@media(max-height:28rem){.lcTraceTop,.lcPosition {position:static}}
+.lcTop.lcTopics {position:static}
+.lcExamples {display:flex;flex-wrap:wrap;gap:.45rem;margin:.45rem 0}
+.lcTrack {position:relative}
+.lcPathSky {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);align-items:center;gap:.45rem;margin:.75rem 0;padding:.65rem;color:#ffe3af;font:1rem/1.25 Georgia;background:radial-gradient(1px 1px at 31% 48%,#abc6df99,transparent) 0 0/43px 31px,radial-gradient(1px 1px at 75% 65%,#ffd693bf,transparent) 0 0/67px 53px,radial-gradient(ellipse,#203a5a,#101d32);border-radius:.75rem}
+.lcPathSky span:last-child {text-align:right}
+.lcPathSky svg {display:block;width:100%;color:#8babd0}
+.lcPathSky line,.lcPathSky circle {stroke:currentColor;fill:none;stroke-width:1.6}
+.lcPathSky path {fill:currentColor}
+.lcPathSky circle {visibility:hidden}
+.lcPathSky .lit {color:#ffda92}
+.lcPathSky .lit path {filter:drop-shadow(0 0 4px #ffd577)}
+.lcPathSky .now circle {visibility:visible}
+@media(prefers-reduced-motion:no-preference){.lcPathSky g {transition:color .35s}}
+@media(max-width:44rem){
+ .lcPathSky {grid-template-columns:1fr 1fr;font-size:.9rem}
+ .lcPathSky svg {grid-column:1/-1;grid-row:2}
+}

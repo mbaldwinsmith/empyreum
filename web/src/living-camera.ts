@@ -52,6 +52,7 @@ export function livingCamera(scene:HTMLElement,paths:Path[],s:Scripture|undefine
   }
   function draw(){
     const v=nav.view
+    scene.dataset.depth=v.zoom<.9?'wide':v.zoom<1.35?'normal':'near'
     scene.style.transform='translate('+v.x+'px,'+v.y+'px) scale('+v.zoom+')'
     const index=closest()
     cards.forEach((b,i)=>b.classList.toggle('dim',v.focus&&i!==index))
