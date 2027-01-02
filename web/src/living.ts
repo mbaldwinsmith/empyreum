@@ -7,6 +7,7 @@ import {readings} from './concordance'
 import {tag,action,external,select} from './guide'
 import {fold} from './discover'
 import type {Archive} from './history'
+import {badge,lineKind,traceView} from './living-trace'
 import './living.css'
 
 type State={id:string,filter:string,term:string,page:number,relation:string}
@@ -87,6 +88,11 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
     const crumbs=tag('small',prev||'Empyreum')
     crumbs.title=prev
     top.append(action('✦ Living Cosmos',home),back,crumbs,action(list?'Star map':'Text list',()=>{list=!list;draw()}),action('Close',close))
+    top.classList.add('lcTopics')
+    const position=tag('div'),location=tag('span')
+    position.className='lcPosition'
+    const trace=action('Trace a connection',()=>traceView(dialog,model!,here,trace,move,warning))
+    position.append(location,trace)
     const heading=tag('h2',here?.name??'Living Cosmos')
     heading.tabIndex=-1
     detail.append(tag('small',here?.kind??'Scripture & Tradition'),heading)
@@ -141,9 +147,13 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
     const earlier=action('Previous',()=>{current.page--;render();if(earlier.disabled)later.focus()})
     const later=action('Next',()=>{current.page++;render();if(later.disabled)earlier.focus()})
     foot.append(earlier,count,later)
-    sky.append(controls,peoplePins,scene,foot)
+    const key=tag('details')
+    key.className='lcKey'
+    key.append(tag('summary','Reading the stars'),tag('p','❝ Citation or quotation · ≈ Allusion · ◇ Typology · ∷ Editorial pairing or comparison · ✧ Patristic reading. A symbol describes the record, not every link to it.'),
+      tag('p','Solid lines point to or from listed passages. Dashed lines show editorial links. Dots indicate shared verses only. Select a star to check the source.'))
+    sky.append(controls,peoplePins,scene,foot,key)
     grid.append(detail,sky)
-    dialog.replaceChildren(top,grid)
+    dialog.replaceChildren(top,position,grid)
     const original=Array.from(detail.childNodes)
     function inspect(star:Star,card:HTMLButtonElement){
       const passage=star.links.find(([,url])=>url.startsWith('#v1/'))
@@ -188,6 +198,8 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
       const start=current.page*pageSize
       earlier.disabled=!start;later.disabled=start+pageSize>=total
       count.textContent=total?(start+1)+'–'+Math.min(start+pageSize,total)+' of '+total:'No matches'
+      location.textContent=[here?.layer??'Cosmos',here?.name,current.filter,current.relation,list?'List':'Map'].filter(Boolean).join(' › ')
+      location.title=location.textContent
       scene.className=list?'lcList':'lcMap'
       scene.replaceChildren()
       if(!total){
@@ -209,14 +221,18 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
         b.style.setProperty('--tone',['#ffda85','#ffa997','#b9e6ae','#d6b6ff','#92dfff','#ffc2dc'][layers.indexOf(star.layer)]!)
         const title=tag('strong',star.name)
         b.title=star.name+' · '+why
-        const caption=here||list?why:why.split(' · ').at(-1)!
-        b.append(tag('small',star.layer),title,tag('span',!here&&!list&&star.layer==='Living Catena'?'Reviewed comparison':caption))
+        const caption=here?why:star.category?star.layer:why.split(' · ').at(-1)!
+        const type=badge(star)
+        type.title=star.layer
+        b.setAttribute('aria-label',[star.name,star.layer,star.category,why].filter(Boolean).join(' · '))
+        b.append(type,title,tag('span',!here&&!list&&star.layer==='Living Catena'?'Reviewed comparison':caption))
         if(!list){
           const pos=shown.length===8?i:order[i]!
           const [x,y]=[[50,10],[82,21],[82,50],[82,79],[50,90],[18,79],[18,50],[18,21]][pos]! as [number,number]
           b.style.left=x+'%';b.style.top=y+'%'
           const ray=tag('i')
           ray.className='lcRay'
+          ray.dataset.line=lineKind(why)
           ray.style.width=Math.hypot(x-50,y-50)+'%'
           ray.style.transform='rotate('+Math.atan2(y-50,x-50)+'rad)'
           if(here)scene.append(ray)

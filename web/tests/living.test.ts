@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {graph} from '../src/living-model'
+import {graph,type Star} from '../src/living-model'
 import type {Connection} from '../src/connections'
 import type {Parallel} from '../src/concordance'
 import type {Archive} from '../src/history'
@@ -37,5 +37,24 @@ describe('Living Cosmos',()=>{
     expect(full.stars.get(found.id)?.links).toEqual(found.links)
     expect(found.links[0]![0]).toBe('Open paragraph 2')
     expect(found.links[0]![1]).toMatch(/\/v\/2$/)
+  })
+})
+
+describe('Trace a connection',()=>{
+  it('finds a shortest path, including reverse links, despite cycles and missing stars',()=>{
+    const g=graph([item('a',[],['b','c','missing']),item('b',[],['c']),item('c',[]),item('d',[],['c'])],[])
+    const start=g.stars.get('a')!
+    const trace=g.routes(start)
+    expect(trace(g.stars.get('d')!).map(p=>[p.star.name,p.why])).toEqual([
+      ['a','Start'],['c','Editorial link'],['d','Links here']])
+    expect(trace(start)).toEqual([{star:start,why:'Start'}])
+  })
+  it('keeps partial overlaps optional and cites both records via exact ranges',()=>{
+    const g=graph([item('a',['1','2']),item('b',['2','3']),item('c',['1','2']),item('d',['4'])],[])
+    const [a,b,c,d]=['a','b','c','d'].map(id=>g.stars.get(id)!) as [Star,Star,Star,Star]
+    expect(g.routes(a)(b)).toEqual([])
+    expect(g.routes(a)(c).map(p=>p.why)).toEqual(['Start','Listed passage','Lists this passage'])
+    expect(g.routes(a,true)(b).at(-1)?.why).toBe('1 shared verse')
+    expect(g.routes(a,true)(d)).toEqual([])
   })
 })

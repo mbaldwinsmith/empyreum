@@ -10,6 +10,18 @@ GitHub build a8904c6 passed all 18 packaged content checks. The reader scripts a
 
 These checksums identify this draft for packaged browser testing. Rebuild after combining with any other reader changes. Local Chromium checks used simulated phone sizes. Physical phone and TalkBack verification remain open.
 
+# Empyreum · Living Cosmos draft
+
+2 January 2027 · I09 / I10 · PR #4 · Publication pending approval
+
+Policy SHA-256 `f590c825ae0b3c30c749c0c7bd78b11b7ab366c19a52c6a7616e0d69645ffaa6`
+
+Home page SHA-256 `8fd12e55af16ca42ca4c674ecef9efa02ccb193892e12e5ba9e0ca41481636ed`
+
+GitHub candidate 4fe3fc3 passed 83 pipeline tests, 117 reader tests and 18 packaged content checks. This records the CI build for browser testing. The reader scripts and styles affect assets, root references, generated Scripture pages and offline metadata. History, network, voices and words retain their prior hashes. No source data changed.
+
+The local preview uses a partial archive and a different Three.js package build. These pins refer to the full CI build. See PR #4 for packaged browser and offline results. No physical phone or TalkBack test.
+
 # Empyreum · Observatory draft
 
 2 January 2027 · I09 / I10 / J10 · PR #3 · Publication pending approval

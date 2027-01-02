@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · 2 January 2027 · I09 / I10 · dev/living-cosmos · Draft · web/src and web/tests. Trace published records in map and list with optional shared verses. Six graph tests passed. Local Chromium checked sources, Escape, return and search retention at 1366, 393 and 320 px using the partial fixture. Full archive and release checks on CI. No deployment.
+
 Codex · 2 January 2027 · I09 / I10 / J10 · dev/observatory · pipeline/empyreum and web · Tested locally using a partial staged fixture. Edition routes and in-place Catena lookup, three guided examples, saved connections, Lectio return and connection switching. Four independent critics tested numbering, evidence, touch and accessibility. Chromium regression passed at 1440×900, 393×851 and 320×568. Retested focus after failed loads and enlarged text. 18 packaged checks passed on CI. See PR #3 for full browser and release results. Physical phone, TalkBack and offline restart remain open. No publication.
 
 Codex · 2 January 2027 · RH01–RH11 · dev/red-hat · web/src, web/tests and pipeline/empyreum/offline · Awaiting review. RH01–08 cover Living Cosmos history and Escape, reader tools, keyboard focus, single-chapter references, obsolete hits, range feedback and landscape controls. RH09–11 cover zoom, offline recovery and Unicode hyphens. Local checks passed with 83 pipeline tests, 118 reader tests, 14 offline tests, type checking and build. Browser journeys used a local build with published data, offline packs and emulated mobile viewports. Added regressions to release_smoke.py and offline_library.py. Recheck the packaged release and reconcile any concurrent Living Cosmos changes before publication. Main remains unchanged.

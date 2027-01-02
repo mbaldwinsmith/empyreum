@@ -8,6 +8,7 @@ def check_red_hat(browser, base):
     q = page.locator
     try:
         page.goto(base)
+        expect(q("#livingOpen")).to_be_visible(timeout=15000)
         q("#livingOpen").focus()
         page.keyboard.press("Control+k")
         expect(q(".universalSearch input")).to_be_focused()
