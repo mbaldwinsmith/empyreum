@@ -1,3 +1,15 @@
+# Empyreum · Catena
+
+2 January 2027 · Catena C01–C05 · PR #7 · Owner authorised publication
+
+Policy SHA-256 `bd3c41b29bb73d5c8c54f95a6805cc821fb242016043d28ca3710a4c7eca84b1`
+
+Home page SHA-256 `87ac9153ff7eceb505b27ba28a849e3c7088b6a94e36f6a63be2f240e4342546`
+
+[Combined build e6a9414](https://github.com/mbaldwinsmith/empyreum/actions/runs/53347840546) passed 88 pipeline tests, 125 reader tests and 20 packaged content checks. The web bundle, root, offline metadata and generated Scripture pages reflect the updated reader and embedded quotations. The history, voices, words, network and guide sections retain the previous release hashes.
+
+The approved selection includes 1,111 historical English excerpts and 17 machine translations. Keep speaker labels, source references and qualifications together. The register covers these exact revisions only. Four rights holds and one missing source remain outside the release. See [the release documentation](catena.md).
+
 # Empyreum · Epiphany and Red Hat
 
 2 January 2027 · Epiphany E01–E03 · PR #6 · Owner authorised merge to main

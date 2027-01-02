@@ -1,3 +1,4 @@
+import {excerpt,showExcerpt,parallelKey} from './excerpts'
 import {nameQuery} from './saints'
 import {inPeriod,titleRank,type Plan} from './query-plan'
 import {localSource,removeIndex,storeRequest} from './device-index'
@@ -58,11 +59,13 @@ export async function catenaSearch(parent:HTMLElement,plan:Plan,directory:Direct
     const addressKey=(s:string)=>fold(s).replaceAll('–','-').replace(/\s+/g,' ')
     const match=discoveryQuery(text)
     const terms=fold(text).split(/\s+/)
-    const found=links.flatMap(([digest,n,name,ids,note,other=[]])=>{
+    const found=links.flatMap(row=>{
+      const [digest,n,name,ids,note,other=[]]=row
+      const key=parallelKey(row)
       const u=units.get(digest)
       if(!u||!within(a,u,plan))return []
       const spans:[string,string[]][]=[[name,ids],...other]
-      const fields=[label(a,u),note]
+      const fields=[label(a,u),note,excerpt(key)?.text??'']
       const labels=spans.map(x=>x[0])
       const words=fold([...fields,...labels].join(' '))
       const direct=match(fields,labels)
@@ -76,7 +79,7 @@ export async function catenaSearch(parent:HTMLElement,plan:Plan,directory:Direct
       }else if(!direct && (text.includes(':')||terms.length<2||!terms.every(t=>words.includes(t))))return []
       const rank=labels.some(l=>addressKey(l)===addressKey(text))?200:direct&&text.includes(':')?150:
         Math.max(titleRank(text,fields[0]!),titleRank(text,note))+(direct?30:0)
-      return [{u,n,note,spans,rank}]
+      return [{u,n,note,spans,rank,key}]
     }).sort((x,y)=>y.rank-x.rank)
     if(partial(a))host.append(tag('p','Some writings are unavailable. Search again after reconnecting.'))
     if(!found.length){
@@ -85,8 +88,9 @@ export async function catenaSearch(parent:HTMLElement,plan:Plan,directory:Direct
     }
     const cards=group(host,'Living Catena')
     cards.add(tag('small','WEB British · Closer matches appear first. The order says nothing about a writer’s authority. Links open in new tabs.'))
-    cards.page(found,({u,n,note,spans})=>{
+    cards.page(found,({u,n,note,spans,key})=>{
       const item=source(a,u,n)
+      showExcerpt(item,key)
       item.append(tag('p',note))
       for(const [title,ids] of spans){
         const route=ids.length===1?['v',ids[0]]:['r',ids[0],ids.at(-1)]

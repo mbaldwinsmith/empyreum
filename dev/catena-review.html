@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Empyreum · Catena review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b30;color:#edf1f8;font:16px/1.55 system-ui}
+main{max-width:66rem;margin:auto;padding:clamp(.9rem,4vw,3rem)}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;align-items:center}
+b,small,a,summary{color:#f6d28a}
+b{letter-spacing:.14em;font-size:.8rem}
+h1,h2,blockquote{font:normal clamp(1.4rem,3vw,2rem)/1.3 Georgia,serif}
+h1{margin:.3rem 0}h2{margin:.5rem 0}
+p{margin:.55rem 0}
+#intro,aside,details{color:#c0cce1;font-size:.93rem}
+nav,footer{display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0;align-items:center}
+select,button,input{padding:.7rem;border:1px solid #5a6981;color:inherit;background:#172842;border-radius:.35rem;font:inherit;max-width:100%;min-width:0}
+input{flex:1 1 12rem}
+button,select,summary{cursor:pointer}
+button:hover,button:focus-visible,select:focus,input:focus,summary:focus-visible{outline:2px solid #f6d28a}
+button:disabled{opacity:.4;cursor:auto}
+article{background:#f9f5eb;color:#202b41;padding:clamp(1rem,4vw,2.6rem);border-radius:.55rem;overflow-wrap:anywhere}
+article small,article a,article summary{color:#744415}
+article details,article aside{color:#455169}
+blockquote{margin:1.25rem 0 .75rem;border-left:3px solid #bc9049;padding-left:1rem;font-size:clamp(1.2rem,2.3vw,1.62rem)}
+hr{border:0;border-top:1px solid #d6ccb9;margin:1.4rem 0}
+details{margin:1rem 0}summary{padding:.25rem 0}
+mark{background:#ffe2a3;color:#211811}
+#context{font:1.13rem/1.65 Georgia,serif;white-space:pre-wrap}
+#next{margin-left:auto}
+#meta{flex:1;text-align:center}
+#flag{font-weight:600}
+a{display:inline-block;margin:.5rem 1.3rem .3rem 0}
+@media(max-width:500px){nav>*{flex:1 1 100%}#meta{font-size:.85rem}button{font-size:.9rem}}
+</style>
+<main>
+<header><div><b>✧ EMPYREUM</b><h1>The Catena Edition</h1></div><small>Private review · 2 January 2027</small></header>
+<p id="intro">These are proposed extracts. Check the speaker, edition and passage before accepting a reading. C04 includes automatically selected excerpts. C05 uses automatic selection within the cited paragraph. A source can contain Scripture, editorial headings or another speaker’s words.</p>
+<nav>
+<select id="group" aria-label="Collection"><option value="">All collections</option><option value="C02">C02 · St John</option><option value="C03">C03 · Contemplative Fathers</option><option value="C04">C04 · Reviewed connections</option><option value="C05">C05 · Interpretive parallels</option></select>
+<select id="flags" aria-label="Review flag"><option value="">All review flags</option></select>
+<input type="search" id="q" placeholder="Passage, author or words" aria-label="Search">
+</nav>
+<footer><button id="prev">← Previous</button><span id="meta" role="status"></span><button id="next">Next →</button></footer>
+<article id="card"></article>
+<aside>Local copy · No decisions are saved or sent. Opening a source or the live card takes you to an external site. An excerpt may apply to only one of the passages listed.</aside>
+</main>
+<script type="application/json" id="data">__CATENA_DATA__</script>
+<script>
+const $=s=>document.getElementById(s)
+const {items,rows,contexts}=JSON.parse($('data').textContent)
+const map=new Map(rows.map(r=>[r.key,r]))
+const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’‘]/g,"'").replace(/–/g,'-')
+for(const i of items)i.search=norm([i.title,...i.references,i.claim,i.citation,map.get(i.key)?.text,i.key].join(' '))
+for(const s of [...new Set(items.flatMap(i=>i.flags))].sort())$('flags').add(new Option(s,s))
+let pos=0,subset=[]
+function add(tag,text,parent=$('card')){
+ const e=document.createElement(tag)
+ e.textContent=text
+ parent.append(e)
+ return e
+}
+function link(label,url){
+ if(!url?.startsWith('https://'))return
+ const a=add('a',label+' ↗')
+ a.href=url;a.rel='noreferrer';a.target='_blank'
+}
+function render(){
+ $('card').replaceChildren()
+ $('prev').disabled=pos===0;$('next').disabled=pos+1>=subset.length
+ $('meta').textContent=subset.length?(pos+1)+' of '+subset.length:'No results'
+ const i=subset[pos]
+ if(!i){add('p','Try a shorter search or clear a filter.');return}
+ const r=map.get(i.key)
+ add('small',i.group+'   /   '+i.references.join('  ·  '))
+ add('h2',i.title)
+ if(r){
+  add('blockquote',r.text)
+  add('p',r.speaker)
+  add('small',r.rendering+(r.translationVersion?' · '+r.translationVersion:''))
+  if(r.original){
+   const d=add('details','')
+   add('summary','Original wording · selected words',d)
+   const o=add('p',r.original,d);o.dir='auto';o.lang=r.rendering.endsWith('Greek')?'grc':'la'
+  }
+  if(contexts[i.key]){
+   const d=add('details','')
+   add('summary','Read in context · paragraph '+r.proof.paragraph,d)
+   const s=Array.from(contexts[i.key]),p=add('p',s.slice(0,r.proof.start).join(''),d)
+   p.id='context'
+   add('mark',r.text,p)
+   p.append(s.slice(r.proof.end).join(''))
+  }
+  if(r.proof.input)add('aside','Paragraph number refers to the normalised transcription.')
+ }else add('p','No verified source extract available.')
+ add('hr','')
+ add('small','Empyreum’s interpretation')
+ add('p',i.claim)
+ if(i.note)add('aside',i.note)
+ if(i.flags.length)add('p',i.flags.join(' · ')).id='flag'
+ if(r){
+  add('aside',r.locator)
+  if(r.credit!==r.locator)add('aside',r.credit)
+  link('Quotation source',r.source)
+ }
+ if(i.link!==r?.source){add('aside','Existing reference · '+i.citation);link('Earlier reference',i.link)}
+ if(i.key.startsWith('connection/'))link('Live card','https://www.empyreum.live/?view=connections&id='+encodeURIComponent(i.key))
+}
+function filter(){
+ const q=norm($('q').value.trim())
+ subset=items.filter(i=>(!$('group').value||i.group===$('group').value)&&(!$('flags').value||i.flags.includes($('flags').value))&&i.search.includes(q))
+ pos=0;render()
+}
+$('next').onclick=()=>{if(pos+1<subset.length){pos++;render()}}
+$('prev').onclick=()=>{if(pos){pos--;render()}}
+for(const k of ['q','group','flags'])$(k).oninput=filter
+filter()
+</script></html>

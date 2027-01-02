@@ -1,3 +1,4 @@
+import {showExcerpt,parallelKey} from './excerpts'
 import {writer,editorial} from './saints'
 import semantic from './semantic-pin.json'
 import {printed} from './printed'
@@ -148,7 +149,8 @@ function semanticLinks(parent:HTMLElement,writing:Unit|undefined,edition:string,
       try{
         const data=await index()
         const list=tag('div')
-        for(const [id,p,label,vs,note,other=[]] of rows){
+        for(const row of rows){
+          const [id,p,label,vs,note,other=[]]=row
           const [author,title]=data.units.find(u=>u[2]===id)!
           const item=tag('article')
           const targets:[string,string[]][]=[[label,vs],...other]
@@ -161,6 +163,7 @@ function semanticLinks(parent:HTMLElement,writing:Unit|undefined,edition:string,
             item.append(line)
             if(!writing)break
           }
+          showExcerpt(item,parallelKey(row))
           item.append(tag('p',note))
           if(writing && move)item.append(action('Read paragraph '+p,()=>move(p)))
           list.append(item)

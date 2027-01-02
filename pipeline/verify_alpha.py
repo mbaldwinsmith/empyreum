@@ -918,3 +918,14 @@ def test_public_guides():
             assert (DIST / item["route"]).is_file()
     for copy in (DIST / "scripture").glob("*/read.html"):
         assert '<meta name="robots" content="noindex">' in copy.read_text()
+
+
+def test_catena_excerpts():
+    from empyreum.excerpts import release
+
+    page = (DIST / "index.html").read_text(encoding="utf-8")
+    data = attached(page, "catena-excerpts")
+    assert len(data) == 1128
+    assert release(PINS, DIST, page) in page
+    assert all("proof" not in item and "state" not in item for item in data.values())
+    assert sum("original" in item for item in data.values()) == 17
