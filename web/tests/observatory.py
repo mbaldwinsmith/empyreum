@@ -31,6 +31,14 @@ def check_observatory(browser, base):
             q("#moreTools").click()
         q("#back").click()
         expect(page).to_have_url(origin)
+        # A positive control against the packaged history directory.
+        q("#passages button").first.click()
+        expect(q("#position")).to_have_text("John 3:1")
+        q("#catena").click()
+        expect(q("#witnesses .witness h3").first).to_be_visible()
+        expect(q("#leaf")).to_contain_text("Douay–Rheims")
+        page.keyboard.press("Escape")
+        expect(q("#position")).to_have_text("John 3:1")
         page.goto(base)
         page.reload()
 

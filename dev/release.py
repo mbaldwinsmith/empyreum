@@ -365,6 +365,10 @@ def check_policy(files, policy):
     changed = [
         k for k in sorted(set(actual) | set(policy)) if actual.get(k) != policy.get(k)
     ]
+    if changed:
+        print("Candidate section hashes for review", dump({k: actual.get(k) for k in changed}).decode())
+        if "index.html" in files:
+            print("Candidate index.html", files["index.html"])
     require(not changed, "Unapproved release sections: " + ", ".join(changed))
 
 
