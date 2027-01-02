@@ -1,3 +1,17 @@
+# Empyreum · Epiphany draft
+
+2 January 2027 · Epiphany E01–E03 · PR #6 · Publication pending approval
+
+Policy SHA-256 `b21c270ca8c047dc0e87e79d07bb6f9cf0da334b0d4955cd66ddac7509054689`
+
+Home page SHA-256 `9571bd73a54ab822dbbad59ede88bd8fe2323f8f29e2c09e2cfec8fb9912e8ba`
+
+These are the candidate checksums from [GitHub build 0aadf8b](https://github.com/mbaldwinsmith/empyreum/actions/runs/53310203999). The reader and guide changes affect assets, explore, root, generated Scripture pages and offline metadata. History, network, voices and words are unchanged. The initial checks passed 83 pipeline tests, 120 reader tests and 19 packaged content checks. This records the build for testing and does not grant publication approval.
+
+The commercial search consoles have not been configured by this change. Preview shells and downloadable editions retain noindex. The online homepage and seven guide pages will be discoverable on publication. The social preview is shared across these pages. The map image uses the current canvas and the link stores the selected reading or topic, without camera coordinates. A source index link can include the visible search text. QR encoding and card generation run on the device.
+
+Before merging any overlapping changes, rebuild against the combined reader and review the resulting hashes. Confirm the public guide wording and indexing decision with Mark. Test the first visit, native sharing and the saved QR code on a physical phone.
+
 # Empyreum · Living Cosmos draft
 
 2 January 2027 · I09 / I10 · PR #4 · Publication pending approval
