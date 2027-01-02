@@ -45,6 +45,24 @@ def check(browser, base, width, server=None):
         )
         == 0
     )
+    # A failed download followed by disconnection must leave a usable retry
+    # on reconnect, without stale instructions or a partial saved copy.
+    first = page.locator("article").first
+    save = first.get_by_text("Save on this device")
+    files = page.locator("a[download]:visible")
+    page.route("**/john-prologue.html", lambda route: route.abort())
+    save.click()
+    expect(first).to_contain_text("could not be verified")
+    page.unroute("**/john-prologue.html")
+    ctx.set_offline(True)
+    expect(save).to_be_hidden()
+    expect(files).to_have_count(0)
+    expect(first.get_by_text("Open online")).to_be_hidden()
+    ctx.set_offline(False)
+    expect(save).to_be_visible()
+    expect(files).to_have_count(3)
+    expect(first.get_by_text("Open online")).to_be_visible()
+    expect(first).not_to_contain_text("Reconnect")
     for row in page.locator("article").all():
         row.get_by_text("Save on this device").click()
         row.get_by_text("Read saved copy").wait_for()
@@ -71,7 +89,8 @@ def check(browser, base, width, server=None):
         page.goto(url)
         page.once("dialog", lambda dialog: dialog.accept())
         row.get_by_text("Remove saved copy").click()
-        row.get_by_text("Save on this device").wait_for()
+        expect(row).to_contain_text("No copy saved here.")
+        expect(row.get_by_text("Save on this device")).to_be_hidden()
         page.goto(saved)
         page.get_by_text("Saved edition unavailable.", exact=False).wait_for()
         page.goto(url)

@@ -1,3 +1,27 @@
+# Empyreum · Red Hat and Living Cosmos
+
+2 January 2027 · RH01–RH11 · PR #5 · Owner authorised merge to main
+
+Policy SHA-256 `a57b10f91ca260c522e0831c2ab3fb80de8869326571b82f17f5f8abeaae96d0`
+
+Home page SHA-256 `4500f6b12fe87d01e01b1cf733bdb9245512f357415cb8cf549a5609c879d01d`
+
+Candidate dfd2364 integrates the published Living Cosmos at 2873dad. All 120 reader tests, 18 packaged content checks and 14 offline tests passed. Reader scripts, styling and offline controls change the assets, root references, generated Scripture pages and offline package. Source data and the history, network, voices and words checksums are unchanged.
+
+The combined reader, map, Observatory and Living Cosmos journeys passed in local Chromium using published data and emulated phone sizes. Physical phone and TalkBack checks remain open.
+
+# Empyreum · Red Hat draft
+
+2 January 2027 · RH01–RH11 · PR #5 · Publication pending approval
+
+Policy SHA-256 `12e19903b52e878f0ee0011c5bd19740833abe4fc93734565db926a1a775de43`
+
+Home page SHA-256 `6febb7b350d1db4e54ac537f1aaf843cbd7c3584c3ed48f10c08ac0f7710401c`
+
+GitHub build a8904c6 passed all 18 packaged content checks. The reader scripts and styles change the asset bundle, home page references and generated Scripture pages. The offline package includes updated controls and connectivity messages. History, network, voices and words retain their previous hashes. No source records changed.
+
+These checksums identify this draft for packaged browser testing. Rebuild after combining with any other reader changes. Local Chromium checks used simulated phone sizes. Physical phone and TalkBack verification remain open.
+
 # Empyreum · Living Cosmos draft
 
 2 January 2027 · I09 / I10 · PR #4 · Publication pending approval

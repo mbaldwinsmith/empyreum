@@ -32,7 +32,7 @@ export async function search(scripture:Scripture,indices:number[],input:string,e
   const hits:Hit[]=[], missing:string[]=[]
   const multi=indices.length>1
   const ready:Reader[]=[]
-  if (!input.trim()) return {hits,missing}
+  if (!input.trim()) return {hits,missing,diagnostic:undefined}
   for (const edition of indices) {
     try {
       await scripture.index(edition,signal)
@@ -43,6 +43,12 @@ export async function search(scripture:Scripture,indices:number[],input:string,e
     }
   }
   const addressed=ready.some(r=>r.addresses(input).length)
+  if (!addressed) {
+    for (const r of ready) {
+      const diagnostic = r.addressDiagnostic(input)
+      if (diagnostic) return {hits,missing,diagnostic:missing.length ? undefined : diagnostic}
+    }
+  }
   for (const r of ready) {
     signal.throwIfAborted()
     const edition=r.place.edition
@@ -65,5 +71,5 @@ export async function search(scripture:Scripture,indices:number[],input:string,e
       missing.push(r.edition.title)
     }
   }
-  return {hits,missing}
+  return {hits,missing,diagnostic:undefined}
 }

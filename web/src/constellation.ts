@@ -392,7 +392,13 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
     }
   }
   canvas.onpointerleave=()=>{hint.hidden=true;highlight('')}
-  const nav=navigation(canvas,bar,{limit:12,draw,focus:fit,hit:nearest,hover:hoverStar,
+  // Button and keyboard zoom have no pointer to aim at. Keep the selected
+  // star fixed, unless the user has panned away or is exploring groups.
+  function zoomAnchor():[number,number]|undefined{
+    const hub=projectedDots.get(selected)
+    if(!islands.length&&hub?.visible)return [hub.x-width/2,hub.y-height/2]
+  }
+  const nav=navigation(canvas,bar,{limit:12,draw,focus:fit,hit:nearest,hover:hoverStar,zoomAnchor,
     enabled:()=>!stopped,
     fly:id=>{highlight('');open(id,true)},
     tap:(id,e)=>{
