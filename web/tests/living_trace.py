@@ -14,7 +14,9 @@ def check_trace(browser, base):
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(base)
         q = page.locator
-        if not q("#livingOpen").is_visible():
+        # The reader enables Living Cosmos after loading the published catalogue.
+        q("#livingOpen:not([hidden])").wait_for(state="attached")
+        if q("#menu").is_visible():
             q("#menu").click()
         q("#livingOpen").click()
         q(".lcStar").first.wait_for()
