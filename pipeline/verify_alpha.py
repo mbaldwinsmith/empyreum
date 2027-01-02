@@ -2,14 +2,13 @@
 
 import json
 
+from empyreum import listening
+from empyreum.alpha import GAP, PINS, ROOT, digest, encode
 from empyreum.bundle import Bundle
 from empyreum.guide import compile_guide
 from empyreum.publication import thread_data
 from empyreum.registry import load_registry
 from empyreum.word_notes import approved
-
-from empyreum import listening
-from empyreum.alpha import GAP, PINS, ROOT, digest, encode
 
 DIST = ROOT / "web/dist"
 
