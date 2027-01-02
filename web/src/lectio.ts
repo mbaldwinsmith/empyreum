@@ -53,7 +53,37 @@ export function lectio(reader:Reader, evidence:(container:HTMLElement)=>void) {
   }
   el('clearTrail').onclick=()=>{trail.clear();update()}
   update()
-  el('quietSize').onclick=()=>dialog.classList.toggle('larger')
+  // Preserve the paragraph at the edge of the reading area, independently
+  // of changes to line breaks or the number of rows in the sticky toolbar.
+  const bar=dialog.querySelector<HTMLElement>('.quietBar')!
+  const edge=()=>Math.max(dialog.getBoundingClientRect().top,bar.getBoundingClientRect().bottom)
+  let anchor:Element|undefined,offset=0
+  function capture(){
+    const top=edge()
+    anchor=Array.from(text.children).find(row=>row.getBoundingClientRect().bottom>top+2)
+    if(anchor){
+      offset=anchor.getBoundingClientRect().top-top
+      if(offset>20)anchor=undefined
+    }
+  }
+  function restore(){
+    if(dialog.open && anchor?.isConnected)
+      dialog.scrollTop+=anchor.getBoundingClientRect().top-edge()-offset
+  }
+  const observer=new ResizeObserver(restore)
+  observer.observe(text)
+  observer.observe(bar)
+  dialog.style.overflowAnchor='none'
+  dialog.onscroll=capture
+  dialog.addEventListener('close',()=>{
+    observer.disconnect()
+    dialog.onscroll=null
+  },{once:true})
+  el('quietSize').onclick=()=>{
+    capture()
+    dialog.classList.toggle('larger')
+    restore()
+  }
   el('quietPrint').onclick=()=>{
     const wasOpen=details.open
     details.open=true

@@ -14,6 +14,7 @@ export function thumbControls(closePreview:()=>void){
       picker.scrollIntoView({block:'nearest'})
     })
     list.title='Open the text selection controls'
+    list.setAttribute('aria-label',barId==='skyNav'?'List of stars':'List of books')
     list.dataset.list=''
     list.setAttribute('aria-controls',targetId)
     bar.append(list)
@@ -29,5 +30,12 @@ export function thumbControls(closePreview:()=>void){
     hint.className='pilgrimStatus'
     hint.role='status'
     bar.append(pan,hint)
+    const back=action('Return to map',()=>{
+      const canvas=document.getElementById(barId==='skyNav'?'space':'verseCanvas')!
+      canvas.scrollIntoView({block:'center'})
+      canvas.focus({preventScroll:true})
+    })
+    back.className='toSky'
+    document.getElementById(targetId)!.parentElement!.after(back)
   }
 }

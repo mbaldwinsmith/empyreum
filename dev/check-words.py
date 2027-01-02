@@ -11,7 +11,7 @@ URL = os.getenv("EMPYREUM_PREVIEW", "http://127.0.0.1:4392/empyreum/")
 
 def check(browser, width, words_only=False):
     p = browser.new_page(
-        viewport={"width": width, "height": 820}, reduced_motion="reduce"
+        viewport={"width": width, "height": 820}, has_touch=True, reduced_motion="reduce"
     )
     p.set_default_timeout(12000)
     errors = []
@@ -54,7 +54,7 @@ def check(browser, width, words_only=False):
     at("#nativeBook").select_option(label="John")
     words = at("#nativeText p").first.get_by_role("button", name="λόγος")
     expect(words).to_have_count(3)
-    words.nth(1).click()
+    words.nth(1).tap()
     expect(at("#wordInfo")).not_to_contain_text("Compare with")
     words.first.click()
     link = p.url
@@ -64,6 +64,16 @@ def check(browser, width, words_only=False):
     at("#wordInfo a").filter(has_text="Return to source").click()
     expect(at("#nativeText [aria-current]")).to_have_text("λόγος")
     assert link == p.url
+    p.set_viewport_size({"width": 820, "height": width})
+    expect(at("#nativeText [aria-current]")).to_be_in_viewport(ratio=0.95)
+    expect(at("#nativeText [aria-current]")).to_have_text("λόγος")
+    p.set_viewport_size({"width": width, "height": 820})
+    p.goto(link.rsplit("/", 1)[0] + "/missing-token")
+    p.reload()
+    expect(at("#bookState")).to_contain_text("Word not found")
+    expect(words).to_have_count(3)
+    at("#bookState a").click()
+    expect(at("#nativeText [aria-current]")).to_have_count(0)
     at("#witness").select_option(index=3)
     query("Verbum", "exact")
     at("#matches button").first.click()

@@ -22,7 +22,7 @@ import { sourcePanel } from './source-panel'
 import { bindConnectionTools, catalogue, connectionDetail, connectionsFor } from './connections'
 import { reverseTopics, topics } from './layers'
 import { publisherPanel } from './publisher'
-import { compare } from './compare'
+import { compare, type PairPosition } from './compare'
 import { browse, dual, tag, trails, type Guide } from './guide'
 import { correction } from './correction'
 import { thread } from './thread'
@@ -101,15 +101,24 @@ function firstLine(){
   return Array.from(passages.querySelectorAll('bdi')).find(text=>text.getBoundingClientRect().bottom>top+12)?.parentElement??undefined
 }
 let readingAnchor:Element|undefined
-readingBody.addEventListener('scroll',()=>{
-  if(!workspace.hidden)readingAnchor=firstLine()
-})
-let lastWidth=0
+let lastWidth=0,lastHeight=0
+function trackLine(){
+  // A rotation can reset one scroll container before ResizeObserver runs.
+  if(workspace.hidden || lastWidth!==readingBody.clientWidth || lastHeight!==readingBody.clientHeight)return
+  readingAnchor=firstLine()
+  if(!readingAnchor || !reader || reader.selected || !online())return
+  const i=Array.prototype.indexOf.call(passages.children,readingAnchor)
+  const line=reader.chapter.verses[i]
+  if(line)void shelf.saveAnchor(fragment(reader),line.id)
+}
+readingBody.addEventListener('scroll',trackLine)
+workspace.addEventListener('scroll',trackLine)
 new ResizeObserver(()=>{
   if(workspace.hidden||!readingBody.clientWidth)return
-  if(lastWidth && lastWidth!==readingBody.clientWidth && readingAnchor?.isConnected)
-    readingAnchor.scrollIntoView({block:'start'})
+  const changed=lastWidth && lastWidth!==readingBody.clientWidth
   lastWidth=readingBody.clientWidth
+  lastHeight=readingBody.clientHeight
+  if(changed && readingAnchor?.isConnected)readingAnchor.scrollIntoView({block:'start'})
 }).observe(readingBody)
 sheetSize.onclick=()=>{
   const line=firstLine()
@@ -166,6 +175,7 @@ function inspectStar(target:Place|string,switchTo=false,resume?:()=>void){
     dockReader(!resume)
     el<HTMLDetailsElement>('controls').open=false
     enter(null,replacing)
+    if(!resume && document.documentElement.classList.contains("stackSky"))workspace.scrollIntoView({block:"start"})
   }
   if(typeof target!=='string' && editions!==scripture.editions)return show(target)
   const index=typeof target==='string'?scripture.match(target):target.edition
@@ -472,13 +482,14 @@ function locate() {
   else focus(passages.children[index] as HTMLElement, 'center')
 }
 
-function jump(place: Place, control?: string) {
+function jump(place: Place, control?: string, after?:()=>void) {
   const show = () => {
     reader.go(place)
     remember()
     display()
     if (control && !reader.selected) select(control).focus({ preventScroll: true })
     else locate()
+    after?.()
   }
   if (online()) void loading('Opening chapter…', signal => scripture.read(place, signal), show,workspace.classList.contains('docked'))
   else show()
@@ -532,14 +543,17 @@ function showPanel(id: string, title: string) {
 
 let linkTask:AbortController|undefined
 let endCompare:(()=>void)|undefined
-button('compare').onclick=()=>{
+let pairReturn:PairPosition & {key:string,place:Place}|undefined
+button('compare').onclick=()=>openPairs()
+function openPairs(restore?:PairPosition){
   if (!guide || !online()) return
   showPanel('compare','Compare editions')
   dialog.classList.add('comparison')
-  endCompare=compare(panel,guide,reader,scripture,p=>{
+  endCompare=compare(panel,guide,reader,scripture,(p,position)=>{
+    pairReturn={key:fragment(reader),...position,place:p}
     closePanel(false)
     openEdition(p.edition,'',false,p)
-  })
+  },index=>parallelPlace(reader,scripture,index,guide,net,routes),restore)
 }
 function openGuide(hash:string) {
   const index=scripture.match(hash)
@@ -1032,7 +1046,8 @@ function bookmarks() {
     document.getElementById('pickUp')?.setAttribute('hidden','')
     recentLabel.textContent='Recently read · 0'
     recentSection.replaceChildren(recentLabel)
-    state.textContent=shelf.persistent?'Reading history cleared. Notes and bookmarks kept.':'Session history cleared. Device storage unavailable.'
+    if(!shelf.persistent)message.textContent='Device storage unavailable. Changes last for this session only.'
+    state.textContent=shelf.persistent?'Reading history cleared. Notes and bookmarks kept.':'Session history cleared. Could not verify deletion on this device. Reload and try again.'
     note.focus()
   })
   clearRecent.disabled=!shelf.last && !shelf.recent.length
@@ -1334,7 +1349,7 @@ function open(raw: string, explicitSample = false, attachedCopy = false) {
   enter(place, !!pending)
 }
 
-function openEdition(index: number, hash = '', fromHistory = false, target?: Place) {
+function openEdition(index: number, hash = '', fromHistory = false, target?: Place, anchor='') {
   const active = online() ? reader : null
   void loading('Opening ' + scripture.listings[index]!.title + '…', async signal => {
     await scripture.index(index, signal)
@@ -1366,6 +1381,11 @@ function openEdition(index: number, hash = '', fromHistory = false, target?: Pla
       syncSky?.layout(params.get('view')==='empyrean')
       syncSky?.filters(params.get('cluster')??'',params.get('axis')??'')
       enter(place, true)
+      if(anchor && !reader.selected){
+        const i=reader.chapter.verses.findIndex(v=>v.id===anchor)
+        const row=passages.children[i]
+        if(row instanceof HTMLElement){readingAnchor=row;focus(row)}
+      }
       if(threadRoute){
         const url=readingURL(reader)
         if(params.get('map')==='1' && syncSky){
@@ -1422,11 +1442,17 @@ function library() {
     url.search=shelf.empyrean?'?view=empyrean':''
     url.hash=shelf.last
     writeURL(url,false)
-    openEdition(index,shelf.last,true)
+    openEdition(index,shelf.last,true,undefined,shelf.anchor)
   })
   pickUp.id='pickUp'
   pickUp.hidden=!!location.hash || !!location.search || scripture.match(shelf.last)<0
   button('readBible').before(pickUp)
+  if(!pickUp.hidden){
+    invitation.hidden=false
+    invitation.removeAttribute('aria-haspopup')
+    invitation.textContent='Resume last reading →'
+    invitation.onclick=()=>{invitation.hidden=true;pickUp.click()}
+  }
   button('continue').onclick = () => openEdition(scripture.match(shelf.last), shelf.last)
   scripture.listings.forEach((item, i) => {
     const b = option(item.title, () => openEdition(i))
@@ -1514,7 +1540,11 @@ button('source').onclick = () => {
   source()
 }
 button('back').onclick = () => {
-  if (reader.previous) jump(reader.previous)
+  const saved=pairReturn
+  pairReturn=undefined
+  if(reader.previous)jump(reader.previous,undefined,saved && saved.place===reader.place?()=>{
+    if(fragment(reader)===saved.key)openPairs(saved)
+  }:undefined)
 }
 async function destination(r:Reader,index:number,signal:AbortSignal){
   await scripture.index(index,signal)
