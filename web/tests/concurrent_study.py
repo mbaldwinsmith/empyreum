@@ -70,10 +70,15 @@ with sync_playwright() as pw:
             "Updated"
         ]
         p.keyboard.press("Escape")
+        original = p.url
         p.locator("#catena").click()
-        expect(p.get_by_text("For reviewed readings", exact=False)).to_contain_text(
-            "WEB British · comparison"
+        expect(p.locator("#leaf h2")).to_have_text("John 3:16")
+        expect(p.locator("#witnesses")).to_contain_text(
+            "Checked against WEB British · comparison · John 3:16"
         )
+        expect(p.locator("#witnesses")).to_contain_text("No reviewed parallel")
+        p.keyboard.press("Escape")
+        expect(p).to_have_url(original)
         print(w, "Interleaved notes, connections, export and edition guidance passed")
         c.close()
     b.close()
