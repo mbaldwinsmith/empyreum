@@ -362,6 +362,7 @@ See RESTORE.md before attempting recovery.
 
 def check_policy(files, policy):
     actual = sections(files)
+    print("Candidate sections", actual, "home", files.get("index.html"))
     changed = [
         k for k in sorted(set(actual) | set(policy)) if actual.get(k) != policy.get(k)
     ]
