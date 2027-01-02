@@ -186,6 +186,18 @@ def credits(site):
         require(key and credit and source, f"Incomplete record {key}")
         records.append(dict(id=key, credit=credit, source=source, **details))
 
+    if 'id="catena-excerpts">' in (site / "index.html").read_text():
+        for key, item in embedded(site, "catena-excerpts").items():
+            record(
+                "catena/" + key,
+                item["credit"],
+                item["source"],
+                speaker=item["speaker"],
+                locator=item["locator"],
+                rendering=item["rendering"],
+                basis=item["basis"],
+                revision=digest(dump(item)),
+            )
     for item in embedded(site, "cosmos-connections")["items"]:
         record(
             item["id"],
@@ -271,6 +283,8 @@ def notices(site):
         )
     lines.extend(
         [
+            "## Catena",
+            "The reader identifies historical English editions and Empyreum machine translations separately. Preserve each speaker, source, edition and qualification in credits.json and the reader. The code licence does not grant rights over other editions or site material.",
             "## Guided readings",
             *guide,
             "See credits.json for individual citations and licences.json for the register. Scripture addresses inherit the edition credit of their snapshot.",

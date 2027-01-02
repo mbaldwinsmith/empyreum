@@ -1,6 +1,13 @@
 # Catena • C01–C05
 
-The branch adds a reader and a review process. The public registers start empty. Private evidence and review HTML belong outside the repository, the packaged site and all public CI artefacts.
+The 2 January 2027 release contains 313 card extracts and 815 interpretive parallels. The owner approved the fourth-round selection for publication with the edition and attribution conditions applied. No approval extends to other editions or future wording changes. The release register binds that decision to each final row. Catena-4 identifies the reviewed editorial batch. Rights labels reference the source families below. Private evidence and review HTML belong outside the repository, the packaged site and all public CI artefacts.
+
+## Release sources
+
+- The 1,111 historical selections use the [Fathers series](https://www.tertullian.org/fathers2/), [additional early translations](https://www.tertullian.org/fathers/), the historical Allies and Wensinck editions and the sources identified in the reader. Preserve the [Historical Christian Faith notice](https://github.com/HistoricalChristianFaith/Writings-Database/blob/918777ebb8ab0973235d00d163488bc853e161d0/README.md). Only the old translation is used from modern transcriptions. Normalisation removes markup and note markers and collapses spacing.
+- The 17 Empyreum machine translations use Greek or Latin selections. Edition credits, including the University of the Aegean’s 2006 Digital Patrology project, accompany the words. Ancient editions supply the base text. Minor orthography and punctuation follow the credited sources. No modern facing English or critical apparatus is imported.
+- Keep contextual labels visible. Scripture cited in a work, anthology headings, imagined speech and objections do not all represent the author’s own position. Keep the citation separate from the excerpt edition.
+- Five targets lack a new excerpt. Two Great Canon readings await an edition check. One Palladius and one Aphrahat parallel await confirmation of reuse rights. Jacob of Serugh still lacks a verified source extract.
 
 ## Initial research batch
 
@@ -34,10 +41,3 @@ Keep one canonical copy of each already packaged work. Store a short excerpt alo
 3. Rebuild and test the full site. Any change to a released row requires a new decision. A changed connection revision, parallel or packaged source paragraph fails validation. External spans are checked against private contexts during review. Public builds check their metadata and decision fingerprint without fetching external sources.
 4. Withdraw by removing the row and its decision and adding the target key to withdrawn. Rebuild the site and refresh offline caches.
 
-## Private batch SHA-256
-
-```
-23ad97fb095c6e85148953e3042f6de503521bcaafeca2982a34cc8acef72b34  proposals.json
-f3047209029f2b21e8ccaea03bb81b29a50b74a8001b151bc8f72c72b7d2c681  index.json
-47997701434a28866c4c7a74670096487a2e5ae46584d002d051ea6da3b8de0d  contexts.json
-```

@@ -58,6 +58,13 @@ def check(browser, base, trusted):
     panel = page.locator("#panelBody")
     expect(panel).to_contain_text("St Augustine of Hippo")
     expect(panel).to_contain_text("The Eucharist")
+    expect(panel.locator(".sourceExcerpt").first).to_contain_text("breaking of Bread")
+    page.goto(base + "?view=connections&id=connection%2Ff1eae7db34d0fdea")
+    quote = panel.locator(".sourceExcerpt").first
+    expect(quote).to_contain_text("Machine translation from Greek")
+    quote.locator("summary").click()
+    expect(quote.locator("[lang=grc]")).to_be_visible()
+    expect(quote).to_contain_text("University of the Aegean")
     page.goto(daniel)
     expect(page.locator("#position")).to_have_text("Daniel 3:57–90")
     page.locator("#refs").click()
