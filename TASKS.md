@@ -328,7 +328,7 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
-Codex · Catena C01–C05 · active · dev/catena · web/src, web/tests, dev. Verify quotation spans, credits, reader paths and complete coverage of cards and semantic links. Private evidence stays outside Git.
+Codex · Catena C01–C05 · private review ready · dev/catena · [Handoff](dev/catena.md). Reader, pipeline and review tools tested locally. 1,132 proposals for 1,133 targets. Jacob of Serugh awaits source text. Editorial, rights, release and full integration checks outstanding. No publication.
 
 Codex · 2 January 2027 · I09 / I10 · dev/living-cosmos · Draft · web/src and web/tests. Trace published records in map and list with optional shared verses. Six graph tests passed. Local Chromium checked sources, Escape, return and search retention at 1366, 393 and 320 px using the partial fixture. Full archive and release checks on CI. No deployment.
 
