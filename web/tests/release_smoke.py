@@ -8,6 +8,8 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 from core_reader import ROMAN, find
+from red_hat import check_red_hat
+from red_map import check_red_map
 from observatory import check_observatory
 from epiphany import check_epiphany
 from living_trace import check_trace
@@ -77,6 +79,8 @@ if __name__ == "__main__":
             executable_path=os.getenv("CHROMIUM"), args=["--disable-webgl"]
         )
         check(browser, base, Path(manifest).read_bytes())
+        check_red_hat(browser, base)
+        check_red_map(browser, base)
         check_observatory(browser, base)
         check_trace(browser, base)
         check_epiphany(browser, base)

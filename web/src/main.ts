@@ -28,7 +28,7 @@ import { correction } from './correction'
 import { thread } from './thread'
 import './style.css'
 import './clarity.css'
-import {bindReader, refreshChain, leaveChain} from './catena'
+import {bindReader, refreshChain, leaveChain, restoreReaderTool} from './catena'
 import { lectio } from './lectio'
 import { search } from './search'
 import { networkPanel } from './network-panel'
@@ -220,7 +220,9 @@ document.addEventListener('keydown',event=>{
       syncSky && !pending && !dialog.open && !quiet.open && !button('skyFind').hidden &&
       !(event.target instanceof Element && event.target.closest('input,select,textarea,[contenteditable]'))) {
     event.preventDefault()
-    button('skyFind').click()
+    const trigger=document.activeElement
+    openSearch()
+    if(trigger instanceof HTMLElement && trigger!==document.body)opener=trigger
   }
   if (event.key==='Escape' && !quiet.open && syncSky && !dialog.open && !pending &&
       (!el('workspace').hidden || !el('welcome').hidden) &&
@@ -808,7 +810,11 @@ function closePanel(restore = true) {
   if(restore && online() && !el('workspace').hidden && new URLSearchParams(location.search).has('reception'))
     writeURL(readingURL(reader),true)
   if(restore && location.hash.startsWith('#w1/'))address('',true)
-  if (restore) (drawer.contains(destinations) && opener && destinations.contains(opener)?button('menu'):opener)?.focus({ preventScroll: true })
+  if (restore && opener) {
+    const target=drawer.contains(destinations) && destinations.contains(opener)?button('menu'):opener
+    if(target.isConnected && target.getClientRects().length)target.focus({preventScroll:true})
+    else if(!button('skyFind').hidden)button('skyFind').focus({preventScroll:true})
+  }
 }
 
 button('dismiss').onclick = () => closePanel()
@@ -1386,6 +1392,8 @@ function library() {
 }
 
 function restore() {
+  // A restored passage must never sit behind the map returned to by Back.
+  document.querySelector<HTMLDialogElement>('#living[open]')?.close()
   leaveChain()
   if (quiet.open) quiet.close()
   idle()
@@ -1515,18 +1523,28 @@ function closeSearch() {
   locate()
 }
 button('clear').onclick = closeSearch
+function invalidateResults(){
+  if(el('results').hidden)return
+  reader.clearFilter()
+  hits=[]
+  el('hits').replaceChildren()
+  el('results').hidden=true
+  el('reading').hidden=false
+}
+query.oninput=invalidateResults
+select('area').onchange=select('match').onchange=invalidateResults
 el('find').onsubmit = event => {
   event.preventDefault()
   if (!query.value.trim()) return closeSearch()
   const input = query.value
-  if (!online()) return results(reader.search(input))
+  if (!online()) return results(reader.search(input),[],reader.addressDiagnostic(input))
   const all=select('area').selectedIndex===1
   const ids=all?scripture.listings.map((_,i)=>i):[reader.place.edition]
   void loading('Searching Scripture…', async signal => {
     const response=await search(scripture,ids,input,select('match').selectedIndex===1,signal)
     if (response.missing.length===ids.length) throw Error()
     return response
-  }, ({hits,missing})=>results(hits,missing))
+  }, ({hits,missing,diagnostic})=>results(hits,missing,diagnostic))
 }
 
 let skyJob:AbortController|undefined
@@ -1717,10 +1735,10 @@ function openSearch(restore?:ReturnPoint){
     state.textContent='Searching Scripture…'
     const scope=area.selectedIndex?[area.selectedIndex-1]:ids
     try {
-      const {hits,missing}=await search(scripture,scope,text,match.selectedIndex===1,signal)
+      const {hits,missing,diagnostic}=await search(scripture,scope,text,match.selectedIndex===1,signal)
       if (signal.aborted) return
       if(!hits.length && !missing.length){
-        status.append('No Scripture matches. Check the spelling or try fewer words.')
+        status.append(diagnostic??'No Scripture matches. Check the spelling or try fewer words.')
         state.textContent=''
       }else state.textContent='Scripture · '+summary(hits,missing)
       if(direct&&hits.length>1){
@@ -1779,12 +1797,12 @@ function summary(found:Hit[], missing:string[]) {
   return found.length?count:'No matches'
 }
 
-function results(found: Hit[], missing:string[]=[]) {
+function results(found: Hit[], missing:string[]=[], diagnostic?:string) {
   hits = found
   el('results').hidden = false
   el('reading').hidden = true
   el('hits').replaceChildren()
-  el('count').textContent = summary(found,missing)
+  el('count').textContent = diagnostic??summary(found,missing)
   more()
   focus(el('count'))
 }
@@ -1817,7 +1835,7 @@ async function start() {
   await shelf.init()
   library()
   document.body.classList.toggle('large', shelf.large)
-  window.addEventListener('popstate', restore)
+  window.addEventListener('popstate',()=>{if(!restoreReaderTool())restore()})
   const attached = document.getElementById('local-readings')
   if (attached?.textContent) {
     try { open(attached.textContent, false, !!document.querySelector('meta[name="scripture-copy"]')) }

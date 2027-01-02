@@ -9,6 +9,10 @@ const start = (edition: number): Place => ({ edition, book: 0, chapter: 0, verse
 const normal = (s: string) => s.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ')
 const nameKey = (s: string) => normal(s).replaceAll('.', '')
 
+// Accept copied hyphens within a reference only. Source text keeps its own punctuation.
+const addressParts = (query: string) => /^(.+?)\s+(\d[\da-z:–—‐‑− -]*)$/u.exec(query)
+const hyphens = (value: string) => value.replace(/[‐‑−]/g, '-')
+
 type Title = { names: string[], book: string, address: string }
 const bySnapshot: Record<string, Title[]> = titles.editions
 const titleKey = (s: string) => normal(s).replaceAll('’', "'")
@@ -17,10 +21,15 @@ const titleKey = (s: string) => normal(s).replaceAll('’', "'")
 // when its label looks like a range. Longer spans give one hit per chapter.
 function span(b: Book, address: string, edition: number, book: number): Place[] {
   if (!address) return [{ edition, book, chapter: 0, verse: null }]
-  const text = normal(address).replace(/\s*([:–—-])\s*/g, '$1')
+  let text = hyphens(normal(address)).replace(/\s*([:–—-])\s*/g, '$1')
+  // In a single chapter, keep its own label for the whole chapter.
+  // A lone later chapter may be an extract. Never guess verse numbers there.
+  if (b.chapters.length === 1 && b.chapters[0]!.label === '1' && !text.includes(':') && text !== '1') {
+    text = '1:' + text
+  }
   const chapterAt = (label: string) => b.chapters.findIndex(c => normal(c.label) === label)
   const verseAt = (ch: number, label: string) =>
-    b.chapters[ch]?.verses.findIndex(v => normal(v.label) === label) ?? -1
+    b.chapters[ch]?.verses.findIndex(v => hyphens(normal(v.label)) === label) ?? -1
   const exact = /^(\d+[a-z]?):(.+)$/.exec(text)
   if (exact) {
     const chapter = chapterAt(exact[1]!)
@@ -110,7 +119,7 @@ export class Reader {
 
   addresses(input: string): Hit[] {
     const query = normal(input)
-    const parts = /^(.+?)\s+(\d[\d\sa-z:–—-]*)$/u.exec(query)
+    const parts = addressParts(query)
     const titles = this.titles
       .filter(t => t.names.some(n => titleKey(n) === titleKey(query)))
     const hits: Hit[] = []
@@ -130,6 +139,17 @@ export class Reader {
     return hits
   }
 
+  addressDiagnostic(input: string): string | undefined {
+    const parts = addressParts(normal(input))
+    if (!parts || !/^\d+[a-z]?(?: *[:–—-] *\d+[a-z]?)*$/.test(hyphens(parts[2]!))) return
+    const name = nameKey(parts[1]!)
+    if (!this.edition.books.some(b => [b.name, b.code, ...b.aliases].some(n => nameKey(n) === name))) return
+    if (this.addresses(input).length) return
+    return /[–—-]/.test(hyphens(parts[2]!))
+      ? 'Check the range. Both ends must exist in this edition and the end must follow the start.'
+      : 'Check the chapter and verse numbers for this edition.'
+  }
+
   search(input: string): Hit[] {
     this.filter = input.trim()
     if (!this.filter) {
@@ -138,7 +158,7 @@ export class Reader {
     }
     this.view = 'results'
     const hits = this.addresses(input)
-    if (hits.length) return hits
+    if (hits.length || this.addressDiagnostic(input)) return hits
     const query = normal(input)
     const edition = this.place.edition
 

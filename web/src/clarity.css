@@ -327,6 +327,7 @@ html.spacious #firmament {overflow:visible}
 #atlas.textSky #skyState {padding:1rem}
 #atlas.textSky #verseStage[hidden] {display:none}
 @media (max-height:420px) {
+  html.stackSky:not(.spacious) #skyView {min-height:clamp(13rem,100dvh - var(--bar),18rem)}
   #panel:has(.hist,.thread,.year-wheel)>.row {position:static}
   #panel:has(.hist,.thread,.year-wheel) {scroll-padding-top:.5rem}
 }

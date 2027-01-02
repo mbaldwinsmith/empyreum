@@ -93,7 +93,7 @@ function preferences(reader:()=>Reader){
     sample.textContent=line?.text??''
     sample.dir=line?.direction??r.edition.direction
     sample.lang=line?.language??r.edition.language
-    dialog('appearancePanel').showModal()
+    showReaderDialog(dialog('appearancePanel'))
   }
 }
 
@@ -271,16 +271,52 @@ function openChain(r:Reader,directory:Directory){
     })
     item.append(inspect)
   })
-  chain.showModal()
+  showReaderDialog(chain)
   chain.querySelector('.folio')!.scrollTop=leaf.scrollTop=host.scrollTop=0
   void reviewed(r,directory,overview,controller.signal)
 }
+// A tool sits one Back gesture above its passage, at the same shareable URL.
+let toolURL:string|undefined
+let toolEntry=false
+function showReaderDialog(panel:HTMLDialogElement){
+  panel.showModal()
+  try {
+    if(history.state?.readerTool!==panel.id)history.pushState({readerTool:panel.id},'')
+    toolEntry=true
+    toolURL=location.href
+  }catch{ /* Native Done and Escape still work without History access. */ }
+}
+
+export function restoreReaderTool(){
+  if(toolURL!==location.href){
+    toolURL=undefined
+    toolEntry=false
+    return false
+  }
+  const id=history.state?.readerTool
+  if(id==='chain'||id==='appearancePanel'){
+    el(id==='chain'?'catena':'appearance').click()
+    return true
+  }
+  // Never swallow an ordinary Back to this URL after another verse was selected.
+  if(!toolEntry)return false
+  toolEntry=false
+  leaveChain()
+  return true
+}
+
 export function leaveChain(){
   for(const id of ['chain','appearancePanel'])if(dialog(id).open)dialog(id).close()
 }
 export function bindReader(reader:()=>Reader,directory:Directory|undefined,parallel:ParallelReader){
   lookup=parallel
   preferences(reader)
+  for(const id of ['chain','appearancePanel']){
+    const panel=dialog(id)
+    panel.addEventListener('close',()=>{
+      if(!panel.open && history.state?.readerTool===id)history.back()
+    })
+  }
   const more=el('moreTools')
   more.onclick=()=>more.setAttribute('aria-expanded',String(more.getAttribute('aria-expanded')!=='true'))
   const size=el('division').querySelector('input')!

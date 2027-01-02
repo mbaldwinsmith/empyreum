@@ -24,13 +24,13 @@ def review(page, base, touch):
             a.right<=b.left||b.right<=a.left||a.top>=b.bottom||a.bottom<=b.top))
         }""")
 
-    for person, total in [('The Blessed Virgin Mary', 65), ('The Son · Jesus Christ', 127)]:
+    for person, total in [('The Blessed Virgin Mary', 71), ('The Son · Jesus Christ', 134)]:
         get('#stars').select_option(label=person)
         get('#reset').click()
         expect(get('#related button')).to_have_count(total)
         expect(get('#labels .highlight:visible')).to_have_count(1)
         groups = get('.starGroup:visible')
-        expect(groups).to_have_count(9 if total == 65 else 13)
+        expect(groups).to_have_count(9 if total == 71 else 13)
         assert groups.evaluate_all('nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)')
         assert sum(int(t.split(' · ')[-1]) for t in groups.all_text_contents()) == total
         check_labels()
@@ -47,7 +47,7 @@ def review(page, base, touch):
     get('#stars').select_option(label='The Blessed Virgin Mary')
     for axis in ['Book','Theme','Reading','Author']:
         get('#arrange').select_option(axis)
-        expect(get('#related button')).to_have_count(65)
+        expect(get('#related button')).to_have_count(71)
         check_labels()
         if axis == 'Theme':
             expect(get('.starGroup:visible')).to_have_count(10)
