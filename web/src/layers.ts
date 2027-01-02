@@ -553,7 +553,16 @@ export function layers(g:Guide,s:Scripture,open:(hash:string)=>void,
     switchLayer(id,query,neighbour)
     if (!neighbour) (loading?layer:list).focus({preventScroll:true})
   }
-  return {active,details,centre,startConnections,showSource,christ:(trigger:HTMLElement)=>details(trigger,undefined,all.find(t=>t.id===g.layers.centre)),redraw:()=>render(selected?.id),
+  function restoreTopic(view:string,id:string) {
+    if(Array.from(layer.options).some(o=>o.value===view) && matching(all,view,'').some(t=>t.id===id)){
+      layer.value=view
+      switchLayer(id)
+    }else{
+      restore()
+      el('linkCount').textContent='This topic is unavailable in this release.'
+    }
+  }
+  return {active,details,centre,restoreTopic,startConnections,showSource,christ:(trigger:HTMLElement)=>details(trigger,undefined,all.find(t=>t.id===g.layers.centre)),redraw:()=>render(selected?.id),
     leave:()=>{layer.value='scripture';switchLayer()},
     show:(id:string)=>{
       if(byId.get(id)?.sky)return centre(id,false)

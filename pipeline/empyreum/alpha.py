@@ -8,6 +8,7 @@ from pathlib import Path
 from pydantic import TypeAdapter
 
 from . import (
+    discovery_pages,
     cosmos_release,
     history_release,
     network,
@@ -236,6 +237,7 @@ def publish(store, dist, fetch=False):
         if digest(raw) != key or b"<" in raw:
             raise ValueError("Changed semantic parallels")
         script += '<script type="application/json" id="semantic-links">' + raw.decode() + '</script>'
+    html = discovery_pages.publish(dist, html, {item["id"] for item in records["items"]})
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 

@@ -420,7 +420,7 @@ export function renderSky(canvas:HTMLCanvasElement, open:(id:string,double:boole
   },{once:true})
   resize()
   return {
-    snapshot:nav.snapshot,resume:nav.resume,
+    draw, snapshot:nav.snapshot,resume:nav.resume,
     fly(id:string){centre(id,Math.max(2,nav.view.zoom))},
     update(graph:Graph, locate:typeof position, base=Array.from(graph.stars.keys()), bands?:Orbit[]) {
       islands=graph.islands??[]

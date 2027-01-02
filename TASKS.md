@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · 2 January 2027 · Epiphany E01–E03 (campaign IDs) · active · dev/epiphany · web and README. Check production search metadata, accessible guided journeys and portable links, PNG and QR exports at both site roots.
+
 Codex · 2 January 2027 · I09 / I10 · dev/living-cosmos · Draft · web/src and web/tests. Trace published records in map and list with optional shared verses. Six graph tests passed. Local Chromium checked sources, Escape, return and search retention at 1366, 393 and 320 px using the partial fixture. Full archive and release checks on CI. No deployment.
 
 Codex · 2 January 2027 · I09 / I10 / J10 · dev/observatory · pipeline/empyreum and web · Tested locally using a partial staged fixture. Edition routes and in-place Catena lookup, three guided examples, saved connections, Lectio return and connection switching. Four independent critics tested numbering, evidence, touch and accessibility. Chromium regression passed at 1440×900, 393×851 and 320×568. Retested focus after failed loads and enlarged text. 18 packaged checks passed on CI. See PR #3 for full browser and release results. Physical phone, TalkBack and offline restart remain open. No publication.

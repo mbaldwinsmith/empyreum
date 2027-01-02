@@ -63,7 +63,9 @@ export function atlas(scripture:Scripture, sample:Reader, inspectStar:(target:Pl
   if (net) attachPublisher(net,scripture)
   const first=scripture.listings[0]
   let reader:Reader | undefined = first ? undefined : sample
-  let graph = first ? books(first.source.id,first.contents,0) : sky(sample,0)
+  const initialBook=!location.hash && new URLSearchParams(location.search).get('book')
+  const firstIndex=first?.contents.findIndex(([code])=>code===initialBook)??-1
+  let graph = first ? books(first.source.id,first.contents,0,Math.max(0,firstIndex)) : sky(sample,0)
   let graphics:ReturnType<typeof import('./constellation').renderSky> | undefined
   const canvas=el('space') as HTMLCanvasElement
   el('atlas').hidden=false
@@ -408,7 +410,9 @@ export function atlas(scripture:Scripture, sample:Reader, inspectStar:(target:Pl
     if (!explore.startConnections(params.get('id')??'',(params.get('q')??'').slice(0,300))) refresh()
   }
   else if (!location.hash && explore && sources && ((sources.load && (view==='citations' || view==='documents')) || (view==='writings' && sources.writings)))
-    showSource(view,(params.get('q')??'').slice(0,300),'')
+    showSource(view,(params.get('q')??'').slice(0,300),params.get('id')??'')
+  else if (!location.hash && explore && view && ['phrases','fathers','tradition','worship','writers','paths'].includes(view))
+    explore.restoreTopic(view,params.get('id')??'')
   else refresh()
   function unavailable() {
     graphics=undefined
@@ -481,7 +485,7 @@ export function atlas(scripture:Scripture, sample:Reader, inspectStar:(target:Pl
     }
     if(camera)graphics?.resume(camera)
   }
-  return Object.assign(sync,{snapshot,restoreHub,filters:(cluster:string,axis:string)=>{restoreFilters={cluster,axis}},selection:()=>explore?.active()?undefined:focus,layout,showSource,showTopic:(id:string)=>{
+  return Object.assign(sync,{paint:()=>graphics?.draw(),snapshot,restoreHub,filters:(cluster:string,axis:string)=>{restoreFilters={cluster,axis}},selection:()=>explore?.active()?undefined:focus,layout,showSource,showTopic:(id:string)=>{
     if (concentric) layout(false)
     explore?.show(id)
   }})
