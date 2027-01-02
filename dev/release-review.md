@@ -1,3 +1,15 @@
+# Empyreum · Observatory draft
+
+2 January 2027 · I09 / I10 / J10 · PR #3 · Publication pending approval
+
+Policy SHA-256 `7450c90744d0d56599ffd03f1a8d8d5db45645fe33bf637f0548ce594b928ac7`
+
+Home page SHA-256 `696c07cb62c0b65dc427ac3cb786e0b2b9942af7c55033d915b7dad45490f0f3`
+
+Candidate 4530a54 passed all 18 packaged content checks, including a check of 75,620 unique locations across three editions. The reader scripts and styles affect assets and generated Scripture pages. The root contains the new edition routes and the offline package reflects those changes. History, network, voices and words retain their previous hashes. No source readings were edited.
+
+These pins allow the draft to undergo browser and offline checks. Physical phone and TalkBack verification remain open.
+
 # Empyreum · Bible Visualiser
 
 2 January 2027 · I09
