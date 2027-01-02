@@ -29,9 +29,9 @@
   html:not(.stackSky) #atlas:has(> #workspace.docked.tight) {grid-template-rows:var(--bar) minmax(0,1fr) clamp(9rem,26dvh,15rem)}
 }
 @media(max-width:355px){
-  #atlas .skyNav {left:1px;gap:0}
+  #atlas .skyNav,#atlas #verseNav {left:1px;gap:0}
   #atlas :is(#camera,#fieldCamera) {right:1px}
-  #atlas .skyNav button {padding-inline:2px}
+  #atlas .skyNav button,#atlas #verseNav button {padding-inline:2px}
 }
 @media(max-width:44rem){
   html.spacious #atlas .skyNav {position:relative;inset:auto;justify-content:center;flex-wrap:wrap}
