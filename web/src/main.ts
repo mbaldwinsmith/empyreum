@@ -1,3 +1,4 @@
+import {share,startHere,topicURL} from './discovery'
 import examples from './reading-examples.v1.json'
 import {presentGuide,nameQuery} from './saints'
 import { readerURL } from './site'
@@ -374,6 +375,7 @@ function display() {
   choices('verse', ['All', ...chapter.verses.map(v => v.label)], 0)
   el('credit').textContent = [edition.source.credit, edition.notice].filter(Boolean).join(' · ')
   source()
+  button('sharePassage').hidden=!online()
   button('refs').hidden = offlineCopy()
   button('compare').hidden=el('profileBox').hidden=!online() || !guide
   el('singleCopy').hidden=!offlineCopy()
@@ -1132,6 +1134,76 @@ function skySelection(){
 function refreshMapAddress(){
   const r=skySelection()
   if(r)mapAddress(r,whole?.active()?button('threadsToggle').getAttribute('aria-pressed')==='true':undefined)
+}
+
+button('startHere').hidden=button('shareSky').hidden=!scripture.listings.length
+const invitation=button('firstVisit')
+if(scripture.listings.length && !location.search && !location.hash){
+  invitation.hidden=false
+  try{invitation.hidden=localStorage.getItem('empyreum.guideSeen')==='1'}catch{/* optional preference */}
+  const retire=()=>{invitation.hidden=true}
+  for(const id of ['layouts','firmament','dock']){
+    el(id).addEventListener('click',retire,{once:true})
+    el(id).addEventListener('keydown',retire,{once:true})
+  }
+}
+invitation.onclick=button('startHere').onclick=event=>{
+  try{localStorage.setItem('empyreum.guideSeen','1')}catch{/* private browsing */}
+  showPanel(event.currentTarget===invitation?'firstVisit':'startHere','Start here')
+  startHere(panel)
+}
+button('sharePassage').onclick=()=>{
+  if(!online())return
+  showPanel('sharePassage','Share passage')
+  const entry=scripture.listings[reader.place.edition]!
+  const verse=reader.place.end===undefined && reader.selected?.kind==='text'?reader.selected.text:undefined
+  share(panel,{url:readingURL(reader,readerURL),title:reference(reader.editions,reader.place),
+    credit:entry.title+' · '+entry.source.credit+' · '+entry.terms,verse})
+}
+button('shareSky').onclick=()=>{
+  const galaxy=whole?.active()
+  const r=skySelection()
+  showPanel('shareSky','Share map')
+  if(r && r.editions!==scripture.editions){
+    panel.append('Private maps stay on this device. Open a published edition to share a map.')
+    return
+  }
+  const layer=select('layer').value
+  const stars=select('stars')
+  const sky=el<HTMLCanvasElement>(galaxy?'verseCanvas':'space')
+  const rings=el('atlas').classList.contains('empyrean')
+  let url=new URL(readerURL)
+  let title=galaxy?'Scripture Galaxy':rings?'Christ in the Scriptures':'The books of the Bible'
+  let credit='Empyreum · Scripture and Tradition'
+  if(!galaxy && layer!=='scripture'){
+    if(!stars.value){panel.append('Choose a star to share first.');return}
+    url=topicURL(layer,stars.value,el<HTMLInputElement>('starFilter').value)
+    title=stars.selectedOptions[0]!.text
+    if(layer==='citations')credit+=' · SermonIndex'
+  }else if(r){
+    url=readingURL(r,readerURL)
+    url.searchParams.set('map','1')
+    if(!galaxy)url.searchParams.set('scale',String(select('level').selectedIndex))
+    title=reference(r.editions,r.place)+' · '+(galaxy?'Scripture Galaxy':rings?'Book rings':'Star map')
+    credit=r.edition.source.credit
+  }else if(!galaxy){
+    const entry=scripture.listings[0]!
+    const selected=entry.contents.find(([code])=>stars.value===entry.source.id+'/'+code)
+    if(selected){
+      url.searchParams.set('book',selected[0])
+      title+=' · '+selected[1]
+      credit=entry.source.credit
+    }
+    if(rings && select('ringProfile').selectedIndex>0)url.searchParams.set('profile',select('ringProfile').value)
+  }
+  if(galaxy){
+    url.searchParams.set('view','all')
+    if(button('threadsToggle').getAttribute('aria-pressed')==='true')url.searchParams.set('threads','1')
+  }else if(rings)url.searchParams.set('view','empyrean')
+  if(net)credit+=' · '+net.source.credit
+  // Repaint WebGL synchronously before copying its transient drawing buffer.
+  if(!galaxy)syncSky?.paint()
+  share(panel,{url,title,credit,embed:true,sky:sky.hidden || !sky.clientWidth?undefined:sky})
 }
 
 button('copy').onclick = async () => {

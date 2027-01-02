@@ -28,11 +28,13 @@
       <div id="rail">
         <nav id="destinations" aria-label="Main">
           <h2>Explore</h2>
+          <button id="startHere" hidden aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M16 8l-2 6-6 2 2-6z"/></svg>Start here</button>
           <button id="skyHome"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z M4 3V7M2 5H6M19 17V21M17 19H21"/></svg>Star map</button>
           <button id="livingOpen" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg><span>Living Cosmos</span></button>
           <button id="readBible"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Bible reader</button>
           <button id="connections" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0M22 9a3 3 0 1 1-6 0a3 3 0 1 1 6 0M13 19a3 3 0 1 1-6 0a3 3 0 1 1 6 0M8 6L16 9M6 9L9 16M12 17L18 12"/></svg>Connections</button>
           <button id="thread" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 20C3 8 21 16 21 7C21 0 9 3 11 12S20 22 21 17M2 6H7M4.5 3.5V8.5"/></svg>Golden Thread</button>
+          <button id="shareSky" hidden aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V2m-5 5 5-5 5 5M4 11v10h16V11"/></svg>Share map</button>
           <h2>Study</h2>
           <a class="wordLink" hidden href="?words"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5H14M8 2V5M12 5Q10 13 3 16M5 9Q7 13 11 14M12 21L17 9L22 21M14 17H20"/></svg>Word study</a>
           <button id="sourceIndex"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 8L12 3L22 8ZM5 11V18M10 11V18M14 11V18M19 11V18M2 21H22"/></svg><span>Open local Tradition index</span></button>
@@ -91,6 +93,7 @@
           <button id="reset" title="Reset view" aria-label="Reset view">⟲</button>
         </div>
       </div>
+      <button id="firstVisit" hidden aria-haspopup="dialog">New to Empyreum? Start here →</button>
       <p id="skyState" role="status">Opening the constellation…</p>
       </div>
       <aside id="fieldDock" aria-label="Whole Scripture">
@@ -247,6 +250,7 @@
           <button id="back" disabled>Previous selection</button>
           <button id="save" aria-pressed="false">Save</button>
           <button id="saved">Bookmarks</button>
+          <button id="sharePassage" hidden aria-haspopup="dialog">Share passage</button>
           <button id="copy">Copy link</button>
           <button id="compare" hidden>Compare</button>
           </div>

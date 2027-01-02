@@ -32,6 +32,7 @@ def test_publication():
         extra.add("printed-" + printed["index"] + ".json")
     assert {p.name for p in DIST.iterdir()} == extra | {
         "assets",
+        "explore", "robots.txt", "sitemap.xml",
         "offline",
         "index.html",
         "scripture",
@@ -886,3 +887,34 @@ def test_observatory_routes():
                 projected.add(source)
         assert seen
         print(key, len(seen), "unique reading locations")
+
+
+def test_public_guides():
+    from html import escape
+    from xml.etree import ElementTree
+
+    from empyreum.discovery_pages import BASE, WEB
+
+    guides = json.loads((WEB / "src/discovery.v1.json").read_bytes())
+    pages = [""] + [f'explore/{g["slug"]}/' for g in guides]
+    site = (DIST / "index.html").read_text()
+    assert len(set(pages)) == 8
+    assert (DIST / "robots.txt").read_text().endswith(f"Sitemap: {BASE}sitemap.xml\n")
+    tree = ElementTree.parse(DIST / "sitemap.xml")
+    assert [n.text for n in tree.iterfind(".//{*}loc")] == [BASE + path for path in pages]
+    assert {p.relative_to(DIST).as_posix() for p in (DIST / "explore").rglob("*") if p.is_file()} == {
+        "explore/sky.png", "explore/guide.css", *(path+"index.html" for path in pages[1:])
+    }
+    for path in pages:
+        page = (DIST / path / "index.html").read_text()
+        assert '<meta name="robots" content="noindex">' not in page
+        assert page.count(f'<link rel="canonical" href="{BASE}{path}">') == 1
+        assert f'property="og:image" content="{BASE}explore/sky.png"' in page
+        assert 'name="twitter:card" content="summary_large_image"' in page
+    for item, path in zip(guides, pages[1:], strict=True):
+        assert f'href="./{path}"' in site
+        assert f'href="../../{escape(item["route"])}"' in (DIST / path / "index.html").read_text()
+        if not item["route"].startswith("?"):
+            assert (DIST / item["route"]).is_file()
+    for copy in (DIST / "scripture").glob("*/read.html"):
+        assert '<meta name="robots" content="noindex">' in copy.read_text()

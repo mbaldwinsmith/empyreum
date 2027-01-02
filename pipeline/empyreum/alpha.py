@@ -9,6 +9,7 @@ from pydantic import TypeAdapter
 
 from . import (
     cosmos_release,
+    discovery_pages,
     history_release,
     network,
     patristic_parallels,
@@ -194,6 +195,7 @@ def reading_collections(store, dist):
         encode(compile_guide(PINS, readings, paths)).decode().replace("<", r"\u003c")
     )
     script += f'<script type="application/json" id="guide">{guide}</script>'
+    html = discovery_pages.publish(dist, html, {item["id"] for item in records["items"]})
     return html, marker, script, catalogue, readings
 
 

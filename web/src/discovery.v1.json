@@ -1,0 +1,51 @@
+[
+  {
+    "slug":"bible-cross-references","title":"Bible cross-references","route":"?view=all",
+    "question":"Where can one verse take you?",
+    "intro":"Explore the Bible as a galaxy of verses. Choose a book and chapter, then follow a cross-reference to a second passage.",
+    "steps":["Choose a region, book and chapter from the lists, or zoom towards a star.","Select a verse and choose Show threads. Compare an incoming reference with an outgoing one.","Read both passages in context. Is the link a quotation, a shared image or an echo?"],
+    "source":"The lines draw on OpenBible.info and edition references. A link invites comparison and may reflect differences in numbering."
+  },
+  {
+    "slug":"christ","title":"Christ in the Scriptures","route":"?view=empyrean",
+    "question":"How does the order of the books shape your reading?",
+    "intro":"Explore the Empyrean, a circular arrangement of the books of the Bible around a central Christ symbol.",
+    "steps":["Begin at the top of the innermost ring and read clockwise.","Choose a book by name, then a chapter and a verse. Select Read to open the passage.","Return to the map and try a different book order. Which neighbours have changed?"],
+    "source":"The rings display a chosen reading order. Distance from the centre does not measure theological importance."
+  },
+  {
+    "slug":"the-logos","title":"The Word in John 1","route":"offline/john-prologue.html",
+    "question":"What does John mean by the Word?",
+    "intro":"Read John 1:1–14 alongside a Greek word study of λόγος. Follow the movement from creation to the Word made flesh.",
+    "steps":["Read the prologue slowly, first without the word study.","Compare the opening of John with Genesis 1:1. Which words point back to creation?","Return to John 1:14. How has the subject of the opening sentence come close to us?"],
+    "source":"The study accompanies the passage. Check the translation and the Greek in their own contexts."
+  },
+  {
+    "slug":"church-fathers","title":"The Church Fathers on John 1:1","route":"?view=citations&q=John%201%3A1",
+    "question":"Who else read this verse?",
+    "intro":"Explore early Christian references to John 1:1. Find a writer, inspect a citation and follow the evidence back to its source.",
+    "steps":["Look for St Augustine of Hippo in the list of attributions.","Choose a record and note the work and location. Consult the surrounding text where available.","Compare another writer. Does the verse serve the same purpose in both works?"],
+    "source":"The SermonIndex Scripture Citation Index supplies attribution labels. A shared verse alone cannot establish agreement or authorship."
+  },
+  {
+    "slug":"mary-and-the-ark","title":"Mary and the Ark of the Covenant","route":"?view=connections&id=connection%2F35887d74f7cea290",
+    "question":"Why does John leap for joy?",
+    "intro":"Explore a Christian reading of the Visitation by comparing David before the Ark in 2 Samuel 6 with the meeting of Mary and Elizabeth in Luke 1.",
+    "steps":["Read Luke 1:39–56 and listen for Elizabeth’s question.","Compare 2 Samuel 6:9–16. Notice the welcome, the length of the stay and the movement of joy.","Read the linked witnesses. Which details belong to the texts and which belong to their interpretation?"],
+    "source":"This is a typological reading. The comparison belongs to Christian interpretation of the two passages."
+  },
+  {
+    "slug":"biblical-typology","title":"Biblical typology","route":"?view=connections&id=connection%2Fccda96bc9c53c4f9",
+    "question":"How did St Cyprian read Melchizedek?",
+    "intro":"Begin with bread and wine in Genesis 14. Follow a historical Christian interpretation of Melchizedek and Christ.",
+    "steps":["Read Genesis 14:18–20. What does the priest bring and whom does he bless?","Open the reference to St Cyprian and follow the citation to his letter.","Return to Genesis. Which part of the comparison depends on later Christian reflection?"],
+    "source":"Typology reads one person or event in light of another. The linked interpretation is attributed to a specific witness."
+  },
+  {
+    "slug":"desert-fathers","title":"Desert Fathers and Mothers","route":"?view=connections&id=connection%2F0d47257fb0fcdaf1",
+    "question":"Why does St Syncletica speak of fire?",
+    "intro":"Begin a journey into the desert with a saying attributed to St Syncletica. Explore the relationship between perseverance and prayer.",
+    "steps":["Read the saying and pause over its central image.","Open the source and check who is speaking. Distinguish the historical saying from the accompanying prayer.","Read the suggested Scripture slowly. Which word would you like to carry into the day?"],
+    "source":"Into the Desert distinguishes the historical witness, the suggested Scripture and a prayer for the reader."
+  }
+]
