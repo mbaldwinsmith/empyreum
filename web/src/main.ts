@@ -1666,7 +1666,7 @@ function openSearch(restore?:ReturnPoint){
     if(plan.before||plan.after)status.append('Only dated series wholly within the requested years qualify. Undated and overlapping ranges are excluded.')
     if(historyPanel.sky){
       if(target===9 && hasIndex())void printedSearch(related,patristicIndex,text,signal)
-      if(include(7))void catenaSearch(related,plan,historyPanel.sky.directory,signal,target===7)
+      if(include(7))void catenaSearch(related,plan,historyPanel.sky.directory,signal,target===7,scripture)
       if(include(8)||target===4)offerFullText(related,plan,historyPanel.sky.directory,signal)
     }
     if(include(2)&&figureAccess&&!direct){

@@ -92,6 +92,11 @@
 
 @container (max-width:34rem){.lcMap{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}}
 .lcWindow {position:relative;overflow:clip;touch-action:none;cursor:grab;isolation:isolate}
+/* A narrow map becomes a vertical card grid. Keep the page scrollable
+   until the reader zooms in or focuses a star. */
+@container (max-width:34rem){
+ .lcWindow:not(.magnified) {touch-action:pan-y}
+}
 .lcWindow:active {cursor:grabbing}
 .lcWindow .lcMap {user-select:none;transform-origin:center}
 .lcWindow .dim {opacity:.3}

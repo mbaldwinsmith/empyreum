@@ -52,6 +52,7 @@ export function livingCamera(scene:HTMLElement,paths:Path[],s:Scripture|undefine
   }
   function draw(){
     const v=nav.view
+    viewport.classList.toggle('magnified',v.zoom>1||v.focus)
     scene.dataset.depth=v.zoom<.9?'wide':v.zoom<1.35?'normal':'near'
     scene.style.transform='translate('+v.x+'px,'+v.y+'px) scale('+v.zoom+')'
     const index=closest()

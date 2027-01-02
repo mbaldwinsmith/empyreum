@@ -328,6 +328,8 @@ for key, (checked, needs, label) in tasks.items():
 
 ## Handoff log
 
+Codex · RH12–RH19 · 2 January 2027 · dev/red-hat-iii · web/src and web/tests · Candidate for owner review. RH12 labels both sides of a shared verse. RH13 accepts copied ranges across views. RH14 validates Catena endpoints against the published edition. RH15 restores filtered evidence on Forward. RH16 excludes controls from the witness filter. RH17 separates touch scrolling and zoomed panning. RH18 keeps Back to steps reachable after text resizing. RH19 displays published extracts with credits on the map and in traces. No quotation or approval records changed. Local browser tests passed for trace, touch and Catena. 88 pipeline tests, 126 reader tests and 20 packaged content checks passed. See PR #8 for the final release checks. Await owner approval.
+
 Codex · Catena C01–C05 · 2 January 2027 · dev/catena · Owner approved publication after four review rounds. 1,128 reading excerpts bound to source revisions in sources/alpha. Reader, tests and pipeline updated. Four rights holds and one unsourced card receive no new extract. See [Catena](dev/catena.md) and the release review.
 
 Codex · 2 January 2027 · Epiphany E01–E03 (campaign IDs) · PR #6 · Owner authorised merge. Combined with PR #5. Public metadata and seven guides in pipeline, local sharing and onboarding in web, release checks in dev. 83 pipeline, 123 reader and 19 staged content checks passed. See the PR for packaged browser and offline checks. Next verify the deployment and sitemap.

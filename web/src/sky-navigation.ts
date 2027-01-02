@@ -147,6 +147,8 @@ export function navigation(surface:HTMLElement,bar:HTMLElement,options:Options){
     if(!last)return options.hover?.(e)
     if(!enabled())return
     if(!drag&&start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<5)return
+    // A touch move may arrive before native scrolling cancels capture.
+    if(!drag&&e.pointerType==='touch'&&points.size===1&&getComputedStyle(surface).touchAction==='pan-y')return
     if(!drag){save();drag=true}
     const prev=points.size>1?pair():undefined
     points.set(e.pointerId,[e.clientX,e.clientY])

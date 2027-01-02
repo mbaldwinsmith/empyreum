@@ -1,7 +1,8 @@
-import {showExcerpt,parallelKey} from './excerpts'
+import {fold} from './discover'
+import {excerpt,showExcerpt,parallelKey} from './excerpts'
 import {action, external, tag} from './guide'
 import {concordance, hasIndex, readings, type Parallel} from './concordance'
-import {reference} from './places'
+import {fragment,reference} from './places'
 import {writingLink} from './journeys'
 import type {Reader} from './reader'
 import type {Archive} from './history'
@@ -15,7 +16,14 @@ type Directory=(signal:AbortSignal)=>Promise<Archive>
 const el=(id:string)=>document.getElementById(id)!
 const dialog=(id:string)=>el(id) as HTMLDialogElement
 let revision=0
-let active:AbortController|undefined
+// Retain just the current evidence view for Forward, keyed by edition and selection.
+let active:{key:string,controller:AbortController}|undefined
+function discardEvidence(){
+  active?.controller.abort()
+  active=undefined
+  el('witnesses').replaceChildren()
+  el('leaf').replaceChildren()
+}
 function selection(r:Reader){
   const {verse,end}=r.place
   return verse===null?r.chapter.verses:r.chapter.verses.slice(verse,(end??verse)+1)
@@ -29,6 +37,7 @@ function targets(row:Parallel,ids:Set<string>){
   return groups.filter(([,vs])=>vs.some(v=>ids.has(v)))
 }
 export function refreshChain(r:Reader,published:boolean){
+  if(active && active.key!==fragment(r))discardEvidence()
   const current=++revision
   const btn=el('catena')
   btn.hidden=!published || !hasIndex()
@@ -173,11 +182,18 @@ async function reviewed(r:Reader,directory:Directory,host:HTMLElement,signal:Abo
     const missing=cards.filter(c=>!c.querySelector('h3')).length
     if(missing)host.append(tag('p',missing+' unavailable. Reconnect and reopen the Catena to retry.'))
     list.append(...cards)
-    const labels=cards.map(c=>Array.from(c.children,n=>n.textContent).join(' ').toLowerCase())
+    // Index the evidence, never control captions such as “Check source”.
+    const labels=cards.map((card,i)=>{
+      const row=rows[i]!,e=excerpt(parallelKey(row))
+      return fold([card.querySelector('h3')?.textContent,card.querySelector('p')?.textContent,
+        row[2],...(row[5]??[]).map(([name])=>name),row[4],e?.speaker,e?.text,e?.original,
+        e?.note,e?.credit,e?.locator].join(' '))
+    })
     function filter(){
+      const term=fold(search.value)
       let n=0
       cards.forEach((c,i)=>{
-        c.hidden=!labels[i]!.includes(search.value.trim().toLowerCase())
+        c.hidden=!labels[i]!.includes(term)
         if(!c.hidden)n++
       })
       status.textContent=(n===cards.length?n:n+' of '+cards.length)+' reviewed '+(cards.length===1?'reading':'readings')
@@ -193,7 +209,14 @@ async function reviewed(r:Reader,directory:Directory,host:HTMLElement,signal:Abo
 
 function openChain(r:Reader,directory:Directory){
   const chain=dialog('chain'),leaf=el('leaf'),host=el('witnesses')
-  const controller=active=new AbortController()
+  const keyAtOpen=fragment(r)
+  if(history.state?.readerTool==='chain' && active?.key===keyAtOpen){
+    showReaderDialog(chain)
+    return
+  }
+  discardEvidence()
+  const controller=new AbortController()
+  active={key:keyAtOpen,controller}
   const title=reference(r.editions,r.place)
   leaf.replaceChildren(tag('small',r.edition.title),tag('h2',title))
   const skip=action('Skip to evidence',()=>{host.focus();host.scrollIntoView({block:'start'})})
@@ -231,7 +254,7 @@ function openChain(r:Reader,directory:Directory){
         if(u.conflict)inspect.before(tag('p','Opening verse withheld · '+u.conflict))
         inspect.replaceWith(panel)
         panel.open=true
-        panel.querySelector('summary')!.focus()
+        if(chain.open)panel.querySelector('summary')!.focus()
       }catch{
         inspect.disabled=false
         inspect.textContent='Unavailable · Retry paragraph '+p
@@ -290,10 +313,4 @@ export function bindReader(reader:()=>Reader,directory:Directory|undefined,paral
   const size=el('division').querySelector('input')!
   size.oninput=()=>dialog('chain').style.setProperty('--share',size.value+'%')
   if(directory)el('catena').onclick=()=>openChain(reader(),directory)
-  dialog('chain').onclose=()=>{
-    if(dialog('chain').open)return
-    active?.abort()
-    el('witnesses').replaceChildren()
-    el('leaf').replaceChildren()
-  }
 }

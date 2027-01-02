@@ -5,9 +5,9 @@ import {graph,layers,type Star,type Path} from './living-model'
 import {catalogue} from './connections'
 import {readings} from './concordance'
 import {tag,action,external,select} from './guide'
-import {fold} from './discover'
+import {showExcerpt,excerpt} from './excerpts'
 import type {Archive} from './history'
-import {badge,lineKind,traceView} from './living-trace'
+import {badge,lineKind,traceView,traceKey} from './living-trace'
 import './living.css'
 
 type State={id:string,filter:string,term:string,page:number,relation:string}
@@ -20,6 +20,17 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
   let current=fresh(),list=false
   const trail:State[]=[]
   let model:ReturnType<typeof graph>|undefined
+  // Reuse search strings across pagination and keystrokes. A reloaded graph
+  // has new star objects, so inaccessible witnesses cannot linger in results.
+  const searchText=new WeakMap<Star,string>()
+  function searchable(star:Star){
+    const saved=searchText.get(star)
+    if(saved!==undefined)return saved
+    const quote=star.excerptKey?excerpt(star.excerptKey):undefined
+    const text=traceKey([star.name,star.kind,...star.body,quote?.text,quote?.speaker].join(' '))
+    searchText.set(star,text)
+    return text
+  }
   let warning=''
   let request:AbortController|undefined
   let trigger:HTMLElement=opener
@@ -99,6 +110,7 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
     if(here){
       const jump=action('Explore links ↓',()=>query.focus())
       detail.append(jump)
+      if(here.excerptKey)showExcerpt(detail,here.excerptKey)
     }
     for(const line of here?.body??['Choose a star to explore connections between Scripture, writers and feasts.']){
       detail.append(tag('p',line))
@@ -173,8 +185,9 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
       backToCard.dataset.returnCard=''
       detail.replaceChildren(tag('small',star.kind),title,
         action('Switch to this star',()=>move(star)),
-        backToCard,
-        ...star.body.map(line=>tag('p',line)),...star.links.map(([name,url])=>external(name,url)))
+        backToCard)
+      if(star.excerptKey)showExcerpt(detail,star.excerptKey)
+      detail.append(...star.body.map(line=>tag('p',line)),...star.links.map(([name,url])=>external(name,url)))
       title.focus()
     }
     const pageSize=8
@@ -184,15 +197,21 @@ export function living(opener:HTMLButtonElement,access:FigureAccess|undefined,di
       detail.replaceChildren(...original)
       if(figures&&!here&&(!current.filter||current.filter==='Figures & places'))pins(peoplePins,current.term,person,directoryView)
       else peoplePins.replaceChildren()
-      const tokens=fold(current.term).split(/\s+/)
+      const term=traceKey(current.term)
+      const tokens=term.split(/\s+/)
+      const matches=(star:Star)=>{
+        if(!term)return true
+        const text=searchable(star)
+        return tokens.every(t=>text.includes(t))
+      }
       let results=paths.filter(({star,why})=>(!current.filter||star.layer===current.filter)&&
         (!current.relation||category(why)===current.relation)&&
-        tokens.every(t=>!t||fold([star.name,star.kind,...star.body].join(' ')).includes(t)))
+        matches(star))
       if(!here&&!current.term&&!current.filter){
         const first=layers.map(layer=>results.find(x=>x.star.layer===layer)).filter((x):x is Path=>!!x)
         results=[...first,...results.filter(x=>!first.includes(x))]
       }
-      if(current.term)results.sort((a,b)=>Number(fold(b.star.name).includes(fold(current.term)))-Number(fold(a.star.name).includes(fold(current.term))))
+      if(term)results.sort((a,b)=>Number(traceKey(b.star.name).includes(term))-Number(traceKey(a.star.name).includes(term)))
       const total=results.length
       current.page=Math.min(current.page,Math.max(0,Math.ceil(total/pageSize)-1))
       const start=current.page*pageSize

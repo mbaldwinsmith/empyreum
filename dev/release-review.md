@@ -1,3 +1,15 @@
+# Empyreum · Red Hat III draft
+
+2 January 2027 · RH12–RH19 · PR #8 · Awaiting owner approval
+
+Policy SHA-256 `57b79c61b13745345eae1781ac7e78c1ed986d200ee43fac3060130573d0b6c9`
+
+Home page SHA-256 `d37d880a3372fd47c6f5812eeeb23f887ff32760cce82f4ed6363dbd6069b1b3`
+
+[Candidate 88baafe](https://github.com/mbaldwinsmith/empyreum/actions/runs/53351493209) passed 126 reader tests, 20 packaged content checks and 14 offline tests. The reader bundle changes the assets, root files, generated Scripture pages and offline metadata. History, voices, words, network and guides retain their previous hashes. No texts, source records or rights decisions changed.
+
+The Living Cosmos now uses the published Catena speaker, text and source details. The 313 card keys and 815 paragraph keys match the 1,128 released extracts. The five outstanding selections receive no new quotation. Chromium checked trace navigation, touch scrolling, witness filtering and paragraph recovery on a local build with published data. Mobile tests used emulated devices. See PR #8 for the packaged build.
+
 # Empyreum · Catena
 
 2 January 2027 · Catena C01–C05 · PR #7 · Owner authorised publication
