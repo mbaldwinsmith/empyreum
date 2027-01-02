@@ -378,3 +378,33 @@ html.stackSky #atlas > #workspace.docked {flex:none;height:max(16rem,45dvh)}
 #atlas.evidenceSky #dock #stars {flex-basis:100%;font-size:1.15rem}
 #atlas.evidenceSky #dock #readStar {flex:1 1 auto}
 #dock #jumpToLinks {width:100%;min-height:44px;margin:.4rem 0;padding:.45rem .6rem;white-space:normal;overflow-wrap:anywhere;line-height:1.4;color:#f9d998;background:#13243b;border:1px solid #68778a;border-radius:.6rem}
+
+.firstReadings {
+  padding: .7rem 0 1rem;
+  border-bottom: 1px solid currentColor;
+  margin-bottom: 1rem;
+}
+.firstReadings h3 {margin: 0 0 .5rem}
+.firstReadings button, #editionGap button {
+  min-height: 44px;
+  margin: .2rem;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#panelBody[data-map-connection] > details select {
+  max-width: 100%;
+  width: 100%;
+  min-height: 44px;
+}
+.hist-row button[aria-pressed="true"] {outline: 2px solid currentColor; outline-offset: -4px}
+.hist-row select {min-width: 0; max-width: 100%}
+html.spacious #panel:has(.hist) > .row {position: static}
+html.spacious #panel:has(.hist) {scroll-padding-top: .5rem}
+.connectionOptions {display:flex;flex-direction:column;gap:.5rem}
+#dock .connectionOptions select {flex:none;width:100%;min-height:44px}
+@media(max-width:600px) {
+  #dock:has(.connectionOptions) #layer {flex: 1 1 12rem}
+  #dock:has(.connectionOptions) #starFilter {flex: 1 1 4rem}
+  #dock:has(.connectionOptions) .picker {margin-block:.3rem;padding-block:.2rem}
+}

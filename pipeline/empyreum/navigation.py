@@ -185,10 +185,10 @@ def project_span(book, c, v, h, u, limits, mapping, native, whole):
     return last is not None
 
 
-def compress(mapping, codes):
+def compress(mapping, codes, *, complete=False):
     runs = []
     for (b, c, v), (d, w) in sorted(mapping.items()):
-        if (c, v) == (d, w):
+        if not complete and (c, v) == (d, w):
             continue
         if runs:
             a, h, first, end, j, start = runs[-1]
@@ -199,7 +199,23 @@ def compress(mapping, codes):
     return runs
 
 
-def reconcile(db, editions, books, readings, config, series, tv, rows, limits):
+def safe_runs(routes, codes, whole, cautions):
+    """Use only unique, independently navigable locations in each revision."""
+    counts = Counter((b, *dest) for (b, _, _), dest in routes.items())
+    excluded = {
+        (b, c, i)
+        for b, c, lo, hi, _ in cautions
+        for i in range(lo, hi + 1)
+    }
+    safe = {
+        key: dest
+        for key, dest in routes.items()
+        if key not in whole and key not in excluded and counts[(key[0], *dest)] == 1
+    }
+    return compress(safe, codes, complete=True)
+
+
+def reconcile(db, editions, books, readings, config, series, tv, rows, limits, places=None):
     if (
         len(limits) != config["sourceChapters"]
         or sum(limits.values()) != config["sourceSlots"]
@@ -233,6 +249,10 @@ def reconcile(db, editions, books, readings, config, series, tv, rows, limits):
             ed, config, series, tv, data[ed], standard, limits, warnings
         )
         moves.append(compress(routes, codes))
+        if places is not None:
+            places[data[ed].source.id + "/" + data[ed].source.snapshot] = safe_runs(
+                routes, codes, whole, config["cautions"]
+            )
         present = {b.code for b in data[ed].books}
         counts = Counter()
         for row in rows:

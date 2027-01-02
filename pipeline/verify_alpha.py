@@ -853,3 +853,36 @@ def test_semantic_links():
                 seen.add(key)
             routes += 1
     assert routes == 822
+
+
+def test_observatory_routes():
+    """Reject stale revisions, duplicated destinations and non-text route slots."""
+    page = (DIST / "index.html").read_text(encoding="utf-8")
+    network = attached(page, "network")
+    routes = attached(page, "reading-routes")
+    editions = attached(page, "scripture")
+    assert set(routes) == {
+        e["source"]["id"] + "/" + e["source"]["snapshot"] for e in editions
+    }
+    for key, runs in routes.items():
+        folder = key.split("/snapshot:")[1]
+        index = json.loads((DIST / "scripture" / folder / "index.json").read_bytes())
+        native = {
+            (code, chapter, label)
+            for code, _, _, chapters in index
+            for chapter, verses, _ in chapters
+            for _, label, note in verses
+            if not note
+        }
+        seen, projected = set(), set()
+        for b, ch, first, last, chapter, start in runs:
+            assert 0 <= b < len(network["books"]) and 0 < first <= last
+            code = network["books"][b][1]
+            for n in range(first, last + 1):
+                source = (code, ch, n)
+                target = (code, str(chapter), str(start + n - first))
+                assert target in native and target not in seen and source not in projected
+                seen.add(target)
+                projected.add(source)
+        assert seen
+        print(key, len(seen), "unique reading locations")

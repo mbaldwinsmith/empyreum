@@ -9,7 +9,7 @@ from . import concordance, navigation
 from .discovery import ROOT, acquire
 
 
-def project(db, readings, tv, folder, encode, digest):
+def project(db, readings, tv, folder, encode, digest, places=None):
     metadata = {k: json.loads(v) for k, v in db.execute("SELECT * FROM provenance")}
     source, config = metadata["open.zip"], metadata["numbering.json"]
     if source["status"] != "alpha-source-references":
@@ -63,7 +63,7 @@ def project(db, readings, tv, folder, encode, digest):
     nav = json.loads((pins / "navigation.json").read_bytes())
     series = json.loads((pins / "guide.json").read_bytes())["series"]
     moves, report = navigation.reconcile(
-        db, editions, books, readings, nav, series, tv, rows, limits
+        db, editions, books, readings, nav, series, tv, rows, limits, places
     )
     # Each adjacent-book target has two index entries, one original citation.
     # Derive the boundary from the complete source grid, never native book order.
@@ -143,9 +143,9 @@ def project(db, readings, tv, folder, encode, digest):
     }
 
 
-def publish(store, folder, fetch, encode, digest, readings):
+def publish(store, folder, fetch, encode, digest, readings, places=None):
     concordance.build(store, store, fetch)
     config = json.loads((ROOT / "sources/numbering.json").read_bytes())
     text = acquire(store, "TVTMS.txt", config["tvTms"], False).decode("utf-8-sig")
     with closing(sqlite3.connect(store / "concordance.sqlite")) as db, db:
-        return project(db, readings, text, folder, encode, digest)
+        return project(db, readings, text, folder, encode, digest, places)

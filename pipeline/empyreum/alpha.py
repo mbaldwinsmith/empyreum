@@ -199,7 +199,11 @@ def reading_collections(store, dist):
 
 def publish(store, dist, fetch=False):
     html, marker, script, catalogue, readings = reading_collections(store, dist)
-    info = network.publish(store, dist / "network", fetch, encode, digest, readings)
+    places = {}
+    info = network.publish(store, dist / "network", fetch, encode, digest, readings, places)
+    # Separate from the unchanged pinned cross-reference network.
+    routes = encode(places).decode().replace("<", r"\u003c")
+    script += f'<script type="application/json" id="reading-routes">{routes}</script>'
     info["publisher"] = publisher_network(
         store, readings, catalogue, PINS, {b for _, b in info["books"]}
     )
