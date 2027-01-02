@@ -1,10 +1,11 @@
+import {showExcerpt,parallelKey} from './excerpts'
 import {action, external, tag} from './guide'
 import {concordance, hasIndex, readings, type Parallel} from './concordance'
 import {reference} from './places'
 import {writingLink} from './journeys'
 import type {Reader} from './reader'
 import type {Archive} from './history'
-import {loadUnit} from './history-panel'
+import {paragraph} from './source-paragraph'
 import pin from './semantic-pin.json'
 import './catena.css'
 
@@ -125,44 +126,11 @@ function witness(row:Parallel,ids:Set<string>,a:Archive,signal:AbortSignal){
   const link=external('Open writing in new tab',writingLink(unit,p))
   const context=name+' · '+unit.title+' · ¶'+p
   link.setAttribute('aria-label','Open writing in new tab · '+context)
-  const body=paragraph(unit,p,signal)
+  const body=paragraph(async()=>unit,p,signal)
   body.querySelector('summary')!.setAttribute('aria-label','Read paragraph '+p+' · '+context)
+  showExcerpt(item,parallelKey(row))
   item.append(gloss,body,link)
   return item
-}
-
-function paragraph(unit:Archive['units'][number],p:number,signal:AbortSignal){
-  const text=tag('details'),content=tag('div')
-  text.append(tag('summary','Read paragraph '+p),content)
-  async function show(){
-    const status=tag('p','Checking source…')
-    status.role='status'
-    content.replaceChildren(status)
-    try{
-      await loadUnit(unit,signal)
-      if(signal.aborted)return
-      const lines=unit.paragraphs
-      if(!lines[p-1])throw Error()
-      const credit=tag('p',unit.credit)
-      credit.className='sourceCredit'
-      content.replaceChildren(tag('blockquote',lines[p-1]),credit)
-      const context=tag('details')
-      context.append(tag('summary','Surrounding paragraphs'))
-      for(const i of [p-1,p+1])if(lines[i-1])context.append(tag('p','¶'+i+' · '+lines[i-1]))
-      if(context.childElementCount>1)content.append(context)
-      if(unit.anf && unit.anf.length>1){
-        const files=tag('details')
-        files.append(tag('summary','Source files for this work'))
-        for(const file of unit.anf)files.append(external(file.path,file.url))
-        content.append(files)
-      }else content.append(external('Source transcription',unit.url))
-      if(unit.voice?.reference)content.append(external('Attribution evidence',unit.voice.reference))
-    }catch{
-      if(!signal.aborted)content.replaceChildren(tag('p','The paragraph could not be verified.'),action('Retry paragraph',show))
-    }
-  }
-  text.ontoggle=()=>{if(text.open&&!content.childElementCount)void show()}
-  return text
 }
 
 async function reviewed(r:Reader,directory:Directory,host:HTMLElement,signal:AbortSignal){
@@ -258,7 +226,7 @@ function openChain(r:Reader,directory:Directory){
         const u=a.units.find(x=>x.digest===digest)
         if(!u)throw Error()
         if(!item.isConnected || controller.signal.aborted)return
-        const panel=paragraph(u,p,controller.signal)
+        const panel=paragraph(async()=>u,p,controller.signal)
         if(u.voice)for(const flag of u.voice.flags)inspect.before(tag('p',flag))
         if(u.conflict)inspect.before(tag('p','Opening verse withheld · '+u.conflict))
         inspect.replaceWith(panel)

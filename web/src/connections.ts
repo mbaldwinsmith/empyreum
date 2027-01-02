@@ -1,3 +1,5 @@
+import {paragraph} from './source-paragraph'
+import {showExcerpt} from './excerpts'
 import {presentConnection} from './saints'
 import type {subjects} from './cosmos'
 import type {Reader} from './reader'
@@ -56,12 +58,24 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
     return bar
   }
   const trail:Connection[]=[]
+  let paragraphTask:AbortController|undefined
   function present(c:Connection,selected?:string) {
+    paragraphTask?.abort()
     const title=tag('h2',c.title)
     title.tabIndex=-1
     content.replaceChildren(tag('small',c.group+' · '+c.category),title)
     if(c.speaker)content.append(tag('strong',c.speaker))
-    content.append(tag('p',c.claim))
+    const quoted=!c.rendering && showExcerpt(content,c.id)
+    if(writing && c.writing && c.paragraph){
+      paragraphTask=new AbortController()
+      const {signal}=paragraphTask
+      content.append(paragraph(async()=>{
+        const archive=await writing.directory(signal)
+        return archive.units.find(unit=>unit.digest===c.writing)
+      },c.paragraph,signal))
+    }
+    if(quoted)content.append(tag('small','About this connection'))
+    content.append(c.rendering?tag('blockquote',c.claim):tag('p',c.claim))
     if(c.rendering)content.append(tag('small',c.rendering))
     if(c.originalPhrase){
       const phrase=tag('p',c.originalPhrase)
@@ -128,7 +142,8 @@ export function connectionDetail(root:HTMLElement,item:Connection,open:(hash:str
         for(const item of items){
           const entry=tag('article')
           const button=action(item.title,()=>{trail.push(c);present(item)})
-          entry.append(button,tag('p',item.claim))
+          entry.append(button)
+          if(!showExcerpt(entry,item.id))entry.append(tag('p',item.claim))
           group.append(entry)
         }
         content.append(group)

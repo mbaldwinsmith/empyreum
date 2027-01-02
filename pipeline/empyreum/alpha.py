@@ -9,6 +9,7 @@ from pydantic import TypeAdapter
 
 from . import (
     cosmos_release,
+    excerpts,
     history_release,
     network,
     patristic_parallels,
@@ -236,6 +237,7 @@ def publish(store, dist, fetch=False):
         if digest(raw) != key or b"<" in raw:
             raise ValueError("Changed semantic parallels")
         script += '<script type="application/json" id="semantic-links">' + raw.decode() + '</script>'
+    script += excerpts.release(PINS, dist, script)
     (dist / "index.html").write_text(html.replace(marker, script), encoding="utf-8")
 
 

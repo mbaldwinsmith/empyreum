@@ -139,3 +139,17 @@
 @media (max-width:24rem) {
   :root:is([data-size="3"],[data-size="4"]) #chain #toEvidence {display:block}
 }
+
+.sourceExcerpt {
+  margin:1rem 0;
+  border-inline-start:2px solid var(--gold);
+  padding-inline:.9rem .3rem;
+  overflow-wrap:anywhere;
+}
+.sourceExcerpt blockquote {margin:.4rem 0;line-height:1.6;font-family:Georgia,serif}
+.sourceExcerpt figcaption>* {display:block;margin-block:.3rem}
+.sourceExcerpt summary {cursor:pointer}
+@media print {
+  .sourceExcerpt details:not([open])>* {display:block}
+  .sourceExcerpt summary {display:none}
+}
