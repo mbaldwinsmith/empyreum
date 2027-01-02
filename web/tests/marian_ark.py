@@ -46,8 +46,11 @@ def check(page, base):
         panel.locator('details').filter(has=topic).locator('summary').first.click()
         panel.get_by_role('button', name=title(child), exact=True).click()
         name = child['citation'].split(' · ')[0]
-        expected = child['claim'].replace(name, 'St ' + name, 1)
-        assert expected in panel.locator('.hist p').all_inner_texts()
+        # The Catena excerpt may precede the editorial paragraph. Saint
+        # titles can apply to the writer and to figures within the claim.
+        paragraphs = panel.locator('.hist p').all_inner_texts()
+        assert any('St ' + name in text and text.replace('St ', '') == child['claim']
+                   for text in paragraphs)
         assert child['source'] in panel.locator('a').evaluate_all('aa=>aa.map(a=>a.href)')
         assert panel.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
         link = panel.get_by_text('Link to this connection').evaluate('el=>el.href')
