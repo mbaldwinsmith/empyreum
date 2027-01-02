@@ -154,7 +154,8 @@ export function traceView(dialog:HTMLDialogElement,model:ReturnType<typeof graph
     q.oninput=search
     refresh()
     dialog.scrollTop=0
-    q.focus({preventScroll:true})
+    if(q.getBoundingClientRect().bottom<=dialog.getBoundingClientRect().bottom)q.focus({preventScroll:true})
+    else {title.tabIndex=-1;title.focus({preventScroll:true})}
   }
   function show(path:Path[],term:string){
     const track=tag('ol'),story=tag('div'),rail=tag('div'),layout=tag('div')
@@ -209,7 +210,17 @@ export function traceView(dialog:HTMLDialogElement,model:ReturnType<typeof graph
       if(star.links.length)story.append(tag('small','Sources open in a new tab.'))
       story.append(action('Explore this star',()=>{leave();move(star)}))
       dialog.scrollTop=0
-      if(!body.contains(document.activeElement)||document.activeElement?.matches(':disabled')){
+      const box=dialog.getBoundingClientRect(),heading=title.getBoundingClientRect()
+      if(heading.bottom>box.bottom-12){
+        const inset=getComputedStyle(top).position==='sticky'?top.offsetHeight:0
+        dialog.scrollTop=Math.max(0,heading.top-box.top-inset-20)
+        title.focus({preventScroll:true})
+        story.append(action('Back to steps',()=>{
+          dialog.scrollTop=Math.max(0,rail.getBoundingClientRect().top-box.top+dialog.scrollTop-inset-8)
+          const control=next.disabled?prev:next
+          control.focus({preventScroll:true})
+        }))
+      }else if(!body.contains(document.activeElement)||document.activeElement?.matches(':disabled')){
         title.focus({preventScroll:true})
       }
       const b=buttons[i]!

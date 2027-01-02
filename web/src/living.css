@@ -167,3 +167,8 @@
  .lcPathSky {grid-template-columns:1fr 1fr;font-size:.9rem}
  .lcPathSky svg {grid-column:1/-1;grid-row:2}
 }
+@media(max-width:38rem){
+ .lcTraceTop strong {font-size:min(1.1rem,5vw)}
+ .lcEvidence h2 {font-size:1.15rem;hyphens:auto}
+ .lcEvidence {padding:.65rem}
+}

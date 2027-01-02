@@ -48,6 +48,16 @@ def check_trace(browser, base):
         q(".lcTraceTop button").click()
         expect(q(".lcList .lcStar").first).to_be_visible()
         expect(query).to_have_value("Melchizedek")
+        if width == 320:
+            page.add_style_tag(content="html {font-size:200% !important}")
+            trace.click()
+            q(".lcExamples button").first.click()
+            q(".lcRail button").last.click()
+            expect(q(".lcEvidence h2")).to_be_in_viewport()
+            q(".lcEvidence button").filter(has_text="Back to steps").click()
+            expect(q(".lcRail button").last).to_be_in_viewport()
+            page.keyboard.press("Escape")
+            expect(trace).to_be_focused()
         assert not errors, errors
         page.close()
         print("Living Cosmos trace passed", width, height)
